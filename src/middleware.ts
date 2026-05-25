@@ -85,6 +85,15 @@ function getClientIP(request: NextRequest): string {
 }
 
 export default auth(async function middleware(request: NextRequest) {
+    const host = request.headers.get("host") || "";
+    // Automatically redirect www.twinly.me to twinly.me to prevent CORS errors
+    if (host === "www.twinly.me") {
+        return NextResponse.redirect(
+            new URL(`https://twinly.me${request.nextUrl.pathname}${request.nextUrl.search}`),
+            301
+        );
+    }
+
     const ip = getClientIP(request);
     const path = request.nextUrl.pathname;
 
