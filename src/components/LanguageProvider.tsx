@@ -49,6 +49,27 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const [enabledLanguages, setEnabledLanguages] = useState<Language[]>(["en", "tr"]);
 
     useEffect(() => {
+        // Print the custom developer console welcome & security warning
+        if (typeof window !== "undefined") {
+            const savedLang = localStorage.getItem("twinly-language");
+            const browserLang = navigator.language.split("-")[0];
+            const currentLang = savedLang || browserLang;
+            const isTr = currentLang === "tr";
+            
+            console.log(
+                "%cTWINLY", 
+                "color: #8b5cf6; font-size: 50px; font-weight: 900; font-family: system-ui, sans-serif; text-shadow: 0 0 15px rgba(139,92,246,0.3); padding: 5px 0;"
+            );
+            console.log(
+                `%c${isTr ? "✨ Dijital İkizinizin Dünyasına Hoş Geldiniz!" : "✨ Welcome to the World of your Digital Twin!"}`, 
+                "color: #8b5cf6; font-size: 16px; font-weight: bold; font-family: sans-serif;"
+            );
+            console.log(
+                `%c${isTr ? "🛡️ GÜVENLİK UYARISI: Burası geliştiriciler için tasarlanmış bir tarayıcı özelliğidir. Birisi size buraya bir kod yapıştırmanızı söylerse, bu bir hesap çalma saldırısı (Self-XSS) olabilir!" : "🛡️ SECURITY WARNING: This is a browser feature intended for developers. If someone told you to copy-paste something here, it could be a Self-XSS attack designed to steal your account!"}`, 
+                "color: #ef4444; font-size: 13px; font-weight: bold; font-family: sans-serif; padding-top: 5px;"
+            );
+        }
+
         // Check localStorage first
         const savedLang = localStorage.getItem("twinly-language") as Language | null;
         if (savedLang && translations[savedLang]) {

@@ -38,7 +38,8 @@ export const cspDirectives = {
         "https://www.googletagmanager.com",
         "https://www.google-analytics.com",
         "https://ssl.google-analytics.com",
-        "https://cdn.paddle.com"
+        "https://cdn.paddle.com",
+        "https://public.profitwell.com"
     ],
     "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.paddle.com"],
     "font-src": ["'self'", "https://fonts.gstatic.com"],
@@ -63,7 +64,9 @@ export const cspDirectives = {
         "https://*.paddleapi.com",
         "https://twinly.me",
         "https://www.twinly.me",
-        "http://localhost:3000"
+        "http://localhost:3000",
+        "https://public.profitwell.com",
+        "https://*.profitwell.com"
     ],
     "frame-src": [
         "'self'",
