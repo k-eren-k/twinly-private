@@ -30,12 +30,14 @@ const plans = [
         id: "pro",
         name: "Pro",
         price: 4,
+        yearlyPrice: 3,
         features: ["50 Links", "20 Knowledge Blocks", "Advanced Analytics", "Custom Domain", "Priority Support"]
     },
     {
         id: "pro_plus",
         name: "Pro Plus",
         price: 8,
+        yearlyPrice: 6.33,
         popular: true,
         features: ["Unlimited Links", "Unlimited Knowledge", "Full API Access", "Advanced Analytics", "Priority Support"]
     },
@@ -43,12 +45,14 @@ const plans = [
         id: "enterprise",
         name: "Enterprise",
         price: 99,
+        yearlyPrice: 79.16,
         features: ["Everything in Pro Plus", "SSO & SAML", "Dedicated Manager", "SLA Guarantee", "Custom Integrations"]
     }
 ];
 
 export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgradeModalProps) {
     const [loading, setLoading] = useState(false);
+    const [isYearly, setIsYearly] = useState(false);
     const router = useRouter();
     const { t, language } = useLanguage();
     const { data: session } = useSession();
@@ -80,9 +84,15 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
 
     const handleUpgrade = async (planId: string) => {
         let priceId = "";
-        if (planId === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || "";
-        if (planId === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || "";
-        if (planId === "enterprise") priceId = process.env.NEXT_PUBLIC_PADDLE_ENTERPRISE_PRICE_ID || "";
+        if (isYearly) {
+            if (planId === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_YEARLY_PRICE_ID || "";
+            if (planId === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_YEARLY_PRICE_ID || "";
+            if (planId === "enterprise") priceId = process.env.NEXT_PUBLIC_PADDLE_ENTERPRISE_YEARLY_PRICE_ID || "";
+        } else {
+            if (planId === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || "";
+            if (planId === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || "";
+            if (planId === "enterprise") priceId = process.env.NEXT_PUBLIC_PADDLE_ENTERPRISE_PRICE_ID || "";
+        }
 
         if (!priceId) {
             toast.error(language === "tr" ? "Fiyatlandırma yapılandırması eksik." : "Pricing configuration missing.");
@@ -116,6 +126,25 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
                     </DialogDescription>
                 </DialogHeader>
 
+                {/* Billing Cycle Toggle */}
+                <div className="flex items-center justify-center gap-4 py-3 border-b border-zinc-100 dark:border-zinc-800 mb-4">
+                    <span className={`text-sm ${!isYearly ? "font-semibold text-indigo-600 dark:text-indigo-400" : "text-muted-foreground"}`}>Aylık</span>
+                    <button
+                        onClick={() => setIsYearly(!isYearly)}
+                        className="relative w-12 h-6 bg-zinc-200 dark:bg-zinc-800 rounded-full p-1 transition-all duration-300 hover:ring-4 ring-indigo-500/10"
+                    >
+                        <div
+                            className={`w-4 h-4 bg-indigo-600 rounded-full shadow-sm transition-transform duration-300 ${isYearly ? "translate-x-6" : ""}`}
+                        />
+                    </button>
+                    <span className={`text-sm flex items-center gap-2 ${isYearly ? "font-semibold text-indigo-600 dark:text-indigo-400" : "text-muted-foreground"}`}>
+                        Yıllık
+                        <span className="bg-emerald-500/10 text-emerald-500 text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/20">
+                            -20% İndirim
+                        </span>
+                    </span>
+                </div>
+
                 <div className="mb-4 bg-zinc-50 dark:bg-zinc-900/50 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
                     <h4 className="text-sm font-semibold mb-2">İndirim Kodu</h4>
                     <div className="flex gap-2">
@@ -139,7 +168,7 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
                     )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-2">
                     {plans.map((plan) => (
                         <div
                             key={plan.id}
@@ -156,7 +185,15 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
                                 </div>
                             )}
                             <h3 className="font-bold text-lg">{plan.name}</h3>
-                            <div className="text-3xl font-bold my-2">${plan.price}<span className="text-sm font-normal text-muted-foreground">/{t("billing.month")}</span></div>
+                            <div className="text-3xl font-bold my-2">
+                                ${isYearly ? plan.yearlyPrice : plan.price}
+                                <span className="text-sm font-normal text-muted-foreground">/{t("billing.month")}</span>
+                            </div>
+                            {isYearly && (
+                                <p className="text-[10px] text-emerald-500 font-medium -mt-2 mb-2">
+                                    Yıllık faturalandırılır (${plan.id === "pro" ? "36" : plan.id === "pro_plus" ? "76" : "950"}/yıl)
+                                </p>
+                            )}
 
                             <ul className="space-y-2 mt-4 mb-6">
                                 {plan.features.map((feature, i) => (

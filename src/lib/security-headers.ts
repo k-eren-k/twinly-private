@@ -37,9 +37,10 @@ export const cspDirectives = {
         "'unsafe-eval'", 
         "https://www.googletagmanager.com",
         "https://www.google-analytics.com",
-        "https://ssl.google-analytics.com"
+        "https://ssl.google-analytics.com",
+        "https://cdn.paddle.com"
     ],
-    "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+    "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.paddle.com"],
     "font-src": ["'self'", "https://fonts.gstatic.com"],
     "img-src": [
         "'self'", 
@@ -57,7 +58,18 @@ export const cspDirectives = {
         "https://www.google-analytics.com",
         "https://*.google-analytics.com",
         "https://*.analytics.google.com",
-        "https://*.googletagmanager.com"
+        "https://*.googletagmanager.com",
+        "https://*.paddle.com",
+        "https://*.paddleapi.com",
+        "https://twinly.me",
+        "https://www.twinly.me",
+        "http://localhost:3000"
+    ],
+    "frame-src": [
+        "'self'",
+        "https://buy.paddle.com",
+        "https://sandbox-checkout.paddle.com",
+        "https://checkout.paddle.com"
     ],
     "frame-ancestors": ["'none'"],
     "form-action": ["'self'"],

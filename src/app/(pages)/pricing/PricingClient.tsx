@@ -24,6 +24,11 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
 
     const paddle = usePaddle();
 
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
     const handlePlanCheckout = async (planKey: "pro" | "pro_plus") => {
         if (!session?.user) {
             router.push(`/signup?plan=${planKey}`);
@@ -31,8 +36,13 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
         }
 
         let priceId = "";
-        if (planKey === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || "";
-        if (planKey === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || "";
+        if (isYearly) {
+            if (planKey === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_YEARLY_PRICE_ID || "";
+            if (planKey === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_YEARLY_PRICE_ID || "";
+        } else {
+            if (planKey === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || "";
+            if (planKey === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || "";
+        }
 
         if (!priceId) {
             alert(language === "tr" ? "Fiyatlandırma yapılandırması eksik." : "Pricing configuration missing.");
@@ -54,6 +64,23 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
             setLoadingPlan(null);
         }
     };
+
+    if (!mounted) {
+        return (
+            <div className="min-h-screen bg-[#fafafa] dark:bg-[#030303] text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/30 overflow-x-hidden">
+                <PublicNavbar />
+                <div className="fixed inset-0 -z-10">
+                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-violet-600/10 blur-[120px] rounded-full opacity-50" />
+                </div>
+                <main className="container mx-auto max-w-7xl px-6 pt-32 pb-24 flex items-center justify-center min-h-[60vh]">
+                    <Loader2 className="w-8 h-8 animate-spin text-violet-600" />
+                </main>
+                <Footer />
+            </div>
+        );
+    }
+
 
     const plans = [
         {
