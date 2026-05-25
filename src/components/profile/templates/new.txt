@@ -1,0 +1,304 @@
+"use client";
+
+import { useState } from "react";
+import { SessionProvider } from "next-auth/react";
+import { Github, Music, ExternalLink, Share2, Terminal, Cpu, Activity, PenTool, Feather, Droplets, Palette, ArrowUpRight, MessageSquare, X, Wind, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { ChatInterface } from "@/components/chat/ChatInterface";
+import { BookingModal } from "@/components/booking/BookingModal";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { Branding } from "@/components/profile/Branding";
+
+interface Link {
+    title: string;
+    url: string;
+    icon?: string;
+}
+
+interface ProfileData {
+    name: string;
+    username: string;
+    headline: string | null;
+    bio: string | null;
+    avatarUrl: string | null;
+    links: Link[];
+    skills: string[];
+    theme?: string;
+}
+
+export function InkFlow({ profile }: { profile: ProfileData }) {
+    const [showBooking, setShowBooking] = useState(false);
+    const [isChatOpen, setIsChatOpen] = useState(false);
+
+    const getLinkIcon = (title: string) => {
+        const lower = title.toLowerCase();
+        if (lower.includes('github')) return <Github className="w-5 h-5" />;
+        if (lower.includes('spotify') || lower.includes('music')) return <Music className="w-5 h-5" />;
+        if (lower.includes('twitter') || lower.includes('x.com')) return <Share2 className="w-5 h-5" />;
+        return <ExternalLink className="w-5 h-5" />;
+    };
+
+    return (
+        <SessionProvider>
+            <style dangerouslySetInnerHTML={{
+                __html: `
+                @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Syne:wght@400;700;800&display=swap');
+
+                :root {
+                    --charcoal: #1a1a1a;
+                    --rice-paper: #fcfaf2;
+                    --vermillion: #e63946;
+                    --ink-gradient: linear-gradient(180deg, var(--charcoal) 0%, #333 100%);
+                }
+
+                .font-sumie { font-family: 'Cormorant Garamond', serif; }
+                .font-modern { font-family: 'Syne', sans-serif; }
+
+                .bg-rice-paper {
+                    background-color: var(--rice-paper);
+                    background-image: 
+                        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
+                        radial-gradient(circle at 50% 50%, rgba(230, 57, 70, 0.03) 0%, transparent 80%);
+                    background-blend-mode: overlay, normal;
+                }
+
+                .ink-bleed {
+                    mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='turb'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='2'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='20'/%3E%3C/filter%3E%3Ccircle cx='50' cy='50' r='40' filter='url(%23turb)'/%3E%3C/svg%3E");
+                    mask-size: 150% 150%;
+                    mask-position: center;
+                }
+
+                .brush-border {
+                    border-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,50 Q25,45 50,50 T100,50' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") 1;
+                }
+
+                .curved-edge {
+                    border-radius: 2% 98% 3% 97% / 96% 3% 97% 4%;
+                }
+
+                @keyframes ink-drift {
+                    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.3; }
+                    50% { transform: translate(20px, -20px) rotate(5deg); opacity: 0.5; }
+                    100% { transform: translate(0, 0) rotate(0deg); opacity: 0.3; }
+                }
+
+                .ink-particle {
+                    position: absolute;
+                    background: var(--charcoal);
+                    border-radius: 50%;
+                    filter: blur(1px);
+                    animation: ink-drift var(--duration) infinite ease-in-out;
+                    pointer-events: none;
+                }
+
+                .ink-card {
+                    background: rgba(255, 255, 255, 0.4);
+                    backdrop-filter: blur(8px);
+                    border: 1px solid rgba(26, 26, 26, 0.05);
+                    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+                }
+                .ink-card:hover {
+                    background: rgba(255, 255, 255, 0.82);
+                    border-color: var(--vermillion);
+                    transform: translateY(-4px) rotate(-0.5deg);
+                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+                }
+
+                .vermillion-accent {
+                    color: var(--vermillion);
+                    text-shadow: 0 0 20px rgba(230, 57, 70, 0.2);
+                }
+            `}} />
+
+            <div suppressHydrationWarning className="min-h-screen w-full bg-rice-paper text-stone-800 font-sumie overflow-x-hidden selection:bg-rose-200 relative">
+
+                {/* --- DECORATIVE PARTICLES --- */}
+                <div className="fixed inset-0 pointer-events-none opacity-20">
+                    {[...Array(12)].map((_, i) => (
+                        <div
+                            key={i}
+                            className="ink-particle"
+                            style={{
+                                width: Math.random() * 8 + 'px',
+                                height: Math.random() * 8 + 'px',
+                                top: Math.random() * 100 + '%',
+                                left: Math.random() * 100 + '%',
+                                '--duration': Math.random() * 10 + 10 + 's'
+                            } as any}
+                        />
+                    ))}
+                </div>
+
+                {/* --- NAVIGATION --- */}
+                <nav className="fixed top-0 left-0 w-full z-50 p-8 flex justify-between items-center">
+                    <div className="flex items-center gap-6">
+                        <Wind className="w-5 h-5 text-stone-400" />
+                        <span className="font-modern text-[10px] font-bold uppercase tracking-[0.4em] opacity-40">Atelier_Inkflow_v4</span>
+                    </div>
+                    <div className="flex items-center gap-8">
+                        <ThemeToggle />
+                    </div>
+                </nav>
+
+                <main className="relative z-10 pt-48 pb-32 px-6 max-w-7xl mx-auto flex flex-col gap-24">
+
+                    {/* HERO SECTION */}
+                    <header className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                        <div className="lg:col-span-8 space-y-10">
+                            <div className="flex items-center gap-4 py-2 border-b border-stone-200 w-fit">
+                                <Feather className="w-4 h-4 vermillion-accent" />
+                                <span className="font-modern text-[10px] font-black uppercase tracking-widest text-stone-400">Spirit // Form</span>
+                            </div>
+                            <h1 className="text-8xl md:text-9xl font-bold text-stone-900 leading-[0.85] tracking-tighter">
+                                {profile.name}
+                            </h1>
+                            <p className="text-2xl md:text-3xl font-light italic leading-relaxed max-w-2xl text-stone-600 border-l-4 border-rose-100 pl-8">
+                                {profile.headline || "Translating the metaphysical into digital brushstrokes."}
+                            </p>
+                        </div>
+                        <div className="lg:col-span-4 flex justify-center lg:justify-end">
+                            <div className="relative group">
+                                <div className="absolute -inset-10 bg-rose-500/5 blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                                <div className="relative p-3 bg-white curved-edge shadow-2xl">
+                                    <Avatar className="w-64 h-64 md:w-80 md:h-80 rounded-none curved-edge grayscale contrast-125 hover:grayscale-0 transition-all duration-1000">
+                                        <AvatarImage src={profile.avatarUrl || ""} alt={profile.name} className="object-cover" />
+                                        <AvatarFallback className="text-6xl font-thin bg-stone-900 text-stone-100">{profile.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-rose-600 curved-edge flex items-center justify-center -rotate-12 shadow-xl">
+                                        <span className="font-sumie text-3xl text-white">印</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* CONTENT MODULES */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+                        {/* 01. NARRATIVE */}
+                        <section className="lg:col-span-2 ink-card p-12 flex flex-col justify-between min-h-[400px] curved-edge">
+                            <div className="flex justify-between items-start opacity-30">
+                                <span className="font-modern text-[10px] font-bold uppercase tracking-widest">Archive_Entry_01</span>
+                                <PenTool className="w-6 h-6" />
+                            </div>
+                            <div className="space-y-6 mt-12">
+                                <p className="text-3xl md:text-4xl font-semibold text-stone-900 leading-tight">
+                                    {profile.bio || "In the space between the ink and the paper, truth emerges."}
+                                </p>
+                            </div>
+                            <div className="mt-auto pt-10 flex items-center gap-4 opacity-10">
+                                <div className="h-px flex-1 bg-stone-800" />
+                                <Sparkles className="w-4 h-4" />
+                            </div>
+                        </section>
+
+                        {/* 02. INVOCATION (CTA) */}
+                        <section className="ink-card p-10 flex flex-col items-center justify-center text-center gap-10 group curved-edge bg-stone-900 text-white">
+                            <div className="w-24 h-24 rounded-full border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-700">
+                                <Droplets className="w-10 h-10 text-rose-500" />
+                            </div>
+                            <div className="space-y-4">
+                                <h3 className="font-modern text-xl font-bold uppercase tracking-widest leading-none">Summon_Handshake</h3>
+                                <Button
+                                    onClick={() => setShowBooking(true)}
+                                    className="w-full h-14 bg-white text-black hover:bg-rose-500 hover:text-white transition-all rounded-full font-modern text-xs font-black tracking-widest"
+                                >
+                                    OPEN_ATELIER
+                                </Button>
+                            </div>
+                        </section>
+
+                        {/* 03. ARTIFACT NODES (LINKS) */}
+                        {profile.links.map((link, i) => (
+                            <a
+                                key={i}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="ink-card p-10 flex flex-col gap-10 group curved-edge"
+                            >
+                                <div className="flex justify-between items-start">
+                                    <div className="w-14 h-14 rounded-full border border-stone-200 flex items-center justify-center text-stone-400 group-hover:bg-stone-900 group-hover:border-stone-900 group-hover:text-white transition-all duration-500">
+                                        {getLinkIcon(link.title)}
+                                    </div>
+                                    <ArrowUpRight className="w-6 h-6 opacity-20 group-hover:opacity-100 group-hover:translate-x-2 group-hover:-translate-y-2 transition-all duration-500" />
+                                </div>
+                                <div>
+                                    <span className="font-modern text-[10px] text-stone-400 mb-2 block uppercase tracking-widest">Node_Ref_0{i + 1}</span>
+                                    <span className="text-3xl font-bold text-stone-900 group-hover:text-rose-600 transition-colors">{link.title}</span>
+                                </div>
+                            </a>
+                        ))}
+
+                        {/* 04. MASTERY (SKILLS) */}
+                        <section className="lg:col-span-3 ink-card p-12 curved-edge">
+                            <div className="flex items-center gap-4 mb-12">
+                                <Palette className="w-6 h-6 text-stone-400" />
+                                <span className="font-modern text-[10px] font-bold uppercase tracking-widest">Active_Masteries</span>
+                            </div>
+                            <div className="flex flex-wrap gap-x-12 gap-y-6">
+                                {profile.skills.map((skill, i) => (
+                                    <div key={i} className="group flex items-baseline gap-4">
+                                        <span className="font-sumie text-lg text-rose-600 opacity-20 group-hover:opacity-100 transition-opacity">{(i + 1).toString().padStart(2, '0')}</span>
+                                        <span className="text-2xl font-bold text-stone-400 group-hover:text-stone-900 transition-colors">{skill}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                    </div>
+                </main>
+
+                {/* --- CHAT ATELIER --- */}
+                <div className="fixed bottom-12 right-12 z-[80]">
+                    <Button
+                        onClick={() => setIsChatOpen(true)}
+                        className="w-20 h-20 rounded-full bg-stone-900 border border-white/10 text-white shadow-2xl hover:scale-110 transition-transform group"
+                    >
+                        <MessageSquare className="w-8 h-8 group-hover:rotate-12 transition-transform" />
+                    </Button>
+                </div>
+
+                {isChatOpen && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                        <div className="absolute inset-0 bg-stone-900/80 backdrop-blur-md" onClick={() => setIsChatOpen(false)} />
+                        <div className="w-full max-w-4xl h-[80vh] bg-rice-paper curved-edge border-2 border-stone-200 shadow-2xl flex flex-col relative animate-in zoom-in-95">
+                            <header className="p-8 border-b border-stone-200 flex items-center justify-between">
+                                <div className="flex items-center gap-6">
+                                    <div className="w-3 h-3 bg-rose-600 rounded-full animate-pulse" />
+                                    <span className="font-modern text-xs font-bold uppercase tracking-[0.3em]">Channel: Meditation_Void</span>
+                                </div>
+                                <Button variant="ghost" size="icon" onClick={() => setIsChatOpen(false)} className="text-stone-400 hover:text-stone-900">
+                                    <X className="w-8 h-8" />
+                                </Button>
+                            </header>
+                            <div className="flex-1 overflow-hidden">
+                                <ChatInterface
+                                    username={profile.username}
+                                    userName={profile.name}
+                                    avatarUrl={profile.avatarUrl || undefined}
+                                    onBookingIntent={() => setShowBooking(true)}
+                                    transparent={true}
+                                />
+                            </div>
+                            <div className="p-4 bg-stone-100 flex justify-center opacity-40">
+                                <span className="font-modern text-[8px] uppercase tracking-[1em]">END_TRANSMISSION</span>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                <BookingModal
+                    isOpen={showBooking}
+                    onClose={() => setShowBooking(false)}
+                    hostUsername={profile.username}
+                    hostName={profile.name}
+                />
+
+                <Branding left className="bottom-12 opacity-20 hover:opacity-100 transition-all font-modern text-[10px] font-black uppercase tracking-[1.5em]" />
+            </div>
+        </SessionProvider>
+    );
+}

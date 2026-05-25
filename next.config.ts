@@ -1,0 +1,58 @@
+import type { NextConfig } from "next";
+
+const nextConfig: any = {
+  async rewrites() {
+    return [
+      {
+        source: '/cdn/users/:id.png',
+        destination: '/cdn/users/:id.webp',
+      },
+    ];
+  },
+  serverExternalPackages: ['iyzipay', '@prisma/client', 'nodemailer'],
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '15mb',
+    },
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'media.licdn.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.scdn.co',
+      },
+      {
+        protocol: 'https',
+        hostname: 'twinly.me',
+      },
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org',
+      },
+      {
+        protocol: 'https',
+        hostname: 'assets-global.website-files.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.jsdelivr.net',
+      },
+    ],
+  },
+};
+
+export default nextConfig;

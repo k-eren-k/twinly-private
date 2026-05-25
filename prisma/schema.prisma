@@ -1,0 +1,820 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  password        String?          // Argon2 hashed (optional for OAuth users)
+  name            String?
+  image           String?
+  username        String           @unique // For public URL
+  
+  // Security
+  twoFactorEnabled Boolean         @default(false)
+  twoFactorSecret  String?
+  twoFactorRecoveryCodes String?   // JSON array of hashed recovery codes
+  
+  // Subscription fields
+  isPremium         Boolean        @default(false)
+  subscriptionType  String         @default("free") // "free", "pro", "enterprise"
+  subscriptionEndsAt DateTime?
+  
+  // Admin role
+  isAdmin         Boolean          @default(false)
+  
+  // Ban/Moderation
+  isBanned        Boolean          @default(false)
+  banReason       String?
+  banExpiresAt    DateTime?        // null = permanent ban
+  bannedAt        DateTime?
+  bannedBy        String?          // Admin user ID who banned
+  
+  // Last activity tracking
+  lastLoginAt     DateTime?
+  lastLoginIp     String?
+  
+  // Email Verification & Password Reset
+  emailVerified            DateTime?
+  verificationToken        String?
+  verificationTokenExpires DateTime?
+  resetPasswordToken      String?
+  resetPasswordTokenExpires DateTime?
+
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  profile         Profile?
+  knowledgeBlocks KnowledgeBlock[]
+  hostedAppointments Appointment[] @relation("HostAppointments")
+  visitorAppointments Appointment[] @relation("VisitorAppointments")
+  supportTickets  SupportTicket[]
+  ticketMessages  TicketMessage[]
+  forumTopics     ForumTopic[]   @relation("ForumTopicAuthor")
+  forumReplies    ForumReply[]   @relation("ForumReplyAuthor")
+  chatMessages    ChatMessage[]
+  
+  // Sessions
+  sessions        Session[]
+  accounts        Account[]
+  
+  // Availability & Scheduling
+  availabilitySlots AvailabilitySlot[]
+  blockedDates      BlockedDate[]
+  appointmentTypes  AppointmentType[]
+  
+  // Billing
+  subscription     Subscription?
+  paymentMethods   PaymentMethod[]
+
+  // Analytics
+  analyticsEvents   AnalyticsEvent[]
+
+  // API Key & Limits (Premium Only)
+  apiKey            String?         @unique
+  apiMinuteLimit    Int             @default(10)
+  apiDailyLimit     Int             @default(500)
+  apiUsageCount     Int             @default(0)
+  apiLastReset      DateTime        @default(now())
+}
+
+model DiscountCode {
+  id            String    @id @default(cuid())
+  code          String    @unique // e.g., "LAUNCH20"
+  discountType  String    // "percentage" or "fixed"
+  amount        Float     // e.g., 20 (for 20%) or 10.0 (for $10)
+  maxUses       Int?      // Null = unlimited uses
+  currentUses   Int       @default(0)
+  validFrom     DateTime?
+  validUntil    DateTime?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Profile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Basic Info
+  bio         String?
+  headline    String?
+  avatarUrl   String?
+  cvUrl       String?  // CV/Resume file URL
+  gender      String?  // "male", "female", "other"
+  
+  // Contact Information
+  contactEmail  String?  // Public contact email (different from login)
+  phone         String?  // Phone number
+  location      String?  // City, Country
+  website       String?  // Personal website URL
+  
+  // Personal Details
+  birthDate     String?  // Date string for flexibility
+  languages     String?  // JSON array: ["Turkish", "English"]
+  
+  // Links & Skills
+  links       String?  // JSON string: [{title, url, icon}]
+  skills      String?  // Comma-separated or JSON
+  
+  // Experience
+  workHistory String?  // JSON: [{company, role, startYear, endYear, description}]
+  education   String?  // JSON: [{school, degree, field, startYear, endYear}]
+  
+  // Settings
+  isPublic    Boolean  @default(true)
+  theme       String   @default("blue")
+  designTemplate String @default("blockpixel")
+  customCursor String?
+  
+  // Regional & Notifications
+  currency      String   @default("TRY")
+  timezone      String   @default("Europe/Istanbul")
+  dateFormat    String   @default("DD/MM/YYYY")
+  systemAlertsEnabled    Boolean @default(true)
+  marketingEmailsEnabled Boolean @default(false)
+
+  // Onboarding
+  onboardingCompleted   Boolean  @default(false)
+  onboardingCompletedAt DateTime?
+  
+  // Integrations - Spotify
+  spotifyConnected    Boolean  @default(false)
+  spotifyAccessToken  String?
+  spotifyRefreshToken String?
+  spotifyTokenExpiry  DateTime?
+
+  // Voice AI
+  elevenLabsVoiceId   String?
+
+  
+  // Integrations - Google Calendar
+  googleCalendarConnected Boolean @default(false)
+  googleCalendarToken     String?
+  googleCalendarRefresh   String?
+
+
+  
+  // Integrations - Discord
+  discordConnected    Boolean  @default(false)
+  discordAccessToken  String?
+  discordRefreshToken String?
+  discordUserId       String?
+  discordUsername     String?
+  
+  // Integrations - GitHub
+  githubConnected     Boolean  @default(false)
+  githubAccessToken   String?
+  githubUsername      String?
+  
+  // Integrations - Twitter/X
+  twitterConnected    Boolean  @default(false)
+  twitterAccessToken  String?
+  twitterRefreshToken String?
+  twitterUsername     String?
+
+  
+  // Integrations - LinkedIn
+  linkedinConnected   Boolean  @default(false)
+  linkedinAccessToken String?
+  linkedinRefreshToken String?
+  
+  // Widget Settings (JSON stored as string)
+  widgetSettings    String?  // JSON: { liveViewers, products, tipJar, spotify, youtube, instagram, tiktok, podcast, qrCode, pdfPortfolio }
+  widgetOrder       String?  // JSON array of strings: ["instagram", "youtube", ...]
+  
+  // Relations
+  products          Product[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Product Showcase for E-commerce Widget
+model Product {
+  id          String   @id @default(cuid())
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  price       Float
+  currency    String   @default("USD")
+  imageUrl    String?
+  buyUrl      String   // External link to purchase
+  isActive    Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([profileId, isActive])
+}
+
+// Live Viewer Session Tracking
+model LiveSession {
+  id          String   @id @default(cuid())
+  username    String   // Profile username being viewed
+  sessionId   String   // Unique visitor session
+  lastPing    DateTime @default(now())
+  createdAt   DateTime @default(now())
+  
+  @@unique([username, sessionId])
+  @@index([username, lastPing])
+}
+
+model KnowledgeBlock {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  content   String   // Encrypted content
+  category  String?
+  priority  Int      @default(0)
+  isActive  Boolean  @default(true)
+  
+  // New fields for block types
+  blockType String   @default("text") // text, code, bookmark, image, chart
+  metadata  String?  // JSON: { language, url, favicon, imageUrl, chartType, chartData }
+  
+  // Integration tracking
+  source     String   @default("manual") // manual, spotify, github, discord, etc.
+  externalId String?  // ID from the external system (e.g. tweet ID, repo ID)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Analytics relation
+  chatMessages ChatMessage[] @relation("ReferencedBlock")
+}
+
+// Chat Analytics Model
+model ChatMessage {
+  id           String   @id @default(cuid())
+  userId       String?  // The user who sent the message (Dashboard AI Hub)
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profileUsername String  // Username of profile being asked about (Public Chat)
+  
+  // Message content
+  question     String   // User's question
+  response     String   // AI's response
+  
+  // Analytics
+  referencedBlockId String?
+  referencedBlock   KnowledgeBlock? @relation("ReferencedBlock", fields: [referencedBlockId], references: [id], onDelete: SetNull)
+  
+  // Feedback
+  helpful      Boolean?  // User feedback: was this helpful?
+  
+  // Metadata
+  language     String?   // Detected language
+  source       String    @default("web") // web, voice, api, dashboard
+  
+  createdAt    DateTime  @default(now())
+
+  @@index([userId])
+  @@index([profileUsername])
+}
+
+model Appointment {
+  id           String   @id @default(cuid())
+  hostId       String
+  host         User     @relation("HostAppointments", fields: [hostId], references: [id], onDelete: Cascade)
+  visitorId    String?
+  visitor      User?    @relation("VisitorAppointments", fields: [visitorId], references: [id], onDelete: SetNull)
+  visitorEmail String
+  visitorName  String
+  purpose      String?
+  scheduledAt  DateTime
+  endTime      DateTime? // Calculated from duration
+  duration     Int      @default(30) // Minutes
+  status       String   @default("pending") // pending, confirmed, cancelled, completed
+  notes        String?
+  
+  // Meeting details
+  meetingType  String   @default("video") // video, phone, in-person
+  meetingUrl   String?  // For video calls
+  location     String?  // For in-person
+  
+  // Notifications
+  reminderSent Boolean  @default(false)
+  
+  // Appointment type relation
+  typeId       String?
+  type         AppointmentType? @relation(fields: [typeId], references: [id], onDelete: SetNull)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// Availability Settings - Weekly schedule
+model AvailabilitySlot {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dayOfWeek Int      // 0=Sunday, 1=Monday, 2=Tuesday...6=Saturday
+  startTime String   // "09:00" format
+  endTime   String   // "17:00" format
+  isActive  Boolean  @default(true)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([userId, dayOfWeek])
+}
+
+// Blocked dates - holidays, vacations, etc.
+model BlockedDate {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime // The blocked date
+  allDay    Boolean  @default(true)
+  startTime String?  // If not all day, block specific time range
+  endTime   String?
+  reason    String?  // "Vacation", "Holiday", etc.
+  
+  createdAt DateTime @default(now())
+  
+  @@index([userId, date])
+}
+
+// Appointment Types - different meeting options
+model AppointmentType {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String   // "Quick Chat", "Consultation", "Interview"
+  duration    Int      // Duration in minutes
+  description String?
+  color       String?  // For UI display
+  price       Float?   // Optional: for paid consultations
+  isActive    Boolean  @default(true)
+  bufferBefore Int     @default(0) // Buffer time before meeting (minutes)
+  bufferAfter  Int     @default(5) // Buffer time after meeting (minutes)
+  
+  appointments Appointment[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([userId, isActive])
+}
+
+// Analytics Event Model - for tracking page views, link clicks, etc.
+model AnalyticsEvent {
+  id          String   @id @default(cuid())
+  userId      String   // Profile owner
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eventType   String   // "page_view", "link_click", "chat_started", "booking_request"
+  metadata    String?  // JSON: Additional data like link name, referrer, etc.
+  visitorIp   String?  // Anonymized IP for geo
+  userAgent   String?  // Browser/device info
+  referrer    String?  // Traffic source
+  browser     String?  // Chrome, Firefox, etc.
+  country     String?  
+  city        String?
+  device      String?  // "mobile", "desktop", "tablet"
+  sessionId   String?  // Group events by session
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([eventType])
+  @@index([country])
+  @@index([browser])
+  @@index([device])
+  @@index([referrer])
+  @@index([createdAt])
+}
+
+// Support Ticket System
+model SupportTicket {
+  id          String   @id @default(cuid())
+  userId      String?  // Optional - for guest tickets
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  // Ticket Info
+  subject     String
+  category    String   @default("general") // "general", "billing", "technical", "account", "feature"
+  priority    String   @default("normal") // "low", "normal", "high", "urgent"
+  status      String   @default("open") // "open", "pending", "resolved", "closed"
+  
+  // Guest Info (if not logged in)
+  guestEmail  String?
+  guestName   String?
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  resolvedAt  DateTime?
+  
+  // Relations
+  messages    TicketMessage[]
+  faqItem     FAQItem?
+}
+
+model TicketMessage {
+  id          String   @id @default(cuid())
+  ticketId    String
+  ticket      SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  
+  // Sender Info
+  senderId    String?  // Null for guest messages
+  sender      User?    @relation(fields: [senderId], references: [id], onDelete: SetNull)
+  isAdmin     Boolean  @default(false)
+  senderName  String   // Display name
+  
+  // Content
+  content     String
+  
+  createdAt   DateTime @default(now())
+}
+
+// FAQ Items - generated from resolved tickets
+model FAQItem {
+  id          String   @id @default(cuid())
+  
+  // Content
+  question    String
+  answer      String
+  category    String   @default("general") // "getting-started", "account", "billing", "technical"
+  
+  // Metadata
+  isPublished Boolean  @default(true)
+  viewCount   Int      @default(0)
+  helpfulCount Int     @default(0)
+  
+  // Source ticket (optional)
+  ticketId    String?  @unique
+  ticket      SupportTicket? @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String
+  coverImage  String? // Can be a URL or a tailwind gradient class string
+  category    String
+  author      String
+  readTime    String
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Career {
+  id          String   @id @default(cuid())
+  title       String
+  department  String
+  location    String
+  type        String   // e.g. Full-time, Contract
+  description String   // detailed description
+  requirements String? 
+  isOpen      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Forum System
+model ForumCategory {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  icon        String?  // Icon name from lucide
+  color       String?  // Tailwind color class
+  order       Int      @default(0)
+  isLocked    Boolean  @default(false)
+  topics      ForumTopic[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ForumTopic {
+  id          String   @id @default(cuid())
+  categoryId  String
+  category    ForumCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  authorId    String
+  author      User     @relation("ForumTopicAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  
+  title       String
+  slug        String   @unique
+  content     String
+  isPinned    Boolean  @default(false)
+  isLocked    Boolean  @default(false)
+  isSolved    Boolean  @default(false)
+  viewCount   Int      @default(0)
+  
+  replies     ForumReply[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ForumReply {
+  id          String   @id @default(cuid())
+  topicId     String
+  topic       ForumTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  authorId    String
+  author      User     @relation("ForumReplyAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  
+  content     String
+  isAccepted  Boolean  @default(false) // Marked as solution
+  upvotes     Int      @default(0)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Changelog System
+model ChangelogEntry {
+  id          String   @id @default(cuid())
+  version     String
+  title       String
+  content     String   // Markdown content
+  type        String   // "feature", "improvement", "bugfix", "breaking"
+  isPublished Boolean  @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Documentation System
+model DocCategory {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  icon        String?  // lucide icon name
+  order       Int      @default(0)
+  articles    DocArticle[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model DocArticle {
+  id          String   @id @default(cuid())
+  categoryId  String
+  category    DocCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  title       String
+  slug        String   @unique
+  content     String   // Markdown
+  order       Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// IP Banning System
+model IPBan {
+  id          String   @id @default(cuid())
+  ip          String   @unique
+  reason      String?
+  expiresAt   DateTime? // null = permanent
+  bannedBy    String?   // Admin user ID
+  createdAt   DateTime @default(now())
+}
+
+// Security Event Logging
+model SecurityLog {
+  id          String   @id @default(cuid())
+  type        String   // DDOS_BLOCKED, LOGIN_FAILURE, etc
+  severity    String   // LOW, MEDIUM, HIGH, CRITICAL
+  ip          String
+  userAgent   String?
+  userId      String?
+  path        String?
+  details     String?  // JSON stringified
+  resolved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  
+  @@index([ip, createdAt])
+  @@index([type, createdAt])
+  @@index([severity, createdAt])
+}
+
+// Billing System - Subscription tracking
+model Subscription {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  plan            String   @default("free") // "free", "pro", "enterprise"
+  status          String   @default("active") // "active", "cancelled", "past_due", "trialing"
+  
+  // Billing cycle
+  currentPeriodStart DateTime @default(now())
+  currentPeriodEnd   DateTime
+  cancelAtPeriodEnd  Boolean  @default(false)
+  
+  // Pricing (in cents for precision)
+  amount          Int      @default(0)
+  currency        String   @default("USD")
+  interval        String   @default("monthly") // "monthly", "yearly"
+  
+  // Trial
+  trialStart      DateTime?
+  trialEnd        DateTime?
+  
+  // Cancellation
+  canceledAt      DateTime?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  invoices        Invoice[]
+}
+
+// Billing System - Invoice model for billing history
+model Invoice {
+  id              String   @id @default(cuid())
+  subscriptionId  String
+  subscription    Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  
+  invoiceNumber   String   @unique // INV-2026-0001 format
+  status          String   @default("paid") // "draft", "open", "paid", "void", "uncollectible"
+  
+  // Amounts (in cents)
+  subtotal        Int
+  tax             Int      @default(0)
+  total           Int
+  amountPaid      Int      @default(0)
+  
+  currency        String   @default("USD")
+  
+  // Period covered
+  periodStart     DateTime
+  periodEnd       DateTime
+  
+  // Payment
+  paidAt          DateTime?
+  paymentMethod   String?  // "card_visa_4242", "card_mastercard_1234"
+  
+  // PDF URL (simulated)
+  pdfUrl          String?
+  
+  // Line items (JSON)
+  lineItems       String   // JSON: [{description, quantity, unitAmount, amount}]
+  
+  createdAt       DateTime @default(now())
+  
+  @@index([subscriptionId, createdAt])
+}
+
+// Billing System - Payment methods
+model PaymentMethod {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  type            String   @default("card") // "card", "sepa", "paypal"
+  brand           String?  // "visa", "mastercard", "amex"
+  last4           String   // "4242"
+  expiryMonth     Int?
+  expiryYear      Int?
+  
+  isDefault       Boolean  @default(false)
+  
+  createdAt       DateTime @default(now())
+  
+  @@index([userId])
+}
+
+// Page Management System
+model PageStatus {
+  id        String   @id @default(cuid())
+  path      String   @unique // e.g., "/blog", "/contact"
+  isEnabled Boolean  @default(true)
+  message   String?  // Custom maintenance message
+  updatedAt DateTime @updatedAt
+}
+
+// Global Settings System
+model Settings {
+  id              String   @id @default("global")
+  
+  // Theme Management
+  disabledThemes  String   @default("[]") // JSON array of theme IDs
+  
+  // Branding
+  logo1Url        String   @default("/logo.png")
+  logo2Url        String?
+  logo3Url        String?
+  activeLogoSelect Int      @default(1) // 1, 2, or 3
+
+  // Global SEO
+  siteTitle       String   @default("Twinly - AI Digital Twin")
+  siteDescription String   @default("Personal presence infrastructure for the digital age.")
+  ogImage         String   @default("/logo.png")
+  twitterImage    String   @default("/logo.png")
+  
+  // Links Limits
+  freeLinksLimit       Int @default(5)
+  proLinksLimit        Int @default(50)
+  proPlusLinksLimit    Int @default(-1)  // -1 = unlimited
+  
+  // Knowledge Limits
+  freeKnowledgeLimit      Int @default(3)
+  proKnowledgeLimit       Int @default(20)
+  proPlusKnowledgeLimit   Int @default(-1)
+  
+  // Appointments Limits
+  freeAppointmentsLimit      Int @default(2)
+  proAppointmentsLimit       Int @default(20)
+  proPlusAppointmentsLimit   Int @default(-1)
+  
+  // API Keys Limits
+  freeApiKeyLimit      Int @default(0)
+  proApiKeyLimit       Int @default(3)
+  proPlusApiKeyLimit   Int @default(10)
+  
+  // AI Hub / Command Center Limits
+  freeAiHubLimit       Int @default(5)
+  proAiHubLimit        Int @default(50)
+  proPlusAiHubLimit    Int @default(-1)
+  
+  // Widget Controls
+  widgetsEnabled       Boolean @default(true)   // Global on/off
+  widgetsPremiumOnly   Boolean @default(false)  // Require premium tier
+  
+  // Maintenance Mode
+  isMaintenance    Boolean  @default(false)
+  maintenanceMsg   String?
+  
+  // Language Management
+  enabledLanguages String   @default("[\"en\", \"tr\"]") // JSON array: ["en", "tr", ...]
+  
+  updatedAt        DateTime @updatedAt
+  
+  // Geo-Location Branding
+  geoBrandingEnabled Boolean @default(false)
+  geoBrandings       GeoBranding[]
+}
+
+model GeoBranding {
+  id          String   @id @default(cuid())
+  countryCode String   @unique // ISO 3166-1 alpha-2 code (e.g., US, TR, DE)
+  logoUrl     String
+  settingsId  String
+  settings    Settings @relation(fields: [settingsId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PageSettings {
+  id              String   @id @default(cuid())
+  path            String   @unique // e.g., "/pricing"
+  title           String?
+  description     String?
+  logoUrl         String?
+  ogImage         String?
+  twitterImage    String? // null uses default
+  
+  updatedAt        DateTime @updatedAt
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionToken String   @unique
+  deviceInfo   String?  // JSON string with device/browser info
+  ipAddress    String?
+  location     String?  // City, Country
+  userAgent    String?
+  lastActivity DateTime @default(now())
+  createdAt    DateTime @default(now())
+  expires      DateTime
+  expiresAt    DateTime?
+
+  @@index([userId])
+  @@index([sessionToken])
+}
+
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?  @db.Text
+  access_token       String?  @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?  @db.Text
+  session_state      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}

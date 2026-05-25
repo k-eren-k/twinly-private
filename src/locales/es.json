@@ -1,0 +1,671 @@
+{
+    "apiKeys": {
+        "generateSuccess": "API Key generated successfully",
+        "revokeSuccess": "API Key revoked successfully",
+        "copied": "Copied to clipboard",
+        "proOnlyTitle": "Unlock API Access",
+        "proOnlyDesc": "Integrate your AI digital twin into your own applications. Connect your brain to anywhere with our powerful REST API.",
+        "heroSubtitle": "Manage your access keys and integrate your AI digital twin with external platforms.",
+        "viewDocs": "Documentation",
+        "activeKey": "Secret API Key",
+        "keyNotice": "Do not share your API key with anyone.",
+        "regenerate": "Regenerate Key",
+        "regenerateTitle": "Regenerate API Key?",
+        "regenerateDesc": "This will immediately invalidate your current key. Any systems using it will stop working.",
+        "confirmRegenerate": "Yes, Regenerate",
+        "revoke": "Revoke access",
+        "revokeTitle": "Revoke API access?",
+        "revokeDesc": "This will permanently delete your API key and stop all integrations.",
+        "confirmRevoke": "Revoke Key",
+        "noKey": "You don",
+        "generateFirst": "Generate First Key",
+        "quickStart": "Implementation",
+        "usageDesc": "Use the following cURL command to query your AI digital twin from any terminal or script.",
+        "minuteLimit": "Minute Rate Limit",
+        "needHelp": "Need help?",
+        "helpDesc": "Visit our documentation for more advanced use cases like streaming responses or integrating with Slack and Discord."
+    },
+    "dashboard": {
+        "apiTest": "Test API",
+        "apiUsage": "API Usage",
+        "apiLimits": "Daily Limit",
+        "apiTestSuccess": "Success!",
+        "apiTestFailed": "Request failed",
+        "apiTestDesc": "Test your API key and see how your AI digital twin responds to external queries."
+    },
+    "public": {
+        "common": {
+            "success": "Disconnected successfully",
+            "error": "Failed to disconnect",
+            "loading": "Refreshing...",
+            "comingSoon": "Coming Soon"
+        },
+        "support": {
+            "ticketNotFound": "Ticket Not Found",
+            "ticketNotFoundDesc": "This ticket doesn",
+            "backToSupport": "Back to Support",
+            "ticketDetails": "Details",
+            "markResolved": "Mark as Resolved",
+            "responseTime": "We usually respond within a few hours. Thanks for your patience!",
+            "startedBy": "You",
+            "entries": "messages",
+            "replyPlaceholder": "Type your reply here...",
+            "categoryGeneral": "General",
+            "categoryBilling": "Billing",
+            "categoryTechnical": "Technical",
+            "categoryAccount": "Account",
+            "categoryFeature": "Feature",
+            "ticketReceived": "Received!",
+            "viewMyTickets": "Return to Tickets",
+            "subject": "Subject",
+            "yourMessage": "Detailed description",
+            "title": "Support Center",
+            "subtitle": "How can we help you today?",
+            "newTicket": "New Ticket",
+            "totalTickets": "Total Tickets",
+            "activeCases": "Active Cases",
+            "resolved": "Resolved",
+            "searchTickets": "Search subject..."
+        },
+        "aboutPage": {
+            "hero": {
+                "badge": "Introducing Twinly Intelligence v2.0",
+                "titleLine1": "Refining the",
+                "titleHighlight": "Digital Self.",
+                "subtitle": "We build the operating system for your identity. Silent, powerful, and uniquely yours."
+            },
+            "mission": {
+                "title": "Democratizing Intelligence",
+                "desc": "Twinly wasn",
+                "trustedByPrefix": "Trusted by",
+                "trustedBySuffix": "professionals"
+            },
+            "values": {
+                "badge": "Our DNA",
+                "title": "Core Principles"
+            },
+            "timeline": {
+                "badge": "Execution",
+                "title": "The Trajectory"
+            },
+            "cta": {
+                "title": "Ready to scale yourself?",
+                "subtitle": "Join thousands of professionals reclaiming their time with Twinly",
+                "button": "Get Started Now"
+            }
+        },
+        "blog": {
+            "categoryAll": "All",
+            "categoryProduct": "Product",
+            "categoryEngineering": "Engineering",
+            "categoryDesign": "Design",
+            "categoryAI": "AI & ML",
+            "categoryCompany": "Company",
+            "subtitle": "The Twinly Journal",
+            "heroTitleLine1": "Refining the",
+            "heroTitleHighlight": "Narrative.",
+            "heroSubtitle": "Insights on digital identity, AI architecture, and the future of work.",
+            "searchPlaceholder": "Search articles...",
+            "noPostsFound": "No articles found",
+            "tryAdjustingFilters": "Try adjusting your filters.",
+            "clearFilters": "Clear Filters",
+            "featured": "Featured",
+            "newsletter": {
+                "title": "Stay ahead of the curve",
+                "subtitle": "Weekly insights on AI architecture and digital identity. No spam, ever.",
+                "emailPlaceholder": "Enter your email address",
+                "subscribe": "Subscribe"
+            },
+            "title": "Blog"
+        },
+        "blogPost": {
+            "toc": {
+                "intro": "Introduction",
+                "whyNow": "Why is this happening now?",
+                "challenges": "The Core Challenges",
+                "solution": "Our Solution",
+                "conclusion": "Conclusion"
+            },
+            "onThisPage": "On this page",
+            "loading": "Loading article...",
+            "notFoundTitle": "Post not found",
+            "notFoundDesc": "The article you are looking for might have been removed or is temporarily unavailable.",
+            "backToBlog": "Back to Blog",
+            "share": "Share",
+            "shareTwitter": "Share on Twitter",
+            "shareLinkedin": "Share on LinkedIn",
+            "shareFacebook": "Share on Facebook",
+            "copyLink": "Copy Link",
+            "writtenBy": "Written by",
+            "authorBio": "Senior Tech Editor at Twinly. Passionate about AI, design systems, and the future of digital identity.",
+            "follow": "Follow",
+            "viewProfile": "View Profile",
+            "readNext": "Read Next",
+            "viewAll": "View all"
+        },
+        "careers": {
+            "badge": "We are hiring",
+            "heroTitleLine1": "Do the best work",
+            "heroTitleHighlight": "of your life.",
+            "heroSubtitle": "Join a team of obsessive builders, designers, and thinkers who are redefining how the world interacts with AI.",
+            "perksBadge": "Perks & Benefits",
+            "perksTitle": "Built for Builders",
+            "stats": {
+                "founded": "Founded",
+                "teamSize": "Team Size",
+                "funding": "Funding",
+                "location": "Location"
+            },
+            "viewGallery": "View Gallery",
+            "allDepartments": "All",
+            "culture": [
+                {
+                    "title": "Hackathon '24"
+                },
+                {
+                    "title": "Lisbon Retreat"
+                },
+                {
+                    "title": "Office Life"
+                }
+            ]
+        },
+        "changelog": {
+            "filters": {
+                "all": "All Updates",
+                "feature": "Features",
+                "improvement": "Improvements",
+                "bugfix": "Fixes"
+            },
+            "backToHome": "Back to Home",
+            "badge": "Product Updates",
+            "title": "What",
+            "subtitle": "The latest features, improvements, and fixes.",
+            "subscribeRss": "Subscribe to RSS",
+            "noUpdates": "No updates found",
+            "tryChangingFilters": "Try changing your filters.",
+            "newsletter": {
+                "title": "Don",
+                "subtitle": "Get the latest features and improvements delivered straight to your inbox.",
+                "emailPlaceholder": "Enter your email",
+                "subscribe": "Subscribe"
+            }
+        },
+        "community": {
+            "badge": "Join 12,000+ creators",
+            "heroTitleLine1": "Build better,",
+            "heroTitleHighlight": "together.",
+            "subtitle": "Connect with fellow builders, share your work, and shape the future of Twinly. The community is where the magic happens.",
+            "joinServer": "Join Server",
+            "discordOnline": "1,420 Online",
+            "resourcesTitle": "Resources",
+            "resourcesSubtitle": "Everything you need to level up."
+        },
+        "contact": {
+            "emailTitle": "Email Us",
+            "emailDesc": "For general inquiries and support",
+            "liveChatTitle": "Live Chat",
+            "liveChatDesc": "Available Mon-Fri, 9am-5pm EST",
+            "phoneTitle": "Phone",
+            "phoneDesc": "Urgent matters & enterprise sales",
+            "backToHome": "Back to Home",
+            "badge": "We",
+            "title": "Let",
+            "titleHighlight": "conversation",
+            "subtitle": "Have questions about Twinly? Whether you",
+            "messageSent": "Message Sent!",
+            "messageSentDesc": "Thanks for reaching out,",
+            "messageSentDesc2": "We",
+            "sendAnother": "Send another message",
+            "firstName": "First Name",
+            "lastName": "Last Name",
+            "email": "Email Address",
+            "subject": "Topic",
+            "message": "Message",
+            "sendMessage": "Send Message"
+        },
+        "cookies": {
+            "types": {
+                "essential": {
+                    "name": "Essential Cookies",
+                    "desc": "These cookies are necessary for the website to function and cannot be switched off."
+                },
+                "functional": {
+                    "name": "Functional Cookies",
+                    "desc": "These cookies enable enhanced functionality and personalization, such as remembering your language preference or theme settings."
+                },
+                "analytics": {
+                    "name": "Analytics Cookies",
+                    "desc": "These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously."
+                },
+                "marketing": {
+                    "name": "Marketing Cookies",
+                    "desc": "These cookies are used to track visitors across websites to display relevant advertisements."
+                }
+            },
+            "management": {
+                "browser": {
+                    "title": "Browser Settings",
+                    "desc": "Block or delete cookies directly through your browser",
+                    "action": "View Guide"
+                },
+                "center": {
+                    "title": "Preference Center",
+                    "desc": "Use our built-in tool to toggle specific cookie categories on or off.",
+                    "action": "Manage"
+                },
+                "dnt": {
+                    "title": "Do Not Track",
+                    "desc": "Enable ",
+                    "action": "Learn More"
+                },
+                "title": "Manage Preferences",
+                "subtitle": "Control how we use your data"
+            },
+            "backToHome": "Back to Home",
+            "badge": "Cookie Policy",
+            "title": "Cookie Policy",
+            "subtitle": "We use cookies to improve your experience, analyze site traffic, and serve targeted advertisements. Transparency is our priority.",
+            "updated": "Updated",
+            "whatAreCookies": "What are cookies?",
+            "whatAreCookiesDesc": "Cookies are small text files that are stored on your device when you visit a website.",
+            "cookieCategories": "Cookie Categories",
+            "mandatory": "Mandatory",
+            "optional": "Optional",
+            "table": {
+                "cookieName": "Cookie Name",
+                "purpose": "Purpose",
+                "duration": "Duration"
+            }
+        },
+        "privacy": {
+            "questionsTitle": "Questions about privacy?",
+            "questionsDesc": "Our Data Protection Officer is here to help.",
+            "sectionCollection": "Data Collection",
+            "accountInfo": "Account Essentials",
+            "accountInfoDesc": "Identity info like name, email, and secure password hash necessary for account access.",
+            "profileData": "Twin Knowledge",
+            "profileDataDesc": "Data you explicitly upload to train your digital twin, including files, text, and FAQs.",
+            "usageData": "Interaction Logs",
+            "usageDataDesc": "Anonymized metrics on how you use the dashboard to help us improve UX.",
+            "deviceInfo": "Technical Fingerprint",
+            "deviceInfoDesc": "Browser type, IP address (for security), and device identifiers.",
+            "sectionUse": "How We Use Data",
+            "serviceDelivery": "Core Operation",
+            "serviceDeliveryDesc": "To create, train, and operate your AI digital twin and process real-time conversations.",
+            "improvement": "Service Improvement",
+            "improvementDesc": "To debug issues, analyze performance, and train our generalized AI models (anonymized).",
+            "legalCompliance": "Security & Safety",
+            "legalComplianceDesc": "To detect fraud, prevent abuse, and ensure the platform remains secure for everyone.",
+            "communication": "Communication",
+            "communicationDesc": "To send transactional emails, security alerts, and feature updates.",
+            "sectionSharing": "Data Sharing",
+            "serviceProviders": "Trusted Processors",
+            "serviceProvidersDesc": "We share strictly necessary data with infrastructure partners like AWS and Stripe.",
+            "legalRequirements": "Legal Obligations",
+            "legalRequirementsDesc": "We may disclose data if compelled by valid legal processes or subpoenas.",
+            "noDataSelling": "No Data Selling",
+            "noDataSellingDesc": "We do not sell your personal data to advertisers or third parties. Ever.",
+            "withConsent": "User Consent",
+            "withConsentDesc": "Any other sharing happens only with your explicit, opt-in consent.",
+            "sectionSecurity": "Security Measures",
+            "encryption": "End-to-End Encryption",
+            "encryptionDesc": "Data is encrypted in transit (TLS 1.3) and at rest (AES-256) standards.",
+            "accessControls": "Access Control",
+            "accessControlsDesc": "Strict role-based access control (RBAC) for employees. Principle of least privilege.",
+            "monitoring": "Regular Audits",
+            "monitoringDesc": "We undergo regular third-party security audits and penetration testing.",
+            "breachNotification": "Breach Notification",
+            "breachNotificationDesc": "In the unlikely event of a breach, we guarantee notification within 72 hours.",
+            "backToHome": "Back to Home",
+            "badge": "Trust Center",
+            "title": "Privacy",
+            "titleHighlight": "Policy",
+            "subtitle": "We believe in radical transparency. Here",
+            "updated": "Last Updated",
+            "version": "Version",
+            "headquarters": "Headquarters"
+        },
+        "gdpr": {
+            "contactDPO": "Contact DPO",
+            "yourRights": "User Rights",
+            "fullPolicy": "Full Policy",
+            "principles": "Processing Principles",
+            "complaint": {
+                "title": "Right to Lodge a Complaint",
+                "desc": "If you believe our processing of your personal data infringes GDPR, you have the right to lodge a complaint with a supervisory authority in the Member State of your habitual residence."
+            }
+        },
+        "features": {
+            "architectureView": "Architecture View",
+            "ragVisualization": "RAG Architecture Visualization",
+            "encryptionVisualization": "Encryption Flow Visualization",
+            "adaptiveBrain": "Adaptive AI Brain",
+            "adaptiveBrainDesc": "Learns your voice from documents and style using advanced RAG technology.",
+            "toneMatching": "Tone matching",
+            "ragSupport": "RAG Support",
+            "contextAwareness": "Context Awareness",
+            "smartScheduling": "Smart Scheduling",
+            "smartSchedulingDesc": "Auto-negotiates meetings 24/7 without conflicts.",
+            "autoSync": "Auto-sync",
+            "timezoneMagic": "Timezone Magic",
+            "languages95": "95+ Languages",
+            "languages95Desc": "Your twin speaks the world",
+            "realTimeTranslation": "Real-time translation",
+            "localDialects": "Local Dialects",
+            "safeSecure": "Safe & Secure",
+            "safeSecureDesc": "Bank-grade encryption for your data privacy.",
+            "soc2Ready": "SOC2 Ready",
+            "e2eEncryption": "End-to-End Encryption",
+            "badge": "Powering 2,000+ Digital Twins",
+            "title": "The Future of",
+            "titleHighlight": "Personal Presence",
+            "subtitle": "Stop being a static link. Start being an autonomous force. Twinly gives you the tools to be everywhere at once.",
+            "platformPreview": "Platform Preview",
+            "waitingVideo": "Waiting for video assets...",
+            "apiEconomyTitle": "Built for the",
+            "apiEconomyHighlight": "API Economy",
+            "apiEconomyDesc": "Every Twinly profile is a programmable node. We expose a robust REST API and Webhooks to sync data in real-time.",
+            "systemStatusOp": "System Status: Operational",
+            "getApiKey": "Get API Key"
+        },
+        "help": {
+            "gettingStarted": "Getting Started",
+            "accountSettings": "Account & Billing",
+            "integrations": "Integrations",
+            "troubleshooting": "Troubleshooting",
+            "badge": "Help Center",
+            "title": "How can we",
+            "titleHighlight": "help you?",
+            "searchPlaceholder": "Search for articles, guides, and more...",
+            "popularTopics": "Browse Topics",
+            "stillNeedHelp": "Still need help?",
+            "contactSupport": "Our support team is ready to help you with any questions. We usually respond within 24 hours.",
+            "openSupportTicket": "Open Support Ticket"
+        },
+        "pricing": {
+            "freeName": "Free",
+            "freeDesc": "Dijital dünyayı deneme sürümüyle keşfedin.",
+            "freeCta": "Ücretsiz Başla",
+            "proDesc": "Profesyonel içerik üreticileri için tam güç.",
+            "proCta": "Pro",
+            "aiFeatures": "AI Features",
+            "unlimited": "Unlimited",
+            "standard": "Standard",
+            "advanced": "Advanced",
+            "ultra": "Ultra",
+            "designCustomization": "Design & Customization",
+            "basic": "Basic",
+            "all": "All",
+            "allPlusCustom": "All + Custom",
+            "analyticsManagement": "Analytics & Management",
+            "realTime": "Real-time",
+            "transparentPricing": "Transparent and Flexible Pricing",
+            "chooseYourPlan": "Choose Your Plan",
+            "monthly": "Aylık",
+            "yearly": "Yıllık",
+            "yearlyDiscount": "-20% İndirim",
+            "developerMode": "Developer Mode Active",
+            "bypassPayment": "Bypass payment gateways for testing.",
+            "mostPopular": "En Popüler",
+            "perMonth": "/ay",
+            "billedYearly": "Yıllık faturalandırılır",
+            "features": "Özellikler",
+            "detailedComparison": "Detailed Comparison",
+            "securityTitle": "AES-256 Data Protection",
+            "securityDesc": "Your knowledge blocks are protected with military-grade encryption. Your data can only be accessed with your key.",
+            "uptimeTitle": "Uptime Guarantee",
+            "globalEdgeTitle": "Global Edge",
+            "globalEdgeDesc": "Low latency in 150+ locations worldwide.",
+            "moreInfo": "Need more?",
+            "contactCorporate": "Contact for Corporate Solutions"
+        },
+        "terms": {
+            "sections": {
+                "acceptance": {
+                    "title": "Acceptance of Terms",
+                    "summary": "Your agreement to use our platform."
+                },
+                "account": {
+                    "title": "Account Terms",
+                    "summary": "Rules for creating and maintaining your account."
+                },
+                "services": {
+                    "title": "Use of Services",
+                    "summary": "Licenses, rights, and service levels."
+                },
+                "prohibited": {
+                    "title": "Prohibited Activities",
+                    "summary": "What you cannot do on our platform."
+                },
+                "ip": {
+                    "title": "Intellectual Property",
+                    "summary": "Ownership of content and technology."
+                },
+                "payment": {
+                    "title": "Payments & Subscriptions",
+                    "summary": "Billing terms and cancellation policies."
+                },
+                "termination": {
+                    "title": "Termination",
+                    "summary": "Ending the agreement."
+                },
+                "liability": {
+                    "title": "Limitation of Liability",
+                    "summary": "Our responsibility limits."
+                },
+                "governing": {
+                    "title": "Governing Law & Disputes",
+                    "summary": "Jurisdiction and arbitration."
+                }
+            },
+            "backToHome": "Return Home",
+            "badge": "Legal Agreement",
+            "title": "Terms of",
+            "titleHighlight": "Service",
+            "subtitle": "We believe in clarity. This document outlines the rules, rights, and responsibilities that govern your use of the Twinly platform.",
+            "updated": "Last Updated",
+            "sectionLabel": "SECTION",
+            "questions": {
+                "title": "Legal Questions?",
+                "desc": "Understanding terms can be complex. Our legal team is available to clarify any points regarding your rights.",
+                "contact": "Contact Legal",
+                "support": "General Support"
+            }
+        },
+        "themeBuilder": {
+            "presets": {
+                "modernDark": "Modern Dark",
+                "midnightPurple": "Midnight Purple",
+                "oceanBlue": "Ocean Blue",
+                "forest": "Forest",
+                "sunset": "Sunset",
+                "cleanLight": "Clean Light"
+            },
+            "title": "Design Studio",
+            "subtitle": "Craft your digital twin",
+            "undo": "Undo",
+            "shuffle": "Shuffle",
+            "copied": "Copied",
+            "copyCss": "Copy CSS",
+            "export": "Export",
+            "colors": {
+                "brand": "Brand Colors",
+                "primary": "Primary",
+                "secondary": "Secondary",
+                "accent": "Accent",
+                "base": "Base Colors",
+                "background": "Background",
+                "surface": "Surface",
+                "textMain": "Text Main"
+            },
+            "typography": {
+                "fontFamily": "Font Family",
+                "baseSize": "Base Size"
+            },
+            "interface": {
+                "borderRadius": "Border Radius",
+                "spacing": "Spacing / Padding",
+                "glassmorphism": "Glassmorphism",
+                "glassmorphismDesc": "Enable blur effects"
+            },
+            "preview": {
+                "role": "Product Designer",
+                "status": "Available for work",
+                "headline": "Building digital experiences",
+                "bio": "Specialized in UI/UX and React development.",
+                "cta": "Contact Me",
+                "projects": "Projects",
+                "experience": "Experience",
+                "clients": "Clients",
+                "recentWork": "Recent Work",
+                "projectAlpha": "Project Alpha",
+                "projectDesc": "E-commerce Redesign"
+            }
+        }
+    },
+    "knowledge": {
+        "scanning": "Loading...",
+        "validationTitle": "Title required",
+        "validationContent": "Content required",
+        "fieldKeywords": "Dominance Keywords",
+        "playgroundTitle": "Knowledge Playground",
+        "playgroundDesc": "Test how your brain retrieves information. See scoring and relevance details.",
+        "searchPlaceholder": "Ask your brain something...",
+        "tabPlayground": "Run Test",
+        "try": "Try"
+    },
+    "links": {
+        "success": "Links updated successfully!",
+        "error": "Failed to update links",
+        "validationTitle": "Title is required",
+        "validationUrl": "Please enter a valid URL"
+    },
+    "profile": {
+        "successMessage": "Profile updated successfully!",
+        "errorMessage": "Failed to update profile",
+        "validationError": "Validation error",
+        "validationName": "Name must be at least 2 characters",
+        "validationUrl": "Please enter a valid URL",
+        "validationEmail": "Invalid email",
+        "validationSchool": "School name required",
+        "validationDegree": "Degree required",
+        "validationCompany": "Company name required",
+        "validationRole": "Role required",
+        "tabs": {
+            "account": "Account",
+            "security": "Security",
+            "preferences": "Preferences",
+            "notifications": "Notifications"
+        },
+        "backToDashboard": "Back to Dashboard",
+        "title": "Account Settings",
+        "subtitle": "Manage your account settings and preferences",
+        "changeAvatar": "Change Avatar",
+        "account": {
+            "title": "Account Information",
+            "description": "Update your personal information",
+            "firstName": "First Name",
+            "lastName": "Last Name",
+            "email": "Email",
+            "phone": "Phone",
+            "bio": "Bio",
+            "bioPlaceholder": "Tell us about yourself..."
+        },
+        "saveChanges": "Save Changes",
+        "security": {
+            "password": {
+                "title": "Change Password",
+                "description": "Update your password to keep your account secure"
+            },
+            "currentPassword": "Current Password",
+            "newPassword": "New Password",
+            "confirmPassword": "Confirm New Password",
+            "updatePassword": "Update Password",
+            "twoFactor": {
+                "title": "Two-Factor Authentication",
+                "description": "Add an extra layer of security to your account",
+                "status": "Two-Factor Authentication",
+                "statusDesc": "Not enabled",
+                "enable": "Enable"
+            },
+            "danger": {
+                "title": "Danger Zone",
+                "description": "Irreversible actions that affect your account",
+                "deleteAccount": "Delete Account",
+                "deleteAccountDesc": "Permanently delete your account and all data",
+                "delete": "Delete"
+            }
+        },
+        "preferences": {
+            "language": {
+                "title": "Language & Region",
+                "description": "Choose your preferred language and region settings",
+                "select": "Language"
+            },
+            "timezone": "Timezone",
+            "appearance": {
+                "title": "Appearance",
+                "description": "Customize how the application looks and feels"
+            },
+            "theme": "Theme",
+            "themeLight": "Light",
+            "themeDark": "Dark",
+            "themeSystem": "System",
+            "animations": "Animations",
+            "animationsDesc": "Enable smooth transitions and animations"
+        },
+        "notifications": {
+            "title": "Notification Preferences",
+            "description": "Choose what notifications you want to receive",
+            "email": "Email Notifications",
+            "emailDesc": "Receive notifications via email",
+            "security": "Security Alerts",
+            "securityDesc": "Get notified about security events",
+            "updates": "Product Updates",
+            "updatesDesc": "Receive updates about new features",
+            "marketing": "Marketing Communications",
+            "marketingDesc": "Receive marketing emails and promotions"
+        }
+    },
+    "aiCommand": {
+        "error_unexpected": "Beklenmeyen bir hata oluştu.",
+        "subtitle": "Dijital ikizinize doğal dil ile komut verin",
+        "send": "Gönder",
+        "history": "Geçmiş"
+    },
+    "tab": "account",
+    "theme": "blockpixel",
+    "x-session-id": "anonymous",
+    "x-real-ip": "127.0.0.1",
+    "nav": {
+        "comingSoon": "Coming Soon"
+    },
+    "integrations": {
+        "title": "Integrations",
+        "subtitle": "Connect your favorite tools and automate your workflow.",
+        "searchPlaceholder": "Search integrations...",
+        "categories": {
+            "all": "All",
+            "calendar": "Calendar",
+            "crm": "CRM",
+            "communication": "Communication",
+            "productivity": "Productivity"
+        },
+        "status": {
+            "connected": "Connected",
+            "notConnected": "Not Connected",
+            "comingSoon": "Coming Soon"
+        },
+        "connect": "Connect",
+        "disconnect": "Disconnect",
+        "configure": "Configure",
+        "comingSoonTitle": "Coming Soon",
+        "comingSoonDesc": "This integration is currently under development.",
+        "apiKeys": {
+            "title": "API Keys",
+            "desc": "Manage your API keys for custom integrations.",
+            "createBtn": "Create New Key"
+        }
+    }
+}
