@@ -28,6 +28,7 @@ export default function AdminDiscountsPage() {
     const [maxUses, setMaxUses] = useState("");
     const [validFrom, setValidFrom] = useState("");
     const [validUntil, setValidUntil] = useState("");
+    const [paddleDiscountId, setPaddleDiscountId] = useState("");
     
     const fetchDiscounts = async () => {
         setLoading(true);
@@ -57,6 +58,7 @@ export default function AdminDiscountsPage() {
                 maxUses: maxUses ? parseInt(maxUses) : null,
                 validFrom: validFrom ? new Date(validFrom).toISOString() : null,
                 validUntil: validUntil ? new Date(validUntil).toISOString() : null,
+                paddleDiscountId: paddleDiscountId || null,
             });
             
             if (res.success) {
@@ -65,6 +67,7 @@ export default function AdminDiscountsPage() {
                 setMaxUses("");
                 setValidFrom("");
                 setValidUntil("");
+                setPaddleDiscountId("");
                 fetchDiscounts();
             } else {
                 alert(res.error);
@@ -146,6 +149,11 @@ export default function AdminDiscountsPage() {
                         <Label>Bitiş Tarihi (Opsiyonel)</Label>
                         <Input type="datetime-local" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} />
                     </div>
+
+                    <div className="space-y-2">
+                        <Label>Paddle Discount ID (Opsiyonel - Örn: dsc_01ksfz...)</Label>
+                        <Input value={paddleDiscountId} onChange={(e) => setPaddleDiscountId(e.target.value)} placeholder="dsc_..." />
+                    </div>
                 </div>
                 
                 <div className="mt-6 flex justify-end">
@@ -163,6 +171,7 @@ export default function AdminDiscountsPage() {
                         <thead className="bg-zinc-50 dark:bg-zinc-800/50 text-zinc-500 border-b border-zinc-200 dark:border-zinc-800">
                             <tr>
                                 <th className="px-6 py-4 font-medium">Kod</th>
+                                <th className="px-6 py-4 font-medium">Paddle ID</th>
                                 <th className="px-6 py-4 font-medium">İndirim</th>
                                 <th className="px-6 py-4 font-medium">Kullanım</th>
                                 <th className="px-6 py-4 font-medium">Geçerlilik</th>
@@ -184,6 +193,9 @@ export default function AdminDiscountsPage() {
                                     <tr key={discount.id} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/20 transition-colors">
                                         <td className="px-6 py-4 font-bold text-zinc-900 dark:text-white">
                                             {discount.code}
+                                        </td>
+                                        <td className="px-6 py-4 font-mono text-xs text-zinc-500">
+                                            {discount.paddleDiscountId || '-'}
                                         </td>
                                         <td className="px-6 py-4">
                                             <Badge variant="secondary" className="font-mono">

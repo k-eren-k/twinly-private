@@ -106,7 +106,7 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
                 customer: {
                     email: session?.user?.email || undefined
                 },
-                discountId: appliedDiscount?.id || undefined // Optional: Paddle uses standard discount IDs, but we can pass custom data if needed. For now assuming appliedDiscount is compatible or we just pass it to customData if we have a backend logic.
+                discountId: appliedDiscount?.paddleDiscountId || undefined
             });
             onOpenChange(false);
         } catch (error) {

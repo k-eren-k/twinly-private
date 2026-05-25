@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
     Check, X, Zap, Shield, Globe, Sparkles,
     ArrowRight, Lock, Fingerprint, Star, Loader2

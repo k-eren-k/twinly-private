@@ -20,6 +20,7 @@ export async function createDiscount(data: {
     maxUses: number | null;
     validFrom: string | null;
     validUntil: string | null;
+    paddleDiscountId: string | null;
 }) {
     const isAdmin = await checkAdminAuth();
     if (!isAdmin) throw new Error("Unauthorized");
@@ -40,9 +41,11 @@ export async function createDiscount(data: {
             maxUses: data.maxUses,
             validFrom: data.validFrom ? new Date(data.validFrom) : null,
             validUntil: data.validUntil ? new Date(data.validUntil) : null,
+            paddleDiscountId: data.paddleDiscountId,
             isActive: true,
         }
     });
+
 
     revalidatePath("/admin/discounts");
     return { success: true, discount };
