@@ -33,6 +33,11 @@ interface Invoice {
 
 export default function AdminBillingPage() {
     const [invoices, setInvoices] = useState<Invoice[]>([]);
+    const [stats, setStats] = useState({
+        totalRevenue: 0,
+        activeSubscriptions: 0,
+        mrr: 0
+    });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -46,6 +51,7 @@ export default function AdminBillingPage() {
                 if (res.ok) {
                     const data = await res.json();
                     setInvoices(data.invoices || []);
+                    if (data.stats) setStats(data.stats);
                 }
             } catch (e) {
                 console.error(e);
@@ -86,19 +92,21 @@ export default function AdminBillingPage() {
                     {/* Stats Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {[
-                            { label: "Total Revenue", value: "$42,593.00", change: "+12.5%", icon: DollarSign, color: "text-emerald-400" },
-                            { label: "Active Subscriptions", value: "1,429", change: "+4.2%", icon: CreditCard, color: "text-blue-400" },
-                            { label: "MRR", value: "$12,450.00", change: "+8.1%", icon: TrendingUp, color: "text-violet-400" },
+                            { label: "Total Revenue", value: formatCurrency(stats.totalRevenue, "USD"), change: "", icon: DollarSign, color: "text-emerald-400" },
+                            { label: "Active Subscriptions", value: stats.activeSubscriptions.toString(), change: "", icon: CreditCard, color: "text-blue-400" },
+                            { label: "MRR", value: formatCurrency(stats.mrr, "USD"), change: "", icon: TrendingUp, color: "text-violet-400" },
                         ].map((stat, i) => (
                             <div key={i} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-6 backdrop-blur-sm">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className={`p-2.5 rounded-lg bg-zinc-800/50 ${stat.color} bg-opacity-10`}>
                                         <stat.icon className={`w-5 h-5 ${stat.color}`} />
                                     </div>
-                                    <div className="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full flex items-center gap-1">
-                                        <ArrowUpRight className="w-3 h-3" />
-                                        {stat.change}
-                                    </div>
+                                    {stat.change && (
+                                        <div className="text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full flex items-center gap-1">
+                                            <ArrowUpRight className="w-3 h-3" />
+                                            {stat.change}
+                                        </div>
+                                    )}
                                 </div>
                                 <div className="text-2xl font-bold text-white mb-1">{stat.value}</div>
                                 <div className="text-sm text-zinc-500">{stat.label}</div>

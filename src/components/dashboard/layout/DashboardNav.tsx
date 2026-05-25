@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { logoutAction } from "@/app/actions/auth";
+import { signOut } from "next-auth/react";
 import { useState, useEffect } from "react";
 import {
     LayoutDashboard,
@@ -389,7 +389,7 @@ export function DashboardNav({ user }: { user: User }) {
                                 <DropdownMenuSeparator className="bg-zinc-100 dark:bg-zinc-800 my-2" />
 
                                 <DropdownMenuItem
-                                    onClick={() => logoutAction()}
+                                    onClick={() => signOut({ redirectTo: "/" })}
                                     className="rounded-2xl cursor-pointer flex items-center gap-3 px-3 py-3 text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all mt-1"
                                 >
                                     <div className="p-2 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-500 group-hover:scale-110 transition-transform">
@@ -432,7 +432,7 @@ export function DashboardNav({ user }: { user: User }) {
                                             <ExternalLink className="w-4 h-4" />
                                         </Link>
                                         <button
-                                            onClick={() => logoutAction()}
+                                            onClick={() => signOut({ redirectTo: "/" })}
                                             className="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 font-bold text-sm hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95 transition-all"
                                         >
                                             <LogOut className="w-4 h-4" />

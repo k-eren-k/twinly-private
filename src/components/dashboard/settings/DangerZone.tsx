@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { deleteAccount, exportUserData } from "@/app/actions/settings";
 import { toast } from "sonner";
-import { logoutAction } from "@/app/actions/auth";
+import { signOut } from "next-auth/react";
 
 export function DangerZone() {
     const { t } = useLanguage();
@@ -37,7 +37,7 @@ export function DangerZone() {
                 toast.success(t("settings.danger.accountDeleted") || "Account deleted successfully");
                 setIsOpen(false);
                 setTimeout(() => {
-                    logoutAction();
+                    signOut({ redirectTo: "/" });
                 }, 1000);
             } else {
                 toast.error(res.error || "Failed to delete account");

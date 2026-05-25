@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { SmoothScroll } from "@/components/shared/SmoothScroll";
+import { PaddleProvider } from "@/components/PaddleProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -212,7 +213,9 @@ export default async function RootLayout({
 
                 <SmoothScroll>
                   <PageStatusGuard>
-                    {children}
+                    <PaddleProvider>
+                      {children}
+                    </PaddleProvider>
                   </PageStatusGuard>
                 </SmoothScroll>
               </BrandingProvider>

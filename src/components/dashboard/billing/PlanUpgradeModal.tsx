@@ -11,6 +11,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { validateDiscountCode } from "@/app/actions/discounts";
 import { useSession } from "next-auth/react";
 import confetti from "canvas-confetti";
+import { usePaddle } from "@/components/PaddleProvider";
 
 declare global {
     interface Window {
@@ -56,27 +57,7 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
     const [discountError, setDiscountError] = useState("");
     const [appliedDiscount, setAppliedDiscount] = useState<any>(null);
 
-    // Initialize Paddle (kept for future use once approved)
-    useEffect(() => {
-        if (typeof window !== 'undefined' && !window.Paddle) {
-            const script = document.createElement('script');
-            script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
-            script.onload = () => {
-                window.Paddle.Environment.set(process.env.NEXT_PUBLIC_PADDLE_ENV || 'sandbox');
-                window.Paddle.Setup({ 
-                    token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || 'test_token',
-                    eventCallback: function(data: any) {
-                        if (data.name === "checkout.completed") {
-                            toast.success(t("billing.upgradeSuccess") || "Successfully upgraded plan!");
-                            onOpenChange(false);
-                            router.refresh();
-                        }
-                    }
-                });
-            };
-            document.body.appendChild(script);
-        }
-    }, []);
+    const paddle = usePaddle();
 
     const handleApplyDiscount = async () => {
         if (!discountCode) return;
@@ -98,28 +79,28 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
     };
 
     const handleUpgrade = async (planId: string) => {
+        let priceId = "";
+        if (planId === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || "";
+        if (planId === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || "";
+        if (planId === "enterprise") priceId = process.env.NEXT_PUBLIC_PADDLE_ENTERPRISE_PRICE_ID || "";
+
+        if (!priceId) {
+            toast.error(language === "tr" ? "Fiyatlandırma yapılandırması eksik." : "Pricing configuration missing.");
+            return;
+        }
+
         setLoading(true);
         try {
-            // Bypass actual Paddle since Paddle is waiting for approval
-            // Call the claimFreeTrialGift server action directly!
-            const { claimFreeTrialGift } = await import("@/app/actions/billing");
-            const res = await claimFreeTrialGift(planId as any);
-            if (res.success) {
-                toast.success(language === "tr" ? "14 Günlük Hediye Üyeliğiniz Başarıyla Tanımlandı!" : "14-Day Free Gift Subscription Activated!");
-                onOpenChange(false);
-                router.refresh();
-                
-                // Burst premium confetti!
-                confetti({
-                    particleCount: 150,
-                    spread: 80,
-                    origin: { y: 0.6 }
-                });
-            } else {
-                toast.error(res.error || "Bir hata oluştu.");
-            }
+            paddle?.Checkout.open({
+                items: [{ priceId: priceId, quantity: 1 }],
+                customer: {
+                    email: session?.user?.email || undefined
+                },
+                discountId: appliedDiscount?.id || undefined // Optional: Paddle uses standard discount IDs, but we can pass custom data if needed. For now assuming appliedDiscount is compatible or we just pass it to customData if we have a backend logic.
+            });
+            onOpenChange(false);
         } catch (error) {
-            toast.error(t("billing.upgradeError") || "Failed to upgrade plan. Please try again.");
+            toast.error(t("billing.upgradeError") || "Failed to open checkout. Please try again.");
         } finally {
             setLoading(false);
         }

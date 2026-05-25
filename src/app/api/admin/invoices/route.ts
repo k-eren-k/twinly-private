@@ -81,7 +81,43 @@ export async function GET() {
             }
         }));
 
-        return NextResponse.json({ invoices: mappedInvoices });
+        // Calculate stats
+        const totalRevenueResult = await prisma.invoice.aggregate({
+            _sum: {
+                total: true
+            },
+            where: {
+                status: "paid"
+            }
+        });
+        const totalRevenue = totalRevenueResult._sum.total || 0;
+
+        const activeSubscriptionsCount = await prisma.subscription.count({
+            where: {
+                status: "active"
+            }
+        });
+
+        const activeSubscriptions = await prisma.subscription.findMany({
+            where: { status: "active" },
+            select: { amount: true, interval: true }
+        });
+
+        const mrr = activeSubscriptions.reduce((acc, sub) => {
+            const amount = sub.amount || 0;
+            if (sub.interval === "yearly") {
+                return acc + (amount / 12);
+            }
+            return acc + amount;
+        }, 0);
+
+        const stats = {
+            totalRevenue,
+            activeSubscriptions: activeSubscriptionsCount,
+            mrr: Math.round(mrr)
+        };
+
+        return NextResponse.json({ invoices: mappedInvoices, stats });
     } catch (error) {
         console.error(error);
         return NextResponse.json({ error: "Failed to fetch" }, { status: 500 });

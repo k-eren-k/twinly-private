@@ -13,7 +13,7 @@ import { Footer } from "@/components/Footer";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { claimFreeTrialGift } from "@/app/actions/billing";
+import { usePaddle } from "@/components/PaddleProvider";
 
 function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
     const { t, language } = useLanguage();
@@ -22,22 +22,34 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
     const router = useRouter();
     const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
 
+    const paddle = usePaddle();
+
     const handlePlanCheckout = async (planKey: "pro" | "pro_plus") => {
         if (!session?.user) {
             router.push(`/signup?plan=${planKey}`);
             return;
         }
+
+        let priceId = "";
+        if (planKey === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || "";
+        if (planKey === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || "";
+
+        if (!priceId) {
+            alert(language === "tr" ? "Fiyatlandırma yapılandırması eksik." : "Pricing configuration missing.");
+            return;
+        }
+
         setLoadingPlan(planKey);
         try {
-            const res = await claimFreeTrialGift(planKey);
-            if (res.success) {
-                router.push("/dashboard?gift=14days");
-            } else {
-                alert(res.error || "Kampanyadan yararlanırken bir hata oluştu.");
-            }
+            paddle?.Checkout.open({
+                items: [{ priceId: priceId, quantity: 1 }],
+                customer: {
+                    email: session.user.email || undefined
+                }
+            });
         } catch (err) {
             console.error(err);
-            alert("Bir hata oluştu.");
+            alert(language === "tr" ? "Ödeme ekranı açılırken hata oluştu." : "Error opening checkout.");
         } finally {
             setLoadingPlan(null);
         }
