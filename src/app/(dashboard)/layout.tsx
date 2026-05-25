@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { DashboardNav } from "@/components/dashboard/layout/DashboardNav";
 import prisma from "@/lib/db";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { OnboardingProvider } from "@/components/onboarding/OnboardingProvider";
 import { defaultWidgetSettings, type WidgetSettings, type Product } from "@/lib/widget-types";
 
 import { cookies } from "next/headers";
@@ -85,7 +86,7 @@ export default async function DashboardLayout({
                     {/* Gradient Orbs */}
                     <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-gradient-to-br from-blue-400/20 to-indigo-500/20 dark:from-blue-500/10 dark:to-indigo-500/10 blur-3xl" />
                     <div className="absolute top-1/2 -left-40 w-80 h-80 rounded-full bg-gradient-to-br from-purple-400/15 to-pink-500/15 dark:from-purple-500/10 dark:to-pink-500/10 blur-3xl" />
-                    <div className="absolute bottom-0 right-1/3 w-72 h-72 rounded-full bg-gradient-to-br from-cyan-400/15 to-blue-500/15 dark:from-cyan-500/10 dark:to-blue-500/10 blur-3xl" />
+                    <div className="absolute bottom-0 right-1/3 w-72 h-72 rounded-full bg-gradient-to-br from-cyan-400/15 to-blue-500/15 dark:from-cyan-500/10 dark:to-cyan-500/10 blur-3xl" />
 
                     {/* Grid Pattern */}
                     <div
@@ -98,7 +99,9 @@ export default async function DashboardLayout({
 
                 <DashboardNav user={userWithPremium} />
                 <main className="container mx-auto px-4 py-6 md:py-8 max-w-7xl">
-                    {children}
+                    <OnboardingProvider>
+                        {children}
+                    </OnboardingProvider>
                 </main>
             </div>
         </LanguageProvider>
