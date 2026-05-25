@@ -40,7 +40,7 @@ export const cspDirectives = {
         "https://ssl.google-analytics.com",
         "https://cdn.paddle.com"
     ],
-    "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+    "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.paddle.com"],
     "font-src": ["'self'", "https://fonts.gstatic.com"],
     "img-src": [
         "'self'", 
