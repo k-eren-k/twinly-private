@@ -50,6 +50,7 @@ const footerLinks = [
         links: [
             { label: "Privacy", href: "/privacy" },
             { label: "Terms", href: "/terms" },
+            { label: "Refund", href: "/refund" },
             { label: "Security", href: "/security" },
             { label: "Cookies", href: "/cookies" },
         ]

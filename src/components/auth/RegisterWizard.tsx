@@ -38,6 +38,7 @@ function RegisterWizardContent() {
     const [requiresVerification, setRequiresVerification] = useState(false);
     const [verificationCode, setVerificationCode] = useState("");
     const [registeredEmail, setRegisteredEmail] = useState("");
+    const [acceptedTerms, setAcceptedTerms] = useState(false);
     const [usernameStatus, setUsernameStatus] = useState<{ checking: boolean; available: boolean | null }>({
         checking: false,
         available: null
@@ -459,6 +460,23 @@ function RegisterWizardContent() {
                                                     <span className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 truncate block">{form.getValues().email}</span>
                                                 </div>
                                             </div>
+                                            
+                                            <div className="mt-6 flex items-start gap-3 bg-white dark:bg-[#050505] p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                                                <input 
+                                                    type="checkbox" 
+                                                    id="terms" 
+                                                    className="mt-1 w-4 h-4 rounded border-zinc-300 text-indigo-600 focus:ring-indigo-500"
+                                                    checked={acceptedTerms}
+                                                    onChange={(e) => setAcceptedTerms(e.target.checked)}
+                                                />
+                                                <label htmlFor="terms" className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                                                    {t("public.auth.acceptTermsPrefix") || "Okudum ve onaylıyorum: "} 
+                                                    <Link href="/terms" target="_blank" className="text-indigo-600 font-semibold hover:underline">{t("public.auth.termsLink") || "Hizmet Şartları"}</Link>,{' '}
+                                                    <Link href="/privacy" target="_blank" className="text-indigo-600 font-semibold hover:underline">{t("public.auth.privacyLink") || "Gizlilik Politikası"}</Link>,{' '}
+                                                    <Link href="/refund" target="_blank" className="text-indigo-600 font-semibold hover:underline">{t("public.auth.refundLink") || "İade ve İptal Politikası"}</Link>{' '}
+                                                    {t("public.auth.andCookies") || "ve Çerezler."}
+                                                </label>
+                                            </div>
                                         </div>
                                     )}
                                 </div>
@@ -478,7 +496,7 @@ function RegisterWizardContent() {
                                     <Button
                                         type={current === steps.length - 1 ? "submit" : "button"}
                                         onClick={current === steps.length - 1 ? undefined : goNext}
-                                        disabled={isLoading}
+                                        disabled={isLoading || (current === steps.length - 1 && !acceptedTerms)}
                                         className={`h-12 flex-1 rounded-4xl font-bold shadow-lg transition-all ${current === steps.length - 1
                                             ? 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-500/20'
                                             : 'bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-zinc-900/10 dark:shadow-white/10'}`}

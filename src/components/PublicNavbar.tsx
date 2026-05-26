@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image"; // EKLENDİ
+import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import {
   Menu, X, ArrowRight, Sun, Moon,
-  Layers, Shield, Zap, LayoutDashboard
+  Layers, Shield, Zap, LayoutDashboard,
+  Home, Users, CreditCard, RotateCcw
 } from "lucide-react";
-// InfinityIcon'u sildim veya imports'ta bırakabilirsin eğer başka yerde kullanıyorsan.
 import {
   motion, AnimatePresence, useScroll, useMotionValueEvent,
   useSpring, useMotionValue
@@ -51,12 +51,14 @@ export function PublicNavbar() {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const { t } = useLanguage();
   const { data: session, status: sessionStatus } = useSession();
   const isAuthenticated = sessionStatus === "authenticated";
   const { logoUrl, siteTitle } = useBranding();
+
+  const isDark = resolvedTheme === "dark";
 
   useEffect(() => {
     setMounted(true);
@@ -129,22 +131,19 @@ export function PublicNavbar() {
             </div>
           )}
 
-          {/* --- LEFT: LOGO (GÜNCELLENDİ) --- */}
+          {/* --- LEFT: LOGO --- */}
           <Link href="/" className="relative z-10 pl-1 sm:pl-1 pr-4 sm:pr-8 group flex items-center gap-2.5">
             <motion.div
-              whileHover={{ scale: 1.1 }} // Rotate yerine scale daha iyi durur
+              whileHover={{ scale: 1.1 }}
               transition={{ duration: 0.3 }}
               className="relative"
             >
               <Image
                 src={logoUrl || "/logo.png"}
                 alt={siteTitle || "Twinly Logo"}
-                width={120} // Kalite için yüksek kalsın
-                height={80} // Kalite için yüksek kalsın
+                width={120}
+                height={80}
                 quality={100}
-                // GÜNCELLENEN KISIM:
-                // Mobile (telefonda): h-8 (32px)
-                // Desktop (bilgisayarda): h-9 (36px)
                 className="h-8 w-auto sm:h-9 object-contain"
               />
             </motion.div>
@@ -182,8 +181,8 @@ export function PublicNavbar() {
               <div className="w-[1px] h-4 mx-1 bg-zinc-300 dark:bg-zinc-700 transition-colors duration-300" />
 
               <SettingsButton
-                icon={!mounted ? Sun : (theme === 'dark' ? Moon : Sun)}
-                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                icon={!mounted ? Sun : (isDark ? Sun : Moon)}
+                onClick={() => setTheme(isDark ? "light" : "dark")}
                 isScrolled={isScrolled}
               />
             </div>
@@ -279,7 +278,7 @@ export function PublicNavbar() {
 
 // --- SUB-COMPONENTS ---
 
-function SettingsButton({ icon: Icon, onClick, label, isScrolled }: any) {
+function SettingsButton({ icon: Icon, onClick, label }: any) {
   return (
     <button
       onClick={onClick}
@@ -310,7 +309,7 @@ function MagneticButton({ children }: { children: React.ReactNode }) {
   );
 }
 
-function NavPill({ label, href, isScrolled }: { label: string, href: string, isScrolled: boolean }) {
+function NavPill({ label, href }: { label: string, href: string, isScrolled: boolean }) {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -342,141 +341,115 @@ function NavPill({ label, href, isScrolled }: { label: string, href: string, isS
 }
 
 function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticated }: any) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { logoUrl, siteTitle } = useBranding();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+
+  const links = [
+    { label: t("public.nav.home") || "Home", href: "/" },
+    { label: t("public.nav.features") || "Features", href: "/features" },
+    { label: t("public.nav.about") || "About", href: "/about" },
+    { label: t("public.nav.pricing") || "Pricing", href: "/pricing" },
+  ];
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="fixed inset-0 z-[110] bg-zinc-950/60 backdrop-blur-md"
-      onClick={onClose}
+      className="fixed inset-0 z-[110] bg-white dark:bg-[#050505] flex flex-col"
     >
-      <motion.div
-        initial={{ y: "-100%" }}
-        animate={{ y: 0 }}
-        exit={{ y: "-100%" }}
-        transition={{ type: "spring", damping: 30, stiffness: 300 }}
-        onClick={(e) => e.stopPropagation()}
-        className="absolute top-0 left-0 right-0 bg-white dark:bg-[#09090b] rounded-b-[32px] overflow-hidden shadow-2xl border-b border-zinc-200 dark:border-white/10"
-      >
-        <div className="p-6 flex flex-col min-h-[50vh]">
-          {/* Header */}
-          <div className="flex justify-between items-center mb-8">
+      {/* Background elements */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-100/20 via-transparent to-transparent dark:from-indigo-900/20 z-0" />
+      
+      <div className="p-6 flex justify-between items-center relative z-10">
+        <div className="flex items-center gap-2 font-bold text-2xl tracking-tighter text-zinc-900 dark:text-white">
+          <Image
+            src={logoUrl || "/logo.png"}
+            alt={siteTitle || "Twinly"}
+            width={32}
+            height={32}
+            className="w-8 h-8 object-contain"
+          />
+          Twinly
+        </div>
+        <button
+          onClick={onClose}
+          className="p-2 rounded-full bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+        >
+          <X className="w-6 h-6" />
+        </button>
+      </div>
+
+      <div className="flex-1 px-6 py-8 flex flex-col justify-center relative z-10">
+        <div className="flex flex-col gap-6">
+          {links.map((item, i) => (
             <motion.div
+              key={item.href}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-              className="flex items-center gap-2 font-bold text-2xl tracking-tighter text-zinc-900 dark:text-white"
+              transition={{ delay: 0.1 + i * 0.1, duration: 0.4, ease: "easeOut" }}
             >
-              {/* MOBILE LOGO (GÜNCELLENDİ) */}
-              <Image
-                src={logoUrl || "/logo.png"}
-                alt={siteTitle || "Twinly Logo"}
-                width={40}
-                height={40}
-                className="w-10 h-10 object-contain"
-              />
-              Twinly
-            </motion.div>
-            <motion.button
-              initial={{ opacity: 0, rotate: -90 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              transition={{ delay: 0.1 }}
-              onClick={onClose}
-              className="p-3 bg-zinc-100 dark:bg-zinc-900 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
-            >
-              <X className="w-6 h-6 text-zinc-900 dark:text-white" />
-            </motion.button>
-          </div>
-
-          {/* Menu Items */}
-          <div className="grid grid-cols-1 gap-2 mb-8">
-            {[
-              { label: "Ürünler", icon: Layers, href: "/products", color: "text-blue-500 bg-blue-500/10" },
-              { label: "Çözümler", icon: Zap, href: "/solutions", color: "text-amber-500 bg-amber-500/10" },
-              { label: "Güvenlik", icon: Shield, href: "/security", color: "text-emerald-500 bg-emerald-500/10" }
-            ].map((item, i) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + i * 0.05 }}
+              <Link
+                href={item.href}
+                onClick={onClose}
+                className="text-4xl font-black tracking-tight text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block"
               >
-                <Link
-                  href={item.href}
-                  className="flex items-center gap-4 p-4 rounded-2xl hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all group active:scale-[0.98]"
-                >
-                  <div className={cn("w-12 h-12 rounded-full flex items-center justify-center transition-transform group-hover:scale-110", item.color)}>
-                    <item.icon className="w-6 h-6" />
-                  </div>
-                  <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{item.label}</span>
-                  <ArrowRight className="ml-auto w-5 h-5 text-zinc-300 dark:text-zinc-600 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all" />
-                </Link>
-              </motion.div>
-            ))}
-          </div>
+                {item.label}
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
 
-          {/* Footer */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="mt-auto pt-6 border-t border-zinc-100 dark:border-zinc-800 space-y-4"
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="p-6 border-t border-zinc-100 dark:border-zinc-800/50 bg-zinc-50/50 dark:bg-zinc-900/20 backdrop-blur-md relative z-10"
+      >
+        <div className="flex items-center justify-between mb-8">
+          <LanguageSelector variant="outline" />
+          <button
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-zinc-900 rounded-full shadow-sm border border-zinc-200 dark:border-zinc-800 font-bold text-sm text-zinc-700 dark:text-zinc-300"
           >
-            <div className="flex items-center justify-between p-4 bg-zinc-50 dark:bg-zinc-900 rounded-2xl">
-              <span className="text-sm font-medium text-zinc-500">{t("public.nav.preferences") || "Preferences"}</span>
-              <div className="flex gap-2 relative">
-                <LanguageSelector variant="outline" className="scale-90 origin-right" />
+            {isDark ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-indigo-500" />}
+            <span>{isDark ? (language === 'tr' ? 'Açık Tema' : 'Light Mode') : (language === 'tr' ? 'Koyu Tema' : 'Dark Mode')}</span>
+          </button>
+        </div>
 
-                <button
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-black rounded-lg shadow-sm text-xs font-bold border border-zinc-200 dark:border-zinc-800 hover:scale-105 transition-transform"
-                >
-                  {!mounted ? <Sun className="w-3.5 h-3.5" /> : (theme === 'dark' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />)}
-                  <span>{!mounted ? 'Açık' : (theme === 'dark' ? 'Koyu' : 'Açık')}</span>
-                </button>
+        {!isAuthenticated ? (
+          <div className="flex flex-col gap-3">
+            <Link href="/start" onClick={onClose} className="flex items-center justify-center h-14 rounded-full bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20 text-lg">
+              {t("public.nav.getStarted") || "Get Started"}
+            </Link>
+            <Link href="/auth/login" onClick={onClose} className="flex items-center justify-center h-14 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-bold text-zinc-900 dark:text-white hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all text-lg">
+              {t("public.nav.login") || "Log in"}
+            </Link>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-4 p-4 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 mb-2">
+              <Avatar className="h-12 w-12 border border-zinc-200 dark:border-zinc-700">
+                <AvatarImage src={session?.user?.image || ""} className="object-cover" />
+                <AvatarFallback className="bg-indigo-600 text-white font-bold">
+                  {session?.user?.name?.charAt(0)?.toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div className="flex-1 min-w-0">
+                <p className="font-bold text-zinc-900 dark:text-white truncate text-base">{session?.user?.name}</p>
+                <p className="text-sm text-zinc-500 truncate">{session?.user?.email}</p>
               </div>
             </div>
-
-            {!isAuthenticated ? (
-              <div className="grid grid-cols-2 gap-3">
-                <Link href="/auth/login" className="flex items-center justify-center h-14 rounded-2xl border-2 border-zinc-100 dark:border-zinc-800 font-bold text-zinc-900 dark:text-white hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all active:scale-95">
-                  {t("public.nav.login") || "Log in"}
-                </Link>
-                <Link href="/auth/signup" className="flex items-center justify-center h-14 rounded-2xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
-                  {t("public.nav.getStarted") || "Get Started"}
-                </Link>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <Link href="/dashboard" className="flex items-center gap-4 p-4 rounded-2xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
-                  <LayoutDashboard className="w-6 h-6" />
-                  <span className="text-lg">{t("public.nav.dashboard") || "Dashboard"}</span>
-                  <ArrowRight className="ml-auto w-5 h-5 opacity-50" />
-                </Link>
-
-                <div className="flex items-center gap-4 p-4 bg-zinc-50 dark:bg-zinc-900 rounded-2xl border border-zinc-100 dark:border-zinc-800/50">
-                  <Avatar className="h-12 w-12 ring-2 ring-white dark:ring-zinc-800 shadow-md">
-                    <AvatarImage src={session?.user?.image || ""} className="object-cover" />
-                    <AvatarFallback className="bg-indigo-600 text-white font-bold">
-                      {session?.user?.name?.charAt(0)?.toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-bold text-zinc-900 dark:text-white truncate">{session?.user?.name}</p>
-                    <p className="text-xs text-zinc-500 truncate">{session?.user?.email}</p>
-                  </div>
-                  <Link href="/dashboard/profile" className="p-2 bg-white dark:bg-zinc-800 rounded-lg shadow-sm">
-                    <ArrowRight className="w-5 h-5 text-zinc-400" />
-                  </Link>
-                </div>
-              </div>
-            )}
-          </motion.div>
-
-        </div>
+            <Link href="/dashboard" onClick={onClose} className="flex items-center justify-center h-14 rounded-full bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-500/20 text-lg">
+              <LayoutDashboard className="w-5 h-5 mr-2" />
+              {t("public.nav.dashboard") || "Dashboard"}
+            </Link>
+          </div>
+        )}
       </motion.div>
     </motion.div>
   );

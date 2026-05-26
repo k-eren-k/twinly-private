@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: any = {
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.twinly.me' }],
+        destination: 'https://twinly.me/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

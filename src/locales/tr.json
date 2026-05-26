@@ -145,6 +145,7 @@
                 "Status": "Durum",
                 "Privacy": "Gizlilik",
                 "Terms": "Şartlar",
+                "Refund": "İade Politikası",
                 "Security": "Güvenlik",
                 "Cookies": "Çerezler"
             }
@@ -614,7 +615,13 @@
             "twoFactorSubtitle": "Lütfen kimlik doğrulama uygulamanızdaki veya e-postanıza gönderilen 6 haneli kodu girin.",
             "orContinueWith": "Veya şununla devam et",
             "signInWithGoogle": "Google ile giriş yap",
-            "signInWithGithub": "GitHub ile giriş yap"
+            "signInWithGithub": "GitHub ile giriş yap",
+            "rememberMe": "Beni Hatırla",
+            "acceptTermsPrefix": "Okudum ve onaylıyorum: ",
+            "termsLink": "Hizmet Şartları",
+            "privacyLink": "Gizlilik Politikası",
+            "refundLink": "İade ve İptal Politikası",
+            "andCookies": "ve Çerezler."
         },
         "language": {
             "en": "English",
@@ -676,6 +683,43 @@
             "noDataSellingDesc": "Kişisel verilerinizi asla reklamverenlere veya üçüncü taraflara satmayız. Asla.",
             "breachNotification": "İhlal Bildirimi",
             "breachNotificationDesc": "Olası bir veri ihlali durumunda, 72 saat içinde bildirim yapmayı garanti ediyoruz."
+        },
+        "refund": {
+            "badge": "Fatura Politikası",
+            "backToHome": "Ana Sayfaya Dön",
+            "title": "İade ve",
+            "titleHighlight": "İptal Politikası",
+            "subtitle": "Şeffaflığa inanıyoruz. Bu politika, Twinly platformundaki iadeler, iptaller ve abonelik değişikliklerine ilişkin prosedürleri ve şartları açıklamaktadır.",
+            "updated": "Son Güncelleme: 27 Mayıs 2026",
+            "sectionLabel": "BÖLÜM",
+            "sections": {
+                "cancellation": {
+                    "title": "Abonelik İptalleri",
+                    "summary": "Aboneliğinizi nasıl iptal edeceğiniz ve hesabınıza ne olacağı.",
+                    "content": "**İptal İşlemi**: İstediğiniz zaman hesap ayarlarınızdan aboneliğinizi iptal edebilirsiniz. İptal, o anki fatura döneminizin sonunda geçerli olacaktır.\n\n**Hesap Durumu**: Aboneliğiniz iptal edildiğinde hesabınız ücretsiz plana düşürülür. Mevcut verileriniz ve oluşturduğunuz dijital ikizler silinmez ancak bazı premium özelliklere erişiminiz sınırlandırılabilir."
+                },
+                "eligibility": {
+                    "title": "İade Uygunluğu",
+                    "summary": "İadelerin hangi durumlarda ve sürelerde yapılabileceği.",
+                    "content": "**14 Günlük İade Garantisi**: Satın alma tarihinden itibaren ilk 14 gün içinde, aldığınız hizmetten memnun kalmazsanız tam iade talep edebilirsiniz. 14 günü aşan taleplerde iade yapılmaz.\n\n**Hizmet Kesintileri**: Sistem kaynaklı uzun süreli teknik aksaklıklar ve kesintiler yaşanması durumunda, etkilenen süre kadar kısmi iade veya ücretsiz kullanım tanımlanabilir."
+                },
+                "disputes": {
+                    "title": "Ters İbrazlar ve İtirazlar",
+                    "summary": "Fatura uyuşmazlıkları ve yetkisiz ödemelerin çözümü.",
+                    "content": "**Doğrudan İletişim**: Kartınızdan yetkisiz veya hatalı bir çekim yapıldığını düşünüyorsanız, bankanıza itiraz etmeden önce lütfen doğrudan destek ekibimizle iletişime geçin. Sorunu 24 saat içinde çözmeyi taahhüt ediyoruz.\n\n**Ters İbraz Etkisi**: Haklı bir gerekçe olmaksızın başlatılan ters ibraz işlemleri, hesabınızın geçici veya kalıcı olarak askıya alınmasına neden olabilir."
+                },
+                "pricing": {
+                    "title": "Fiyatlandırma ve Plan Değişiklikleri",
+                    "summary": "Plan yükseltme, düşürme veya fiyatlandırma modeli değişiklikleri.",
+                    "content": "**Plan Yükseltme**: Üst plana geçiş yaptığınızda, mevcut planınızdan kalan bakiye yeni plana mahsup edilir ve anında premium özelliklere erişiminiz başlar.\n\n**Plan Düşürme**: Alt plana geçiş talepleriniz bir sonraki fatura döneminden itibaren geçerli olur. Mevcut dönem için kısmi iade yapılmaz."
+                }
+            },
+            "questions": {
+                "title": "Faturalandırma Sorularınız mı Var?",
+                "desc": "İadeler, iptaller veya fatura dönemleri hakkında net bilgiye mi ihtiyacınız var? Destek ekibimiz size yardımcı olmak için burada.",
+                "contact": "Fatura Destek",
+                "support": "Genel Destek"
+            }
         },
         "contact": {
             "badge": "İletişime Geçin",
@@ -2227,7 +2271,9 @@
         "status": "Durum",
         "visibility": "Görünürlük",
         "engagement": "Etkileşim",
-        "blocks": "Bloklar"
+        "blocks": "Bloklar",
+        "optional": "isteğe bağlı",
+        "remove": "Kaldır"
     },
     "integrations": {
         "title": "Entegrasyonlar",
@@ -3277,5 +3323,134 @@
     "tab": "account",
     "theme": "blockpixel",
     "x-session-id": "anonymous",
-    "x-real-ip": "127.0.0.1"
+    "x-real-ip": "127.0.0.1",
+    "onboarding": {
+        "title": {
+            "username": "Profilinizi Oluşturun",
+            "cv": "CV'nizi Yükleyin",
+            "complete": "Profil Hazır!"
+        },
+        "description": {
+            "username": "Herkese açık profiliniz için bir kullanıcı adı seçin",
+            "cv": "CV'nizi yükleyerek profilinizi otomatik doldurun",
+            "complete": "Her şey ayarlandı, şimdi turu başlatıyoruz"
+        },
+        "labels": {
+            "username": "Kullanıcı Adı",
+            "cvFile": "CV Dosyası",
+            "dragDrop": "CV'nizi sürükleyin veya seçin"
+        },
+        "placeholders": {
+            "username": "kullanici_adi"
+        },
+        "help": {
+            "username": "Harf, rakam, tire ve alt çizgi kullanılabilir",
+            "cvFormats": "PDF, DOC veya DOCX • Max 5MB"
+        },
+        "success": {
+            "username": "Kullanıcı adı ayarlandı",
+            "cvUploaded": "CV yüklendi",
+            "cvProcessing": "Profil bilgileri işleniyor..."
+        },
+        "info": {
+            "next": "Şimdi dashboard'u tanıtacak ve tüm özellikleri keşfedeceksiniz."
+        },
+        "buttons": {
+            "next": "Devam Et",
+            "upload": "Yükle & Devam Et",
+            "skip": "Atla",
+            "startTour": "Turu Başlat",
+            "finish": "Tamamla"
+        },
+        "errors": {
+            "usernameRequired": "Kullanıcı adı gerekli",
+            "usernameTooShort": "Kullanıcı adı en az 3 karakter olmalı",
+            "usernameInvalid": "Sadece harf, rakam, tire ve alt çizgi",
+            "usernameTaken": "Bu kullanıcı adı alınmış",
+            "checkFailed": "Kontrol başarısız",
+            "uploadFailed": "CV yükleme başarısız",
+            "completeFailed": "Tamamlama başarısız",
+            "invalidFileType": "PDF veya Word belgesi yükleyin",
+            "fileTooLarge": "Dosya 5MB'den küçük olmalı"
+        },
+        "refund": {
+        "backToHome": "Ana Sayfaya Dön",
+        "badge": "İade Politikası",
+        "title": "İade ve İptal",
+        "titleHighlight": "Koşulları",
+        "subtitle": "Şeffaflığa inanıyoruz. Bu politika, Twinly platformundaki iadeler, iptaller ve abonelik değişikliklerine ilişkin şartları ve prosedürleri belirtmektedir.",
+        "updated": "Son Güncelleme: 27 Mayıs 2026",
+        "sectionLabel": "BÖLÜM",
+        "sections": {
+            "cancellation": {
+                "title": "Abonelik İptalleri",
+                "summary": "Aboneliğinizi nasıl iptal edeceğiniz ve iptal durumunda ne olacağı hakkında bilgi.",
+                "content": "Aboneliğinizi dilediğiniz zaman iptal edebilirsiniz. İptal işlemi için **Kontrol Paneli Ayarları** > **Fatura** kısmına giderek **Aboneliği İptal Et** seçeneğine tıklayabilir veya **support@twinly.me** adresi üzerinden destek ekibimizle iletişime geçebilirsiniz.\n\nİptal işlemi sonrasında aboneliğiniz, mevcut faturalandırma döneminizin sonuna kadar aktif kalacaktır. Bu tarihe kadar tüm premium özelliklere tam erişim sağlamaya devam edebilirsiniz. Fatura dönemi sonunda hesabınız ücretsiz plana aktarılacak ve kayıtlı ödeme yönteminizden yeni bir çekim yapılmayacaktır."
+            },
+            "eligibility": {
+                "title": "İade Şartları ve Koşulları",
+                "summary": "Hangi durumlarda ve ne kadar sürede iade talep edebileceğiniz.",
+                "content": "Yeni aboneliklerde **14 günlük koşulsuz para iade garantisi** sunuyoruz. Herhangi bir nedenle hizmetimizden memnun kalmazsanız, ilk satın alma işleminizden sonraki 14 gün içinde tam iade talebinde bulunabilirsiniz.\n\n**İstisnalar ve Detaylar**:\n• İlk 14 günlük sürenin ardından kısmi fatura dönemleri veya aylık döngüler için iade yapılmamaktadır.\n• Yıllık abonelikler, yalnızca satın alma veya yenileme tarihinden itibaren 14 gün içinde talep edilirse iadeye tabidir.\n• Kullanım Koşulları ihlali nedeniyle askıya alınan veya feshedilen hesaplar iade hakkına sahip değildir."
+            },
+            "disputes": {
+                "title": "Hatalı İşlemler ve İtirazlar",
+                "summary": "Fatura uyuşmazlıkları ve yetkisiz ödemelerin çözümü.",
+                "content": "Hatalı bir çekim yapıldığını düşünüyorsanız veya yetkisiz bir işlem tespit ettiyseniz, bankanız veya kredi kartı sağlayıcınız üzerinden resmi bir itiraz (chargeback) başlatmadan önce lütfen hemen **support@twinly.me** adresinden bizimle iletişime geçin.\n\nÖdeme uyuşmazlıklarını hızlı ve adil bir şekilde araştırmaya ve çözmeye kararlıyız. Bizimle iletişime geçmeden doğrudan resmi itiraz başlatılması, inceleme süreci tamamlanana kadar hesap hizmetlerinizin geçici olarak askıya alınmasına neden olabilir."
+            },
+            "pricing": {
+                "title": "Fiyatlandırma ve Plan Değişiklikleri",
+                "summary": "Yükseltme, düşürme veya plan değişikliklerinin faturanıza etkisi.",
+                "content": "Abonelik planınızı dilediğiniz zaman yükseltebilir veya düşürebilirsiniz.\n\n**Plan Yükseltme**: Abonelik seviyenizi yükselttiğinizde değişiklik anında geçerli olur. Mevcut fatura döneminizin kalan günleri için aradaki fiyat farkı hesaplanır ve orantılı (pro-rated) olarak tahsil edilir.\n\n**Plan Düşürme**: Abonelik seviyenizi düşürdüğünüzde değişiklik bir sonraki fatura döneminizin başında geçerli olur. Mevcut fatura dönemi içerisinde plan düşürme yapıldığında kısmi kullanım için herhangi bir iade veya kredi tanımlanmamaktadır."
+            }
+        },
+        "questions": {
+            "title": "Ödeme Sorularınız mı Var?",
+            "desc": "İadeler, iptaller veya fatura dönemleri hakkında bilgiye mi ihtiyacınız var? Destek ekibimiz size yardımcı olmaktan mutluluk duyar.",
+            "contact": "Destekle İletişime Geç",
+            "support": "Destek Merkezi"
+        }
+    }
+},
+    "tour": {
+        "skip": "Geç",
+        "featureLabel": "Özellik",
+        "steps": {
+            "overview": {
+                "title": "Genel Bakış",
+                "description": "Kontrol paneliniz üzerinden tüm istatistiklerinizi ve sistem durumunu takip edebilirsiniz.",
+                "tip": "Buradan dijital ikizinizin aktiflik durumunu kontrol edebilirsiniz.",
+                "fallback": "Bu bölümde genel istatistikleri ve pano durumunu yönetebilirsiniz."
+            },
+            "profile": {
+                "title": "Kimlik & Görsel",
+                "description": "Profil resminizi, biyografinizi ve sosyal medya bağlantılarınızı bu sekmeden düzenleyin.",
+                "tip": "Profilinizi düzenledikten sonra 'Canlı Görüntüle' butonuyla test edebilirsiniz.",
+                "fallback": "Bu bölümde profilinizi ve ayarlarınızı yönetebilirsiniz."
+            },
+            "knowledge": {
+                "title": "Yapay Zeka (Beyin)",
+                "description": "Yapay zekanızı eğitmek için bilgi blokları, dosyalar veya web bağlantıları ekleyin.",
+                "tip": "Ne kadar çok bilgi eklerseniz, yapay zekanız o kadar doğru yanıtlar verir.",
+                "fallback": "Yapay zekanızın bilgi tabanını bu bölümden yönetebilirsiniz."
+            },
+            "analytics": {
+                "title": "Analiz & İstatistik",
+                "description": "Profilinizi ziyaret eden kişileri, sorulan soruları ve tıklama istatistiklerini görün.",
+                "tip": "En popüler soruları inceleyerek bilgi tabanınızı zenginleştirebilirsiniz.",
+                "fallback": "Profilinizin ziyaretçi ve sohbet istatistiklerini buradan takip edebilirsiniz."
+            },
+            "links": {
+                "title": "Hızlı Bağlantılar",
+                "description": "Sosyal medya profillerinizi, portföyünüzü ve diğer önemli bağlantıları ekleyin.",
+                "tip": "Linktree bağlantılarınızı tek tıkla buraya aktarabilirsiniz.",
+                "fallback": "Profilinizdeki hızlı bağlantıları ve Linktree ithalatını buradan yapabilirsiniz."
+            },
+            "settings": {
+                "title": "Sistem Ayarları",
+                "description": "Hesap tercihlerinizi, API anahtarlarınızı ve fatura detaylarınızı yönetin.",
+                "tip": "Geliştirici modu için API anahtarlarınızı buradan oluşturabilirsiniz.",
+                "fallback": "Tüm hesap ve sistem ayarlarını buradan yapılandırabilirsiniz."
+            }
+        }
+    }
 }

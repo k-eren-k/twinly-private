@@ -87,6 +87,14 @@ function getClientIP(request: NextRequest): string {
 export default auth(async function middleware(request: NextRequest) {
     const ip = getClientIP(request);
     const path = request.nextUrl.pathname;
+    const hostname = request.headers.get("host") || "";
+
+    // 0. www → non-www 301 Redirect (CORS/Paddle iframe hatalarını önler)
+    if (hostname.startsWith("www.")) {
+        const newUrl = new URL(request.url);
+        newUrl.host = hostname.replace("www.", "");
+        return NextResponse.redirect(newUrl, 301);
+    }
 
     // 1. Statik dosya kontrolü (En üstte olmalı ki boşuna işlem yapmasın)
     if (
@@ -151,7 +159,37 @@ export default auth(async function middleware(request: NextRequest) {
     response.cookies.set("NEXT_LOCALE_COUNTRY", country);
 
     // Güvenlik başlıklarını ekle
-    return applySecurityHeaders(response);
+    const finalResponse = applySecurityHeaders(response);
+
+    // Oturum kalıcılığı yönetimi (Remember Me)
+    const rememberMeCookie = finalResponse.cookies.get("remember_me")?.value || request.cookies.get("remember_me")?.value;
+    const isRememberMe = rememberMeCookie === "true";
+
+    const setCookies = finalResponse.headers.getSetCookie();
+    if (setCookies.length > 0 && !isRememberMe) {
+        finalResponse.headers.delete("set-cookie");
+        setCookies.forEach((cookieStr) => {
+            if (
+                cookieStr.includes("next-auth.session-token") ||
+                cookieStr.includes("__Secure-next-auth.session-token")
+            ) {
+                // Max-Age ve Expires özniteliklerini temizle
+                let cleanCookie = cookieStr
+                    .replace(/Max-Age=[^;]+;?/gi, "")
+                    .replace(/Expires=[^;]+;?/gi, "")
+                    .replace(/;\s*;/g, ";")
+                    .trim();
+                if (cleanCookie.endsWith(";")) {
+                    cleanCookie = cleanCookie.slice(0, -1);
+                }
+                finalResponse.headers.append("set-cookie", cleanCookie);
+            } else {
+                finalResponse.headers.append("set-cookie", cookieStr);
+            }
+        });
+    }
+
+    return finalResponse;
 });
 
 export const config = {

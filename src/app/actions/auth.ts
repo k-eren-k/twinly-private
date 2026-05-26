@@ -8,7 +8,7 @@ import { signupSchema, type SignupInput, type LoginInput } from "@/lib/validatio
 import { checkRateLimit, resetRateLimit } from "@/lib/rate-limit";
 import { sanitizeInput } from "@/lib/input-sanitizer";
 import { logSecurityEvent } from "@/lib/security-logger";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 import { sendVerificationEmail, sendPasswordResetEmail } from "@/lib/mail";
 import { nanoid } from "nanoid";
 import * as crypto from "crypto";
@@ -438,6 +438,29 @@ export async function loginUser(data: LoginInput) {
                 return { success: false, error: "2FA_REQUIRED", requires2FA: true, email: data.email, password: data.password };
             }
             // Code is present, we'll let signIn handle the verification
+        }
+
+        // Set remember_me cookie based on user preference
+        try {
+            const cookieStore = await cookies();
+            if (data.rememberMe) {
+                cookieStore.set("remember_me", "true", {
+                    maxAge: 30 * 24 * 60 * 60, // 30 days
+                    path: "/",
+                    httpOnly: true,
+                    sameSite: "lax",
+                    secure: process.env.NODE_ENV === "production",
+                });
+            } else {
+                cookieStore.set("remember_me", "false", {
+                    path: "/",
+                    httpOnly: true,
+                    sameSite: "lax",
+                    secure: process.env.NODE_ENV === "production",
+                });
+            }
+        } catch (cookieErr) {
+            console.error("Error setting remember_me cookie:", cookieErr);
         }
 
         // Proceed to call Auth.js signIn

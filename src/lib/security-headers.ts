@@ -7,7 +7,7 @@ import type { NextRequest } from "next/server";
  */
 export const securityHeaders = {
     // Prevent clickjacking attacks
-    "X-Frame-Options": "DENY",
+    "X-Frame-Options": "SAMEORIGIN",
 
     // Prevent MIME type sniffing
     "X-Content-Type-Options": "nosniff",
@@ -72,7 +72,9 @@ export const cspDirectives = {
         "'self'",
         "https://buy.paddle.com",
         "https://sandbox-checkout.paddle.com",
-        "https://checkout.paddle.com"
+        "https://checkout.paddle.com",
+        "https://checkout-service.paddle.com",
+        "https://*.paddle.com"
     ],
     "frame-ancestors": ["'none'"],
     "form-action": ["'self'"],

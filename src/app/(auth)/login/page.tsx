@@ -39,7 +39,7 @@ function LoginPageContent() {
 
     const form = useForm<LoginInput>({
         resolver: zodResolver(loginSchema),
-        defaultValues: { email: "", password: "" },
+        defaultValues: { email: "", password: "", rememberMe: false },
     });
 
     async function onSubmit(data: LoginInput) {
@@ -317,6 +317,25 @@ function LoginPageContent() {
                                                     />
                                                 </FormControl>
                                                 <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="rememberMe"
+                                        render={({ field }: { field: any }) => (
+                                            <FormItem className="flex flex-row items-center space-x-2 space-y-0 py-1">
+                                                <FormControl>
+                                                    <input
+                                                        type="checkbox"
+                                                        className="h-4 w-4 rounded border-zinc-300 dark:border-zinc-800 text-indigo-600 focus:ring-indigo-500 bg-zinc-50 dark:bg-zinc-900/50 cursor-pointer"
+                                                        checked={field.value}
+                                                        onChange={field.onChange}
+                                                    />
+                                                </FormControl>
+                                                <FormLabel className="text-xs font-semibold text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 cursor-pointer select-none">
+                                                    {t("public.auth.rememberMe") || "Beni Hatırla"}
+                                                </FormLabel>
                                             </FormItem>
                                         )}
                                     />

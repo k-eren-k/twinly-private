@@ -145,6 +145,7 @@
                 "Status": "Status",
                 "Privacy": "Privacy",
                 "Terms": "Terms",
+                "Refund": "Refund Policy",
                 "Security": "Security",
                 "Cookies": "Cookies"
             }
@@ -566,10 +567,38 @@
             "visualConnected": "Connected",
             "visualIntegrity": "System Integrity",
             "testimonial": "The digital twin concept has completely transformed how I manage my online presence. It's like cloning your best self.",
+            "gender": "Gender",
+            "male": "Male",
+            "female": "Female",
+            "other": "Other",
+            "selectGender": "Select Gender",
+            "suggestion_random": "Random",
+            "suggestion_try": "Try",
+            "email_suggestion": "Suggestion:",
+            "username_available": "Available!",
+            "username_taken": "This username is taken",
+            "signupStepNameTitle": "Tell us your name",
+            "signupStepNameSubtitle": "Let's lay the foundation of your digital identity.",
+            "signupStepGenderTitle": "Select your gender",
+            "signupStepGenderSubtitle": "Make your selection to personalize your experience.",
+            "signupStepUsernameTitle": "Claim your username",
+            "signupStepUsernameSubtitle": "Set your unique digital address.",
+            "signupStepEmailTitle": "Set up your email",
+            "signupStepEmailSubtitle": "Enter an active email for your security.",
+            "signupStepPasswordTitle": "Create your password",
+            "signupStepPasswordSubtitle": "Choose a strong password to protect your account.",
+            "signupStepReviewTitle": "All set!",
+            "signupStepReviewSubtitle": "Review your information and complete registration.",
             "twoFactorSubtitle": "Please enter the 6-digit code from your authenticator app or the one sent to your email.",
             "orContinueWith": "Or continue with",
             "signInWithGoogle": "Sign in with Google",
-            "signInWithGithub": "Sign in with GitHub"
+            "signInWithGithub": "Sign in with GitHub",
+            "rememberMe": "Remember Me",
+            "acceptTermsPrefix": "I read and accept: ",
+            "termsLink": "Terms of Service",
+            "privacyLink": "Privacy Policy",
+            "refundLink": "Refund Policy",
+            "andCookies": "and Cookies."
         },
         "privacy": {
             "badge": "Legal & Transparency",
@@ -622,6 +651,43 @@
             "noDataSellingDesc": "We do not sell your personal data to advertisers or third parties. Ever.",
             "breachNotification": "Breach Notification",
             "breachNotificationDesc": "In the unlikely event of a breach, we guarantee notification within 72 hours."
+        },
+        "refund": {
+            "badge": "Billing Policy",
+            "backToHome": "Return Home",
+            "title": "Refund &",
+            "titleHighlight": "Cancellation Policy",
+            "subtitle": "We believe in transparency. This policy outlines the terms and procedures for refunds, cancellations, and subscription changes on the Twinly platform.",
+            "updated": "Last Updated: May 27, 2026",
+            "sectionLabel": "SECTION",
+            "sections": {
+                "cancellation": {
+                    "title": "Subscription Cancellations",
+                    "summary": "How to cancel your subscription and what happens to your account.",
+                    "content": "**Cancellation Process**: You can cancel your subscription at any time through your account settings. The cancellation will take effect at the end of your current billing period.\n\n**Account Status**: When your subscription is cancelled, your account will be downgraded to the free plan. Your existing data and digital twins will not be deleted, but access to premium features may be restricted."
+                },
+                "eligibility": {
+                    "title": "Refund Eligibility",
+                    "summary": "Conditions and timeframes under which refunds may be granted.",
+                    "content": "**14-Day Money Back Guarantee**: Within the first 14 days of your purchase, if you are not satisfied with our services, you can request a full refund. No refunds will be issued for requests after 14 days.\n\n**Service Outages**: In case of prolonged technical outages caused by our systems, partial refunds or service credits may be issued for the duration of the affected period."
+                },
+                "disputes": {
+                    "title": "Chargebacks and Disputes",
+                    "summary": "Handling billing discrepancies and unauthorized charges.",
+                    "content": "**Direct Contact**: If you believe an unauthorized or incorrect charge was made, please contact our support team directly before filing a chargeback with your bank. We commit to resolving disputes within 24 hours.\n\n**Chargeback Impact**: Initiating chargebacks without valid grounds may result in the temporary or permanent suspension of your account."
+                },
+                "pricing": {
+                    "title": "Pricing and Plan Changes",
+                    "summary": "Upgrading, downgrading, or modifications to our pricing model.",
+                    "content": "**Upgrading**: When you upgrade your plan, any remaining balance from your current plan is prorated and applied toward the new plan, granting you immediate access to premium features.\n\n**Downgrading**: Requests to downgrade your plan will take effect starting from the next billing cycle. No partial refunds are issued for the active period."
+                }
+            },
+            "questions": {
+                "title": "Billing Questions?",
+                "desc": "Need clarification about refunds, cancellations, or billing cycles? Our support team is here to assist you.",
+                "contact": "Contact Billing",
+                "support": "General Support"
+            }
         },
         "contact": {
             "badge": "Get in touch",
@@ -2984,7 +3050,9 @@
         "status": "Status",
         "visibility": "Visibility",
         "engagement": "Engagement",
-        "blocks": "Blocks"
+        "blocks": "Blocks",
+        "optional": "optional",
+        "remove": "Remove"
     },
     "billing": {
         "title": "Billing & Subscription",
@@ -3500,5 +3568,134 @@
     "tab": "account",
     "theme": "blockpixel",
     "x-session-id": "anonymous",
-    "x-real-ip": "127.0.0.1"
+    "x-real-ip": "127.0.0.1",
+    "onboarding": {
+        "title": {
+            "username": "Create Your Profile",
+            "cv": "Upload Your CV",
+            "complete": "Profile Ready!"
+        },
+        "description": {
+            "username": "Choose a username for your public profile",
+            "cv": "Upload your CV to automatically fill your profile",
+            "complete": "Everything is set up, let's start the tour"
+        },
+        "labels": {
+            "username": "Username",
+            "cvFile": "CV File",
+            "dragDrop": "Drag and drop your CV or click to choose"
+        },
+        "placeholders": {
+            "username": "username"
+        },
+        "help": {
+            "username": "Letters, numbers, dashes, and underscores are allowed",
+            "cvFormats": "PDF, DOC or DOCX • Max 5MB"
+        },
+        "success": {
+            "username": "Username set successfully",
+            "cvUploaded": "CV uploaded successfully",
+            "cvProcessing": "Processing profile details..."
+        },
+        "info": {
+            "next": "Now we will introduce the dashboard and explore all features."
+        },
+        "buttons": {
+            "next": "Continue",
+            "upload": "Upload & Continue",
+            "skip": "Skip",
+            "startTour": "Start Tour",
+            "finish": "Finish"
+        },
+        "errors": {
+            "usernameRequired": "Username is required",
+            "usernameTooShort": "Username must be at least 3 characters",
+            "usernameInvalid": "Only letters, numbers, dashes and underscores are allowed",
+            "usernameTaken": "This username is already taken",
+            "checkFailed": "Failed to check username",
+            "uploadFailed": "Failed to upload CV",
+            "completeFailed": "Failed to complete onboarding",
+            "invalidFileType": "Please upload a PDF or Word document",
+            "fileTooLarge": "File size must be less than 5MB"
+        },
+        "refund": {
+        "backToHome": "Return Home",
+        "badge": "Refund Policy",
+        "title": "Refund &",
+        "titleHighlight": "Cancellation Policy",
+        "subtitle": "We believe in transparency. This policy outlines the terms and procedures for refunds, cancellations, and subscription changes on the Twinly platform.",
+        "updated": "Last Updated: May 27, 2026",
+        "sectionLabel": "SECTION",
+        "sections": {
+            "cancellation": {
+                "title": "Subscription Cancellations",
+                "summary": "How to cancel your subscription and what happens to your account.",
+                "content": "You can cancel your subscription at any time. To cancel, navigate to your **Dashboard Settings** > **Billing** and click **Cancel Subscription**, or contact our support team at **support@twinly.me**.\n\nUpon cancellation, your subscription will remain active until the end of your current billing period. You will continue to have full access to all premium features until that date, after which your account will transition to the free tier. No future recurring charges will be made to your payment method."
+            },
+            "eligibility": {
+                "title": "Refund Eligibility",
+                "summary": "Conditions and timeframes under which refunds may be granted.",
+                "content": "We offer a **14-day money-back guarantee** for first-time subscriptions. If you are unsatisfied with our service for any reason, you can request a full refund within 14 days of your initial purchase.\n\n**Exceptions and Details**:\n• Refunds are not provided for partial billing periods or monthly cycles after the initial 14-day window.\n• Yearly subscriptions are eligible for a refund only if requested within 14 days of the purchase or renewal date.\n• Accounts terminated due to violations of our Terms of Service are not eligible for refunds."
+            },
+            "disputes": {
+                "title": "Chargebacks and Disputes",
+                "summary": "Handling billing discrepancies and unauthorized charges.",
+                "content": "If you believe you were charged in error or have identified unauthorized transactions, please contact us immediately at **support@twinly.me** before initiating a dispute or chargeback with your bank or credit card provider.\n\nWe are committed to investigating and resolving billing discrepancies swiftly and fairly. Initiating a formal dispute without contacting us first may result in a temporary suspension of your account services while the investigation is pending."
+            },
+            "pricing": {
+                "title": "Pricing and Plan Changes",
+                "summary": "Upgrading, downgrading, or modifications to our pricing model.",
+                "content": "You can upgrade or downgrade your subscription tier at any time.\n\n**Upgrades**: When you upgrade, the change takes effect immediately. The difference in price will be calculated and billed on a pro-rated basis for the remainder of your current billing cycle.\n\n**Downgrades**: When you downgrade, the change will take effect at the start of your next billing cycle. No refunds or credits are issued for partial usage during the billing cycle in which you downgraded."
+            }
+        },
+        "questions": {
+            "title": "Billing Questions?",
+            "desc": "Need clarification about refunds, cancellations, or billing cycles? Our support team is here to assist you.",
+            "contact": "Contact Billing",
+            "support": "Support Center"
+        }
+    }
+},
+    "tour": {
+        "skip": "Skip",
+        "featureLabel": "Feature",
+        "steps": {
+            "overview": {
+                "title": "Dashboard Overview",
+                "description": "Track all your visitor statistics and system status in real-time.",
+                "tip": "You can toggle and view your digital twin's active status here.",
+                "fallback": "Manage your main dashboard and general status in this section."
+            },
+            "profile": {
+                "title": "Identity & Customization",
+                "description": "Customize your profile picture, biography, and social links here.",
+                "tip": "After editing, you can test your changes with the 'View Live' button.",
+                "fallback": "Manage your profile details and preferences in this section."
+            },
+            "knowledge": {
+                "title": "AI Knowledge Base (Brain)",
+                "description": "Teach your digital twin by adding knowledge blocks, uploading files, or importing web links.",
+                "tip": "The more context you provide, the more accurate your digital twin's answers will be.",
+                "fallback": "Manage the knowledge sources for your AI twin here."
+            },
+            "analytics": {
+                "title": "Analytics & Insights",
+                "description": "View details about visitors, popular questions, and interaction stats.",
+                "tip": "Inspect popular questions to see what visitors want to know, then add memories for them.",
+                "fallback": "Track visitor metrics and conversation details in this section."
+            },
+            "links": {
+                "title": "Quick Connections",
+                "description": "Connect your social profiles, personal website, and other platforms.",
+                "tip": "You can import your Linktree profile in seconds with a single click.",
+                "fallback": "Manage your social links and external profile imports here."
+            },
+            "settings": {
+                "title": "System Settings",
+                "description": "Manage account preferences, API credentials, and subscription status.",
+                "tip": "Create secret API keys here to integrate your twin into external apps.",
+                "fallback": "Configure all account and system integration settings here."
+            }
+        }
+    }
 }
