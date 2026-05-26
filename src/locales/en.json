@@ -2984,7 +2984,9 @@
         "status": "Status",
         "visibility": "Visibility",
         "engagement": "Engagement",
-        "blocks": "Blocks"
+        "blocks": "Blocks",
+        "optional": "optional",
+        "remove": "Remove"
     },
     "billing": {
         "title": "Billing & Subscription",
@@ -3500,5 +3502,97 @@
     "tab": "account",
     "theme": "blockpixel",
     "x-session-id": "anonymous",
-    "x-real-ip": "127.0.0.1"
+    "x-real-ip": "127.0.0.1",
+    "onboarding": {
+        "title": {
+            "username": "Create Your Profile",
+            "cv": "Upload Your CV",
+            "complete": "Profile Ready!"
+        },
+        "description": {
+            "username": "Choose a username for your public profile",
+            "cv": "Upload your CV to automatically fill your profile",
+            "complete": "Everything is set up, let's start the tour"
+        },
+        "labels": {
+            "username": "Username",
+            "cvFile": "CV File",
+            "dragDrop": "Drag and drop your CV or click to choose"
+        },
+        "placeholders": {
+            "username": "username"
+        },
+        "help": {
+            "username": "Letters, numbers, dashes, and underscores are allowed",
+            "cvFormats": "PDF, DOC or DOCX • Max 5MB"
+        },
+        "success": {
+            "username": "Username set successfully",
+            "cvUploaded": "CV uploaded successfully",
+            "cvProcessing": "Processing profile details..."
+        },
+        "info": {
+            "next": "Now we will introduce the dashboard and explore all features."
+        },
+        "buttons": {
+            "next": "Continue",
+            "upload": "Upload & Continue",
+            "skip": "Skip",
+            "startTour": "Start Tour",
+            "finish": "Finish"
+        },
+        "errors": {
+            "usernameRequired": "Username is required",
+            "usernameTooShort": "Username must be at least 3 characters",
+            "usernameInvalid": "Only letters, numbers, dashes and underscores are allowed",
+            "usernameTaken": "This username is already taken",
+            "checkFailed": "Failed to check username",
+            "uploadFailed": "Failed to upload CV",
+            "completeFailed": "Failed to complete onboarding",
+            "invalidFileType": "Please upload a PDF or Word document",
+            "fileTooLarge": "File size must be less than 5MB"
+        }
+    },
+    "tour": {
+        "skip": "Skip",
+        "featureLabel": "Feature",
+        "steps": {
+            "overview": {
+                "title": "Dashboard Overview",
+                "description": "Track all your visitor statistics and system status in real-time.",
+                "tip": "You can toggle and view your digital twin's active status here.",
+                "fallback": "Manage your main dashboard and general status in this section."
+            },
+            "profile": {
+                "title": "Identity & Customization",
+                "description": "Customize your profile picture, biography, and social links here.",
+                "tip": "After editing, you can test your changes with the 'View Live' button.",
+                "fallback": "Manage your profile details and preferences in this section."
+            },
+            "knowledge": {
+                "title": "AI Knowledge Base (Brain)",
+                "description": "Teach your digital twin by adding knowledge blocks, uploading files, or importing web links.",
+                "tip": "The more context you provide, the more accurate your digital twin's answers will be.",
+                "fallback": "Manage the knowledge sources for your AI twin here."
+            },
+            "analytics": {
+                "title": "Analytics & Insights",
+                "description": "View details about visitors, popular questions, and interaction stats.",
+                "tip": "Inspect popular questions to see what visitors want to know, then add memories for them.",
+                "fallback": "Track visitor metrics and conversation details in this section."
+            },
+            "links": {
+                "title": "Quick Connections",
+                "description": "Connect your social profiles, personal website, and other platforms.",
+                "tip": "You can import your Linktree profile in seconds with a single click.",
+                "fallback": "Manage your social links and external profile imports here."
+            },
+            "settings": {
+                "title": "System Settings",
+                "description": "Manage account preferences, API credentials, and subscription status.",
+                "tip": "Create secret API keys here to integrate your twin into external apps.",
+                "fallback": "Configure all account and system integration settings here."
+            }
+        }
+    }
 }
