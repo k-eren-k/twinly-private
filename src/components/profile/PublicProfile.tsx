@@ -87,10 +87,15 @@ const JoinTwinlyModal = ({ onClose }: { onClose: () => void }) => {
   });
 
   useEffect(() => {
+    // Lock body scroll when modal is open to prevent mobile freezing
+    document.body.style.overflow = "hidden";
     const interval = setInterval(() => {
       setVisitorCount(prev => prev + (Math.random() > 0.7 ? 1 : 0));
     }, 5000);
-    return () => clearInterval(interval);
+    return () => {
+      document.body.style.overflow = "unset";
+      clearInterval(interval);
+    };
   }, []);
 
   const debouncedCheck = useCallback(
@@ -145,8 +150,12 @@ const JoinTwinlyModal = ({ onClose }: { onClose: () => void }) => {
           {/* Top Decorative Graphic */}
           <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-indigo-500/10 via-transparent to-transparent pointer-events-none" />
 
-          <button onClick={onClose} className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all hover:rotate-90 z-20">
-            <X className="w-4 h-4" />
+          <button 
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); onClose(); }} 
+            className="absolute top-3 right-3 p-3 text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all hover:rotate-90 z-50 rounded-full"
+            aria-label="Close modal"
+          >
+            <X className="w-5 h-5" />
           </button>
 
           <div className="p-7 flex flex-col items-center text-center">

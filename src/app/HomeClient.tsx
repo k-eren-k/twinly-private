@@ -106,7 +106,7 @@ function FloatingNavbar() {
 
 const floatingAvatars = [
     { 
-        src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/kız1.png", 
         name: "Sophia",
         status: "Marketing AI Twin",
         size: "w-16 h-16 md:w-20 md:h-20", 
@@ -117,7 +117,7 @@ const floatingAvatars = [
         badge: "✍️ Marketing"
     },
     { 
-        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/erkek1.png", 
         name: "Marcus",
         status: "Support AI Twin",
         size: "w-14 h-14 md:w-18 md:h-18", 
@@ -128,7 +128,7 @@ const floatingAvatars = [
         badge: "💬 Support"
     },
     { 
-        src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/kız2.png", 
         name: "Elena",
         status: "Developer AI Twin",
         size: "w-16 h-16 md:w-22 md:h-22", 
@@ -139,7 +139,7 @@ const floatingAvatars = [
         badge: "💻 Dev Mode"
     },
     { 
-        src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/erkek2.png", 
         name: "David",
         status: "Analytics AI Twin",
         size: "w-12 h-12 md:w-16 md:h-16", 
@@ -150,7 +150,7 @@ const floatingAvatars = [
         badge: "📊 Analyst"
     },
     { 
-        src: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/kız3.png", 
         name: "Amina",
         status: "Product AI Twin",
         size: "w-14 h-14 md:w-18 md:h-18", 
@@ -161,7 +161,7 @@ const floatingAvatars = [
         badge: "🚀 Product"
     },
     { 
-        src: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/erkek3.png", 
         name: "Lucas",
         status: "Sales AI Twin",
         size: "w-14 h-14 md:w-18 md:h-18", 
@@ -180,7 +180,9 @@ function HeroSection() {
     const navT = home.nav || {};
 
     return (
-        <section className="relative pt-48 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-[#050505]">
+        <section className="relative pt-32 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-[#050505]">
+            {/* Added ambient glow for premium look */}
+            <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-violet-500/10 to-transparent pointer-events-none" />
             {/* Floating Avatars Background Elements */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
                 {floatingAvatars.map((av, index) => (
@@ -256,7 +258,7 @@ function HeroSection() {
                     className="text-5xl md:text-7xl font-medium tracking-[-0.03em] text-zinc-900 dark:text-white mb-8 leading-[0.95]"
                 >
                     <span className="block">{heroT.title1}</span>
-                    <span className="block bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-500 bg-clip-text text-transparent pb-3">
+                    <span className="block bg-gradient-to-r from-violet-600 via-indigo-500 to-fuchsia-500 bg-[length:200%_auto] animate-gradient-x bg-clip-text text-transparent pb-3">
                         {heroT.title2}
                     </span>
                 </motion.h1>
@@ -276,12 +278,16 @@ function HeroSection() {
                     transition={{ duration: 0.5, delay: 0.3 }}
                     className="flex flex-col sm:flex-row items-center justify-center gap-4"
                 >
-                    <Button className="h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(124,58,237,0.3)]">
-                        {heroT.ctaPrimary} <ChevronRight className="w-4 h-4 ml-1" />
-                    </Button>
-                    <Button variant="outline" className="h-14 px-8 rounded-full border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-900 dark:text-white transition-all backdrop-blur-sm">
-                        {heroT.ctaSecondary}
-                    </Button>
+                    <Link href="/start">
+                        <Button className="h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(124,58,237,0.3)]">
+                            {heroT.ctaPrimary} <ChevronRight className="w-4 h-4 ml-1" />
+                        </Button>
+                    </Link>
+                    <a href="#usecases">
+                        <Button variant="outline" className="h-14 px-8 rounded-full border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-900 dark:text-white transition-all backdrop-blur-sm cursor-pointer hover:scale-105">
+                            {heroT.ctaSecondary}
+                        </Button>
+                    </a>
                 </motion.div>
             </div>
 

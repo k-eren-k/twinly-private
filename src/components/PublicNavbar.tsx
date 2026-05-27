@@ -102,7 +102,7 @@ export function PublicNavbar() {
             "pointer-events-auto relative flex items-center justify-between transition-all duration-500 ease-out",
             "backdrop-blur-xl",
             isScrolled
-              ? "mx-4 bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 p-2 pr-3 shadow-2xl rounded-full max-w-[960px] w-full"
+              ? "mx-2 sm:mx-4 bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 p-2 pr-3 shadow-2xl rounded-full max-w-[960px] w-[calc(100%-16px)] sm:w-full"
               : "px-6 py-2 bg-transparent border-transparent max-w-[1400px] w-full"
           )}
         >
