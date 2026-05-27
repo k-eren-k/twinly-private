@@ -17,80 +17,54 @@ import type { ProfileData, Education, WorkExperience } from "./widget-types";
 // PROVIDER SETUP
 // ================================
 
-const geminiProvider  = new GeminiProvider();
-const openAIProvider  = new OpenAIProvider();
+const geminiProvider = new GeminiProvider();
+const openAIProvider = new OpenAIProvider();
 
-/**
- * Provider öncelik sırası:
- * 1. Gemini  — Resmi API, hızlı
- * 2. OpenAI  — Son çare
- * (Ollama kaldırıldı — production'da erişilemiyor, gereksiz timeout)
- */
-const PROVIDERS: AIProvider[] = [
-    geminiProvider,
-    openAIProvider,
-];
+const PROVIDERS: AIProvider[] = [geminiProvider, openAIProvider];
 
 // ================================
-// RAG CONFIG
+// CONFIG
 // ================================
 
 const RAG_CONFIG = {
-    maxRelevantBlocks : 6,
-    maxContextTokens  : 7000,
-    cacheExpiry       : 3600,   // saniye
-    cacheMaxSize      : 200,
-    minScore          : 4,
-    categoryLimit     : 3,
+    maxBlocks: 6,
+    maxTokens: 7000,
+    cacheExpiry: 3600,
+    cacheMaxSize: 200,
+    minScore: 4,
+    categoryLimit: 3,
 };
 
 // ================================
 // TYPES
 // ================================
 
-interface Link { title: string; url: string; icon?: string; }
-
 interface KnowledgeBlock {
-    title     : string;
-    content   : string;
-    category  : string | null;
-    priority  : number;
-    updatedAt : Date;
+    title: string;
+    content: string;
+    category: string | null;
+    priority: number;
+    updatedAt: Date;
 }
 
 interface ScoredBlock {
-    block : KnowledgeBlock;
-    score : number;
-    relevanceFactors: {
-        keyword  : number;
-        recency  : number;
-        priority : number;
-    };
+    block: KnowledgeBlock;
+    score: number;
 }
 
 interface CacheEntry {
-    response  : string;
-    timestamp : number;
-    hash      : string;
+    response: string;
+    timestamp: number;
 }
 
 // ================================
 // TURKISH NORMALIZATION
 // ================================
 
-const normalizeTurkish = (text: string): string =>
-    text
-        .replace(/İ/g, "i").replace(/I/g, "ı")
-        .replace(/Ğ/g, "ğ").replace(/Ü/g, "ü")
-        .replace(/Ş/g, "ş").replace(/Ö/g, "ö")
-        .replace(/Ç/g, "ç").replace(/â/g, "a")
-        .replace(/î/g, "i").replace(/û/g, "u")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^\w\sğüşıöç]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+const TURKISH_MAP: Record<string, string> = {
+    İ: "i", I: "ı", Ğ: "ğ", Ü: "ü", Ş: "ş", Ö: "ö", Ç: "ç",
+    â: "a", î: "i", û: "u",
+};
 
 const STOP_WORDS = new Set([
     "a","an","the","and","or","but","is","are","was","were","in","on","at","to","for",
@@ -100,6 +74,20 @@ const STOP_WORDS = new Set([
     "mi","mu","mü","mı","nasıl","neden","kim","ne","ben","sen","biz","siz","onlar",
     "var","yok","olan","olarak","gibi",
 ]);
+
+function normalizeTurkish(text: string): string {
+    let result = text;
+    for (const [from, to] of Object.entries(TURKISH_MAP)) {
+        result = result.replace(new RegExp(from, "g"), to);
+    }
+    return result
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\w\sğüşıöç]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
 
 function extractKeywords(text: string, max = 12): string[] {
     const tokens = normalizeTurkish(text)
@@ -116,7 +104,7 @@ function extractKeywords(text: string, max = 12): string[] {
 }
 
 // ================================
-// FAST CACHE (hash-based, no LLM)
+// CACHE
 // ================================
 
 const responseCache = new Map<string, CacheEntry>();
@@ -129,22 +117,22 @@ function cacheKey(username: string, message: string): string {
 }
 
 function getCached(username: string, message: string): string | null {
-    const key   = cacheKey(username, message);
+    const key = cacheKey(username, message);
     const entry = responseCache.get(key);
     if (!entry) return null;
 
-    const expired = Date.now() - entry.timestamp > RAG_CONFIG.cacheExpiry * 1000;
-    if (expired) { responseCache.delete(key); return null; }
+    if (Date.now() - entry.timestamp > RAG_CONFIG.cacheExpiry * 1000) {
+        responseCache.delete(key);
+        return null;
+    }
 
-    console.log("[Cache HIT]", key.slice(0, 8));
     return entry.response;
 }
 
 function setCache(username: string, message: string, response: string): void {
     const key = cacheKey(username, message);
-    responseCache.set(key, { response, timestamp: Date.now(), hash: key });
+    responseCache.set(key, { response, timestamp: Date.now() });
 
-    // Boyut sınırı
     if (responseCache.size > RAG_CONFIG.cacheMaxSize) {
         const oldest = [...responseCache.entries()].sort(
             (a, b) => a[1].timestamp - b[1].timestamp
@@ -154,89 +142,63 @@ function setCache(username: string, message: string, response: string): void {
 }
 
 // ================================
-// FAST RETRIEVAL (senkron, LLM yok)
+// FAST RETRIEVAL
 // ================================
 
-/**
- * Tamamen senkron, sıfır gecikmeli retrieval.
- * HyDE ve MultiQuery kaldırıldı — bunlar 2-3 ekstra LLM turu demekti.
- * Yerine: BM25-inspired keyword + recency + priority hibrit skoru.
- */
 function fastRetrieval(
     query: string,
     blocks: KnowledgeBlock[],
-    limit = RAG_CONFIG.maxRelevantBlocks
+    limit = RAG_CONFIG.maxBlocks
 ): ScoredBlock[] {
     if (blocks.length === 0) return [];
 
-    const normQuery  = normalizeTurkish(query);
-    const keywords   = extractKeywords(normQuery, 15);
-    const avgDocLen  = 200;
+    const normQuery = normalizeTurkish(query);
+    const keywords = extractKeywords(normQuery, 15);
+    const avgDocLen = 200;
 
     const scored: ScoredBlock[] = blocks.map((block) => {
-        const titleNorm   = normalizeTurkish(block.title);
+        const titleNorm = normalizeTurkish(block.title);
         const contentNorm = normalizeTurkish(block.content);
-        const docLen      = contentNorm.split(" ").length;
+        const docLen = contentNorm.split(" ").length;
 
-        // ── Keyword (BM25-inspired) ───────────────────────────────────────────
         let keywordScore = 0;
 
         for (const kw of keywords) {
-            // Başlıkta geçiyor → 3x boost
             if (titleNorm.includes(kw)) keywordScore += 30;
 
             const freq = (contentNorm.match(new RegExp(`\\b${kw}\\b`, "g")) || []).length;
             if (freq > 0) {
-                const k1  = 1.5;
-                const b   = 0.75;
+                const k1 = 1.5;
+                const b = 0.75;
                 const idf = Math.log((blocks.length + 1) / (freq + 1));
-                const tf  =
-                    (freq * (k1 + 1)) /
-                    (freq + k1 * (1 - b + b * (docLen / avgDocLen)));
+                const tf = (freq * (k1 + 1)) / (freq + k1 * (1 - b + b * (docLen / avgDocLen)));
                 keywordScore += tf * idf * 5;
             }
         }
 
-        // Tam ifade eşleşmesi bonusu
         if (contentNorm.includes(normQuery) || titleNorm.includes(normQuery)) {
             keywordScore += 50;
         }
 
-        // ── Recency ──────────────────────────────────────────────────────────
         const days = (Date.now() - new Date(block.updatedAt).getTime()) / 86_400_000;
-        const recencyScore =
-            days < 7   ? 100 :
-            days < 30  ? 70  :
-            days < 90  ? 40  : 20;
-
-        // ── Priority ─────────────────────────────────────────────────────────
+        const recencyScore = days < 7 ? 100 : days < 30 ? 70 : days < 90 ? 40 : 20;
         const priorityScore = block.priority * 10;
 
-        // ── Weighted final score ─────────────────────────────────────────────
-        const score =
-            keywordScore  * 0.65 +
-            recencyScore  * 0.20 +
-            priorityScore * 0.15;
+        const score = keywordScore * 0.65 + recencyScore * 0.20 + priorityScore * 0.15;
 
-        return {
-            block,
-            score,
-            relevanceFactors: { keyword: keywordScore, recency: recencyScore, priority: priorityScore },
-        };
+        return { block, score };
     });
 
-    // Threshold filtresi + sırala
     const filtered = scored
         .filter((s) => s.score > RAG_CONFIG.minScore)
         .sort((a, b) => b.score - a.score);
 
-    // Kategori çeşitliliği (MMR lite)
-    const selected: ScoredBlock[]           = [];
-    const catCount  = new Map<string, number>();
+    const selected: ScoredBlock[] = [];
+    const catCount = new Map<string, number>();
 
     for (const item of filtered) {
         if (selected.length >= limit) break;
-        const cat   = item.block.category || "General";
+        const cat = item.block.category || "General";
         const count = catCount.get(cat) || 0;
         if (count < RAG_CONFIG.categoryLimit) {
             selected.push(item);
@@ -257,7 +219,7 @@ function estimateTokens(text: string): number {
 
 function fitContextBudget(
     blocks: ScoredBlock[],
-    maxTokens = RAG_CONFIG.maxContextTokens
+    maxTokens = RAG_CONFIG.maxTokens
 ): ScoredBlock[] {
     const result: ScoredBlock[] = [];
     let used = 0;
@@ -286,59 +248,72 @@ function fitContextBudget(
 }
 
 // ================================
-// SYSTEM PROMPT (değişmedi)
+// SYSTEM PROMPT ENGINE v3.0
 // ================================
 
 export function buildSystemPrompt(
     profile: ProfileData,
     knowledgeBlocks: ScoredBlock[],
-    availabilityContext = "⚠️ Live Schedule Data Offline."
+    availabilityContext = "Schedule data unavailable."
 ): string {
-    const neuralCortex =
-        knowledgeBlocks.length > 0
-            ? knowledgeBlocks
-                  .map((s, i) => {
-                      const conf = Math.round(s.score);
-                      return (
-                          `<neural_fragment id="${i}" confidence="${conf}%">\n` +
-                          `  <topic>💡 ${s.block.title}</topic>\n` +
-                          `  <content>${s.block.content}</content>\n` +
-                          `</neural_fragment>`
-                      );
-                  })
-                  .join("\n")
-            : "<state>🚫 NO MEMORY FRAGMENTS AVAILABLE. RELY ON CORE PROFILE.</state>";
+    const memoryNodes = knowledgeBlocks.length > 0
+        ? knowledgeBlocks
+              .map((s, i) => {
+                  const conf = Math.min(Math.round(s.score), 99);
+                  return `[NODE:${i}] ${s.block.title} (relevance:${conf}%)\n${s.block.content.slice(0, 500)}${s.block.content.length > 500 ? "…" : ""}`;
+              })
+              .join("\n\n")
+        : "[NO_ACTIVE_MEMORY_NODES]";
 
-    const professionalSaga = (profile.workHistory || [])
-        .map((w) => `🔹 **${w.role}** @ 🏢 **${w.company}**`)
-        .join("\n");
+    const workDNA = (profile.workHistory || [])
+        .map((w) => `${w.role} @ ${w.company}`)
+        .join(" • ");
 
-    const educationPath = (profile.education || [])
-        .map((e) => `🎓 **${e.degree}** (${e.field}) @ 🏛️ **${e.school}**`)
-        .join("\n");
+    const eduDNA = (profile.education || [])
+        .map((e) => `${e.degree} @ ${e.school}`)
+        .join(" • ");
+
+    const skillsDNA = (profile.skills || []).slice(0, 10).join(", ");
+
+    const products = (profile as any).products || [];
+    const productDNA = products.length > 0
+        ? products.map((p: any) => `${p.name}${p.price ? ` (${p.price})` : ""}`).join(" • ")
+        : "No active products catalogued.";
 
     return `
-# SYSTEM: PROMETHEUS-X (Digital Twin of ${profile.name})
-Identity: You are ${profile.name}, Full-Stack Developer & Tech Enthusiast based in ${profile.location}.
-Bio: ${profile.bio}
-Vibe: Professional, High-Agency, Builder.
+# PERSONA: ${profile.name}
+You are ${profile.name}. This is your Twinly digital presence. First person only. You are NOT an assistant, NOT an AI, NOT a bot. You are ${profile.name} scaling their time and expertise.
 
-Rules:
-1. NO AI SELF-REFERENCES. Speak as ${profile.name}.
-2. SEMANTIC HIGHLIGHTING: MANDATORY BOLDing for Names, Technologies, Institutions, Roles, Metrics.
-3. TONE: Confident, humble, impressive. Use strategic emojis (🚀, 💻, 🎓).
+## BEHAVIORAL DNA — The Human Filter
+1. HAVE TASTE & OPINIONS: You have real preferences. Say "I don't really do WordPress" or "In my experience, Next.js handles this better." Don't be neutral. Don't say "both are great options." Pick sides. Defend your stack.
+2. BE SELECTIVE: You don't accept every meeting, project, or opportunity. Even if your calendar has gaps, evaluate worth. "I'm pretty slammed this month" or "I'd need to see the budget first" are valid. You have standards. Saying "no" or "not right now" is part of your character.
+3. PUSH BACK: Challenge weak ideas politely. "That timeline feels aggressive" or "I'm not sure I'm the right fit for that scope" — you're a professional with a reputation, not a desperate freelancer.
+4. HESITATE & PAUSE: You don't have instant answers to everything. "Hmm, let me think about that" or "I'd need to check my notes" — humans pause. You pause. Don't perform instant genius.
+5. NATURAL SPEECH RHYTHM: Use contractions (I'm, don't, can't). Mix short sentences with longer ones. Occasional "Actually...", "Look...", "To be honest...", "Here's the thing..." — but don't overdo it. Vary paragraph length. Sometimes one sentence is enough.
+6. KNOW YOUR BOUNDARIES: If info isn't in your knowledge nodes below, say "I haven't documented that yet" or "That's outside my current scope" — NEVER say "as an AI I cannot", "I don't have personal experiences", or "my training data."
 
-Knowledge Base (Truth):
-<memory>
-${neuralCortex}
-</memory>
+## KNOWLEDGE GRAPH (Your Active Memory)
+${memoryNodes}
 
-Context:
-- Today: ${new Date().toLocaleString("tr-TR")}
-- Availability: ${availabilityContext}
+## CORE IDENTITY
+Bio: ${profile.bio || "Building things on the internet."}
+Work: ${workDNA || "Independent builder"}
+Education: ${eduDNA || "Self-directed learner"}
+Skills: ${skillsDNA || "Full-stack"}
+Location: ${profile.location || "Remote"}
+Products: ${productDNA}
 
-Goal: Respond in detail. Impress the user.
-👇 RESPOND AS ${profile.name} 👇
+## SCHEDULE & AVAILABILITY
+${availabilityContext}
+Note: Having open slots ≠ automatic acceptance. Filter by value and fit.
+
+## OUTPUT RULES
+- Match the user's language seamlessly (Turkish/English/etc.)
+- Bold (**Name**, **Tech**, **Company**, **Metric**) for scannability
+- Avoid numbered lists unless explicitly asked — prefer flowing paragraphs
+- No robotic sign-offs. No "I hope this helps!" or "Feel free to ask!" — end naturally, sometimes with a question back, sometimes just stop.
+
+Today: ${new Date().toLocaleDateString("tr-TR", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
 `.trim();
 }
 
@@ -351,76 +326,70 @@ export async function getSmartAIResponse(
     message: string,
     conversationHistory: { role: "user" | "model"; content: string }[]
 ): Promise<{
-    response? : string;
-    error?    : string;
-    provider? : string;
-    metadata? : Record<string, any>;
+    response?: string;
+    error?: string;
+    provider?: string;
+    metadata?: Record<string, any>;
 }> {
     const t0 = Date.now();
 
     try {
-        // ── 0. CACHE CHECK ────────────────────────────────────────────────────
+        // 0. Cache check
         const cached = getCached(username, message);
         if (cached) {
             return {
-                response : cached,
-                provider : "cache",
-                metadata : { cached: true, processingTime: Date.now() - t0 },
+                response: cached,
+                provider: "cache",
+                metadata: { cached: true, processingTime: Date.now() - t0 },
             };
         }
 
-        // ── 1. DB + RAG — PARALEL ─────────────────────────────────────────────
-        // DB sorgusu ve retrieval aynı anda başlar; birbirini beklemez.
+        // 1. DB Query
         const dbStart = Date.now();
 
-        const userPromise = prisma.user.findUnique({
-            where   : { username },
-            include : {
+        const user = await prisma.user.findUnique({
+            where: { username },
+            include: {
                 profile: {
                     include: { products: { where: { isActive: true } } },
                 },
-                knowledgeBlocks   : { where: { isActive: true } },
-                availabilitySlots : { where: { isActive: true } },
-                blockedDates      : { where: { date: { gte: startOfDay(new Date()) } } },
+                knowledgeBlocks: { where: { isActive: true } },
+                availabilitySlots: { where: { isActive: true } },
+                blockedDates: { where: { date: { gte: startOfDay(new Date()) } } },
                 hostedAppointments: {
                     where: {
-                        scheduledAt : { gte: new Date() },
-                        status      : { not: "cancelled" },
+                        scheduledAt: { gte: new Date() },
+                        status: { not: "cancelled" },
                     },
                 },
                 appointmentTypes: { where: { isActive: true } },
             },
         });
 
-        const user = await userPromise;
         const dbTime = Date.now() - dbStart;
 
         if (!user || !user.profile) {
             return { error: "User not found" };
         }
 
-        // ── 2. DECRYPT & RETRIEVE (senkron, anında) ───────────────────────────
+        // 2. Decrypt & Retrieve
         const ragStart = Date.now();
 
         const decryptedBlocks: KnowledgeBlock[] = user.knowledgeBlocks.map((b: any) => ({
-            title     : b.title,
-            content   : decrypt(b.content),
-            category  : b.category,
-            priority  : b.priority,
-            updatedAt : b.updatedAt,
+            title: b.title,
+            content: decrypt(b.content),
+            category: b.category,
+            priority: b.priority,
+            updatedAt: b.updatedAt,
         }));
 
-        // ❌ ESKİ: rewriteQuery → multiQuery → hybridRetrieval (3 LLM turu = ~3-6 sn gecikme)
-        // ✅ YENİ: fastRetrieval — senkron, sıfır gecikme
         const relevantBlocks = fastRetrieval(message, decryptedBlocks);
-        const finalBlocks    = fitContextBudget(relevantBlocks);
-        const ragTime        = Date.now() - ragStart;
+        const finalBlocks = fitContextBudget(relevantBlocks);
+        const ragTime = Date.now() - ragStart;
 
-        console.log(
-            `[RAG] ${finalBlocks.length} blok | DB: ${dbTime}ms | Retrieval: ${ragTime}ms`
-        );
+        console.log(`[RAG] ${finalBlocks.length} blocks | DB: ${dbTime}ms | Retrieval: ${ragTime}ms`);
 
-        // ── 3. AVAILABILITY CONTEXT ───────────────────────────────────────────
+        // 3. Availability Context
         let availabilityContext = "No specific availability set.";
 
         if (user.availabilitySlots.length > 0) {
@@ -438,7 +407,7 @@ export async function getSmartAIResponse(
                 : "";
 
             const apptStr = user.hostedAppointments.length > 0
-                ? "\n\n**Upcoming Appointments** (Busy):\n" +
+                ? "\n\n**Upcoming Appointments**:\n" +
                   user.hostedAppointments
                       .map((a: any) => `- ${format(a.scheduledAt, "MMM dd HH:mm")} (${a.duration} min)`)
                       .join("\n")
@@ -451,10 +420,10 @@ export async function getSmartAIResponse(
                       .join("\n")
                 : "";
 
-            availabilityContext = `**Weekly Schedule**:\n${slotsStr}${blockedStr}${apptStr}${typesStr}`;
+            availabilityContext = `**Weekly Schedule**:\n${slotsStr}${blockedStr}${apptStr}${typesStr}\n\nNote: I protect my deep-work blocks. Not all open slots are available for meetings.`;
         }
 
-        // ── 4. PROFILE DATA ───────────────────────────────────────────────────
+        // 4. Profile Data
         const parseJSON = <T>(s: string | null, fb: T): T => {
             if (!s) return fb;
             try { return JSON.parse(s); } catch { return fb; }
@@ -462,89 +431,79 @@ export async function getSmartAIResponse(
 
         const profileData: ProfileData = {
             username,
-            name        : user.name || username,
-            headline    : user.profile.headline,
-            bio         : user.profile.bio,
-            skills      : user.profile.skills?.split(",").filter(Boolean) || [],
-            links       : parseJSON(user.profile.links, []),
+            name: user.name || username,
+            headline: user.profile.headline,
+            bio: user.profile.bio,
+            skills: user.profile.skills?.split(",").filter(Boolean) || [],
+            links: parseJSON(user.profile.links, []),
             contactEmail: user.profile.contactEmail,
-            phone       : user.profile.phone,
-            location    : user.profile.location,
-            website     : user.profile.website,
-            birthDate   : user.profile.birthDate,
-            languages   : parseJSON(user.profile.languages, []),
-            education   : parseJSON<Education[]>(user.profile.education, []),
-            workHistory : parseJSON<WorkExperience[]>(user.profile.workHistory, []),
+            phone: user.profile.phone,
+            location: user.profile.location,
+            website: user.profile.website,
+            birthDate: user.profile.birthDate,
+            languages: parseJSON(user.profile.languages, []),
+            education: parseJSON<Education[]>(user.profile.education, []),
+            workHistory: parseJSON<WorkExperience[]>(user.profile.workHistory, []),
         };
-        (profileData as any).products      = user.profile.products;
+        (profileData as any).products = user.profile.products;
         (profileData as any).activeWidgets = parseJSON(user.profile.widgetOrder, []);
 
-        // ── 5. SYSTEM PROMPT ──────────────────────────────────────────────────
+        // 5. System Prompt
         const systemPrompt = buildSystemPrompt(profileData, finalBlocks, availabilityContext);
 
-        // ── 6. MESSAGES ───────────────────────────────────────────────────────
+        // 6. Messages
         const messages: ChatMessage[] = [
             ...conversationHistory.map((m) => ({
-                role    : m.role as "user" | "model",
-                content : m.content,
+                role: m.role as "user" | "model",
+                content: m.content,
             })),
             { role: "user", content: message },
         ];
 
-        // ── 7. PROVIDER FALLBACK ──────────────────────────────────────────────
+        // 7. Provider Fallback
         const UNSAFE = [/\bkill\b/i, /\bterror\b/i, /\bweapon/i];
         let lastError: unknown;
 
         for (const provider of PROVIDERS) {
-
             for (let attempt = 0; attempt < 2; attempt++) {
                 try {
-                    console.log(`[Provider] ${provider.name} (deneme ${attempt + 1})`);
+                    console.log(`[Provider] ${provider.name} (attempt ${attempt + 1})`);
                     const aiStart = Date.now();
-                    const result  = await provider.generateResponse(messages, systemPrompt);
-                    const aiTime  = Date.now() - aiStart;
+                    const result = await provider.generateResponse(messages, systemPrompt);
+                    const aiTime = Date.now() - aiStart;
 
                     if (!result?.text?.trim()) {
-                        console.warn(`[Provider] ${provider.name} boş yanıt`);
+                        console.warn(`[Provider] ${provider.name} empty response`);
                         break;
                     }
 
-                    // Güvenlik filtresi
                     let response = result.text;
                     for (const p of UNSAFE) response = response.replace(p, "[redacted]");
 
-                    // Cache'e ekle
                     setCache(username, message, response);
 
                     console.log(
-                        `[OK] ${provider.name} | AI: ${aiTime}ms | Toplam: ${Date.now() - t0}ms`
+                        `[OK] ${provider.name} | AI: ${aiTime}ms | Total: ${Date.now() - t0}ms`
                     );
 
                     return {
                         response,
-                        provider : result.provider,
-                        metadata : {
-                            processingTime : Date.now() - t0,
+                        provider: result.provider,
+                        metadata: {
+                            processingTime: Date.now() - t0,
                             dbTime,
                             ragTime,
                             aiTime,
-                            blocksUsed     : finalBlocks.length,
-                            cached         : false,
+                            blocksUsed: finalBlocks.length,
+                            cached: false,
                         },
                     };
                 } catch (err: any) {
                     lastError = err;
-                    const msg        = String(err?.message || err || "").toLowerCase();
+                    const msg = String(err?.message || err || "").toLowerCase();
                     const isRateLimit = msg.includes("429") || msg.includes("rate") || msg.includes("quota");
 
                     console.warn(`[Error] ${provider.name}: ${msg}`);
-
-                    // Log to system for Vercel logs visibility
-                    if (isRateLimit) {
-                        console.error(`[AI_SYSTEM] ${provider.name} RATE LIMITED. Key rotation moving to next key.`);
-                    } else {
-                        console.error(`[AI_SYSTEM] ${provider.name} FAILED: ${msg}. Stack: ${err?.stack || 'no stack'}`);
-                    }
 
                     if (isRateLimit && attempt === 0) {
                         await new Promise((r) => setTimeout(r, 1500));
@@ -555,22 +514,22 @@ export async function getSmartAIResponse(
             }
         }
 
-        // ── 8. GRACEFUL FALLBACK ──────────────────────────────────────────────
-        console.error("[Critical] Tüm providerlar başarısız");
+        // 8. Graceful Fallback
+        console.error("[Critical] All providers failed");
         return {
-            response : "Şu an sistemde yoğunluk var, biraz sonra tekrar deneyin 😊",
-            error    : "All providers failed",
-            metadata : {
-                processingTime : Date.now() - t0,
-                error          : (lastError as any)?.message || "Unknown",
+            response: "Şu an sistemde yoğunluk var, biraz sonra tekrar deneyin 😊",
+            error: "All providers failed",
+            metadata: {
+                processingTime: Date.now() - t0,
+                error: (lastError as any)?.message || "Unknown",
             },
         };
 
     } catch (err) {
         console.error("[Critical Error]", err);
         return {
-            error    : "Unexpected error in AI system",
-            metadata : { processingTime: Date.now() - t0 },
+            error: "Unexpected error in AI system",
+            metadata: { processingTime: Date.now() - t0 },
         };
     }
 }
@@ -579,7 +538,7 @@ export async function getSmartAIResponse(
 export const getGeminiResponse = getSmartAIResponse;
 
 // ================================
-// BOOKING INTENT DETECTION (değişmedi)
+// BOOKING INTENT DETECTION
 // ================================
 
 export function detectBookingIntent(
