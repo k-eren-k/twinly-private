@@ -170,11 +170,11 @@ export async function POST(request: NextRequest) {
             }, { status: 403 });
         }
 
-        // AI Yanıtı Al
-        console.log(`[Chat API] AI call starting for @${username}...`);
+        // AI Yanıtı Al (PRO: 4 AI parallel | FREE: 1 AI)
+        console.log(`[Chat API] AI call starting for @${username} (${isPro ? "PRO: Multi-Agent 4x" : "FREE: Single-Agent"})...`);
         const aiStart = Date.now();
         const intentResult = detectBookingIntent(message);
-        const result = await getGeminiResponse(username, message, sanitizedHistory);
+        const result = await getGeminiResponse(username, message, sanitizedHistory, isPro);
         const aiDuration = Date.now() - aiStart;
 
         console.log(`[Chat API] AI call completed in ${aiDuration}ms | provider=${result.provider || 'unknown'} | hasResponse=${!!result.response} | error=${result.error || 'none'}`);

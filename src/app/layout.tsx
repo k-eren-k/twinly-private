@@ -22,6 +22,14 @@ import { getEffectiveBranding } from "@/lib/branding";
 import { BrandingProvider } from "@/components/BrandingProvider";
 
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1.0,
+  maximumScale: 1.0,
+  userScalable: false,
+  viewportFit: "cover",
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getEffectiveBranding();
 
@@ -148,9 +156,14 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20`}
-        >
+      <head>
+        <link rel="icon" href={brandingSettings.logoUrl || "/favicon.ico"} />
+        <link rel="shortcut icon" href={brandingSettings.logoUrl || "/favicon.ico"} />
+        <link rel="apple-touch-icon" href={brandingSettings.logoUrl || "/favicon.ico"} />
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20`}
+      >
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-HF6N0CYE26"

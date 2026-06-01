@@ -157,11 +157,13 @@ export async function uploadProfileCV(file: File) {
             "application/pdf",
             "application/msword",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "text/plain",
+            "text/markdown"
         ];
         const maxSize = 10 * 1024 * 1024; // 10MB
 
-        if (!allowedTypes.includes(file.type)) {
-            return { success: false, error: "Invalid file format (PDF, DOC, DOCX only)" };
+        if (!allowedTypes.includes(file.type) && !file.name.match(/\.(txt|md|pdf|doc|docx)$/i)) {
+            return { success: false, error: "Invalid file format (PDF, DOC, DOCX, TXT only)" };
         }
 
         if (file.size > maxSize) {
@@ -179,18 +181,15 @@ export async function uploadProfileCV(file: File) {
             update: { cvUrl },
         });
 
-        // --- NEW: Trigger AI Analysis (only for PDF for now) ---
-        if (file.type === "application/pdf") {
-            try {
-                const arrayBuffer = await file.arrayBuffer();
-                const buffer = Buffer.from(arrayBuffer);
-                const { processCV } = await import("./cv-intelligence"); 
-                // We use dynamic import or just import at top. Let's import at top if possible.
-                await processCV(buffer);
-            } catch (aiError) {
-                console.warn("[CV_AI_PROCESS_FAILED]", aiError);
-                // We don't fail the whole upload if AI fails
-            }
+        // --- NEW: Trigger AI Analysis (for PDF/DOCX/TXT) ---
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            const buffer = Buffer.from(arrayBuffer);
+            const { processCV } = await import("./cv-intelligence"); 
+            await processCV(buffer);
+        } catch (aiError) {
+            console.warn("[CV_AI_PROCESS_FAILED]", aiError);
+            // We don't fail the whole upload if AI fails
         }
 
         return {

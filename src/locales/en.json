@@ -162,64 +162,64 @@
         "home": {
             "nav": {
                 "features": "Features",
-                "method": "Method",
+                "method": "How It Works",
                 "useCases": "Use Cases",
                 "pricing": "Pricing",
                 "faq": "FAQ",
                 "login": "Log in",
-                "start": "Start Building",
+                "start": "Try Free",
                 "new": "New Release",
-                "live": "Twinly 2.0 is live"
+                "live": "Twinly 2.0 — Now Available"
             },
             "hero": {
-                "title1": "Eternalize Your",
-                "title2": "Digital Identity.",
-                "desc": "An autonomous AI that masters your knowledge, clones your voice, and scales your brand while you sleep.",
+                "title1": "Clone Yourself,",
+                "title2": "Scale Your Brand.",
+                "desc": "Twinly creates an AI twin that learns your knowledge, voice, and style. While you sleep, your brand answers questions, engages your audience, and captures opportunities — 24/7, across the globe.",
                 "ctaPrimary": "Start Free",
                 "ctaSecondary": "How it Works",
-                "dashboardAlt": "Twinly Smart Dashboard"
+                "dashboardAlt": "Twinly AI Digital Twin Control Panel"
             },
             "problem": {
-                "title": "The Problem",
+                "title": "Why a Digital Twin?",
                 "oldWay": "The Old Way",
                 "newWay": "The Twinly Way",
                 "itemsOld": [
-                    "Time-consuming manual email and DM replies",
-                    "Missed opportunities and scheduling conflicts",
-                    "Limited by biological 24-hour cycles",
-                    "Knowledge trapped and unscalable in your head"
+                    "Hours spent manually replying to DMs, emails, and comments",
+                    "Customers and deals lost while you sleep",
+                    "Limited to 24 hours as a single person",
+                    "Years of accumulated knowledge trapped in your head — unscalable"
                 ],
                 "itemsNew": [
-                    "Instant, autonomous interaction in your own voice",
-                    "24/7 seamless opportunity capture and calendar management",
-                    "Infinite scalability with zero downtime",
-                    "A living, queryable, and growing digital memory"
+                    "Instant, autonomous replies in your exact voice and tone",
+                    "Round-the-clock opportunity capture and meeting scheduling",
+                    "Engage thousands simultaneously — infinite scale",
+                    "Your knowledge becomes a living digital memory anyone can access"
                 ]
             },
             "bento": {
-                "title": "Human Vision, Machine Speed.",
-                "desc": "Twinly is not just software; it's a digital extension that breathes your data and character.",
+                "title": "Your Brain, Machine Speed.",
+                "desc": "Twinly isn't just another chatbot — it's a self-learning digital clone that mirrors your personality, expertise, and communication style with uncanny accuracy.",
                 "cards": {
                     "core": {
-                        "title": "Neural Engine",
-                        "desc": "Our proprietary RAG model analyzes your knowledge base in seconds, reflecting it with 99.9% consistency.",
-                        "status": "synchronizing_neural_networks..."
+                        "title": "AI Brain Engine",
+                        "desc": "Our advanced RAG (Retrieval-Augmented Generation) engine analyzes all your documents, notes, and expertise in seconds — responding exactly like you with 99.9% consistency.",
+                        "status": "brain_sync_active..."
                     },
                     "voice": {
-                        "title": "Biometric Voice",
-                        "desc": "Give your digital twin your natural tone and inflections with advanced cloning technology."
+                        "title": "Speak With Your Voice",
+                        "desc": "With just 30 seconds of audio, your digital twin comes alive with your natural tone, inflections, and speaking style. The person on the other end won't know the difference."
                     },
                     "speed": {
                         "badge": "Global Edge Nodes",
-                        "title": "Instant Access",
-                        "desc": "Accessed from anywhere with low-latency thanks to our global edge computing infrastructure.",
-                        "trust": "Trusted by {{count}}+ professionals globally"
+                        "title": "Millisecond-Fast Access",
+                        "desc": "Our edge infrastructure across 150+ locations ensures your digital twin responds instantly, wherever you are in the world — zero downtime, ultra-low latency.",
+                        "trust": "Trusted by {{count}}+ professionals worldwide"
                     }
                 }
             },
             "tabs": {
-                "title": "Built for every ambition.",
-                "hoverHint": "Hover to reveal interface",
+                "title": "No matter who you are, Twinly works for you.",
+                "hoverHint": "Select to reveal details",
                 "options": [
                     {
                         "id": "founders",
@@ -236,62 +236,70 @@
                 ],
                 "content": {
                     "founders": {
-                        "title": "Scale your fundraising",
-                        "desc": "Let your twin handle initial investor Q&A while you focus on building the product.",
-                        "stat": "10h+ saved/week"
+                        "title": "Answer Investor Questions 24/7",
+                        "desc": "While you focus on building your product, your AI twin engages investors, answers pitch deck questions, and schedules meetings — in your voice, with your expertise.",
+                        "stat": "10+ hours saved/week"
                     },
                     "creators": {
-                        "title": "Engage every fan",
-                        "desc": "Reply to every DM and comment with your authentic voice and tone.",
+                        "title": "Talk to Every Single Fan",
+                        "desc": "Reply to every DM, every comment from hundreds of thousands of followers with your authentic voice and warmth. No fan goes unanswered.",
                         "stat": "100% engagement rate"
                     },
                     "execs": {
-                        "title": "Be in two places at once",
-                        "desc": "Attend low-priority meetings via your twin and get summarized reports.",
-                        "stat": "2x productivity"
+                        "title": "Be in Multiple Places at Once",
+                        "desc": "Delegate routine meetings to your digital twin and focus only on critical decisions. Meeting summaries and action plans are delivered to you automatically.",
+                        "stat": "2x productivity boost"
                     }
                 }
             },
             "command": {
-                "title": "Full Control.",
-                "desc": "Manage your digital twin with keyboard shortcuts. No mouse required.",
-                "placeholder": "Search for anything...",
+                "title": "Everything at Your Fingertips.",
+                "desc": "Manage your digital twin with powerful keyboard shortcuts and an intelligent command palette. Fast, intuitive, professional.",
+                "placeholder": "What would you like to do?",
                 "esc": "ESC",
                 "actions": [
-                    "Create new knowledge base",
-                    "Schedule meeting with investors",
-                    "Analyze last week traffic"
+                    "Create and train new knowledge base",
+                    "Auto-schedule investor meeting",
+                    "Generate this week's visitor analytics"
                 ],
                 "footer": {
-                    "actions": "Actions",
+                    "actions": "Commands",
                     "search": "Search"
                 }
             },
             "faq": {
-                "title": "Frequently Asked Questions",
+                "title": "Common Questions",
                 "items": [
                     {
-                        "q": "Is my data secure?",
-                        "a": "Yes. We use AES-256 encryption and are SOC2 Type II compliant. Your data never trains public models."
+                        "q": "Is my data truly secure?",
+                        "a": "Absolutely. All your data is protected with military-grade AES-256 encryption, and we are fully SOC2 Type II compliant. Your information is never used to train third-party AI models and remains accessible only to you."
                     },
                     {
-                        "q": "How accurate is the voice clone?",
-                        "a": "Our proprietary engine achieves a 98% similarity score with just 30 seconds of audio."
+                        "q": "How realistic is the voice clone?",
+                        "a": "Our advanced voice cloning engine achieves a 98% similarity score with just 30 seconds of audio. Your digital twin speaks with your tone, inflections, and speech rhythm — the other party can't tell the difference."
                     },
                     {
-                        "q": "Can I integrate with Notion?",
-                        "a": "Absolutely. We support Notion, Linear, Google Drive, and 50+ other integrations natively."
+                        "q": "What tools does it integrate with?",
+                        "a": "Twinly natively integrates with Notion, Linear, Google Drive, Slack, Calendly, HubSpot, and 50+ popular apps. You can also build custom integrations using our robust REST API and Webhook support."
+                    },
+                    {
+                        "q": "How does my digital twin learn?",
+                        "a": "Upload your documents, notes, website content, and social media posts — our AI engine analyzes this data to learn your knowledge base, communication style, and personality. The more data, the better the results."
+                    },
+                    {
+                        "q": "Is there a free trial?",
+                        "a": "Yes! Try all Pro features free for 14 days with no credit card required. When your trial ends, you'll automatically switch to the free plan."
                     }
                 ]
             },
             "cta": {
-                "title": "Surpass Your Limits.",
-                "desc": "Create your digital twin today with a 14-day free trial. No credit card required.",
-                "btn": "Initialize Now",
-                "sales": "Contact Sales"
+                "title": "Build Your Future Today.",
+                "desc": "Create your digital twin, scale your brand, and reclaim your time. Try all features free for 14 days — no credit card required.",
+                "btn": "Get Started — Free",
+                "sales": "Talk to Sales"
             },
             "footer": {
-                "tagline": "Autonomous infrastructure for your personal legacy.",
+                "tagline": "AI-powered autonomous digital twin infrastructure for your personal brand.",
                 "cols": {
                     "product": "Product",
                     "resources": "Resources",

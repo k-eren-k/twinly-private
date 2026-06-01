@@ -162,136 +162,144 @@
         "home": {
             "nav": {
                 "features": "Özellikler",
-                "method": "Metot",
-                "useCases": "Kullanım",
+                "method": "Nasıl Çalışır",
+                "useCases": "Kullanım Alanları",
                 "pricing": "Fiyatlar",
                 "faq": "SSS",
-                "login": "Giriş",
-                "start": "Hemen Başla",
+                "login": "Giriş Yap",
+                "start": "Ücretsiz Dene",
                 "new": "Yeni Sürüm",
-                "live": "Twinly 2.0 Yayında"
+                "live": "Twinly 2.0 — Şimdi Kullanılabilir"
             },
             "hero": {
-                "title1": "Dijital İkizinle",
-                "title2": "Sınırlarını Genişlet.",
-                "desc": "Bilginizi saniyeler içinde otonom bir güce dönüştürün. Sizin gibi düşünen, sizin sesinizle konuşan ve siz uyurken bile markanızı zirveye taşıyan yapay zeka altyapısı.",
-                "ctaPrimary": "Hemen Başla",
+                "title1": "Kendinizi Klonlayın,",
+                "title2": "Markanızı Ölçekleyin.",
+                "desc": "Twinly, sizin bilginizi, sesinizi ve tarzınızı öğrenen bir yapay zeka ikizi oluşturur. Siz uyurken bile markanız kitlenizle birebir iletişim kurar, soruları yanıtlar ve fırsatları yakalar — 7/24, dünyanın her yerinde.",
+                "ctaPrimary": "Ücretsiz Başla",
                 "ctaSecondary": "Nasıl Çalışır?",
-                "dashboardAlt": "Twinly Akıllı Panel Arayüzü"
+                "dashboardAlt": "Twinly AI Dijital İkiz Kontrol Paneli"
             },
             "problem": {
-                "title": "Problem",
+                "title": "Neden Dijital İkiz?",
                 "oldWay": "Eski Yöntem",
-                "newWay": "Twinly Yöntemi",
+                "newWay": "Twinly ile Yeni Dönem",
                 "itemsOld": [
-                    "Zaman alan manuel e-posta ve DM yanıtları",
-                    "Kaçırılan fırsatlar ve randevu çakışmaları",
-                    "Biyolojik 24 saatlik döngülerle sınırlı",
-                    "Kafanızda hapsolmuş ve ölçeklenemeyen bilgi"
+                    "Saatlerce süren manuel DM, e-posta ve yorum yanıtları",
+                    "Uyku saatlerinde kaçırılan müşteriler ve fırsatlar",
+                    "Tek bir kişi olarak 24 saatle sınırlı kapasite",
+                    "Yıllarca biriktirdiğiniz bilgi, sadece kafanızda — paylaşılamaz"
                 ],
                 "itemsNew": [
-                    "Kendi sesinizle anında, otonom etkileşim",
-                    "7/24 kesintisiz fırsat yakalama ve takvim yönetimi",
-                    "Sıfır kesinti süresi ile sonsuz ölçeklenebilirlik",
-                    "Yaşayan, sorgulanabilir ve büyüyen bir dijital hafıza"
+                    "Sizin sesiniz ve üslubunuzla anında, otonom yanıt",
+                    "Gece gündüz demeden fırsat yakalama ve randevu planlama",
+                    "Aynı anda binlerce kişiyle birebir iletişim — sınırsız ölçek",
+                    "Bilginiz canlı bir dijital hafızaya dönüşür, herkes erişebilir"
                 ]
             },
             "bento": {
-                "title": "İnsan Vizyonu, Makine Hızı.",
-                "desc": "Twinly sadece bir yazılım değil, sizin verileriniz ve karakterinizle canlanan dijital bir uzantınızdır.",
+                "title": "Sizin Beyniniz, Makinenin Hızı.",
+                "desc": "Twinly sıradan bir chatbot değil — sizin kişiliğinizi, bilginizi ve iletişim tarzınızı birebir yansıtan, kendi kendine öğrenen dijital bir klonunuz.",
                 "cards": {
                     "core": {
-                        "title": "Nöral Motor",
-                        "desc": "Özel eğitilmiş RAG modelimiz, bilgi birikiminizi saniyeler içinde analiz eder ve %99.9 tutarlılıkla yansıtır.",
-                        "status": "nöral_aglar_senkronize_ediliyor..."
+                        "title": "Yapay Zeka Beyin",
+                        "desc": "Gelişmiş RAG (Retrieval-Augmented Generation) motorumuz, tüm dokümanlarınızı, notlarınızı ve bilgi birikiminizi saniyeler içinde analiz eder — %99.9 tutarlılıkla tam sizin gibi yanıt verir.",
+                        "status": "beyin_senkronizasyonu_aktif..."
                     },
                     "voice": {
-                        "title": "Biyometrik Ses",
-                        "desc": "Gelişmiş klonlama teknolojisi ile dijital ikizinize kendi doğal ses tonunuzu ve vurgularınızı verin."
+                        "title": "Gerçek Sesinizle Konuşsun",
+                        "desc": "Sadece 30 saniyelik ses kaydıyla dijital ikiziniz sizin doğal tonunuz, vurgularınız ve konuşma tarzınızla hayat bulur. Karşınızdaki farkı anlayamaz."
                     },
                     "speed": {
-                        "badge": "Global Kenar Sunucular",
-                        "title": "Anlık Erişim",
-                        "desc": "Düşük gecikmeli küresel ağımız sayesinde ikiziniz her an, her yerde yanınızda.",
-                        "trust": "Global ölçekte {{count}}+ profesyonel"
+                        "badge": "Küresel Kenar Sunucular",
+                        "title": "Milisaniyeler İçinde Erişim",
+                        "desc": "150'den fazla lokasyondaki edge altyapımız sayesinde dijital ikiziniz dünyanın neresinde olursanız olun anında yanıt verir — kesintisiz, ultra düşük gecikme.",
+                        "trust": "Dünya genelinde {{count}}+ profesyonel tarafından kullanılıyor"
                     }
                 }
             },
             "tabs": {
-                "title": "Her hedef için tasarlandı.",
-                "hoverHint": "Arayüzü görmek için üzerine gelin",
+                "title": "Kim olursanız olun, Twinly sizin için çalışır.",
+                "hoverHint": "Detayları görmek için seçin",
                 "options": [
                     {
                         "id": "founders",
-                        "label": "Founders"
+                        "label": "Girişimciler"
                     },
                     {
                         "id": "creators",
-                        "label": "Creators"
+                        "label": "İçerik Üreticileri"
                     },
                     {
                         "id": "execs",
-                        "label": "Executives"
+                        "label": "Yöneticiler"
                     }
                 ],
                 "content": {
                     "founders": {
-                        "title": "Vizyonunu 7/24 Yatırımcılara Anlat",
-                        "desc": "Siz ürünü geliştirirken, ikiziniz yatırımcı sorularını sizin tarzınızla yanıtlasın.",
-                        "stat": "Zamanın %40'ı geri kazanıldı"
+                        "title": "Yatırımcı Sorularını 7/24 Cevaplayın",
+                        "desc": "Siz ürününüzü geliştirmeye odaklanırken, AI ikiziniz yatırımcılarla birebir görüşür, pitch deck sorularını yanıtlar ve toplantı planlar — sizin üslubunuzda, sizin bilginizle.",
+                        "stat": "Haftada +10 saat kazanç"
                     },
                     "creators": {
-                        "title": "Kitlenle Kopmayan Bağ Kur",
-                        "desc": "Her mesajı ve her yorumu, sizin sesiniz ve derinliğinizle otonom olarak cevaplayın.",
-                        "stat": "Sonsuz Erişim Gücü"
+                        "title": "Her Takipçinizle Birebir İletişim",
+                        "desc": "Yüz binlerce takipçinizin her mesajına, her yorumuna sizin sesiniz ve samimiyetinizle otonom olarak yanıt verin. Hiçbir fan cevapsız kalmaz.",
+                        "stat": "%100 Etkileşim Oranı"
                     },
                     "execs": {
-                        "title": "Aynı Anda Her Toplantıda Olun",
-                        "desc": "Düşük öncelikli görüşmeleri ikizinize bırakın, sadece önemli kararları siz alın.",
-                        "stat": "3 Kat İnsan Gücü"
+                        "title": "Aynı Anda Birden Fazla Yerde Olun",
+                        "desc": "Rutin toplantıları dijital ikizinize devredin, sadece kritik kararlarınıza odaklanın. Toplantı özetleri ve aksiyon planları otomatik olarak size ulaşır.",
+                        "stat": "2x Verimlilik Artışı"
                     }
                 }
             },
             "command": {
-                "title": "Tam Kontrol.",
-                "desc": "Klavye kısayolları ile dijital ikizinizi yönetin. Fareye dokunmanıza gerek yok.",
-                "placeholder": "Herhangi bir şey arayın...",
+                "title": "Her Şey Parmaklarınızda.",
+                "desc": "Dijital ikizinizi güçlü klavye kısayolları ve akıllı komut paleti ile yönetin. Hızlı, sezgisel, profesyonel.",
+                "placeholder": "Ne yapmak istiyorsunuz?",
                 "esc": "ESC",
                 "actions": [
-                    "Yeni bilgi tabanı oluştur",
-                    "Yatırımcılarla toplantı planla",
-                    "Geçen haftanın trafiğini analiz et"
+                    "Yeni bilgi tabanı oluştur ve eğit",
+                    "Yatırımcılarla otomatik toplantı kur",
+                    "Bu haftanın ziyaretçi analizini çıkar"
                 ],
                 "footer": {
-                    "actions": "Eylemler",
-                    "search": "Arama"
+                    "actions": "Komutlar",
+                    "search": "Ara"
                 }
             },
             "faq": {
-                "title": "Sıkça Sorulan Sorular",
+                "title": "Merak Edilenler",
                 "items": [
                     {
-                        "q": "Verilerim güvende mi?",
-                        "a": "Evet. AES-256 şifreleme kullanıyoruz ve SOC2 Tip II uyumluyuz. Verileriniz asla genel modelleri eğitmek için kullanılmaz."
+                        "q": "Verilerim gerçekten güvende mi?",
+                        "a": "Kesinlikle. Tüm verileriniz askeri düzeyde AES-256 şifreleme ile korunur, SOC2 Type II standartlarına tam uyumluyuz. Bilgileriniz asla üçüncü taraf AI modelleri eğitmek için kullanılmaz ve yalnızca sizin erişiminize açıktır."
                     },
                     {
-                        "q": "Ses klonu ne kadar doğru?",
-                        "a": "Özel motorumuz sadece 30 saniyelik sesle %98 benzerlik puanına ulaşır."
+                        "q": "Ses klonlama ne kadar gerçekçi?",
+                        "a": "İleri düzey ses klonlama motorumuz, sadece 30 saniyelik bir ses kaydıyla %98 benzerlik oranına ulaşır. Dijital ikiziniz sizin tonunuz, vurgularınız ve konuşma ritminizle konuşur — karşı taraf gerçek sizden ayırt edemez."
                     },
                     {
-                        "q": "Notion ile entegre olabilir miyim?",
-                        "a": "Kesinlikle. Notion, Linear, Google Drive ve 50'den fazla diğer entegrasyonu yerel olarak destekliyoruz."
+                        "q": "Hangi araçlarla entegre çalışır?",
+                        "a": "Twinly; Notion, Linear, Google Drive, Slack, Calendly, HubSpot ve 50'den fazla popüler uygulamayla doğrudan entegre olur. Ayrıca güçlü REST API ve Webhook desteğiyle kendi özel entegrasyonlarınızı da oluşturabilirsiniz."
+                    },
+                    {
+                        "q": "Dijital ikizim nasıl öğreniyor?",
+                        "a": "Belgelerinizi, notlarınızı, web sitesi içeriklerinizi ve sosyal medya paylaşımlarınızı yüklersiniz — AI motorumuz bu verileri analiz ederek sizin bilgi birikiminizi, üslubunuzu ve kişiliğinizi öğrenir. Ne kadar çok veri, o kadar iyi sonuç."
+                    },
+                    {
+                        "q": "Ücretsiz deneme var mı?",
+                        "a": "Evet! 14 gün boyunca tüm Pro özellikleri kredi kartı bilgisi vermeden ücretsiz deneyebilirsiniz. Deneme süreniz dolduğunda otomatik olarak ücretsiz plana geçersiniz."
                     }
                 ]
             },
             "cta": {
-                "title": "Kendi Sınırlarını Aş.",
-                "desc": "14 günlük ücretsiz deneme ile dijital ikizinizi bugün oluşturun. Kredi kartı gerekmez.",
-                "btn": "Hemen Başlat",
-                "sales": "Satış Ekibiyle Görüş"
+                "title": "Geleceğinizi Bugün İnşa Edin.",
+                "desc": "Dijital ikizinizi oluşturun, markanızı ölçekleyin ve zamanınızı geri kazanın. 14 gün boyunca tüm özellikleri ücretsiz deneyin — kredi kartı gerekmez.",
+                "btn": "Hemen Başla — Ücretsiz",
+                "sales": "Satış Ekibiyle Konuşun"
             },
             "footer": {
-                "tagline": "Kişisel mirasınız için geleceğin otonom altyapısı.",
+                "tagline": "Kişisel markanız için yapay zeka destekli otonom dijital ikiz altyapısı.",
                 "cols": {
                     "product": "Ürün",
                     "resources": "Kaynaklar",

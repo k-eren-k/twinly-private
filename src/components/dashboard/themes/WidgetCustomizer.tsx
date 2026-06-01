@@ -24,12 +24,8 @@ const DEFAULT_SETTINGS: WidgetSettings = defaultWidgetSettings;
 
 // --- MODERN UI COMPONENTS ---
 
-// Grain Texture Overlay
-const NoiseTexture = () => (
-    <div className="absolute inset-0 pointer-events-none opacity-[0.03] z-0 mix-blend-overlay"
-        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
-    />
-);
+// Grain Texture Overlay (Removed SVG filter to prevent modal open freeze)
+const NoiseTexture = () => null;
 
 // Modern Input Field (No border, surface style)
 const ModernInput = ({ className, ...props }: React.ComponentProps<typeof Input>) => (
@@ -221,7 +217,7 @@ export function WidgetCustomizer({
                             <NoiseTexture />
 
                             {/* Aurora Gradient Background */}
-                            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-multiply dark:mix-blend-screen animate-pulse" />
+                            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-multiply dark:mix-blend-screen" />
                             <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-multiply dark:mix-blend-screen" />
 
                             {/* --- SIDEBAR --- */}

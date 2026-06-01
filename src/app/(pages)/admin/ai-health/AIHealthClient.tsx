@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Activity, AlertCircle, CheckCircle2, Clock, Database, Globe, RefreshCw, Server, Zap } from "lucide-react";
+import { Activity, AlertCircle, CheckCircle2, Clock, Database, Globe, RefreshCw, Server, Zap, Eye, EyeOff, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAdminAPIHealth, type APIHealthPayload } from "@/app/actions/admin-dashboard";
 
@@ -68,6 +68,19 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
     const [data, setData] = useState(initialData);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [refreshError, setRefreshError] = useState<string | null>(null);
+    const [visibleKeys, setVisibleKeys] = useState<Record<number, boolean>>({});
+    const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+    const toggleKeyVisibility = (idx: number) => {
+        setVisibleKeys((prev) => ({ ...prev, [idx]: !prev[idx] }));
+    };
+
+    const copyToClipboard = (text: string, idx: number) => {
+        if (!text) return;
+        navigator.clipboard.writeText(text);
+        setCopiedIndex(idx);
+        setTimeout(() => setCopiedIndex(null), 2000);
+    };
 
     const refreshData = async () => {
         setIsRefreshing(true);
@@ -243,10 +256,10 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
             <div className="space-y-4 rounded-[2rem] border border-zinc-800/60 bg-zinc-950/60 p-6">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h3 className="text-lg font-semibold text-white">AI key rotation</h3>
-                        <p className="text-xs text-zinc-400">Gemini API keys tracked for availability.</p>
+                        <h3 className="text-lg font-semibold text-white">AI key rotation & Multi-Agent pool</h3>
+                        <p className="text-xs text-zinc-400">Gemini API keys tracked for availability, specialized agent roles, and rate limit states.</p>
                     </div>
-                    <span className="text-xs uppercase tracking-[0.3em] text-zinc-500">{data.aiKeys.length} keys</span>
+                    <span className="text-xs uppercase tracking-[0.3em] text-zinc-500">{data.aiKeys.length} keys active</span>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {data.aiKeys.length === 0 ? (
@@ -254,36 +267,71 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
                             AI key pool is empty. Configure your Google API keys to monitor usage.
                         </div>
                     ) : (
-                        data.aiKeys.map((key) => (
-                            <div key={key.index} className="rounded-2xl border border-zinc-800/60 bg-black/40 p-5">
-                                <div className="flex items-start justify-between gap-3">
-                                    <div>
-                                        <p className="text-xs uppercase tracking-[0.4em] text-zinc-500">Key {key.index + 1}</p>
-                                        <p className="text-sm font-semibold text-white">{key.keyMasked}</p>
+                        data.aiKeys.map((key: any) => (
+                            <div key={key.index} className="rounded-2xl border border-zinc-800/60 bg-black/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <div className="flex items-start justify-between gap-3">
+                                        <div>
+                                            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-indigo-400">{key.role || `Key ${key.index + 1}`}</p>
+                                            <div className="flex items-center gap-2 mt-1">
+                                                <p className="text-sm font-mono text-zinc-300">
+                                                    {visibleKeys[key.index] ? (key.key || "No key data") : key.keyMasked}
+                                                </p>
+                                                <div className="flex items-center gap-1">
+                                                    <button
+                                                        onClick={() => toggleKeyVisibility(key.index)}
+                                                        className="text-zinc-500 hover:text-white p-1 rounded transition-colors"
+                                                        title={visibleKeys[key.index] ? "Hide Key" : "Show Key"}
+                                                    >
+                                                        {visibleKeys[key.index] ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                                    </button>
+                                                    <button
+                                                        onClick={() => copyToClipboard(key.key || "", key.index)}
+                                                        className="text-zinc-500 hover:text-white p-1 rounded transition-colors"
+                                                        title="Copy Key"
+                                                        disabled={!key.key}
+                                                    >
+                                                        {copiedIndex === key.index ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span className={`flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.1em] ${getStatusColor(key.status)}`}>
+                                            {getStatusIcon(key.status)}
+                                            {key.status}
+                                        </span>
                                     </div>
-                                    <span className={`flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.2em] ${getStatusColor(key.status)}`}>
-                                        {getStatusIcon(key.status)}
-                                        {key.status}
-                                    </span>
+                                    <div className="mt-4 grid grid-cols-2 gap-4 text-xs text-zinc-400 border-t border-zinc-900 pt-3">
+                                        <div>
+                                            <p className="text-[10px] uppercase tracking-wide text-zinc-500">Today Requests</p>
+                                            <p className="text-sm text-white">{key.requests}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-[10px] uppercase tracking-wide text-zinc-500">Errors</p>
+                                            <p className="text-sm text-rose-400">{key.errors}</p>
+                                        </div>
+                                    </div>
+                                    <div className="mt-3 grid grid-cols-1 text-xs text-zinc-500">
+                                        <div className="flex justify-between">
+                                            <span>RPM Limit (Est.)</span>
+                                            <span className="text-zinc-400">15 RPM</span>
+                                        </div>
+                                        <div className="flex justify-between mt-1">
+                                            <span>Daily Limit (Est.)</span>
+                                            <span className="text-zinc-400">1,500 RPD</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div className="mt-4 grid grid-cols-2 gap-4 text-xs text-zinc-400">
-                                    <div>
-                                        <p className="text-[10px] uppercase tracking-wide text-zinc-500">Requests</p>
-                                        <p className="text-sm text-white">{key.requests}</p>
-                                    </div>
-                                    <div>
-                                        <p className="text-[10px] uppercase tracking-wide text-zinc-500">Errors</p>
-                                        <p className="text-sm text-rose-400">{key.errors}</p>
-                                    </div>
+                                <div className="mt-4 border-t border-zinc-900 pt-3">
+                                    <p className="text-[10px] uppercase tracking-[0.1em] text-zinc-500">
+                                        Last active: <span className="text-zinc-300">{formatRelativeTime(key.lastUsed ?? undefined)}</span>
+                                    </p>
+                                    {key.errorMessage && (
+                                        <div className="mt-2 rounded-xl border border-rose-500/20 bg-rose-500/5 px-2.5 py-1.5 text-[11px] text-rose-400 font-mono break-all">
+                                            {key.errorMessage}
+                                        </div>
+                                    )}
                                 </div>
-                                <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-                                    Last used {formatRelativeTime(key.lastUsed ?? undefined)}
-                                </p>
-                                {key.errorMessage && (
-                                    <div className="mt-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-400">
-                                        {key.errorMessage}
-                                    </div>
-                                )}
                             </div>
                         ))
                     )}

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const maxDuration = 60; // Allow up to 60s for AI CV parsing on Vercel
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/db";
-import { parsePdfText } from "@/lib/pdf-fallback";
+import { parseDocumentText } from "@/lib/pdf-fallback";
 import { GeminiProvider, ChatMessage } from "@/lib/ai-providers";
 
 export async function POST(request: NextRequest) {
@@ -28,14 +28,9 @@ export async function POST(request: NextRequest) {
         let content = "";
         const fileName = file.name.toLowerCase();
 
-        if (fileName.endsWith(".pdf")) {
-            const arrayBuffer = await file.arrayBuffer();
-            const buffer = Buffer.from(arrayBuffer);
-            content = await parsePdfText(buffer);
-        } else {
-            // Treat as text/markdown
-            content = await file.text();
-        }
+        const arrayBuffer = await file.arrayBuffer();
+        const buffer = Buffer.from(arrayBuffer);
+        content = await parseDocumentText(buffer, fileName);
 
         content = content.trim();
         console.log(`[Profile CV Parser] Extracted text length: ${content.length}, sample: ${content.substring(0, 200)}`);

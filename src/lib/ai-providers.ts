@@ -25,6 +25,8 @@ export interface AIProvider {
 // --- Health Tracking ---
 export interface KeyMetric {
     index: number;
+    key: string;
+    role: string;
     requests: number;
     errors: number;
     lastStatus: "active" | "error" | "rate_limited";
@@ -32,7 +34,7 @@ export interface KeyMetric {
     errorMessage?: string;
 }
 
-const keyMetrics: Record<number, KeyMetric> = {};
+export const keyMetrics: Record<string, KeyMetric> = {};
 
 // ============================================================
 // Gemini Provider — HAM FETCH (SDK yok, fetch failed bypass)
@@ -53,10 +55,13 @@ export class GeminiProvider implements AIProvider {
 
         const idx = this.currentKeyIndex % keys.length;
         const key = keys[idx];
+        const metricId = `gemini_${idx}`;
 
-        if (!keyMetrics[idx]) {
-            keyMetrics[idx] = {
+        if (!keyMetrics[metricId]) {
+            keyMetrics[metricId] = {
                 index: idx,
+                key: key,
+                role: `Gemini Provider ${idx + 1}`,
                 requests: 0,
                 errors: 0,
                 lastStatus: "active",
@@ -64,8 +69,8 @@ export class GeminiProvider implements AIProvider {
             };
         }
 
-        keyMetrics[idx].lastUsed = new Date();
-        keyMetrics[idx].requests++;
+        keyMetrics[metricId].lastUsed = new Date();
+        keyMetrics[metricId].requests++;
         return key;
     }
 
@@ -155,6 +160,8 @@ export class GeminiProvider implements AIProvider {
 
                     clearTimeout(timeout);
 
+                    const metricId = `gemini_${idx}`;
+
                     // HTTP hata durumları
                     if (!response.ok) {
                         const errorBody = await response.text().catch(() => "");
@@ -162,10 +169,10 @@ export class GeminiProvider implements AIProvider {
 
                         console.error(`[Gemini REST] HTTP ${status}: ${errorBody.slice(0, 500)}`);
 
-                        if (keyMetrics[idx]) {
-                            keyMetrics[idx].errors++;
-                            keyMetrics[idx].lastStatus = status === 429 ? "rate_limited" : "error";
-                            keyMetrics[idx].errorMessage = `HTTP ${status}`;
+                        if (keyMetrics[metricId]) {
+                            keyMetrics[metricId].errors++;
+                            keyMetrics[metricId].lastStatus = status === 429 ? "rate_limited" : "error";
+                            keyMetrics[metricId].errorMessage = `HTTP ${status}`;
                         }
 
                         // 429 → rate limit, backoff ve tekrar dene
@@ -214,9 +221,9 @@ export class GeminiProvider implements AIProvider {
                         }
                     }
 
-                    if (keyMetrics[idx]) {
-                        keyMetrics[idx].lastStatus = "active";
-                        keyMetrics[idx].errorMessage = undefined;
+                    if (keyMetrics[metricId]) {
+                        keyMetrics[metricId].lastStatus = "active";
+                        keyMetrics[metricId].errorMessage = undefined;
                     }
 
                     console.log(`[Gemini REST] ✅ Success (key=${idx}, ${responseText.length} chars)`);
@@ -233,11 +240,12 @@ export class GeminiProvider implements AIProvider {
                     const isAbort = error?.name === "AbortError" || msg.includes("abort");
                     const isNetwork = msg.includes("fetch failed") || msg.includes("econnrefused") || msg.includes("enotfound") || msg.includes("network");
                     const isRate = msg.includes("429") || msg.includes("rate") || msg.includes("quota");
+                    const metricId = `gemini_${idx}`;
 
-                    if (keyMetrics[idx]) {
-                        keyMetrics[idx].errors++;
-                        keyMetrics[idx].lastStatus = isRate ? "rate_limited" : "error";
-                        keyMetrics[idx].errorMessage = msg.slice(0, 200);
+                    if (keyMetrics[metricId]) {
+                        keyMetrics[metricId].errors++;
+                        keyMetrics[metricId].lastStatus = isRate ? "rate_limited" : "error";
+                        keyMetrics[metricId].errorMessage = msg.slice(0, 200);
                     }
 
                     if (isAbort) {

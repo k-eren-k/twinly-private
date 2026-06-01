@@ -39,6 +39,7 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 import { useTheme } from "next-themes";
 import { motion, useMotionTemplate, useMotionValue, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
 // --- TRANSLATIONS ---
 
@@ -109,8 +110,8 @@ const floatingAvatars = [
         src: "/avatars/kız1.png", 
         name: "Sophia",
         status: "Marketing AI Twin",
-        size: "w-16 h-16 md:w-20 md:h-20", 
-        pos: "left-[3%] top-[20%] md:top-[24%]", 
+        size: "w-12 h-12 md:w-20 md:h-20", 
+        pos: "left-[5%] top-[10%] md:left-[3%] md:top-[24%]", 
         delay: 0, 
         duration: 6, 
         glow: "from-pink-500/20 to-purple-500/20",
@@ -120,8 +121,8 @@ const floatingAvatars = [
         src: "/avatars/erkek1.png", 
         name: "Marcus",
         status: "Support AI Twin",
-        size: "w-14 h-14 md:w-18 md:h-18", 
-        pos: "left-[14%] top-[55%] md:top-[58%]", 
+        size: "w-10 h-10 md:w-18 md:h-18", 
+        pos: "left-[8%] top-[65%] md:left-[14%] md:top-[58%] hidden sm:flex", 
         delay: 1.5, 
         duration: 7, 
         glow: "from-blue-500/20 to-cyan-500/20",
@@ -131,8 +132,8 @@ const floatingAvatars = [
         src: "/avatars/kız2.png", 
         name: "Elena",
         status: "Developer AI Twin",
-        size: "w-16 h-16 md:w-22 md:h-22", 
-        pos: "right-[3%] top-[22%] md:top-[26%]", 
+        size: "w-12 h-12 md:w-22 md:h-22", 
+        pos: "right-[5%] top-[15%] md:right-[3%] md:top-[26%]", 
         delay: 0.8, 
         duration: 5.5, 
         glow: "from-violet-500/20 to-fuchsia-500/20",
@@ -142,8 +143,8 @@ const floatingAvatars = [
         src: "/avatars/erkek2.png", 
         name: "David",
         status: "Analytics AI Twin",
-        size: "w-12 h-12 md:w-16 md:h-16", 
-        pos: "right-[15%] top-[58%] md:top-[62%]", 
+        size: "w-10 h-10 md:w-16 md:h-16", 
+        pos: "right-[10%] top-[70%] md:right-[15%] md:top-[62%] hidden sm:flex", 
         delay: 2.2, 
         duration: 8, 
         glow: "from-amber-500/20 to-orange-500/20",
@@ -180,7 +181,7 @@ function HeroSection() {
     const navT = home.nav || {};
 
     return (
-        <section className="relative pt-32 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-[#050505]">
+        <section className="relative pt-48 sm:pt-64 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-[#050505]">
             {/* Added ambient glow for premium look */}
             <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-violet-500/10 to-transparent pointer-events-none" />
             {/* Floating Avatars Background Elements */}
@@ -206,11 +207,8 @@ function HeroSection() {
                         }}
                         className={`absolute ${av.pos} ${av.size} pointer-events-auto group cursor-pointer`}
                     >
-                        {/* Glow Behind */}
-                        <div className={`absolute -inset-3 bg-gradient-to-tr ${av.glow} rounded-full blur-xl opacity-40 group-hover:opacity-85 transition-opacity duration-300 -z-10`} />
-
                         {/* Avatar Main Circle */}
-                        <div className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-tr from-white/80 via-white/40 to-white/10 dark:from-white/15 dark:via-white/5 dark:to-transparent shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.37)] backdrop-blur-[6px] border border-white/20 dark:border-white/10 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                        <div className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-tr from-white/90 via-white/60 to-white/40 dark:from-white/20 dark:via-white/10 dark:to-white/5 shadow-lg border border-white/30 dark:border-white/10 transition-transform duration-300 hover:scale-105">
                             <div className="relative w-full h-full rounded-full overflow-hidden">
                                 <img
                                     src={av.src}
@@ -222,7 +220,6 @@ function HeroSection() {
 
                             {/* Active Status Pulse Badge */}
                             <span className="absolute bottom-0 right-0 flex h-3.5 w-3.5">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-zinc-950"></span>
                             </span>
 
@@ -244,7 +241,6 @@ function HeroSection() {
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 dark:bg-white/5 border border-zinc-200 dark:border-white/10 backdrop-blur-md text-sm text-zinc-600 dark:text-zinc-400 mb-8 hover:scale-105 transition-transform cursor-default shadow-sm">
                         <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
                         </span>
                         <span className="font-medium">{navT.live}</span>
@@ -283,7 +279,7 @@ function HeroSection() {
                             {heroT.ctaPrimary} <ChevronRight className="w-4 h-4 ml-1" />
                         </Button>
                     </Link>
-                    <a href="#usecases">
+                    <a href="#how-it-works">
                         <Button variant="outline" className="h-14 px-8 rounded-full border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-900 dark:text-white transition-all backdrop-blur-sm cursor-pointer hover:scale-105">
                             {heroT.ctaSecondary}
                         </Button>
@@ -375,17 +371,22 @@ function LogoMarquee() {
             <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white dark:from-[#050505] to-transparent z-10" />
             <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white dark:from-[#050505] to-transparent z-10" />
             <div className="flex w-full">
-                <motion.div
-                    animate={{ x: [0, -1000] }}
-                    transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                    className="flex items-center gap-24 whitespace-nowrap"
-                >
-                    {[...logos, ...logos, ...logos].map((logo, i) => (
+                <style>{`
+                    @keyframes marquee {
+                        0% { transform: translateX(0); }
+                        100% { transform: translateX(-50%); }
+                    }
+                    .animate-marquee {
+                        animation: marquee 40s linear infinite;
+                    }
+                `}</style>
+                <div className="flex items-center gap-24 whitespace-nowrap animate-marquee">
+                    {[...logos, ...logos, ...logos, ...logos].map((logo, i) => (
                         <span key={i} className="text-2xl font-semibold text-zinc-300 dark:text-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors cursor-default select-none">
                             {logo}
                         </span>
                     ))}
-                </motion.div>
+                </div>
             </div>
         </div>
     );
@@ -503,14 +504,8 @@ function BentoGridSection() {
                             {bentoT.cards?.voice?.desc}
                         </p>
                         <div className="mt-auto flex gap-1 items-end h-24 justify-center pb-4">
-                            {[4, 8, 3, 12, 5, 7, 3, 6, 4, 10, 2, 5].map((h, i) => (
-                                <motion.div
-                                    key={i}
-                                    animate={{ height: [h * 3, h * 1.5, h * 3] }}
-                                    transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.1, ease: "easeInOut" }}
-                                    className="w-1.5 bg-zinc-900 dark:bg-white rounded-full opacity-80"
-                                />
-                            ))}
+                            {/* Simplified static graphic instead of 12 heavily animated elements */}
+                            <div className="w-full max-w-[200px] h-12 bg-[url('/images/waveform.svg')] bg-contain bg-center bg-no-repeat opacity-50 dark:invert" />
                         </div>
                     </SpotlightCard>
 
@@ -566,25 +561,18 @@ function BentoGridSection() {
                                         </div>
                                     </div>
 
-                                    {/* Grafik Çubukları */}
+                                    {/* CSS Animated Grafik Çubukları for better performance */}
                                     <div className="h-40 flex items-end gap-[3px]">
-                                        {Array.from({ length: 40 }).map((_, i) => (
-                                            <motion.div
+                                        {Array.from({ length: 20 }).map((_, i) => (
+                                            <div
                                                 key={i}
-                                                initial={{ height: "10%" }}
-                                                animate={{
-                                                    height: `${20 + Math.random() * 80}%`,
-                                                }}
-                                                transition={{
-                                                    repeat: Infinity,
-                                                    repeatType: "reverse",
-                                                    duration: 1.5 + Math.random(),
-                                                    delay: i * 0.05
-                                                }}
-                                                className={`flex-1 rounded-t-full transition-colors duration-300 ${i > 25 && i < 35
+                                                className={`flex-1 h-full rounded-t-full transition-colors duration-300 opacity-80 ${i > 12 && i < 17
                                                     ? "bg-blue-500 dark:bg-blue-400"
-                                                    : "bg-zinc-200 dark:bg-zinc-800 group-hover/graph:bg-zinc-300 dark:group-hover/graph:bg-zinc-700"
+                                                    : "bg-zinc-300 dark:bg-zinc-700 group-hover/graph:bg-zinc-400 dark:group-hover/graph:bg-zinc-600"
                                                     }`}
+                                                style={{
+                                                    height: `${20 + Math.random() * 80}%`
+                                                }}
                                             />
                                         ))}
                                     </div>
@@ -793,6 +781,103 @@ function CTA() {
 
 
 
+function HowItWorksSection() {
+    const { language } = useLanguage();
+    
+    const title = language === 'tr' ? "Nasıl Çalışır?" : "How It Works";
+    const subtitle = language === 'tr' ? "Yapay zeka ikizinizi dakikalar içinde hazırlayın" : "Launch your AI digital twin in minutes, not months";
+    
+    const steps = language === 'tr' ? [
+        {
+            step: "01",
+            title: "Belgelerinizi Yükleyin",
+            desc: "CV'nizi, blog yazılarınızı, PDF notlarınızı veya dökümanlarınızı sisteme yükleyin.",
+            color: "from-blue-600 to-indigo-600 shadow-blue-500/20"
+        },
+        {
+            step: "02",
+            title: "AI Sizi Tanır",
+            desc: "Yapay zeka motorumuz tüm bilginizi analiz eder; kişiliğinizi, uzmanlığınızı ve iletişim tarzınızı öğrenir.",
+            color: "from-violet-600 to-fuchsia-600 shadow-violet-500/20"
+        },
+        {
+            step: "03",
+            title: "Sizin Yerinize Konuşur",
+            desc: "Dijital ikiziniz 7/24 canlı olarak ziyaretçilerinizle sizin tarzınızda iletişim kurar ve fırsatları yakalar.",
+            color: "from-emerald-600 to-teal-600 shadow-emerald-500/20"
+        }
+    ] : [
+        {
+            step: "01",
+            title: "Upload Your Documents",
+            desc: "Upload your CV, blog posts, PDF notes, or any other documents to the system.",
+            color: "from-blue-600 to-indigo-600 shadow-blue-500/20"
+        },
+        {
+            step: "02",
+            title: "AI Learns You",
+            desc: "Our AI engine analyzes your knowledge; learning your personality, expertise, and communication style.",
+            color: "from-violet-600 to-fuchsia-600 shadow-violet-500/20"
+        },
+        {
+            step: "03",
+            title: "It Speaks For You",
+            desc: "Your digital twin interacts with your visitors 24/7 in your unique style and captures opportunities.",
+            color: "from-emerald-600 to-teal-600 shadow-emerald-500/20"
+        }
+    ];
+
+    return (
+        <section id="how-it-works" className="py-32 bg-white dark:bg-[#050505] relative z-10 border-t border-zinc-200 dark:border-white/[0.06] scroll-mt-24">
+            <div className="max-w-[1200px] mx-auto px-6">
+                <div className="mb-24 text-center max-w-3xl mx-auto">
+                    <span className="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                        {language === 'tr' ? 'Adım Adım Süreç' : 'Step-by-step process'}
+                    </span>
+                    <h2 className="text-4xl md:text-6xl font-medium tracking-tight mt-3 mb-6 text-zinc-900 dark:text-white">
+                        {title}
+                    </h2>
+                    <p className="text-lg md:text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed font-normal">
+                        {subtitle}
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
+                    {/* Connecting lines for desktop */}
+                    <div className="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-[1px] bg-gradient-to-r from-transparent via-zinc-200 dark:via-zinc-800 to-transparent -translate-y-12 z-0" />
+
+                    {steps.map((item, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: index * 0.15 }}
+                            className="relative z-10 flex flex-col items-center text-center group"
+                        >
+                            {/* Step Badge Circle */}
+                            <div className={cn(
+                                "w-16 h-16 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-black text-xl shadow-xl transition-transform duration-300 group-hover:scale-110",
+                                item.color
+                            )}>
+                                {item.step}
+                            </div>
+                            
+                            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mt-8 mb-4 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
+                                {item.title}
+                            </h3>
+                            
+                            <p className="text-sm md:text-base text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm">
+                                {item.desc}
+                            </p>
+                        </motion.div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
+
 function HomeContent() {
     return (
         <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white font-sans antialiased selection:bg-violet-500/30">
@@ -800,6 +885,7 @@ function HomeContent() {
             <HeroSection />
             <LogoMarquee />
             <ProblemSection />
+            <HowItWorksSection />
             <BentoGridSection />
             <UseCases />
             <CommandSection />

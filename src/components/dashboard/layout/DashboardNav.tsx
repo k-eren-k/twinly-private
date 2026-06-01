@@ -94,6 +94,21 @@ export function DashboardNav({ user }: { user: User }) {
     const [themeGalleryOpen, setThemeGalleryOpen] = useState(false);
     const [widgetCustomizerOpen, setWidgetCustomizerOpen] = useState(false);
 
+    const handleProfileClick = (e: React.MouseEvent) => {
+        e.preventDefault();
+        import("@capacitor/core").then(({ Capacitor }) => {
+            if (Capacitor.isNativePlatform()) {
+                import("@capacitor/browser").then(({ Browser }) => {
+                    Browser.open({ url: `${window.location.origin}/${user.username}` });
+                });
+            } else {
+                window.open(`/${user.username}`, "_blank");
+            }
+        }).catch(() => {
+            window.open(`/${user.username}`, "_blank");
+        });
+    };
+
     useEffect(() => {
         const modal = searchParams.get('modal');
         if (modal === 'widgets') {
@@ -275,6 +290,7 @@ export function DashboardNav({ user }: { user: User }) {
                         <Link
                             href={`/${user.username}`}
                             target="_blank"
+                            onClick={handleProfileClick}
                             className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-sm font-bold transition-all active:scale-95"
                         >
                             <span>{t("nav.viewLive")}</span>
@@ -322,10 +338,14 @@ export function DashboardNav({ user }: { user: User }) {
 
                                 {/* Quick Grid Actions */}
                                 <div className="grid grid-cols-4 gap-2 mb-3">
-                                    <Link href={`/${user.username}`} target="_blank" className="flex flex-col items-center justify-center gap-1.5 h-16 rounded-2xl bg-zinc-50 hover:bg-blue-50 dark:bg-zinc-900/50 dark:hover:bg-blue-900/20 text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 group">
+                                    <a
+                                        href={`/${user.username}`}
+                                        onClick={handleProfileClick}
+                                        className="flex flex-col items-center justify-center gap-1.5 h-16 rounded-2xl bg-zinc-50 hover:bg-blue-50 dark:bg-zinc-900/50 dark:hover:bg-blue-900/20 text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 group"
+                                    >
                                         <ExternalLink className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
                                         <span className="text-[9px] font-bold">{t("nav.viewLive")}</span>
-                                    </Link>
+                                    </a>
                                     <button onClick={toggleTheme} className="flex flex-col items-center justify-center gap-1.5 h-16 rounded-2xl bg-zinc-50 hover:bg-amber-50 dark:bg-zinc-900/50 dark:hover:bg-indigo-900/20 text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-indigo-400 transition-all duration-300 group">
                                         {isDark ? <Sun className="w-5 h-5 transition-transform group-hover:rotate-45" /> : <Moon className="w-5 h-5 transition-transform group-hover:-rotate-12" />}
                                         <span className="text-[9px] font-bold">{isDark ? t("nav.light") || "Light" : t("nav.dark") || "Dark"}</span>
@@ -423,14 +443,14 @@ export function DashboardNav({ user }: { user: User }) {
                                     </div>
 
                                     <div className="p-4 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 space-y-3 pb-8">
-                                        <Link
+                                        <a
                                             href={`/${user.username}`}
-                                            target="_blank"
+                                            onClick={handleProfileClick}
                                             className="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-black font-bold text-sm shadow-xl shadow-zinc-900/10 hover:scale-[1.02] active:scale-95 transition-all"
                                         >
                                             {t("public.common.viewPublicProfile")}
                                             <ExternalLink className="w-4 h-4" />
-                                        </Link>
+                                        </a>
                                         <button
                                             onClick={() => signOut({ redirectTo: "/" })}
                                             className="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 font-bold text-sm hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95 transition-all"

@@ -4,14 +4,14 @@ export const maxDuration = 60; // Allow up to 60s for AI operations on Vercel
 import { auth } from "@/lib/auth";
 import { GeminiProvider, OpenAIProvider, OllamaProvider, AIProvider } from "@/lib/ai-providers";
 import { AI_CONFIG } from "@/lib/ai-config";
-import { parsePdfText } from "@/lib/pdf-fallback";
+import { parseDocumentText } from "@/lib/pdf-fallback";
 
 const geminiProvider = new GeminiProvider();
 const openaiProvider = new OpenAIProvider();
 const ollamaProvider = new OllamaProvider();
 
 // Supported file types
-const SUPPORTED_EXTENSIONS = [".js", ".ts", ".tsx", ".py", ".md", ".txt", ".json", ".pdf"];
+const SUPPORTED_EXTENSIONS = [".js", ".ts", ".tsx", ".py", ".md", ".txt", ".json", ".pdf", ".doc", ".docx"];
 
 export async function POST(request: NextRequest) {
     try {
@@ -43,14 +43,10 @@ export async function POST(request: NextRequest) {
 
         let content: string = "";
 
-        // Extract content
-        if (extension === ".pdf") {
-            const arrayBuffer = await file.arrayBuffer();
-            const buffer = Buffer.from(arrayBuffer);
-            content = await parsePdfText(buffer);
-        } else {
-            content = await file.text();
-        }
+        // Extract content using unified parser
+        const arrayBuffer = await file.arrayBuffer();
+        const buffer = Buffer.from(arrayBuffer);
+        content = await parseDocumentText(buffer, fileName);
 
         // Cleaning and Truncating
         content = content.replace(/\s+/g, " ").trim();

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const maxDuration = 60; // Allow up to 60s for AI CV parsing on Vercel
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/db";
-import { parsePdfText } from "@/lib/pdf-fallback";
+import { parseDocumentText } from "@/lib/pdf-fallback";
 import { GeminiProvider, OpenAIProvider, OllamaProvider, ChatMessage } from "@/lib/ai-providers";
 import { AI_CONFIG } from "@/lib/ai-config";
 
@@ -29,14 +29,9 @@ export async function POST(request: NextRequest) {
         let content = "";
         const fileName = file.name.toLowerCase();
 
-        if (fileName.endsWith(".pdf")) {
-            const arrayBuffer = await file.arrayBuffer();
-            const buffer = Buffer.from(arrayBuffer);
-            content = await parsePdfText(buffer);
-        } else {
-            // Treat as text/markdown
-            content = await file.text();
-        }
+        const arrayBuffer = await file.arrayBuffer();
+        const buffer = Buffer.from(arrayBuffer);
+        content = await parseDocumentText(buffer, fileName);
 
         content = content.trim();
         if (content.length < 50) {
@@ -45,23 +40,26 @@ export async function POST(request: NextRequest) {
 
         // Analyze with AI
         const prompt = `You are a strict CV parser. You MUST output ONLY a valid JSON object. Do not include any other text, no intro, no outro, no markdown fences.
+EXTRACT ACTUAL DATA FROM THE CV TEXT. DO NOT USE PLACEHOLDER VALUES like "Jane Doe" or "Acme". If a field is missing, use null or [].
+
+Required JSON structure (populate with real data):
 {
   "profileData": {
-    "name": "Jane Doe",
-    "headline": "Software Engineer",
-    "bio": "A summary",
-    "contactEmail": "email@example.com",
-    "phone": "123456789",
-    "location": "City",
-    "website": "url",
-    "skills": ["JavaScript"],
-    "languages": ["English"],
-    "education": [{"school": "Uni", "degree": "BSc"}],
-    "workHistory": [{"company": "Acme", "role": "Dev", "startYear": "2020", "endYear": "2023"}],
+    "name": "actual name from CV",
+    "headline": "actual job title from CV",
+    "bio": "actual summary from CV",
+    "contactEmail": "actual email from CV or null",
+    "phone": "actual phone from CV or null",
+    "location": "actual location from CV or null",
+    "website": "actual website URL from CV or null",
+    "skills": ["actual", "skills", "from", "CV"],
+    "languages": ["actual languages"],
+    "education": [{"school": "actual school", "degree": "actual degree"}],
+    "workHistory": [{"company": "actual company", "role": "actual role", "startYear": "actual year", "endYear": "actual year"}],
     "links": []
   },
   "knowledgeBlocks": [
-    {"title": "Project X", "content": "Did Y", "category": "Project", "priority": 50}
+    {"title": "actual key project or insight", "content": "actual brief summary of achievement", "category": "Experience", "priority": 50}
   ]
 }
 

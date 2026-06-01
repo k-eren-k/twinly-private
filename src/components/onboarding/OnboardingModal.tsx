@@ -89,13 +89,38 @@ export function OnboardingModal({
     try {
       const formData = new FormData();
       formData.append('file', cvFile);
-      const response = await fetch('/api/upload/cv', { method: 'POST', body: formData });
-      if (!response.ok) throw new Error('Upload failed');
-      const data = await response.json();
-      setCvUrl(data.url || '');
+
+      // 1. First upload and parse the CV
+      const parseResponse = await fetch('/api/user/profile/parse-cv', { 
+        method: 'POST', 
+        body: formData 
+      });
+      
+      if (!parseResponse.ok) {
+        const err = await parseResponse.json();
+        throw new Error(err.error || 'CV parse failed');
+      }
+      
+      const parseData = await parseResponse.json();
+      
+      // 2. Then save the parsed profile data
+      if (parseData.profileData) {
+        const saveResponse = await fetch('/api/user/profile/parse-cv', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(parseData.profileData)
+        });
+        
+        if (!saveResponse.ok) {
+          console.warn('Failed to save parsed profile data during onboarding');
+        }
+      }
+
+      setCvUrl('/profile'); // We don't need the physical URL as much as the data, but we pass something to onComplete
       setStep('complete');
-    } catch {
-      setError(t('onboarding.errors.uploadFailed') || 'CV yükleme başarısız');
+    } catch (err: any) {
+      console.error(err);
+      setError(err.message || t('onboarding.errors.uploadFailed') || 'CV yükleme başarısız');
     } finally {
       setLoading(false);
     }
@@ -118,13 +143,15 @@ export function OnboardingModal({
       'application/pdf',
       'application/msword',
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'text/plain',
+      'text/markdown'
     ];
-    if (!validTypes.includes(file.type)) {
-      setError(t('onboarding.errors.invalidFileType') || 'PDF veya Word belgesi yükleyin');
+    if (!validTypes.includes(file.type) && !file.name.match(/\.(txt|md|pdf|doc|docx)$/i)) {
+      setError(t('onboarding.errors.invalidFileType') || 'PDF, Word veya TXT belgesi yükleyin');
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      setError(t('onboarding.errors.fileTooLarge') || 'Dosya 5MB\'den küçük olmalı');
+    if (file.size > 10 * 1024 * 1024) {
+      setError(t('onboarding.errors.fileTooLarge') || 'Dosya 10MB\'den küçük olmalı');
       return;
     }
     setCvFile(file);

@@ -304,23 +304,51 @@ export async function getAdminAPIHealth(): Promise<APIHealthPayload> {
         })
     ]);
 
-    const { GeminiProvider } = await import("@/lib/ai-providers");
+    const { GeminiProvider, keyMetrics } = await import("@/lib/ai-providers");
     const { AI_CONFIG } = await import("@/lib/ai-config");
 
-    const metricsList = GeminiProvider.getMetrics();
+    const metricsList = Object.values(keyMetrics);
     const configKeys = AI_CONFIG.GEMINI.API_KEYS;
 
-    const aiKeys: AIKeyStat[] = configKeys.map((key, idx) => {
-        const metric = metricsList.find((m) => (m as any).index === idx) as any;
+    // configKeys'deki standart anahtarları haritala
+    const aiKeys: any[] = configKeys.map((key, idx) => {
+        const metricId = `gemini_${idx}`;
+        const metric = keyMetrics[metricId];
         return {
             index: idx,
-            keyMasked: `${key.substring(0, 6)}...${key.substring(key.length - 4)}`,
-            status: (metric?.lastStatus as AIKeyStat["status"]) || "inactive",
+            key: key, // Admin görsün diye gerçek key ekledik
+            keyMasked: `${key.substring(0, 8)}...${key.substring(key.length - 6)}`,
+            status: (metric?.lastStatus) || "inactive",
+            role: metric?.role || `Standard Rotating Key ${idx + 1}`,
             requests: metric?.requests || 0,
             errors: metric?.errors || 0,
             lastUsed: metric?.lastUsed ? new Date(metric.lastUsed).toISOString() : null,
             errorMessage: metric?.errorMessage
         };
+    });
+
+    // configKeys dışındaki özel agent anahtarlarını (multi-agent rollerini) listeye ekle
+    metricsList.forEach((metric) => {
+        const isStandard = aiKeys.some(k => k.key === metric.key && k.role.startsWith("Standard"));
+        const metricId = `agent_${metric.role.replace(/\s+/g, "_").toLowerCase()}`;
+        
+        // Eğer bu metric agent tabanlıysa ve listede yoksa ekle
+        if (metric.role.includes("Agent") || metric.role.includes("FREE") || metric.role.includes("Fallback")) {
+            const alreadyExists = aiKeys.some(k => k.role === metric.role);
+            if (!alreadyExists) {
+                aiKeys.push({
+                    index: aiKeys.length,
+                    key: metric.key,
+                    keyMasked: metric.key ? `${metric.key.substring(0, 8)}...${metric.key.substring(metric.key.length - 6)}` : "N/A",
+                    status: metric.lastStatus || "inactive",
+                    role: metric.role,
+                    requests: metric.requests || 0,
+                    errors: metric.errors || 0,
+                    lastUsed: metric.lastUsed ? new Date(metric.lastUsed).toISOString() : null,
+                    errorMessage: metric.errorMessage
+                });
+            }
+        }
     });
 
     return {

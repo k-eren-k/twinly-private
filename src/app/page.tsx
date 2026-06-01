@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { PublicNavbar } from "@/components/PublicNavbar";
 import { Footer } from "@/components/Footer";
 
@@ -40,6 +41,7 @@ import { useTheme } from "next-themes";
 import { motion, useMotionTemplate, useMotionValue, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { getRandomAvatars } from "@/app/actions/public";
+import { cn } from "@/lib/utils";
 
 // --- TRANSLATIONS ---
 
@@ -107,51 +109,51 @@ function FloatingNavbar() {
 
 const floatingAvatars = [
     { 
-        src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/kız1.png", 
         name: "Sophia",
         status: "Marketing AI Twin",
-        size: "w-16 h-16 md:w-20 md:h-20", 
-        pos: "left-[3%] top-[20%] md:top-[24%]", 
+        size: "w-12 h-12 md:w-20 md:h-20", 
+        pos: "left-[5%] top-[10%] md:left-[3%] md:top-[24%]", 
         delay: 0, 
         duration: 6, 
         glow: "from-pink-500/20 to-purple-500/20",
         badge: "✍️ Marketing"
     },
     { 
-        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/erkek1.png", 
         name: "Marcus",
         status: "Support AI Twin",
-        size: "w-14 h-14 md:w-18 md:h-18", 
-        pos: "left-[14%] top-[55%] md:top-[58%]", 
+        size: "w-10 h-10 md:w-18 md:h-18", 
+        pos: "left-[8%] top-[65%] md:left-[14%] md:top-[58%] hidden sm:flex", 
         delay: 1.5, 
         duration: 7, 
         glow: "from-blue-500/20 to-cyan-500/20",
         badge: "💬 Support"
     },
     { 
-        src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/kız2.png", 
         name: "Elena",
         status: "Developer AI Twin",
-        size: "w-16 h-16 md:w-22 md:h-22", 
-        pos: "right-[3%] top-[22%] md:top-[26%]", 
+        size: "w-12 h-12 md:w-22 md:h-22", 
+        pos: "right-[5%] top-[15%] md:right-[3%] md:top-[26%]", 
         delay: 0.8, 
         duration: 5.5, 
         glow: "from-violet-500/20 to-fuchsia-500/20",
         badge: "💻 Dev Mode"
     },
     { 
-        src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/erkek2.png", 
         name: "David",
         status: "Analytics AI Twin",
-        size: "w-12 h-12 md:w-16 md:h-16", 
-        pos: "right-[15%] top-[58%] md:top-[62%]", 
+        size: "w-10 h-10 md:w-16 md:h-16", 
+        pos: "right-[10%] top-[70%] md:right-[15%] md:top-[62%] hidden sm:flex", 
         delay: 2.2, 
         duration: 8, 
         glow: "from-amber-500/20 to-orange-500/20",
         badge: "📊 Analyst"
     },
     { 
-        src: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/kız3.png", 
         name: "Amina",
         status: "Product AI Twin",
         size: "w-14 h-14 md:w-18 md:h-18", 
@@ -162,7 +164,7 @@ const floatingAvatars = [
         badge: "🚀 Product"
     },
     { 
-        src: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&h=150&q=80", 
+        src: "/avatars/erkek3.png", 
         name: "Lucas",
         status: "Sales AI Twin",
         size: "w-14 h-14 md:w-18 md:h-18", 
@@ -181,7 +183,9 @@ function HeroSection() {
     const navT = home.nav || {};
 
     return (
-        <section className="relative pt-48 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-[#050505]">
+        <section className="relative pt-48 sm:pt-64 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-[#050505]">
+            {/* Added ambient glow for premium look */}
+            <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-violet-500/10 to-transparent pointer-events-none" />
             {/* Floating Avatars Background Elements */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
                 {floatingAvatars.map((av, index) => (
@@ -209,7 +213,7 @@ function HeroSection() {
                         <div className={`absolute -inset-3 bg-gradient-to-tr ${av.glow} rounded-full blur-xl opacity-40 group-hover:opacity-85 transition-opacity duration-300 -z-10`} />
 
                         {/* Avatar Main Circle */}
-                        <div className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-tr from-white/80 via-white/40 to-white/10 dark:from-white/15 dark:via-white/5 dark:to-transparent shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.37)] backdrop-blur-[6px] border border-white/20 dark:border-white/10 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                        <div className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-tr from-white/90 via-white/60 to-white/40 dark:from-white/20 dark:via-white/10 dark:to-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.37)] border border-white/30 dark:border-white/10 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                             <div className="relative w-full h-full rounded-full overflow-hidden">
                                 <img
                                     src={av.src}
@@ -278,12 +282,16 @@ function HeroSection() {
                     transition={{ duration: 0.5, delay: 0.3 }}
                     className="flex flex-col sm:flex-row items-center justify-center gap-4"
                 >
-                    <Button className="h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(124,58,237,0.3)]">
-                        {heroT.ctaPrimary} <ChevronRight className="w-4 h-4 ml-1" />
-                    </Button>
-                    <Button variant="outline" className="h-14 px-8 rounded-full border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-900 dark:text-white transition-all backdrop-blur-sm">
-                        {heroT.ctaSecondary}
-                    </Button>
+                    <Link href="/start">
+                        <Button className="h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(124,58,237,0.3)]">
+                            {heroT.ctaPrimary} <ChevronRight className="w-4 h-4 ml-1" />
+                        </Button>
+                    </Link>
+                    <a href="#how-it-works">
+                        <Button variant="outline" className="h-14 px-8 rounded-full border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-900 dark:text-white transition-all backdrop-blur-sm cursor-pointer hover:scale-105">
+                            {heroT.ctaSecondary}
+                        </Button>
+                    </a>
                 </motion.div>
             </div>
 
@@ -515,9 +523,10 @@ function BentoGridSection() {
                             {[4, 8, 3, 12, 5, 7, 3, 6, 4, 10, 2, 5].map((h, i) => (
                                 <motion.div
                                     key={i}
-                                    animate={{ height: [h * 3, h * 1.5, h * 3] }}
+                                    initial={{ scaleY: 0.1, originY: 1 }}
+                                    animate={{ scaleY: [0.1, (h * 3) / 36, 0.1] }}
                                     transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.1, ease: "easeInOut" }}
-                                    className="w-1.5 bg-zinc-900 dark:bg-white rounded-full opacity-80"
+                                    className="w-1.5 h-12 bg-zinc-900 dark:bg-white rounded-full opacity-80"
                                 />
                             ))}
                         </div>
@@ -597,25 +606,28 @@ function BentoGridSection() {
 
                                     {/* Grafik Çubukları */}
                                     <div className="h-40 flex items-end gap-[3px]">
-                                        {Array.from({ length: 40 }).map((_, i) => (
-                                            <motion.div
-                                                key={i}
-                                                initial={{ height: "10%" }}
-                                                animate={{
-                                                    height: `${20 + Math.random() * 80}%`,
-                                                }}
-                                                transition={{
-                                                    repeat: Infinity,
-                                                    repeatType: "reverse",
-                                                    duration: 1.5 + Math.random(),
-                                                    delay: i * 0.05
-                                                }}
-                                                className={`flex-1 rounded-t-full transition-colors duration-300 ${i > 25 && i < 35
-                                                    ? "bg-blue-500 dark:bg-blue-400"
-                                                    : "bg-zinc-200 dark:bg-zinc-800 group-hover/graph:bg-zinc-300 dark:group-hover/graph:bg-zinc-700"
-                                                    }`}
-                                            />
-                                        ))}
+                                        {Array.from({ length: 40 }).map((_, i) => {
+                                            const randomScale = 0.2 + Math.random() * 0.8;
+                                            return (
+                                                <motion.div
+                                                    key={i}
+                                                    initial={{ scaleY: 0.2, originY: 1 }}
+                                                    animate={{
+                                                        scaleY: [0.2, randomScale, 0.2],
+                                                    }}
+                                                    transition={{
+                                                        repeat: Infinity,
+                                                        duration: 1.5 + Math.random(),
+                                                        delay: i * 0.05,
+                                                        ease: "easeInOut"
+                                                    }}
+                                                    className={`flex-1 h-full rounded-t-full transition-colors duration-300 ${i > 25 && i < 35
+                                                        ? "bg-blue-500 dark:bg-blue-400"
+                                                        : "bg-zinc-200 dark:bg-zinc-800 group-hover/graph:bg-zinc-300 dark:group-hover/graph:bg-zinc-700"
+                                                        }`}
+                                                />
+                                            );
+                                        })}
                                     </div>
 
                                     {/* Alt Grid Çizgileri */}
@@ -822,6 +834,103 @@ function CTA() {
 
 
 
+function HowItWorksSection() {
+    const { language } = useLanguage();
+    
+    const title = language === 'tr' ? "Nasıl Çalışır?" : "How It Works";
+    const subtitle = language === 'tr' ? "Yapay zeka ikizinizi dakikalar içinde hazırlayın" : "Launch your AI digital twin in minutes, not months";
+    
+    const steps = language === 'tr' ? [
+        {
+            step: "01",
+            title: "Bilginizi Eğitin",
+            desc: "Blog yazıları, PDF'ler, sosyal medya gönderileri veya dökümanlarınızı yükleyin. AI ikiziniz sizin uzmanlığınızı anında öğrenir.",
+            color: "from-blue-600 to-indigo-600 shadow-blue-500/20"
+        },
+        {
+            step: "02",
+            title: "Sesinizi Klonlayın",
+            desc: "Yalnızca 10 saniyelik bir ses kaydı sağlayarak AI ikizinizin sizin tonlamanız ve duygusal vurgularınızla konuşmasını sağlayın.",
+            color: "from-violet-600 to-fuchsia-600 shadow-violet-500/20"
+        },
+        {
+            step: "03",
+            title: "7/24 Canlıya Alın",
+            desc: "İkizinizi edge sunucularımızda yayınlayın. Siz uyurken bile ziyaretçilerinizle etkileşime girsin ve lead toplasın.",
+            color: "from-emerald-600 to-teal-600 shadow-emerald-500/20"
+        }
+    ] : [
+        {
+            step: "01",
+            title: "Train Your Brain",
+            desc: "Upload blog posts, PDFs, social media updates, or docs. Your AI twin learns your expert knowledge instantly.",
+            color: "from-blue-600 to-indigo-600 shadow-blue-500/20"
+        },
+        {
+            step: "02",
+            title: "Clone Your Voice",
+            desc: "Provide a simple 10-second voice sample to clone your voice with human-like intonation and emotion.",
+            color: "from-violet-600 to-fuchsia-600 shadow-violet-500/20"
+        },
+        {
+            step: "03",
+            title: "Deploy 24/7",
+            desc: "Publish your AI twin to our high-speed edge nodes. It interacts with your audience and captures leads while you sleep.",
+            color: "from-emerald-600 to-teal-600 shadow-emerald-500/20"
+        }
+    ];
+
+    return (
+        <section id="how-it-works" className="py-32 bg-white dark:bg-[#050505] relative z-10 border-t border-zinc-200 dark:border-white/[0.06] scroll-mt-24">
+            <div className="max-w-[1200px] mx-auto px-6">
+                <div className="mb-24 text-center max-w-3xl mx-auto">
+                    <span className="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                        {language === 'tr' ? 'Adım Adım Süreç' : 'Step-by-step process'}
+                    </span>
+                    <h2 className="text-4xl md:text-6xl font-medium tracking-tight mt-3 mb-6 text-zinc-900 dark:text-white">
+                        {title}
+                    </h2>
+                    <p className="text-lg md:text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed font-normal">
+                        {subtitle}
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
+                    {/* Connecting lines for desktop */}
+                    <div className="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-[1px] bg-gradient-to-r from-transparent via-zinc-200 dark:via-zinc-800 to-transparent -translate-y-12 z-0" />
+
+                    {steps.map((item, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: index * 0.15 }}
+                            className="relative z-10 flex flex-col items-center text-center group"
+                        >
+                            {/* Step Badge Circle */}
+                            <div className={cn(
+                                "w-16 h-16 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-black text-xl shadow-xl transition-transform duration-300 group-hover:scale-110",
+                                item.color
+                            )}>
+                                {item.step}
+                            </div>
+                            
+                            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mt-8 mb-4 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
+                                {item.title}
+                            </h3>
+                            
+                            <p className="text-sm md:text-base text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm">
+                                {item.desc}
+                            </p>
+                        </motion.div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
+
 function HomeContent() {
     return (
         <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white font-sans antialiased selection:bg-violet-500/30">
@@ -829,6 +938,7 @@ function HomeContent() {
             <HeroSection />
             <LogoMarquee />
             <ProblemSection />
+            <HowItWorksSection />
             <BentoGridSection />
             <UseCases />
             <CommandSection />
@@ -839,7 +949,33 @@ function HomeContent() {
     );
 }
 
+
 export default function Home() {
+    const router = useRouter();
+    const [isNative, setIsNative] = useState<boolean | null>(null);
+
+    useEffect(() => {
+        // Dinamik olarak Capacitor import ediyoruz (Server Side Rendering'de hata vermemesi için)
+        import("@capacitor/core").then(({ Capacitor }) => {
+            const isMobile = Capacitor.isNativePlatform();
+            setIsNative(isMobile);
+            if (isMobile) {
+                router.push("/login");
+            }
+        }).catch(() => {
+            setIsNative(false);
+        });
+    }, [router]);
+
+    // Eğer mobil cihazsa, login sayfasına yönlendirilirken boş sayfa gösteriyoruz
+    if (isNative === true) {
+        return (
+            <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500"></div>
+            </div>
+        );
+    }
+
     return (
         <LanguageProvider>
             <HomeContent />
