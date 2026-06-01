@@ -462,7 +462,11 @@ export async function getSmartAIResponse(
             { role: "user", content: message },
         ];
 
+<<<<<<< HEAD
         // 7. Multi-Agent Orchestration (PRO: 4 AI parallel | FREE: 1 AI)
+=======
+        // 7. Provider Fallback
+>>>>>>> fab388f2f7fba52d3fc6e8e9236b01d4576cb2d3
         const UNSAFE = [/\bkill\b/i, /\bterror\b/i, /\bweapon/i];
 
         // Build knowledge context string for multi-agent
@@ -530,7 +534,11 @@ export async function getSmartAIResponse(
         for (const provider of PROVIDERS) {
             for (let attempt = 0; attempt < 2; attempt++) {
                 try {
+<<<<<<< HEAD
                     console.log(`[Provider Fallback] ${provider.name} (attempt ${attempt + 1})`);
+=======
+                    console.log(`[Provider] ${provider.name} (attempt ${attempt + 1})`);
+>>>>>>> fab388f2f7fba52d3fc6e8e9236b01d4576cb2d3
                     const aiStart = Date.now();
                     const result = await provider.generateResponse(messages, systemPrompt);
                     const aiTime = Date.now() - aiStart;
@@ -545,6 +553,13 @@ export async function getSmartAIResponse(
 
                     setCache(username, message, response);
 
+<<<<<<< HEAD
+=======
+                    console.log(
+                        `[OK] ${provider.name} | AI: ${aiTime}ms | Total: ${Date.now() - t0}ms`
+                    );
+
+>>>>>>> fab388f2f7fba52d3fc6e8e9236b01d4576cb2d3
                     return {
                         response,
                         provider: result.provider,
@@ -555,7 +570,10 @@ export async function getSmartAIResponse(
                             aiTime,
                             blocksUsed: finalBlocks.length,
                             cached: false,
+<<<<<<< HEAD
                             multiAgent: false,
+=======
+>>>>>>> fab388f2f7fba52d3fc6e8e9236b01d4576cb2d3
                         },
                     };
                 } catch (err: any) {
@@ -574,7 +592,11 @@ export async function getSmartAIResponse(
             }
         }
 
+<<<<<<< HEAD
         // 9. Graceful Fallback
+=======
+        // 8. Graceful Fallback
+>>>>>>> fab388f2f7fba52d3fc6e8e9236b01d4576cb2d3
         console.error("[Critical] All providers failed");
         return {
             response: "Şu an sistemde yoğunluk var, biraz sonra tekrar deneyin 😊",
