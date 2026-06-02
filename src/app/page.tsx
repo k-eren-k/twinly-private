@@ -269,8 +269,7 @@ const floatingAvatars = [
         pos: "left-[5%] top-[10%] md:left-[3%] md:top-[24%]", 
         delay: 0, 
         duration: 6, 
-        glow: "from-pink-500/20 to-purple-500/20",
-        badge: "✍️ Marketing"
+        glow: "from-pink-500/20 to-purple-500/20"
     },
     { 
         src: "/avatars/erkek1.png", 
@@ -280,8 +279,7 @@ const floatingAvatars = [
         pos: "left-[8%] top-[65%] md:left-[14%] md:top-[58%] hidden sm:flex", 
         delay: 1.5, 
         duration: 7, 
-        glow: "from-blue-500/20 to-cyan-500/20",
-        badge: "💬 Support"
+        glow: "from-blue-500/20 to-cyan-500/20"
     },
     { 
         src: "/avatars/kız2.png", 
@@ -291,8 +289,7 @@ const floatingAvatars = [
         pos: "right-[5%] top-[15%] md:right-[3%] md:top-[26%]", 
         delay: 0.8, 
         duration: 5.5, 
-        glow: "from-violet-500/20 to-fuchsia-500/20",
-        badge: "💻 Dev Mode"
+        glow: "from-violet-500/20 to-fuchsia-500/20"
     },
     { 
         src: "/avatars/erkek2.png", 
@@ -302,8 +299,7 @@ const floatingAvatars = [
         pos: "right-[10%] top-[70%] md:right-[15%] md:top-[62%] hidden sm:flex", 
         delay: 2.2, 
         duration: 8, 
-        glow: "from-amber-500/20 to-orange-500/20",
-        badge: "📊 Analyst"
+        glow: "from-amber-500/20 to-orange-500/20"
     },
     { 
         src: "/avatars/kız3.png", 
@@ -313,8 +309,7 @@ const floatingAvatars = [
         pos: "left-[24%] top-[12%] md:top-[16%] hidden lg:flex", 
         delay: 1, 
         duration: 6.5, 
-        glow: "from-emerald-500/20 to-teal-500/20",
-        badge: "🚀 Product"
+        glow: "from-emerald-500/20 to-teal-500/20"
     },
     { 
         src: "/avatars/erkek3.png", 
@@ -324,8 +319,7 @@ const floatingAvatars = [
         pos: "right-[24%] top-[14%] md:top-[18%] hidden lg:flex", 
         delay: 1.8, 
         duration: 7.5, 
-        glow: "from-indigo-500/20 to-blue-500/20",
-        badge: "💰 Sales"
+        glow: "from-indigo-500/20 to-blue-500/20"
     }
 ];
 
@@ -381,11 +375,6 @@ function HeroSection() {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-zinc-950"></span>
                             </span>
-
-                            {/* Small Mini-Badge */}
-                            <div className="absolute -top-2 -left-2 px-1.5 py-0.5 rounded-full bg-zinc-900/90 dark:bg-white/90 text-white dark:text-zinc-900 text-[8px] font-bold shadow-md border border-white/10 dark:border-zinc-900/10 scale-90 group-hover:scale-100 transition-transform whitespace-nowrap">
-                                {av.badge}
-                            </div>
                         </div>
 
                         {/* Beautiful Floating Interactive Tooltip */}
