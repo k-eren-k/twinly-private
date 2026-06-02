@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "me.twinly.app"
+    namespace = "app.blackbeark.twinly"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "me.twinly.app"
+        applicationId "app.blackbeark.twinly"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

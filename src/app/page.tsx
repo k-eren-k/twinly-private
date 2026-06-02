@@ -95,6 +95,130 @@ function ThemeToggle() {
     );
 }
 
+function MobileOnboardingScreen({
+    onLogin,
+    onSignup,
+}: {
+    onLogin: () => void;
+    onSignup: () => void;
+}) {
+    const slides = [
+        {
+            title: "Hoş geldin!",
+            subtitle: "Twinly'e, sana özel Holgeindin dünyasına hoş geldin.",
+            description: "Twinly, seni tanıyan ve alışkanlıklarını öğrenen bir AI ikizi sunar. Bu sayede planlarını, notlarını, içerik üretimini ve günlük işlerini tek bir noktadan yönetebilirsin.",
+            accent: "from-violet-500 to-fuchsia-500",
+        },
+        {
+            title: "1. Kişisel Tanıma",
+            subtitle: "Holgeindin seni keşfeder.",
+            description: "İlk adımda Twinly, ilgi alanlarını, stilini ve çalışma biçimini öğrenir. Böylece sana özel öneriler ve hızlı çözümler getirir.",
+            accent: "from-cyan-500 to-blue-500",
+        },
+        {
+            title: "2. Hedef Belirleme",
+            subtitle: "Kısa ve uzun vadeli hedeflerini ayarla.",
+            description: "Holgeindin, hedeflerine göre planlar oluşturur, sana hatırlatmalar gönderir ve ilerlemeni takip eder.",
+            accent: "from-emerald-500 to-teal-500",
+        },
+        {
+            title: "3. Zaman Kazanma",
+            subtitle: "Tekrarlayan işleri otomatikleştir.",
+            description: "E-postalardan içerik üretimine, görev takibinden not yönetimine kadar tekrar eden işleri kolaylaştır ve daha fazla zaman kazan.",
+            accent: "from-amber-500 to-orange-500",
+        },
+        {
+            title: "4. Yaratıcılığı Destekleme",
+            subtitle: "Fikirlerini hızla hayata geçir.",
+            description: "Holgeindin, yazılar, sunumlar, mesajlar ve fikir akışları için sana ilham verir, düzenler ve şekillendirir.",
+            accent: "from-pink-500 to-rose-500",
+        },
+        {
+            title: "5. Güvenli ve Anlamlı",
+            subtitle: "Verilerin senin kontrolünde.",
+            description: "Twinly, kullandığın veriyi güvende tutar. Senin ihtiyaçlarına göre önerir ve kişisel deneyimini sürekli geliştirir.",
+            accent: "from-slate-500 to-zinc-500",
+        },
+    ];
+    const [currentSlide, setCurrentSlide] = useState(0);
+
+    const slide = slides[currentSlide];
+    const isLastSlide = currentSlide === slides.length - 1;
+
+    return (
+        <div className="min-h-screen bg-[#050505] text-white flex flex-col">
+            <div className="relative flex-1 flex flex-col justify-center items-center px-6 py-8 text-center">
+                <div className="max-w-md w-full rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl overflow-hidden">
+                    <div className={`p-6 bg-gradient-to-r ${slide.accent} text-white`}>
+                        <div className="flex flex-col items-center gap-4">
+                            <div className="w-24 h-24 rounded-3xl bg-white/10 flex items-center justify-center shadow-lg">
+                                <img src="/mobilelogo.png" alt="Twinly Logo" className="w-16 h-16 object-contain" />
+                            </div>
+                            <div>
+                                <h1 className="text-3xl font-bold">{slide.title}</h1>
+                                <p className="mt-2 text-sm text-white/80">{slide.subtitle}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="p-6 bg-[#060606] text-left space-y-6">
+                        <p className="text-sm text-zinc-300 leading-7">{slide.description}</p>
+
+                        <div className="flex items-center justify-center gap-2">
+                            {slides.map((_, index) => (
+                                <button
+                                    key={index}
+                                    type="button"
+                                    onClick={() => setCurrentSlide(index)}
+                                    className={`h-2.5 w-2.5 rounded-full transition ${index === currentSlide ? 'bg-white' : 'bg-zinc-600'}`}
+                                />
+                            ))}
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            <Button
+                                variant="outline"
+                                onClick={() => setCurrentSlide((prev) => Math.max(prev - 1, 0))}
+                                disabled={currentSlide === 0}
+                                className="w-full rounded-full border-white/20 text-white hover:bg-white/10 disabled:opacity-40"
+                            >
+                                Geri
+                            </Button>
+                            {isLastSlide ? (
+                                <Button onClick={onLogin} className="w-full rounded-full bg-white text-black hover:bg-zinc-100">
+                                    Başlayalım
+                                </Button>
+                            ) : (
+                                <Button
+                                    onClick={() => setCurrentSlide((prev) => Math.min(prev + 1, slides.length - 1))}
+                                    className="w-full rounded-full bg-white text-black hover:bg-zinc-100"
+                                >
+                                    Devam Et
+                                </Button>
+                            )}
+                        </div>
+
+                        {isLastSlide && (
+                            <div className="text-center text-xs text-zinc-500">
+                                <p>Hemen hesabına giriş yapabilir veya yeni bir hesap açabilirsin.</p>
+                                <button
+                                    type="button"
+                                    onClick={onSignup}
+                                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white underline underline-offset-4"
+                                >
+                                    Kaydolmak istiyorum
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+            <div className="px-6 pb-8 text-center text-xs text-zinc-500">
+                <p>6 aşamalı tanıtımı tamamla ve Twinly yolculuğuna başla.</p>
+            </div>
+        </div>
+    );
+}
+
 // --- MAIN COMPONENTS ---
 
 function FloatingNavbar() {
@@ -953,6 +1077,7 @@ function HomeContent() {
 export default function Home() {
     const router = useRouter();
     const [isNative, setIsNative] = useState<boolean | null>(null);
+    const [showMobileOnboarding, setShowMobileOnboarding] = useState(false);
 
     useEffect(() => {
         // Dinamik olarak Capacitor import ediyoruz (Server Side Rendering'de hata vermemesi için)
@@ -960,12 +1085,31 @@ export default function Home() {
             const isMobile = Capacitor.isNativePlatform();
             setIsNative(isMobile);
             if (isMobile) {
-                router.push("/login");
+                const seenOnboarding = localStorage.getItem("twinly_mobile_onboarding_seen");
+                if (seenOnboarding !== "1") {
+                    setShowMobileOnboarding(true);
+                    return;
+                }
+                router.push("/auth/login");
             }
         }).catch(() => {
             setIsNative(false);
         });
     }, [router]);
+
+    const handleMobileLogin = () => {
+        localStorage.setItem("twinly_mobile_onboarding_seen", "1");
+        router.push("/auth/login");
+    };
+
+    const handleMobileSignup = () => {
+        localStorage.setItem("twinly_mobile_onboarding_seen", "1");
+        router.push("/auth/signup");
+    };
+
+    if (isNative === true && showMobileOnboarding) {
+        return <MobileOnboardingScreen onLogin={handleMobileLogin} onSignup={handleMobileSignup} />;
+    }
 
     // Eğer mobil cihazsa, login sayfasına yönlendirilirken boş sayfa gösteriyoruz
     if (isNative === true) {

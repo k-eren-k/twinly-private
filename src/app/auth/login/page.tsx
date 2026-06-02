@@ -35,7 +35,7 @@ function LoginPageContent() {
     const [passwordFor2FA, setPasswordFor2FA] = useState("");
     const { t } = useLanguage();
     const branding = useBranding();
-    const logoUrl = branding?.logoUrl || "/logo.png";
+    const logoUrl = branding?.logoUrl || "/mobilelogo.png";
 
     const form = useForm<LoginInput>({
         resolver: zodResolver(loginSchema),

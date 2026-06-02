@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'me.twinly.app',
-  appName: 'Twinly',
+  appId: 'app.blackbeark.twinly',
+  appName: 'Twinly - Your AI Twin',
   webDir: 'out',
   server: {
     // Development: Canlı sunucuya bağlan (geliştirme sırasında)

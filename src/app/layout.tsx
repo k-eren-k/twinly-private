@@ -37,8 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
   
   // Use specific SEO images if available in settings (we should add these to the schema/type)
   // For now we use the ones we have
-  const ogImage = settings.logoUrl; 
-  const twitterImage = settings.logoUrl;
+  const ogImage = settings.logoUrl || "/mobilelogo.png"; 
+  const twitterImage = settings.logoUrl || "/mobilelogo.png";
 
   if (isMaintenance) {
     return {
@@ -79,11 +79,11 @@ export async function generateMetadata(): Promise<Metadata> {
             { url: "/favicon.ico", type: 'image/x-icon' }
           ]
         : [
-            { url: "/favicon.ico", type: 'image/x-icon' }
+            { url: "/mobilelogo.png", type: 'image/png' }
           ],
-      shortcut: [settings.logoUrl || "/favicon.ico"],
+      shortcut: [settings.logoUrl || "/mobilelogo.png"],
       apple: [
-        { url: settings.logoUrl || "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+        { url: settings.logoUrl || "/mobilelogo.png", sizes: "180x180", type: "image/png" },
       ],
     },
     openGraph: {
@@ -157,9 +157,11 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href={brandingSettings.logoUrl || "/favicon.ico"} />
-        <link rel="shortcut icon" href={brandingSettings.logoUrl || "/favicon.ico"} />
-        <link rel="apple-touch-icon" href={brandingSettings.logoUrl || "/favicon.ico"} />
+        <meta name="theme-color" content="#050505" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <link rel="icon" href={brandingSettings.logoUrl || "/mobilelogo.png"} />
+        <link rel="shortcut icon" href={brandingSettings.logoUrl || "/mobilelogo.png"} />
+        <link rel="apple-touch-icon" href={brandingSettings.logoUrl || "/mobilelogo.png"} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20`}

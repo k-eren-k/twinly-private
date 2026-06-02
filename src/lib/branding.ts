@@ -25,7 +25,7 @@ export async function getEffectiveBranding(): Promise<BrandingSettings> {
         console.error("Database connection failed during branding fetch, using defaults.");
     }
 
-    const siteTitle = settings?.siteTitle || "Twinly - AI Digital Twin";
+    const siteTitle = settings?.siteTitle || "Twinly - Your AI Twin";
     const siteDescription = settings?.siteDescription || "Personal presence infrastructure for the digital age.";
 
     let logoUrl = settings?.activeLogoSelect === 1

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Twinly</string>
-    <string name="title_activity_main">Twinly</string>
-    <string name="package_name">me.twinly.app</string>
-    <string name="custom_url_scheme">me.twinly.app</string>
+    <string name="app_name">Twinly - Your AI Twin</string>
+    <string name="title_activity_main">Twinly - Your AI Twin</string>
+    <string name="package_name">app.blackbeark.twinly</string>
+    <string name="custom_url_scheme">app.blackbeark.twinly</string>
 </resources>

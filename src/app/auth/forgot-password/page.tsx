@@ -25,7 +25,7 @@ function ForgotPasswordContent() {
 
     const { t } = useLanguage();
     const branding = useBranding();
-    const logoUrl = branding?.logoUrl || "/logo.png";
+    const logoUrl = branding?.logoUrl || "/mobilelogo.png";
 
     const isSuccess = message?.type === 'success';
 

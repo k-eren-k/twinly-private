@@ -510,7 +510,7 @@ export function AdvancedPerformanceAnalyzer() {
     };
 
     analyze();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [pathname, isAnalyzing]);
 
   const startAnalysis = useCallback(async () => {

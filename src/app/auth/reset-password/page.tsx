@@ -34,7 +34,7 @@ function ResetPasswordContent() {
 
     const { t } = useLanguage();
     const branding = useBranding();
-    const logoUrl = branding?.logoUrl || "/logo.png";
+    const logoUrl = branding?.logoUrl || "/mobilelogo.png";
 
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");

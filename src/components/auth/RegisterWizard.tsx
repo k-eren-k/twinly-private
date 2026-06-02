@@ -29,7 +29,7 @@ function RegisterWizardContent() {
     const router = useRouter();
     const { t } = useLanguage();
     const branding = useBranding();
-    const logoUrl = branding?.logoUrl || "/logo.png";
+    const logoUrl = branding?.logoUrl || "/mobilelogo.png";
 
     // State Management
     const [current, setCurrent] = useState<number>(0);
