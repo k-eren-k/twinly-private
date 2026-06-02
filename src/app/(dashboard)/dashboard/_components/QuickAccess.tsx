@@ -45,7 +45,7 @@ export function QuickAccess() {
                 {actions.map((action, i) => (
                     <Link key={i} href={action.href} className="block h-full">
                         <BentoCard delay={0.4 + (i * 0.1)} className="h-full hover:-translate-y-1 hover:border-zinc-300 dark:hover:border-zinc-600 group cursor-pointer flex flex-col items-start justify-center p-8">
-                            <div className={cn("w-14 h-14 rounded-[20px] flex items-center justify-center mb-5 bg-gradient-to-br text-white shadow-lg group-hover:scale-110 transition-transform", action.gradient)}>
+                            <div className={cn(\"w-14 h-14 rounded-xl flex items-center justify-center mb-5 bg-gradient-to-br text-white shadow-lg group-hover:scale-110 transition-transform\", action.gradient)}>
                                 <action.icon className="w-7 h-7" />
                             </div>
                             <h4 className="font-bold text-xl text-zinc-900 dark:text-white mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">

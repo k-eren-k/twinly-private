@@ -12,6 +12,7 @@ import confetti from "canvas-confetti";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Gift } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface DashboardClientProps {
     stats: {
@@ -22,6 +23,34 @@ interface DashboardClientProps {
     session: any;
     profile: any;
 }
+
+// Floating AI Agent Avatars for Dashboard
+const dashboardAgents = [
+    { 
+        src: "/avatars/kız1.png", 
+        name: "Assistant",
+        size: "w-10 h-10 md:w-14 md:h-14", 
+        pos: "top-12 left-8 md:left-16", 
+        delay: 0, 
+        duration: 4, 
+    },
+    { 
+        src: "/avatars/erkek1.png", 
+        name: "Analyst",
+        size: "w-8 h-8 md:w-12 md:h-12", 
+        pos: "top-32 right-12 md:right-20", 
+        delay: 0.5, 
+        duration: 5, 
+    },
+    { 
+        src: "/avatars/kız2.png", 
+        name: "Optimizer",
+        size: "w-9 h-9 md:w-13 md:h-13", 
+        pos: "top-48 left-1/4", 
+        delay: 1, 
+        duration: 4.5, 
+    },
+];
 
 export function DashboardClient({ stats, session, profile }: DashboardClientProps) {
     const { t, language } = useLanguage();
@@ -60,9 +89,49 @@ export function DashboardClient({ stats, session, profile }: DashboardClientProp
     }, []);
 
     return (
-        <div className="min-h-screen bg-zinc-50/50 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-12">
+        <div className="min-h-screen bg-zinc-50/50 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-12 relative overflow-hidden">
 
-            {/* Background Effects Removed */}
+            {/* Floating AI Agents Background */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
+                {dashboardAgents.map((agent, index) => (
+                    <motion.div
+                        key={index}
+                        initial={{ opacity: 0, scale: 0.7 }}
+                        animate={{ 
+                            opacity: [0, 0.6, 0.6, 0], 
+                            scale: [0.7, 1, 1, 0.7],
+                            y: [0, -8, 0] 
+                        }}
+                        transition={{ 
+                            opacity: { duration: 1.5, delay: index * 0.2 },
+                            scale: { duration: 1.5, delay: index * 0.2 },
+                            y: { 
+                                duration: agent.duration, 
+                                repeat: Infinity, 
+                                ease: "easeInOut", 
+                                delay: agent.delay 
+                            }
+                        }}
+                        className={`absolute ${agent.pos} ${agent.size} pointer-events-auto`}
+                    >
+                        <div className="relative w-full h-full rounded-full p-0.5 bg-gradient-to-tr from-white/80 via-white/50 to-white/30 dark:from-white/15 dark:via-white/8 dark:to-white/3 shadow-lg border border-white/20 dark:border-white/10">
+                            <div className="relative w-full h-full rounded-full overflow-hidden">
+                                <img
+                                    src={agent.src}
+                                    alt={agent.name}
+                                    className="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <span className="absolute bottom-0 right-0 flex h-2 w-2">
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                            </span>
+                        </div>
+                    </motion.div>
+                ))}
+            </div>
+
+            {/* Background Effects */}
 
             <div className="relative z-10 max-w-[1400px] mx-auto px-4 md:px-8 pt-12 space-y-10">
 
@@ -90,7 +159,7 @@ export function DashboardClient({ stats, session, profile }: DashboardClientProp
 
             {/* Premium 14-Day Free Gift Modal */}
             <Dialog open={showGiftModal} onOpenChange={setShowGiftModal}>
-                <DialogContent className="max-w-md rounded-[2.5rem] p-8 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden relative">
+                <DialogContent className="max-w-md rounded-2xl p-8 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden relative" onClick={(e) => e.stopPropagation()}>
                     <div className="absolute -top-10 -right-10 w-40 h-40 bg-violet-500/10 rounded-full blur-3xl pointer-events-none" />
                     <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
                     

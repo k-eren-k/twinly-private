@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminPageWrapper } from "@/components/admin/AdminPageWrapper";
 import { 
     getAdminDashboardStats, 
     getAdminRecentActivity, 
@@ -50,22 +50,22 @@ export function AdminDashboardClient() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="w-12 h-12 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
-                    <p className="text-zinc-500 text-sm font-medium animate-pulse">Loading overview...</p>
+            <AdminPageWrapper>
+                <div className="min-h-96 flex items-center justify-center">
+                    <div className="flex flex-col items-center gap-4">
+                        <div className="w-12 h-12 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+                        <p className="text-zinc-500 text-sm font-medium animate-pulse">Loading overview...</p>
+                    </div>
                 </div>
-            </div>
+            </AdminPageWrapper>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#09090b] text-zinc-400 font-sans flex">
-            <AdminSidebar />
-
-            <main className="flex-1 flex flex-col h-screen overflow-hidden">
+        <AdminPageWrapper>
+            <div className="text-zinc-400 font-sans">
                 {/* Header */}
-                <header className="h-16 border-b border-zinc-800/60 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-40">
+                <header className="hidden md:flex h-16 border-b border-zinc-800/60 bg-zinc-950/50 backdrop-blur-xl items-center justify-between px-4 md:px-6 -mx-3 md:-mx-6 -mt-3 md:-mt-6 mb-6 md:mb-8">
                     <div className="flex items-center gap-4">
                         <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
                             <LayoutDashboard className="w-4 h-4" />
@@ -78,31 +78,21 @@ export function AdminDashboardClient() {
                             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
                             <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Systems Nominal</span>
                         </div>
-                        <div className="h-8 w-px bg-zinc-800/60 mx-2"></div>
-                        <button className="p-2 text-zinc-500 hover:text-white transition-colors">
-                            <Search className="w-4 h-4" />
-                        </button>
                     </div>
                 </header>
 
                 {/* Content */}
-                <div className="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-8">
+                <div className="space-y-6 md:space-y-8">
                     {/* Welcome Section */}
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div className="flex flex-col gap-4">
                         <div>
-                            <h2 className="text-3xl font-extrabold text-white tracking-tight">Dashboard</h2>
-                            <p className="text-zinc-500 text-sm mt-1 font-medium">Welcome back, Administrator. Here's what's happening today.</p>
-                        </div>
-                        <div className="flex items-center gap-3">
-                            <div className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center gap-2">
-                                <Clock className="w-3.5 h-3.5 text-zinc-500" />
-                                <span className="text-xs font-bold text-zinc-300">{new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-                            </div>
+                            <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Dashboard</h2>
+                            <p className="text-zinc-500 text-xs md:text-sm mt-1 font-medium">Welcome back, Administrator. Here's what's happening today.</p>
                         </div>
                     </div>
 
                     {/* Stats Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
                         <StatCard 
                             title="Total Users" 
                             value={stats?.users?.total || 0} 
@@ -137,17 +127,110 @@ export function AdminDashboardClient() {
                         />
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
                         {/* System Health */}
                         <div className="lg:col-span-1 space-y-6">
-                            <div className="bg-zinc-950 border border-zinc-800/60 rounded-3xl p-6 shadow-2xl relative overflow-hidden group">
+                            <div className="bg-zinc-950 border border-zinc-800/60 rounded-xl md:rounded-3xl p-4 md:p-6 shadow-2xl relative overflow-hidden group">
                                 <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                                    <Activity className="w-32 h-32 text-white" />
+                                    <Activity className="w-24 md:w-32 h-24 md:h-32 text-white" />
                                 </div>
-                                <h3 className="text-sm font-bold text-white uppercase tracking-widest mb-6 flex items-center gap-2">
+                                <h3 className="text-xs md:text-sm font-bold text-white uppercase tracking-widest mb-4 md:mb-6 flex items-center gap-2">
                                     <Zap className="w-4 h-4 text-yellow-500" /> System Vitality
                                 </h3>
                                 
+                                <div className="space-y-4 md:space-y-6">
+                                    <HealthItem 
+                                        label="Database Status" 
+                                        status={health?.database?.status === 'healthy' ? 'operational' : 'degraded'} 
+                                        value={`${health?.database?.responseTime || 0}ms`}
+                                        icon={Database}
+                                    />
+                                    <HealthItem 
+                                        label="API Latency" 
+                                        status="operational" 
+                                        value="24ms"
+                                        icon={Activity}
+                                    />
+                                    <HealthItem 
+                                        label="Server Uptime" 
+                                        status="operational" 
+                                        value={formatUptime(health?.uptime || 0)}
+                                        icon={Clock}
+                                    />
+                                    <div className="pt-4 border-t border-zinc-800/60">
+                                        <div className="flex items-center justify-between mb-2">
+                                            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Memory Usage</span>
+                                            <span className="text-xs font-bold text-white">{health?.memory?.used || 0}MB / {health?.memory?.total || 0}MB</span>
+                                        </div>
+                                        <div className="h-2 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800/50">
+                                            <div 
+                                                className="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-1000" 
+                                                style={{ width: `${((health?.memory?.used || 0) / (health?.memory?.total || 1)) * 100}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <Link href="/admin/analytics" className="block p-4 md:p-6 bg-blue-600 rounded-xl md:rounded-3xl group relative overflow-hidden transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-900/20">
+                                <div className="absolute top-0 right-0 p-4 opacity-20 -mr-4 -mt-4 group-hover:scale-110 transition-transform">
+                                    <ArrowUpRight className="w-16 md:w-24 h-16 md:h-24 text-white" />
+                                </div>
+                                <p className="text-blue-100 text-[10px] font-bold uppercase tracking-widest mb-1">Deep Dive</p>
+                                <h3 className="text-lg md:text-xl font-bold text-white">Advanced Analytics</h3>
+                                <p className="text-blue-200/70 text-xs mt-2 font-medium">Explore detailed user behavior, geographic data, and performance trends.</p>
+                            </Link>
+                        </div>
+
+                        {/* Recent Activity */}
+                        <div className="lg:col-span-2 bg-zinc-950 border border-zinc-800/60 rounded-xl md:rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+                            <div className="p-4 md:p-6 border-b border-zinc-800/60 flex items-center justify-between">
+                                <h3 className="text-xs md:text-sm font-bold text-white uppercase tracking-widest flex items-center gap-2">
+                                    <Activity className="w-4 h-4 text-blue-500" /> Recent Pulse
+                                </h3>
+                                <button className="text-[10px] font-bold text-zinc-500 hover:text-white uppercase tracking-widest transition-colors">View All</button>
+                            </div>
+                            
+                            <div className="flex-1 overflow-y-auto max-h-96 md:max-h-full">
+                                <div className="divide-y divide-zinc-800/60">
+                                    {activity?.recentUsers?.map((user: any) => (
+                                        <ActivityRow 
+                                            key={user.id}
+                                            icon={Users}
+                                            color="blue"
+                                            title={user.name || user.username}
+                                            description={`Joined as ${user.subscriptionType} user`}
+                                            time={formatTimeAgo(user.createdAt)}
+                                        />
+                                    ))}
+                                    {activity?.recentTickets?.map((ticket: any) => (
+                                        <ActivityRow 
+                                            key={ticket.id}
+                                            icon={Ticket}
+                                            color="amber"
+                                            title={ticket.subject}
+                                            description={`Support ticket in ${ticket.category}`}
+                                            time={formatTimeAgo(ticket.createdAt)}
+                                        />
+                                    ))}
+                                    {activity?.recentBlogPosts?.map((post: any) => (
+                                        <ActivityRow 
+                                            key={post.id}
+                                            icon={FileText}
+                                            color="purple"
+                                            title={post.title}
+                                            description="New blog post published"
+                                            time={formatTimeAgo(post.createdAt)}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </AdminPageWrapper>
+    );
                                 <div className="space-y-6">
                                     <HealthItem 
                                         label="Database Status" 

@@ -58,12 +58,16 @@ const navGroups = [
   }
 ];
 
-export function AdminSidebar() {
+interface AdminSidebarProps {
+  onItemClick?: () => void;
+}
+
+export function AdminSidebar({ onItemClick }: AdminSidebarProps = {}) {
   const pathname = usePathname();
   const { logout } = useAdminAuth();
 
   return (
-    <aside className="w-64 h-screen bg-[#09090b] border-r border-zinc-800/60 flex flex-col sticky top-0 z-50">
+    <aside className="w-64 h-screen bg-[#09090b] border-r border-zinc-800/60 flex flex-col top-0 z-50 md:sticky">
 
       {/* Brand Header */}
       <div className="h-16 flex items-center px-6 border-b border-zinc-800/60 bg-zinc-950/50 backdrop-blur-md">
@@ -96,6 +100,7 @@ export function AdminSidebar() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    onClick={onItemClick}
                     className={`
                       relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 group
                       ${isActive

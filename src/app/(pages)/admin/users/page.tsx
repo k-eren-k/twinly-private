@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminPageWrapper } from "@/components/admin/AdminPageWrapper";
 import {
     Search,
     Shield,
@@ -209,10 +209,8 @@ export default function AdminUsersPage() {
     });
 
     return (
-        <div className="min-h-screen bg-black flex">
-            <AdminSidebar />
-
-            <main className="flex-1 min-h-screen">
+        <AdminPageWrapper>
+            <div>
                 <header className="h-14 border-b border-zinc-800 flex items-center justify-between px-6">
                     <h1 className="text-sm font-medium text-white">Users</h1>
                     {userStats && <span className="text-xs text-zinc-500">{userStats.totalUsers} total</span>}
@@ -228,16 +226,16 @@ export default function AdminUsersPage() {
                                 { label: "Banned", value: userStats.bannedUsers },
                                 { label: "Admins", value: userStats.admins }
                             ].map(s => (
-                                <div key={s.label} className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
-                                    <p className="text-xs text-zinc-400 mb-1">{s.label}</p>
-                                    <p className="text-xl font-semibold text-white">{s.value}</p>
+                                <div key={s.label} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 sm:p-4">
+                                    <p className="text-[10px] sm:text-xs text-zinc-400 mb-1">{s.label}</p>
+                                    <p className="text-lg sm:text-xl font-semibold text-white">{s.value}</p>
                                 </div>
                             ))}
                         </div>
                     )}
 
                     {/* Tabs */}
-                    <div className="flex items-center gap-1 mb-6 border-b border-zinc-800">
+                    <div className="flex items-center gap-1 mb-6 border-b border-zinc-800 overflow-x-auto">
                         {[
                             { id: "users", label: "Active" },
                             { id: "banned", label: "Banned" },
@@ -246,7 +244,7 @@ export default function AdminUsersPage() {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id as TabType)}
-                                className={`px-4 py-2 text-sm transition-colors border-b-2 -mb-px ${activeTab === tab.id
+                                className={`px-2 sm:px-4 py-2 text-xs sm:text-sm whitespace-nowrap transition-colors border-b-2 -mb-px ${activeTab === tab.id
                                     ? "text-white border-white"
                                     : "text-zinc-400 border-transparent hover:text-white"
                                     }`}
@@ -257,32 +255,34 @@ export default function AdminUsersPage() {
                     </div>
 
                     {/* Search & Actions */}
-                    <div className="flex items-center gap-3 mb-4">
-                        <div className="relative flex-1 max-w-xs">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 mb-4">
+                        <div className="relative flex-1 min-w-0 sm:max-w-xs">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                             <input
                                 type="text"
-                                placeholder="Search users..."
+                                placeholder="Search..."
                                 value={searchQuery}
                                 onChange={e => setSearchQuery(e.target.value)}
                                 className="w-full h-9 pl-9 pr-3 bg-zinc-900 border border-zinc-800 rounded-md text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-zinc-700"
                             />
                         </div>
-                        {activeTab === "ip-bans" && (
-                            <button
-                                onClick={() => setShowIPModal(true)}
-                                className="h-9 px-3 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200 transition-colors"
-                            >
-                                Ban IP
+                        <div className="flex gap-2 sm:gap-3">
+                            {activeTab === "ip-bans" && (
+                                <button
+                                    onClick={() => setShowIPModal(true)}
+                                    className="h-9 px-3 bg-white text-black text-xs sm:text-sm font-medium rounded-md hover:bg-zinc-200 transition-colors flex-1 sm:flex-none"
+                                >
+                                    Ban IP
+                                </button>
+                            )}
+                            <button onClick={loadData} className="h-9 w-9 flex items-center justify-center border border-zinc-800 rounded-md text-zinc-400 hover:text-white transition-colors flex-shrink-0">
+                                <RefreshCw className="w-4 h-4" />
                             </button>
-                        )}
-                        <button onClick={loadData} className="h-9 w-9 flex items-center justify-center border border-zinc-800 rounded-md text-zinc-400 hover:text-white transition-colors">
-                            <RefreshCw className="w-4 h-4" />
-                        </button>
+                        </div>
                     </div>
 
                     {/* Content */}
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-x-auto">
                         {loading ? (
                             <div className="p-8 text-center">
                                 <div className="w-5 h-5 border-2 border-zinc-700 border-t-white rounded-full animate-spin mx-auto"></div>
@@ -291,13 +291,13 @@ export default function AdminUsersPage() {
                             ipBans.length === 0 ? (
                                 <div className="p-8 text-center text-zinc-500 text-sm">No IP bans</div>
                             ) : (
-                                <table className="w-full">
+                                <table className="w-full min-w-max">
                                     <thead>
                                         <tr className="border-b border-zinc-800">
-                                            <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">IP</th>
-                                            <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Reason</th>
-                                            <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Expires</th>
-                                            <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3 w-20"></th>
+                                            <th className="text-left text-xs font-medium text-zinc-400 px-2 sm:px-4 py-2 sm:py-3">IP</th>
+                                            <th className="text-left text-xs font-medium text-zinc-400 px-2 sm:px-4 py-2 sm:py-3">Reason</th>
+                                            <th className="text-left text-xs font-medium text-zinc-400 px-2 sm:px-4 py-2 sm:py-3">Expires</th>
+                                            <th className="text-left text-xs font-medium text-zinc-400 px-2 sm:px-4 py-2 sm:py-3 w-16"></th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-zinc-800">

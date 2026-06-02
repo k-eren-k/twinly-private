@@ -244,7 +244,7 @@ export function AICommandCenter() {
         date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
     return (
-        <div className="rounded-[32px] bg-white/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/[0.08] shadow-xl dark:shadow-none backdrop-blur-md relative">
+        <div className="rounded-2xl bg-white/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/[0.08] shadow-xl dark:shadow-none backdrop-blur-md relative">
 
             {/* ── Header ── */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 pb-4">
