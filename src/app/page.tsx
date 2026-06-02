@@ -105,14 +105,14 @@ function MobileOnboardingScreen({
     const slides = [
         {
             title: "Hoş geldin!",
-            subtitle: "Twinly'e, sana özel Holgeindin dünyasına hoş geldin.",
-            description: "Twinly, seni tanıyan ve alışkanlıklarını öğrenen bir AI ikizi sunar. Bu sayede planlarını, notlarını, içerik üretimini ve günlük işlerini tek bir noktadan yönetebilirsin.",
+            subtitle: "Twinly mobil ekrandan başlıyor.",
+            description: "Cebindeki AI asistanınla anında tanış. Günlük ajandan, hatırlatmaların ve notların artık tek bir mobil ekranda toplanıyor.",
             accent: "from-violet-500 to-fuchsia-500",
         },
         {
-            title: "1. Kişisel Tanıma",
-            subtitle: "Holgeindin seni keşfeder.",
-            description: "İlk adımda Twinly, ilgi alanlarını, stilini ve çalışma biçimini öğrenir. Böylece sana özel öneriler ve hızlı çözümler getirir.",
+            title: "Kişisel Akışın",
+            subtitle: "Seni kullandıkça öğrenir.",
+            description: "Twinly, mobil alışkanlıklarına göre öneriler üretir. Sık kullandığın görevleri, notları ve iletişim tarzını hızla kavrar.",
             accent: "from-cyan-500 to-blue-500",
         },
         {
@@ -122,15 +122,15 @@ function MobileOnboardingScreen({
             accent: "from-emerald-500 to-teal-500",
         },
         {
-            title: "3. Zaman Kazanma",
-            subtitle: "Tekrarlayan işleri otomatikleştir.",
-            description: "E-postalardan içerik üretimine, görev takibinden not yönetimine kadar tekrar eden işleri kolaylaştır ve daha fazla zaman kazan.",
+            title: "Hızlı İçerik Üretimi",
+            subtitle: "Mesaj, e-posta, not anında.",
+            description: "Twinly mobilde yazı taslağı, mesaj veya paylaşım metni hazırlamana yardım eder. Tek dokunuşla fikirlerin hazır hale gelir.",
             accent: "from-amber-500 to-orange-500",
         },
         {
-            title: "4. Yaratıcılığı Destekleme",
-            subtitle: "Fikirlerini hızla hayata geçir.",
-            description: "Holgeindin, yazılar, sunumlar, mesajlar ve fikir akışları için sana ilham verir, düzenler ve şekillendirir.",
+            title: "Her An Yardımcı",
+            subtitle: "Sorularına anında cevap.",
+            description: "Mobildeki ihtiyaçlarına uygun öneriler ve adımlar sunar. Twinly, yeni fikir üretiminden günlük işleri tamamlamaya kadar yanınında.",
             accent: "from-pink-500 to-rose-500",
         },
         {
@@ -149,26 +149,55 @@ function MobileOnboardingScreen({
         <div className="min-h-screen bg-[#050505] text-white flex flex-col">
             <div className="relative flex-1 flex flex-col justify-center items-center px-6 py-8 text-center">
                 <div className="max-w-md w-full rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl overflow-hidden">
-                    <div className={`p-6 bg-gradient-to-r ${slide.accent} text-white`}>
+                    <motion.div initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45 }} className={`p-6 bg-gradient-to-r ${slide.accent} text-white`}>
                         <div className="flex flex-col items-center gap-4">
-                            <div className="w-24 h-24 rounded-3xl bg-white/10 flex items-center justify-center shadow-lg">
+                            <motion.div initial={{ scale: 0.85 }} animate={{ scale: 1 }} transition={{ duration: 0.45 }} className="w-24 h-24 rounded-3xl bg-white/10 flex items-center justify-center shadow-lg">
                                 <img src="/mobilelogo.png" alt="Twinly Logo" className="w-16 h-16 object-contain" />
-                            </div>
+                            </motion.div>
                             <div>
-                                <h1 className="text-3xl font-bold">{slide.title}</h1>
-                                <p className="mt-2 text-sm text-white/80">{slide.subtitle}</p>
+                                <h1 className="text-3xl font-bold">
+                                    <motion.span key={slide.title} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>{slide.title}</motion.span>
+                                </h1>
+                                <p className="mt-2 text-sm text-white/80">
+                                    <motion.span key={slide.subtitle} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.04 }}>{slide.subtitle}</motion.span>
+                                </p>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
+
                     <div className="p-6 bg-[#060606] text-left space-y-6">
-                        <p className="text-sm text-zinc-300 leading-7">{slide.description}</p>
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={currentSlide}
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                transition={{ duration: 0.35 }}
+                                drag="x"
+                                dragConstraints={{ left: 0, right: 0 }}
+                                onDragEnd={(event, info) => {
+                                    const threshold = 50;
+                                    if (info.offset.x < -threshold) {
+                                        setCurrentSlide((s) => Math.min(s + 1, slides.length - 1));
+                                    } else if (info.offset.x > threshold) {
+                                        setCurrentSlide((s) => Math.max(s - 1, 0));
+                                    }
+                                }}
+                            >
+                                <p className="text-sm text-zinc-300 leading-7">{slide.description}</p>
+                            </motion.div>
+                        </AnimatePresence>
 
                         <div className="flex items-center justify-center gap-2">
                             {slides.map((_, index) => (
-                                <button
+                                <motion.button
                                     key={index}
                                     type="button"
                                     onClick={() => setCurrentSlide(index)}
+                                    aria-current={index === currentSlide}
+                                    initial={{ scale: 1 }}
+                                    animate={{ scale: index === currentSlide ? 1.25 : 1 }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 18 }}
                                     className={`h-2.5 w-2.5 rounded-full transition ${index === currentSlide ? 'bg-white' : 'bg-zinc-600'}`}
                                 />
                             ))}
@@ -213,7 +242,7 @@ function MobileOnboardingScreen({
                 </div>
             </div>
             <div className="px-6 pb-8 text-center text-xs text-zinc-500">
-                <p>6 aşamalı tanıtımı tamamla ve Twinly yolculuğuna başla.</p>
+                <p>Bu kısa onboarding, Twinly mobil uygulamasını senin için en hızlı şekilde hazırlar.</p>
             </div>
         </div>
     );
@@ -1077,10 +1106,19 @@ function HomeContent() {
 export default function Home() {
     const router = useRouter();
     const [isNative, setIsNative] = useState<boolean | null>(null);
+    const [platformChecked, setPlatformChecked] = useState(false);
+    const [isProbablyMobile, setIsProbablyMobile] = useState(false);
     const [showMobileOnboarding, setShowMobileOnboarding] = useState(false);
 
     useEffect(() => {
         // Dinamik olarak Capacitor import ediyoruz (Server Side Rendering'de hata vermemesi için)
+        // quick UA heuristic to avoid flashing the site on mobile apps
+        try {
+            setIsProbablyMobile(/Android|iPhone|iPad|iPod/.test(navigator.userAgent));
+        } catch (e) {
+            setIsProbablyMobile(false);
+        }
+
         import("@capacitor/core").then(({ Capacitor }) => {
             const isMobile = Capacitor.isNativePlatform();
             setIsNative(isMobile);
@@ -1088,12 +1126,15 @@ export default function Home() {
                 const seenOnboarding = localStorage.getItem("twinly_mobile_onboarding_seen");
                 if (seenOnboarding !== "1") {
                     setShowMobileOnboarding(true);
+                    setPlatformChecked(true);
                     return;
                 }
                 router.push("/auth/login");
             }
+            setPlatformChecked(true);
         }).catch(() => {
             setIsNative(false);
+            setPlatformChecked(true);
         });
     }, [router]);
 
@@ -1106,6 +1147,18 @@ export default function Home() {
         localStorage.setItem("twinly_mobile_onboarding_seen", "1");
         router.push("/auth/signup");
     };
+
+    if (!platformChecked && isProbablyMobile) {
+        // show a compact branded splash while we detect platform to avoid flashing the full site
+        return (
+            <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+                <div className="flex flex-col items-center gap-4">
+                    <img src="/mobilelogo.png" alt="Twinly" className="w-24 h-24 object-contain" />
+                    <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500" />
+                </div>
+            </div>
+        );
+    }
 
     if (isNative === true && showMobileOnboarding) {
         return <MobileOnboardingScreen onLogin={handleMobileLogin} onSignup={handleMobileSignup} />;
