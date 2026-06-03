@@ -15,6 +15,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
 
     try {
+        if (!prisma) {
+            console.warn("Prisma not initialized — skipping dynamic sitemap generation.");
+            return staticRoutes;
+        }
         // 2. Fetch Public Profiles
         const profiles = await prisma.profile.findMany({
             where: { isPublic: true },

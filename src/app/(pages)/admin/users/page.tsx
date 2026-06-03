@@ -398,7 +398,6 @@ export default function AdminUsersPage() {
                         )}
                     </div>
                 </div>
-            </main>
 
             {/* Ban Modal */}
             {showBanModal && selectedUser && (
@@ -581,6 +580,7 @@ export default function AdminUsersPage() {
                 </div>
             )}
         </div>
+    </AdminPageWrapper>
     );
 }
 
