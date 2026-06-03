@@ -535,7 +535,7 @@ export function ChatInterface({
       const loadingMsg: Message = {
         id: loadingId,
         role: "model",
-        content: "",
+        content: "Cevap hazırlanıyor...",
         isLoading: true,
         timestamp: Date.now(),
       };
@@ -562,8 +562,17 @@ export function ChatInterface({
         });
 
         if (!response.ok) {
-          const errorData = await response.json().catch(() => null);
-          const errorText = errorData?.error || response.statusText || "Yanıt alınamadı.";
+          const contentType = response.headers.get("content-type") || "";
+          let errorText = response.statusText || "Yanıt alınamadı.";
+
+          if (contentType.includes("application/json")) {
+            const errorData = await response.json().catch(() => null);
+            errorText = errorData?.error || errorText;
+          } else {
+            const errorBody = await response.text().catch(() => "");
+            if (errorBody) errorText = errorBody.trim();
+          }
+
           throw new Error(errorText);
         }
 

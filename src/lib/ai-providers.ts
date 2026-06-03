@@ -124,9 +124,9 @@ export class GeminiProvider implements AIProvider {
             const requestBody: any = {
                 contents,
                 generationConfig: {
-                    maxOutputTokens: 1024,
+                    maxOutputTokens: 512,
                     temperature: 0.2,
-                    topP: 0.9,
+                    topP: 0.85,
                     topK: 40,
                 },
             };
