@@ -545,34 +545,68 @@ export function ChatInterface({
       setIsLoading(true);
 
       try {
-        // Server Action — /api/chat HTTP yok, direkt sunucu fonksiyonu çağrısı
-        const { executeChatAction } = await import("@/app/actions/chat");
-        const data = await executeChatAction({
-          username,
-          message: trimmed,
-          history: messages.slice(-10).map(m => ({
-            role: m.role as "user" | "model",
-            content: m.content,
-          })),
+        const response = await fetch("/api/chat/stream", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            username,
+            message: trimmed,
+            history: messages.slice(-10).map((m) => ({
+              role: m.role as "user" | "model",
+              content: m.content,
+            })),
+            source: "web",
+          }),
         });
 
-        if (data.error) {
-          throw new Error(data.error);
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => null);
+          const errorText = errorData?.error || response.statusText || "Yanıt alınamadı.";
+          throw new Error(errorText);
         }
 
-        const reply: string = data.response || "Yanıt alınamadı.";
+        if (!response.body) {
+          throw new Error("Cevap akışı başlatılamadı.");
+        }
 
-        // Tek seferde, typewriter olmadan göster → hızlı!
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let accumulated = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          accumulated += buffer;
+
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === loadingId
+                ? { ...m, content: accumulated, isLoading: true }
+                : m
+            )
+          );
+          buffer = "";
+        }
+
         setMessages((prev) =>
           prev.map((m) =>
             m.id === loadingId
-              ? { ...m, content: reply, isLoading: false }
+              ? { ...m, isLoading: false }
               : m
           )
         );
 
-        if (data.bookingIntent?.isBookingIntent && onBookingIntent) onBookingIntent();
-        return reply;
+        if (onBookingIntent) {
+          const currentReply = accumulated;
+          const isBookingIntent = /randevu|görüşme|toplantı|müsait|takvim|book|schedule/i.test(currentReply);
+          if (isBookingIntent) onBookingIntent();
+        }
+
+        return accumulated || "Yanıt alınamadı.";
       } catch (error: any) {
         let errMsg = error?.message || "Bağlantı hatası. Lütfen tekrar deneyin.";
         

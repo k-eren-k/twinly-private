@@ -22,7 +22,7 @@ export const AI_CONFIG = {
         
         return {
             API_KEYS: keys,
-            MODEL_NAME: process.env.GOOGLE_MODEL_NAME || "gemini-2.5-flash",
+            MODEL_NAME: process.env.GOOGLE_MODEL_NAME || "gemini-2.5-flash-lite",
         };
     },
 

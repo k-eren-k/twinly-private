@@ -51,11 +51,10 @@ export async function POST(request: NextRequest) {
 
         const geminiResponse = await gemini.streamResponse(sanitizedHistory, systemInstruction);
 
-        // We return the raw SSE response stream directly to the client!
         return new NextResponse(geminiResponse.body, {
             headers: {
-                "Content-Type": "text/event-stream",
-                "Cache-Control": "no-cache",
+                "Content-Type": "text/plain; charset=utf-8",
+                "Cache-Control": "no-cache, no-transform",
                 "Connection": "keep-alive",
             },
         });
