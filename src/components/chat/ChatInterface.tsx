@@ -545,77 +545,32 @@ export function ChatInterface({
       setIsLoading(true);
 
       try {
-        const response = await fetch("/api/chat/stream", {
+        const resp = await fetch("/api/chat", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             username,
             message: trimmed,
-            history: messages.slice(-10).map((m) => ({
-              role: m.role as "user" | "model",
-              content: m.content,
-            })),
+            history: messages.slice(-10).map((m) => ({ role: m.role as "user" | "model", content: m.content })),
             source: "web",
           }),
         });
 
-        if (!response.ok) {
-          const contentType = response.headers.get("content-type") || "";
-          let errorText = response.statusText || "Yanıt alınamadı.";
-
-          if (contentType.includes("application/json")) {
-            const errorData = await response.json().catch(() => null);
-            errorText = errorData?.error || errorText;
-          } else {
-            const errorBody = await response.text().catch(() => "");
-            if (errorBody) errorText = errorBody.trim();
-          }
-
-          throw new Error(errorText);
+        if (!resp.ok) {
+          const data = await resp.json().catch(() => null);
+          const err = data?.error || resp.statusText || "Yanıt alınamadı.";
+          throw new Error(err);
         }
 
-        if (!response.body) {
-          throw new Error("Cevap akışı başlatılamadı.");
-        }
-
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-        let accumulated = "";
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          accumulated += buffer;
-
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === loadingId
-                ? { ...m, content: accumulated, isLoading: true }
-                : m
-            )
-          );
-          buffer = "";
-        }
+        const data = await resp.json().catch(() => null);
+        const reply: string = data?.response || "Yanıt alınamadı.";
 
         setMessages((prev) =>
-          prev.map((m) =>
-            m.id === loadingId
-              ? { ...m, isLoading: false }
-              : m
-          )
+          prev.map((m) => (m.id === loadingId ? { ...m, content: reply, isLoading: false } : m))
         );
 
-        if (onBookingIntent) {
-          const currentReply = accumulated;
-          const isBookingIntent = /randevu|görüşme|toplantı|müsait|takvim|book|schedule/i.test(currentReply);
-          if (isBookingIntent) onBookingIntent();
-        }
-
-        return accumulated || "Yanıt alınamadı.";
+        if (data?.bookingIntent?.isBookingIntent && onBookingIntent) onBookingIntent();
+        return reply;
       } catch (error: any) {
         let errMsg = error?.message || "Bağlantı hatası. Lütfen tekrar deneyin.";
         
