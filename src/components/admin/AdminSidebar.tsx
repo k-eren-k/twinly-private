@@ -67,7 +67,7 @@ export function AdminSidebar({ onItemClick }: AdminSidebarProps = {}) {
   const { logout } = useAdminAuth();
 
   return (
-    <aside className="w-64 h-screen bg-[#09090b] border-r border-zinc-800/60 flex flex-col top-0 z-50 md:sticky">
+  <aside className="w-72 md:w-64 h-screen bg-[#09090b] border-r border-zinc-800/60 flex flex-col top-0 z-50 md:sticky">
 
       {/* Brand Header */}
       <div className="h-16 flex items-center px-6 border-b border-zinc-800/60 bg-zinc-950/50 backdrop-blur-md">
@@ -102,7 +102,7 @@ export function AdminSidebar({ onItemClick }: AdminSidebarProps = {}) {
                     href={item.href}
                     onClick={onItemClick}
                     className={`
-                      relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 group
+                      relative flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all duration-200 group w-full
                       ${isActive
                         ? "text-white bg-zinc-800/50"
                         : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900"

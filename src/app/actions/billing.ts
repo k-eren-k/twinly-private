@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { logSecurityEvent } from "@/lib/security-logger";
 import { nanoid } from "nanoid";
+import { DEFAULT_PADDLE_CLIENT_TOKEN } from '@/lib/paddle-utils';
 
 /**
  * Creates a dev purchase for testing purposes.
@@ -161,7 +162,8 @@ export async function upgradePlan(planId: string) {
     }
 
     // USE SIMULATION IF NO PADDLE TOKEN IS SET
-    const useSimulation = !process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN === 'test_token';
+    const paddleToken = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || DEFAULT_PADDLE_CLIENT_TOKEN;
+    const useSimulation = !paddleToken || paddleToken === 'test_token';
 
     if (useSimulation) {
         console.log("Using Dev Simulation for upgrade...");

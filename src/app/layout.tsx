@@ -20,6 +20,7 @@ const geistMono = Geist_Mono({
 
 import { getEffectiveBranding } from "@/lib/branding";
 import { BrandingProvider } from "@/components/BrandingProvider";
+import { getCanonicalAppOrigin } from "@/lib/paddle-utils";
 
 
 export const viewport = {

@@ -2,6 +2,7 @@
 
 import { initializePaddle, Paddle } from "@paddle/paddle-js";
 import { createContext, useContext, useEffect, useState } from "react";
+import { DEFAULT_PADDLE_CLIENT_TOKEN } from "@/lib/paddle-utils";
 
 const PaddleContext = createContext<Paddle | undefined>(undefined);
 
@@ -9,7 +10,7 @@ export function PaddleProvider({ children }: { children: React.ReactNode }) {
     const [paddle, setPaddle] = useState<Paddle>();
 
     useEffect(() => {
-        const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || "";
+        const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || DEFAULT_PADDLE_CLIENT_TOKEN;
         const detectedEnv = token.startsWith("live_") 
             ? "production" 
             : token.startsWith("test_") 

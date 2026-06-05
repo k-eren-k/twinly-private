@@ -124,10 +124,10 @@ export function CareerForm({ initialData }: CareerFormProps) {
                 <CardHeader>
                     <CardTitle>Job Details</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-4 sm:p-6">
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                            <div className="grid gap-4 md:grid-cols-2">
+                            <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
                                 <FormField
                                     control={form.control}
                                     name="title"
@@ -157,7 +157,7 @@ export function CareerForm({ initialData }: CareerFormProps) {
                                 />
                             </div>
 
-                            <div className="grid gap-4 md:grid-cols-2">
+                            <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
                                 <FormField
                                     control={form.control}
                                     name="location"
@@ -206,7 +206,7 @@ export function CareerForm({ initialData }: CareerFormProps) {
                                         <FormControl>
                                             <Textarea
                                                 placeholder="Job description..."
-                                                className="min-h-[150px]"
+                                                className="min-h-[120px]"
                                                 {...field}
                                             />
                                         </FormControl>
@@ -255,13 +255,13 @@ export function CareerForm({ initialData }: CareerFormProps) {
                                 )}
                             />
 
-                            <div className="flex justify-end gap-4">
-                                <Link href="/admin/careers">
-                                    <Button type="button" variant="outline">
+                            <div className="flex flex-col-reverse sm:flex-row justify-end gap-4">
+                                <Link href="/admin/careers" className="w-full sm:w-auto">
+                                    <Button type="button" variant="outline" className="w-full sm:w-auto">
                                         Cancel
                                     </Button>
                                 </Link>
-                                <Button type="submit" disabled={loading}>
+                                <Button type="submit" disabled={loading} className="w-full sm:w-auto">
                                     {loading ? "Saving..." : initialData ? "Update Career" : "Create Career"}
                                 </Button>
                             </div>

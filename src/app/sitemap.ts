@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import prisma from "@/lib/db";
+import { getCanonicalAppOrigin } from '@/lib/paddle-utils';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://twinly.me';
+    const baseUrl = getCanonicalAppOrigin();
 
     // 1. Static Routes
     const staticRoutes: MetadataRoute.Sitemap = [
