@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import {
     getIntegrationStatus, disconnectSpotify, disconnectGoogleCalendar,
     disconnectDiscord, disconnectGitHub, disconnectTwitter, disconnectLinkedIn,
@@ -27,6 +28,8 @@ export default function IntegrationsPage() {
     const [fetching, setFetching] = useState(true);
     const [successModalOpen, setSuccessModalOpen] = useState(false);
     const [connectedService, setConnectedService] = useState<string | undefined>(undefined);
+    const [aiSetupLoading, setAiSetupLoading] = useState(false);
+    const [aiSetupStarted, setAiSetupStarted] = useState(false);
 
     // Fetch integration status
     useEffect(() => {
@@ -76,6 +79,27 @@ export default function IntegrationsPage() {
             toast.error(t("public.common.error") || "Failed to disconnect");
         }
         setIsLoading(null);
+    };
+
+    const handleStartAiSetup = async () => {
+        setAiSetupLoading(true);
+        try {
+            const response = await fetch("/api/integrations/ai-setup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+            });
+            const data = await response.json();
+            if (response.ok) {
+                setAiSetupStarted(true);
+                toast.success(data.message || "AI integration setup started.");
+            } else {
+                toast.error(data.error || "AI setup could not be started.");
+            }
+        } catch (error) {
+            toast.error(t("public.common.error") || "Failed to start AI setup");
+        } finally {
+            setAiSetupLoading(false);
+        }
     };
 
     const integrations: Integration[] = [
@@ -190,6 +214,20 @@ export default function IntegrationsPage() {
                         <p className="text-zinc-500 dark:text-zinc-400 max-w-md font-medium">
                             {t("integrations.comingSoonDesc")}
                         </p>
+                        <div className="mt-8 flex flex-col items-center gap-3">
+                            <Button
+                                onClick={handleStartAiSetup}
+                                disabled={aiSetupLoading || aiSetupStarted}
+                                className="rounded-full px-6 py-3 text-sm font-semibold"
+                            >
+                                {aiSetupLoading ? "AI kurulumu başlatılıyor..." : aiSetupStarted ? "AI kurulum başlatıldı" : "AI ile entegrasyon kurulumu başlat"}
+                            </Button>
+                            {aiSetupStarted && (
+                                <span className="text-sm text-emerald-600 dark:text-emerald-300">
+                                    {t("integrations.aiSetupStarted") || "AI setup has been started. We’ll guide the integration process."}
+                                </span>
+                            )}
+                        </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 blur-[2px] pointer-events-none select-none opacity-50">

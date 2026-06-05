@@ -89,13 +89,13 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
     const handleUpgrade = async (planId: string) => {
         let priceId = "";
         if (isYearly) {
-            if (planId === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_YEARLY_PRICE_ID || DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID;
-            if (planId === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_YEARLY_PRICE_ID || DEFAULT_PADDLE_PRO_PLUS_YEARLY_PRICE_ID;
-            if (planId === "enterprise") priceId = process.env.NEXT_PUBLIC_PADDLE_ENTERPRISE_YEARLY_PRICE_ID || DEFAULT_PADDLE_ENTERPRISE_YEARLY_PRICE_ID;
+            if (planId === "pro") priceId = DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID;
+            if (planId === "pro_plus") priceId = DEFAULT_PADDLE_PRO_PLUS_YEARLY_PRICE_ID;
+            if (planId === "enterprise") priceId = DEFAULT_PADDLE_ENTERPRISE_YEARLY_PRICE_ID;
         } else {
-            if (planId === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || DEFAULT_PADDLE_PRO_PRICE_ID;
-            if (planId === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || DEFAULT_PADDLE_PRO_PLUS_PRICE_ID;
-            if (planId === "enterprise") priceId = process.env.NEXT_PUBLIC_PADDLE_ENTERPRISE_PRICE_ID || DEFAULT_PADDLE_ENTERPRISE_PRICE_ID;
+            if (planId === "pro") priceId = DEFAULT_PADDLE_PRO_PRICE_ID;
+            if (planId === "pro_plus") priceId = DEFAULT_PADDLE_PRO_PLUS_PRICE_ID;
+            if (planId === "enterprise") priceId = DEFAULT_PADDLE_ENTERPRISE_PRICE_ID;
         }
 
         priceId = normalizePaddlePriceId(priceId);

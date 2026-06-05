@@ -10,17 +10,13 @@ export function PaddleProvider({ children }: { children: React.ReactNode }) {
     const [paddle, setPaddle] = useState<Paddle>();
 
     useEffect(() => {
-        const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || DEFAULT_PADDLE_CLIENT_TOKEN;
-        const detectedEnv = token.startsWith("live_") 
-            ? "production" 
-            : token.startsWith("test_") 
-                ? "sandbox" 
-                : (process.env.NEXT_PUBLIC_PADDLE_ENVIRONMENT === "sandbox" ? "sandbox" : "production");
+        const token = DEFAULT_PADDLE_CLIENT_TOKEN;
+        const detectedEnv = token.startsWith("live_") ? "production" : "sandbox";
 
         // Initialize Paddle JS only on the client
         initializePaddle({
             environment: detectedEnv as any,
-            token: token,
+            token,
         }).then((paddleInstance) => {
             if (paddleInstance) {
                 setPaddle(paddleInstance);

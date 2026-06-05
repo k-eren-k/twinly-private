@@ -46,11 +46,11 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
 
         let priceId = "";
         if (isYearly) {
-            if (planKey === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_YEARLY_PRICE_ID || DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID;
-            if (planKey === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_YEARLY_PRICE_ID || DEFAULT_PADDLE_PRO_PLUS_YEARLY_PRICE_ID;
+            if (planKey === "pro") priceId = DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID;
+            if (planKey === "pro_plus") priceId = DEFAULT_PADDLE_PRO_PLUS_YEARLY_PRICE_ID;
         } else {
-            if (planKey === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || DEFAULT_PADDLE_PRO_PRICE_ID;
-            if (planKey === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || DEFAULT_PADDLE_PRO_PLUS_PRICE_ID;
+            if (planKey === "pro") priceId = DEFAULT_PADDLE_PRO_PRICE_ID;
+            if (planKey === "pro_plus") priceId = DEFAULT_PADDLE_PRO_PLUS_PRICE_ID;
         }
 
         priceId = normalizePaddlePriceId(priceId);

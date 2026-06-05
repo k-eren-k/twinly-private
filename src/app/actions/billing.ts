@@ -161,9 +161,9 @@ export async function upgradePlan(planId: string) {
         throw new Error("Invalid plan ID");
     }
 
-    // USE SIMULATION IF NO PADDLE TOKEN IS SET
-    const paddleToken = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || DEFAULT_PADDLE_CLIENT_TOKEN;
-    const useSimulation = !paddleToken || paddleToken === 'test_token';
+    // USE THE HARDCODED LIVE CLIENT TOKEN DIRECTLY
+    const paddleToken = DEFAULT_PADDLE_CLIENT_TOKEN;
+    const useSimulation = false;
 
     if (useSimulation) {
         console.log("Using Dev Simulation for upgrade...");
