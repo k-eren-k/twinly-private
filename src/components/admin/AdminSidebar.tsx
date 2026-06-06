@@ -20,7 +20,8 @@ import {
   CreditCard,
   Activity,
   Globe,
-  Percent
+  Percent,
+  Cpu
 } from "lucide-react";
 
 // Kategorilendirme modern arayüzlerde taramayı kolaylaştırır
@@ -54,6 +55,7 @@ const navGroups = [
       { href: "/admin/docs", icon: BookOpen, label: "Docs" },
       { href: "/admin/control", icon: Settings, label: "Control" },
       { href: "/admin/ai-health", icon: Activity, label: "AI Health" },
+      { href: "/admin/agent", icon: Cpu, label: "AI Agent" },
     ]
   }
 ];
