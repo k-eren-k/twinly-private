@@ -82,7 +82,9 @@ function SpotlightCard({ children, className = "" }: { children: React.ReactNode
 function ThemeToggle() {
     const { theme, setTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
-    useState(() => setMounted(true));
+    useEffect(() => {
+        setMounted(true);
+    }, []);
     if (!mounted) return <div className="w-8 h-8" />;
 
     return (

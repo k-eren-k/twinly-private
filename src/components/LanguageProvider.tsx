@@ -49,7 +49,7 @@ export interface LanguageContextType {
   isHydrated: boolean;
   error: string | null;
   setLanguage: (lang: Language) => void;
-  t: (key: string, data?: Record<string, string | number>) => string;
+  t: (key: string, data?: Record<string, string | number>) => string | Record<string, unknown>;
   tc: (key: string, count: number, data?: Record<string, string | number>) => string;
 }
 
@@ -417,7 +417,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
    *   t("greeting", { name: "Ali" }) // → "Merhaba, Ali!"
    */
   const t = useCallback(
-    (key: string, data?: Record<string, string | number>): string => {
+    (key: string, data?: Record<string, string | number>): string | Record<string, unknown> => {
       function resolve(lang: Language): unknown {
         const parts = key.split(".");
         let node: unknown = translations[lang];
@@ -430,13 +430,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
       const node = resolve(state.language) ?? resolve(DEFAULT_LANGUAGE);
 
-      if (typeof node !== "string") return key;
-      if (!data) return node;
+      if (typeof node === "string") {
+        if (!data) return node;
 
-      return node.replace(/\{\{(\s*[\w.]+\s*)\}\}/g, (_, placeholder: string) => {
-        const val = data[placeholder.trim()];
-        return val !== undefined ? String(val) : `{{${placeholder}}}`;
-      });
+        return node.replace(/\{\{(\s*[\w.]+\s*)\}\}/g, (_, placeholder: string) => {
+          const val = data[placeholder.trim()];
+          return val !== undefined ? String(val) : `{{${placeholder}}}`;
+        });
+      }
+
+      if (typeof node === "object" && node !== null) {
+        return node as Record<string, unknown>;
+      }
+
+      return key;
     },
     [state.language],
   );
@@ -450,8 +457,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
    *   tc("inbox.message", 5) // → "5 mesaj"
    */
   const tc = useCallback(
-    (key: string, count: number, data?: Record<string, string | number>): string =>
-      t(count === 1 ? `${key}.one` : `${key}.other`, { count, ...data }),
+    (key: string, count: number, data?: Record<string, string | number>): string => {
+      const translation = t(count === 1 ? `${key}.one` : `${key}.other`, { count, ...data });
+      return typeof translation === "string" ? translation : String(translation);
+    },
     [t],
   );
 
