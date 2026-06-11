@@ -16,17 +16,20 @@ export async function getEffectiveBranding(): Promise<BrandingSettings> {
     const country = cookieStore.get("NEXT_LOCALE_COUNTRY")?.value?.toUpperCase() || null;
 
     let settings = null;
-    try {
-        settings = await prisma.settings.findUnique({
-            where: { id: "global" },
-            include: { geoBrandings: true }
-        });
-    } catch (e) {
-        console.error("Database connection failed during branding fetch, using defaults.");
+    if (prisma) {
+        try {
+            settings = await prisma.settings.findUnique({
+                where: { id: "global" },
+                include: { geoBrandings: true }
+            });
+        } catch (e) {
+            // Only warn, not error — this is expected in local dev without a DB
+            console.warn("Database connection failed during branding fetch, using defaults.");
+        }
     }
 
-    const siteTitle = settings?.siteTitle || "Twinly - Your AI Twin";
-    const siteDescription = settings?.siteDescription || "Personal presence infrastructure for the digital age.";
+    const siteTitle = settings?.siteTitle || "Twinly | Your Personal AI Twin & Digital Presence";
+    const siteDescription = settings?.siteDescription || "Twinly provides personal presence infrastructure for the digital age. Create your AI Twin with Twinly to automate, interact, and scale your digital presence.";
 
     let logoUrl = settings?.activeLogoSelect === 1
         ? (settings?.logo1Url || "/logo.png")

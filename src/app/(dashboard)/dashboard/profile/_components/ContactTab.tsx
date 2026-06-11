@@ -22,7 +22,7 @@ export function ContactTab() {
                             <FormControl>
                                 <div className="relative">
                                     <Mail className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
-                                    <Input className="h-11 rounded-xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="hello@example.com" {...field} />
+                                    <Input className="h-11 rounded-2xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="hello@example.com" {...field} />
                                 </div>
                             </FormControl>
                             <FormMessage />
@@ -38,7 +38,7 @@ export function ContactTab() {
                             <FormControl>
                                 <div className="relative">
                                     <Phone className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
-                                    <Input className="h-11 rounded-xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="+1 (555) 000-0000" {...field} />
+                                    <Input className="h-11 rounded-2xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="+1 (555) 000-0000" {...field} />
                                 </div>
                             </FormControl>
                             <FormMessage />
@@ -54,7 +54,7 @@ export function ContactTab() {
                             <FormControl>
                                 <div className="relative">
                                     <MapPin className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
-                                    <Input className="h-11 rounded-xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="San Francisco, CA" {...field} />
+                                    <Input className="h-11 rounded-2xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="San Francisco, CA" {...field} />
                                 </div>
                             </FormControl>
                             <FormMessage />
@@ -70,7 +70,7 @@ export function ContactTab() {
                             <FormControl>
                                 <div className="relative">
                                     <LinkIcon className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
-                                    <Input className="h-11 rounded-xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="https://..." {...field} />
+                                    <Input className="h-11 rounded-2xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="https://..." {...field} />
                                 </div>
                             </FormControl>
                             <FormMessage />
@@ -89,7 +89,7 @@ export function ContactTab() {
                             <FormControl>
                                 <div className="relative">
                                     <Languages className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
-                                    <Input className="h-11 rounded-xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="English, Spanish..." {...field} />
+                                    <Input className="h-11 rounded-2xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" placeholder="English, Spanish..." {...field} />
                                 </div>
                             </FormControl>
                             <FormMessage />
@@ -105,7 +105,7 @@ export function ContactTab() {
                             <FormControl>
                                 <div className="relative">
                                     <Calendar className="absolute left-4 top-3.5 h-4 w-4 text-zinc-400" />
-                                    <Input type="date" className="h-11 rounded-xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" {...field} />
+                                    <Input type="date" className="h-11 rounded-2xl bg-zinc-50 pl-11 dark:bg-zinc-900/50" {...field} />
                                 </div>
                             </FormControl>
                             <FormMessage />

@@ -124,8 +124,10 @@ export class GeminiProvider implements AIProvider {
             const requestBody: any = {
                 contents,
                 generationConfig: {
-                    maxOutputTokens: 8192,
-                    temperature: 0.4,
+                    maxOutputTokens: 512,
+                    temperature: 0.2,
+                    topP: 0.85,
+                    topK: 40,
                 },
             };
 
@@ -273,6 +275,37 @@ export class GeminiProvider implements AIProvider {
         }
 
         throw lastError || new Error("All Gemini keys failed");
+    }
+
+    async streamResponse(
+        messages: ChatMessage[],
+        systemInstruction?: string
+    ): Promise<{ body: ReadableStream<Uint8Array> }> {
+        const encoder = new TextEncoder();
+        const self = this;
+
+        const stream = new ReadableStream<Uint8Array>({
+            async start(controller) {
+                controller.enqueue(encoder.encode("...\n"));
+                try {
+                    const result = await self.generateResponse(messages, systemInstruction);
+                    const responseText = result.text || "";
+                    const chunkSize = 128;
+
+                    for (let offset = 0; offset < responseText.length; offset += chunkSize) {
+                        const chunk = responseText.slice(offset, offset + chunkSize);
+                        controller.enqueue(encoder.encode(chunk));
+                        await new Promise((res) => setTimeout(res, 10));
+                    }
+
+                    controller.close();
+                } catch (error) {
+                    controller.error(error);
+                }
+            }
+        });
+
+        return { body: stream };
     }
 }
 

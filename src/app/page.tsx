@@ -82,7 +82,9 @@ function SpotlightCard({ children, className = "" }: { children: React.ReactNode
 function ThemeToggle() {
     const { theme, setTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
-    useState(() => setMounted(true));
+    useEffect(() => {
+        setMounted(true);
+    }, []);
     if (!mounted) return <div className="w-8 h-8" />;
 
     return (
@@ -261,71 +263,65 @@ function FloatingNavbar() {
 }
 
 const floatingAvatars = [
-    { 
-        src: "/avatars/kız1.png", 
+    {
+        src: "/avatars/kız1.png",
         name: "Sophia",
         status: "Marketing AI Twin",
-        size: "w-12 h-12 md:w-20 md:h-20", 
-        pos: "left-[5%] top-[10%] md:left-[3%] md:top-[24%]", 
-        delay: 0, 
-        duration: 6, 
-        glow: "from-pink-500/20 to-purple-500/20",
-        badge: "✍️ Marketing"
+        size: "w-12 h-12 md:w-20 md:h-20",
+        pos: "left-[5%] top-[10%] md:left-[3%] md:top-[24%]",
+        delay: 0,
+        duration: 6,
+        glow: "from-pink-500/20 to-purple-500/20"
     },
-    { 
-        src: "/avatars/erkek1.png", 
+    {
+        src: "/avatars/erkek1.png",
         name: "Marcus",
         status: "Support AI Twin",
-        size: "w-10 h-10 md:w-18 md:h-18", 
-        pos: "left-[8%] top-[65%] md:left-[14%] md:top-[58%] hidden sm:flex", 
-        delay: 1.5, 
-        duration: 7, 
-        glow: "from-blue-500/20 to-cyan-500/20",
-        badge: "💬 Support"
+        size: "w-10 h-10 md:w-18 md:h-18",
+        pos: "left-[8%] top-[65%] md:left-[14%] md:top-[58%] hidden sm:flex",
+        delay: 1.5,
+        duration: 7,
+        glow: "from-blue-500/20 to-cyan-500/20"
     },
-    { 
-        src: "/avatars/kız2.png", 
+    {
+        src: "/avatars/kız2.png",
         name: "Elena",
         status: "Developer AI Twin",
-        size: "w-12 h-12 md:w-22 md:h-22", 
-        pos: "right-[5%] top-[15%] md:right-[3%] md:top-[26%]", 
-        delay: 0.8, 
-        duration: 5.5, 
-        glow: "from-violet-500/20 to-fuchsia-500/20",
-        badge: "💻 Dev Mode"
+        size: "w-12 h-12 md:w-22 md:h-22",
+        pos: "right-[5%] top-[15%] md:right-[3%] md:top-[26%]",
+        delay: 0.8,
+        duration: 5.5,
+        glow: "from-violet-500/20 to-fuchsia-500/20"
     },
-    { 
-        src: "/avatars/erkek2.png", 
+    {
+        src: "/avatars/erkek2.png",
         name: "David",
         status: "Analytics AI Twin",
-        size: "w-10 h-10 md:w-16 md:h-16", 
-        pos: "right-[10%] top-[70%] md:right-[15%] md:top-[62%] hidden sm:flex", 
-        delay: 2.2, 
-        duration: 8, 
-        glow: "from-amber-500/20 to-orange-500/20",
-        badge: "📊 Analyst"
+        size: "w-10 h-10 md:w-16 md:h-16",
+        pos: "right-[10%] top-[70%] md:right-[15%] md:top-[62%] hidden sm:flex",
+        delay: 2.2,
+        duration: 8,
+        glow: "from-amber-500/20 to-orange-500/20"
     },
-    { 
-        src: "/avatars/kız3.png", 
+    {
+        src: "/avatars/kız3.png",
         name: "Amina",
         status: "Product AI Twin",
-        size: "w-14 h-14 md:w-18 md:h-18", 
-        pos: "left-[24%] top-[12%] md:top-[16%] hidden lg:flex", 
-        delay: 1, 
-        duration: 6.5, 
-        glow: "from-emerald-500/20 to-teal-500/20",
-        badge: "🚀 Product"
+        size: "w-14 h-14 md:w-18 md:h-18",
+        pos: "left-[24%] top-[12%] md:top-[16%] hidden lg:flex",
+        delay: 1,
+        duration: 6.5,
+        glow: "from-emerald-500/20 to-teal-500/20"
     },
-    { 
-        src: "/avatars/erkek3.png", 
+    {
+        src: "/avatars/erkek3.png",
         name: "Lucas",
         status: "Sales AI Twin",
-        size: "w-14 h-14 md:w-18 md:h-18", 
-        pos: "right-[24%] top-[14%] md:top-[18%] hidden lg:flex", 
-        delay: 1.8, 
-        duration: 7.5, 
-        glow: "from-indigo-500/20 to-blue-500/20",
-        badge: "💰 Sales"
+        size: "w-14 h-14 md:w-18 md:h-18",
+        pos: "right-[24%] top-[14%] md:top-[18%] hidden lg:flex",
+        delay: 1.8,
+        duration: 7.5,
+        glow: "from-indigo-500/20 to-blue-500/20"
     }
 ];
 
@@ -338,26 +334,26 @@ function HeroSection() {
     return (
         <section className="relative pt-48 sm:pt-64 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-[#050505]">
             {/* Added ambient glow for premium look */}
-            <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-violet-500/10 to-transparent pointer-events-none" />
+            <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-orange-500/10 to-transparent pointer-events-none" />
             {/* Floating Avatars Background Elements */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
                 {floatingAvatars.map((av, index) => (
                     <motion.div
                         key={index}
                         initial={{ opacity: 0, scale: 0.7 }}
-                        animate={{ 
-                            opacity: [0, 1, 1, 1], 
+                        animate={{
+                            opacity: [0, 1, 1, 1],
                             scale: [0.7, 1, 1, 1],
-                            y: [0, -12, 0] 
+                            y: [0, -12, 0]
                         }}
-                        transition={{ 
+                        transition={{
                             opacity: { duration: 1.2, delay: index * 0.15 },
                             scale: { duration: 1.2, delay: index * 0.15 },
-                            y: { 
-                                duration: av.duration, 
-                                repeat: Infinity, 
-                                ease: "easeInOut", 
-                                delay: av.delay 
+                            y: {
+                                duration: av.duration,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                                delay: av.delay
                             }
                         }}
                         className={`absolute ${av.pos} ${av.size} pointer-events-auto group cursor-pointer`}
@@ -381,11 +377,6 @@ function HeroSection() {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-zinc-950"></span>
                             </span>
-
-                            {/* Small Mini-Badge */}
-                            <div className="absolute -top-2 -left-2 px-1.5 py-0.5 rounded-full bg-zinc-900/90 dark:bg-white/90 text-white dark:text-zinc-900 text-[8px] font-bold shadow-md border border-white/10 dark:border-zinc-900/10 scale-90 group-hover:scale-100 transition-transform whitespace-nowrap">
-                                {av.badge}
-                            </div>
                         </div>
 
                         {/* Beautiful Floating Interactive Tooltip */}
@@ -398,45 +389,45 @@ function HeroSection() {
             </div>
 
             <div className="relative max-w-5xl mx-auto px-6 text-center z-10">
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+                <motion.div initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, type: "spring", stiffness: 80 }}>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 dark:bg-white/5 border border-zinc-200 dark:border-white/10 backdrop-blur-md text-sm text-zinc-600 dark:text-zinc-400 mb-8 hover:scale-105 transition-transform cursor-default shadow-sm">
                         <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
                         </span>
                         <span className="font-medium">{navT.live}</span>
                     </div>
                 </motion.div>
 
                 <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
+                    initial={{ opacity: 0, x: -100 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, delay: 0.1, type: "spring", stiffness: 80 }}
                     className="text-8xl md:text-[11rem] font-black tracking-[-0.06em] text-zinc-900 dark:text-white mb-8 leading-[0.8] select-none"
                 >
                     <span className="block drop-shadow-sm">{heroT.title1}</span>
-                    <span className="block bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-500 bg-clip-text text-transparent pb-6 drop-shadow-[0_0_50px_rgba(139,92,246,0.4)] dark:drop-shadow-[0_0_50px_rgba(139,92,246,0.3)]">
+                    <span className="block bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-500 bg-clip-text text-transparent pb-6 drop-shadow-[0_0_50px_rgba(249,115,22,0.4)] dark:drop-shadow-[0_0_50px_rgba(249,115,22,0.3)]">
                         {heroT.title2}
                     </span>
                 </motion.h1>
 
                 <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
+                    initial={{ opacity: 0, x: 100 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, delay: 0.2, type: "spring", stiffness: 80 }}
                     className="max-w-2xl mx-auto text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed mb-10 font-normal"
                 >
                     {heroT.desc}
                 </motion.p>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
+                    transition={{ duration: 0.8, delay: 0.3, type: "spring", stiffness: 80 }}
                     className="flex flex-col sm:flex-row items-center justify-center gap-4"
                 >
                     <Link href="/start">
-                        <Button className="h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(124,58,237,0.3)]">
+                        <Button className="h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(249,115,22,0.3)]">
                             {heroT.ctaPrimary} <ChevronRight className="w-4 h-4 ml-1" />
                         </Button>
                     </Link>
@@ -451,7 +442,7 @@ function HeroSection() {
             <motion.div
                 initial={{ opacity: 0, scale: 0.9, rotateX: 20 }}
                 animate={{ opacity: 1, scale: 1, rotateX: 0 }}
-                transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+                transition={{ duration: 1.2, delay: 0.4, type: "spring", bounce: 0.4 }}
                 className="mt-20 max-w-6xl mx-auto px-4 perspective-[2000px]"
             >
                 <Dialog>
@@ -459,9 +450,9 @@ function HeroSection() {
                         <motion.div
                             animate={{ y: [0, -15, 0] }}
                             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                            className="relative rounded-[32px] md:rounded-[48px] border border-zinc-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-[#111]/50 backdrop-blur-xl p-2.5 shadow-2xl dark:shadow-violet-900/10 ring-1 ring-zinc-900/5 dark:ring-white/10 cursor-pointer hover:scale-[1.01] transition-transform"
+                            className="relative rounded-[32px] md:rounded-[48px] border border-zinc-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-[#111]/50 backdrop-blur-xl p-2.5 shadow-2xl dark:shadow-orange-900/10 ring-1 ring-zinc-900/5 dark:ring-white/10 cursor-pointer hover:scale-[1.01] transition-transform"
                         >
-                            <div className="absolute inset-0 bg-gradient-to-tr from-violet-500/5 to-transparent rounded-[48px] pointer-events-none" />
+                            <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/5 to-transparent rounded-[48px] pointer-events-none" />
 
                             <div className="relative rounded-[24px] md:rounded-[40px] overflow-hidden bg-zinc-100 dark:bg-[#080808] aspect-[16/10] border border-zinc-200 dark:border-white/[0.06] shadow-inner">
                                 {/* Light Mode Dashboard */}
@@ -559,9 +550,15 @@ function ProblemSection() {
                     <span className="text-sm font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">{probT.title}</span>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
+                <div className="grid md:grid-cols-2 gap-8 lg:gap-16 overflow-hidden py-4">
                     {/* The Old Way */}
-                    <div className="p-8 md:p-12 rounded-[40px] bg-red-50/50 dark:bg-red-500/5 border border-red-100 dark:border-red-500/10">
+                    <motion.div 
+                        initial={{ opacity: 0, x: -100 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
+                        className="p-8 md:p-12 rounded-[40px] bg-red-50/50 dark:bg-red-500/5 border border-red-100 dark:border-red-500/10"
+                    >
                         <div className="flex items-center gap-4 mb-8">
                             <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400">
                                 <X className="w-6 h-6" />
@@ -576,14 +573,20 @@ function ProblemSection() {
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </motion.div>
 
                     {/* The New Way */}
-                    <div className="relative p-8 md:p-12 rounded-[40px] bg-white dark:bg-[#0A0A0A] border border-violet-100 dark:border-violet-500/20 shadow-2xl shadow-violet-500/5">
-                        <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 to-transparent rounded-[40px]" />
+                    <motion.div 
+                        initial={{ opacity: 0, x: 100 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.8, type: "spring", bounce: 0.4, delay: 0.1 }}
+                        className="relative p-8 md:p-12 rounded-[40px] bg-white dark:bg-[#0A0A0A] border border-orange-100 dark:border-orange-500/20 shadow-2xl shadow-orange-500/5"
+                    >
+                        <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent rounded-[40px]" />
                         <div className="relative z-10">
                             <div className="flex items-center gap-4 mb-8">
-                                <div className="w-12 h-12 rounded-2xl bg-violet-100 dark:bg-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400">
+                                <div className="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-500/20 flex items-center justify-center text-orange-600 dark:text-orange-400">
                                     <Check className="w-6 h-6" />
                                 </div>
                                 <h3 className="text-2xl font-medium text-zinc-900 dark:text-white">{probT.newWay}</h3>
@@ -591,13 +594,13 @@ function ProblemSection() {
                             <ul className="space-y-4">
                                 {(probT.itemsNew || []).map((item: string, i: number) => (
                                     <li key={i} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-300 font-medium">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-violet-500" />
+                                        <div className="w-1.5 h-1.5 rounded-full bg-orange-500" />
                                         <span>{item}</span>
                                     </li>
                                 ))}
                             </ul>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
         </section>
@@ -616,7 +619,7 @@ function BentoGridSection() {
             setAvatars(data);
         }
         fetchAvatars();
-        
+
         // Refresh avatars every 10 seconds to show more users
         const interval = setInterval(fetchAvatars, 10000);
         return () => clearInterval(interval);
@@ -641,56 +644,78 @@ function BentoGridSection() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <SpotlightCard className="md:col-span-2 rounded-[40px] p-10 min-h-[440px] flex flex-col justify-between">
-                        <div className="relative z-10">
-                            <div className="w-14 h-14 rounded-2xl bg-zinc-900 dark:bg-white flex items-center justify-center mb-8 shadow-xl">
-                                <Cpu className="w-7 h-7 text-white dark:text-black" />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 overflow-hidden py-4">
+                    <motion.div
+                        initial={{ opacity: 0, x: -100 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
+                        className="md:col-span-2 h-full"
+                    >
+                        <SpotlightCard className="rounded-[40px] p-10 min-h-[440px] flex flex-col justify-between h-full">
+                            <div className="relative z-10">
+                                <div className="w-14 h-14 rounded-2xl bg-zinc-900 dark:bg-white flex items-center justify-center mb-8 shadow-xl">
+                                    <Cpu className="w-7 h-7 text-white dark:text-black" />
+                                </div>
+                                <h3 className="text-3xl font-medium text-zinc-900 dark:text-white mb-4">
+                                    {bentoT.cards?.core?.title}
+                                </h3>
+                                <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-md leading-relaxed">
+                                    {bentoT.cards?.core?.desc}
+                                </p>
                             </div>
-                            <h3 className="text-3xl font-medium text-zinc-900 dark:text-white mb-4">
-                                {bentoT.cards?.core?.title}
+                            <div className="absolute right-0 bottom-0 w-80 h-80 bg-gradient-to-br from-orange-500/20 to-transparent blur-3xl rounded-full pointer-events-none" />
+                            <div className="mt-8 relative h-32 w-full bg-zinc-100 dark:bg-white/5 rounded-2xl border border-zinc-200 dark:border-white/5 overflow-hidden flex items-center justify-center">
+                                <div className="font-mono text-xs text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full animate-pulse">
+                                    {bentoT.cards?.core?.status}
+                                </div>
+                            </div>
+                        </SpotlightCard>
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, x: 100 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.8, type: "spring", bounce: 0.4, delay: 0.1 }}
+                        className="md:col-span-1 h-full"
+                    >
+                        <SpotlightCard className="rounded-[40px] p-10 flex flex-col h-full">
+                            <div className="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-white/10 flex items-center justify-center mb-8">
+                                <Fingerprint className="w-7 h-7 text-zinc-900 dark:text-white" />
+                            </div>
+                            <h3 className="text-2xl font-medium text-zinc-900 dark:text-white mb-4">
+                                {bentoT.cards?.voice?.title}
                             </h3>
-                            <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-md leading-relaxed">
-                                {bentoT.cards?.core?.desc}
+                            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+                                {bentoT.cards?.voice?.desc}
                             </p>
-                        </div>
-                        <div className="absolute right-0 bottom-0 w-80 h-80 bg-gradient-to-br from-violet-500/20 to-transparent blur-3xl rounded-full pointer-events-none" />
-                        <div className="mt-8 relative h-32 w-full bg-zinc-100 dark:bg-white/5 rounded-2xl border border-zinc-200 dark:border-white/5 overflow-hidden flex items-center justify-center">
-                            <div className="font-mono text-xs text-violet-500 bg-violet-500/10 px-3 py-1 rounded-full animate-pulse">
-                                {bentoT.cards?.core?.status}
+                            <div className="mt-auto flex gap-1 items-end h-24 justify-center pb-4">
+                                {[4, 8, 3, 12, 5, 7, 3, 6, 4, 10, 2, 5].map((h, i) => (
+                                    <motion.div
+                                        key={i}
+                                        initial={{ scaleY: 0.1, originY: 1 }}
+                                        animate={{ scaleY: [0.1, (h * 3) / 36, 0.1] }}
+                                        transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.1, ease: "easeInOut" }}
+                                        className="w-1.5 h-12 bg-zinc-900 dark:bg-white rounded-full opacity-80"
+                                    />
+                                ))}
                             </div>
-                        </div>
-                    </SpotlightCard>
+                        </SpotlightCard>
+                    </motion.div>
 
-                    <SpotlightCard className="md:col-span-1 rounded-[40px] p-10 flex flex-col">
-                        <div className="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-white/10 flex items-center justify-center mb-8">
-                            <Fingerprint className="w-7 h-7 text-zinc-900 dark:text-white" />
-                        </div>
-                        <h3 className="text-2xl font-medium text-zinc-900 dark:text-white mb-4">
-                            {bentoT.cards?.voice?.title}
-                        </h3>
-                        <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
-                            {bentoT.cards?.voice?.desc}
-                        </p>
-                        <div className="mt-auto flex gap-1 items-end h-24 justify-center pb-4">
-                            {[4, 8, 3, 12, 5, 7, 3, 6, 4, 10, 2, 5].map((h, i) => (
-                                <motion.div
-                                    key={i}
-                                    initial={{ scaleY: 0.1, originY: 1 }}
-                                    animate={{ scaleY: [0.1, (h * 3) / 36, 0.1] }}
-                                    transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.1, ease: "easeInOut" }}
-                                    className="w-1.5 h-12 bg-zinc-900 dark:bg-white rounded-full opacity-80"
-                                />
-                            ))}
-                        </div>
-                    </SpotlightCard>
-
-                    <div className="group relative overflow-hidden rounded-[40px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-1 md:p-10 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/5">
+                    <motion.div
+                        initial={{ opacity: 0, y: 100 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{ duration: 0.8, type: "spring", bounce: 0.4, delay: 0.2 }}
+                        className="md:col-span-3 group relative overflow-hidden rounded-[40px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-1 md:p-10 transition-all duration-500 hover:shadow-2xl hover:shadow-orange-500/5"
+                    >
                         <div className="flex flex-col md:flex-row items-center gap-12 relative z-10">
 
                             {/* --- SOL İÇERİK --- */}
                             <div className="flex-1 space-y-6">
-                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-wider">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 text-xs font-semibold uppercase tracking-wider">
                                     <Globe className="w-3.5 h-3.5" />
                                     {bentoT.cards?.speed?.badge}
                                 </div>
@@ -712,8 +737,8 @@ function BentoGridSection() {
                                                     whileHover={{ y: -4, zIndex: 10 }}
                                                     className="relative w-12 h-12 rounded-full border-2 border-white dark:border-zinc-900 shadow-sm cursor-pointer overflow-hidden bg-zinc-100 dark:bg-zinc-800"
                                                 >
-                                                    <img 
-                                                        src={avatar.avatarUrl} 
+                                                    <img
+                                                        src={avatar.avatarUrl}
                                                         alt={avatar.name}
                                                         className="w-full h-full object-cover"
                                                         onError={(e) => {
@@ -734,7 +759,7 @@ function BentoGridSection() {
                                         )}
                                     </div>
                                     <div className="h-8 w-[1px] bg-zinc-200 dark:bg-zinc-800" /> {/* Ayırıcı çizgi */}
-                                    <span className="text-sm font-bold text-zinc-500 bg-zinc-100 dark:bg-zinc-800/50 px-3 py-1 rounded-lg border border-zinc-200 dark:border-white/5">
+                                    <span className="text-xs md:text-sm font-medium text-zinc-500 bg-zinc-100 dark:bg-zinc-800/50 px-4 py-2.5 rounded-2xl border border-zinc-200 dark:border-white/5 leading-relaxed shadow-sm">
                                         {t("public.home.bento.cards.speed.trust", { count: "2,000+" })}
                                     </span>
                                 </div>
@@ -743,7 +768,7 @@ function BentoGridSection() {
                             {/* --- SAĞ GÖRSEL (GRAFİK) --- */}
                             <div className="flex-1 w-full relative group/graph">
                                 {/* Arka plan parlaması */}
-                                <div className="absolute inset-0 bg-blue-500/20 blur-[100px] rounded-full group-hover/graph:bg-blue-500/30 transition-colors duration-700" />
+                                <div className="absolute inset-0 bg-orange-500/20 blur-[100px] rounded-full group-hover/graph:bg-orange-500/30 transition-colors duration-700" />
 
                                 <div className="relative bg-white/50 dark:bg-[#0A0A0A]/80 backdrop-blur-xl rounded-[40px] p-8 border border-zinc-200 dark:border-white/10 shadow-2xl overflow-hidden">
                                     <div className="flex justify-between items-center mb-8">
@@ -775,7 +800,7 @@ function BentoGridSection() {
                                                         ease: "easeInOut"
                                                     }}
                                                     className={`flex-1 h-full rounded-t-full transition-colors duration-300 ${i > 25 && i < 35
-                                                        ? "bg-blue-500 dark:bg-blue-400"
+                                                        ? "bg-orange-500 dark:bg-orange-400"
                                                         : "bg-zinc-200 dark:bg-zinc-800 group-hover/graph:bg-zinc-300 dark:group-hover/graph:bg-zinc-700"
                                                         }`}
                                                 />
@@ -788,7 +813,7 @@ function BentoGridSection() {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
         </section>
@@ -808,24 +833,39 @@ function UseCases() {
                     {useCasesT.title}
                 </h2>
 
-                <div className="flex justify-center mb-16">
+                <motion.div 
+                    initial={{ opacity: 0, y: -50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
+                    className="flex justify-center mb-16"
+                >
                     <div className="inline-flex bg-white dark:bg-white/5 p-1.5 rounded-full border border-zinc-200 dark:border-white/10 shadow-sm">
                         {(useCasesT.options || []).map((tab: { id: string; label: string }) => (
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${activeTab === tab.id
-                                    ? "bg-zinc-900 dark:bg-white text-white dark:text-black shadow-md transform scale-105"
-                                    : "text-zinc-500 hover:text-zinc-900 dark:hover:white"
+                                    ? "bg-orange-500 text-white shadow-lg shadow-orange-500/30 transform scale-105"
+                                    : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
                                     }`}
                             >
                                 {tab.label}
                             </button>
                         ))}
                     </div>
-                </div>
+                </motion.div>
 
-                <div className="relative min-h-[400px]">
+                <motion.div 
+                    initial={{ opacity: 0, scale: 0.9, y: 50 }}
+                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
+                    className="relative min-h-[400px]"
+                >
+                    {/* Ambient background glow for UseCases */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/10 blur-[100px] rounded-full pointer-events-none" />
+                    
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
@@ -833,13 +873,13 @@ function UseCases() {
                             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                             exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
                             transition={{ duration: 0.4, ease: "easeOut" }}
-                            className="bg-white dark:bg-[#0A0A0A] rounded-[48px] border border-zinc-200 dark:border-white/[0.06] p-8 md:p-12 overflow-hidden relative shadow-2xl shadow-zinc-200/50 dark:shadow-black/50 flex flex-col items-center justify-center text-center"
+                            className="bg-white/90 dark:bg-[#0A0A0A]/90 backdrop-blur-xl rounded-[48px] border border-zinc-200 dark:border-white/[0.06] p-8 md:p-12 overflow-hidden relative shadow-2xl shadow-zinc-200/50 dark:shadow-black/50 flex flex-col items-center justify-center text-center"
                         >
                             <div className="flex flex-col items-center max-w-3xl relative z-10">
-                                <div className="w-16 h-16 rounded-full bg-zinc-100 dark:bg-white/5 flex items-center justify-center mb-8 border border-zinc-200 dark:border-white/10">
-                                    {activeTab === 'founders' && <BarChart className="w-8 h-8 text-violet-600 dark:text-violet-400" />}
-                                    {activeTab === 'creators' && <MessageSquare className="w-8 h-8 text-pink-600 dark:text-pink-400" />}
-                                    {activeTab === 'execs' && <Clock className="w-8 h-8 text-blue-600 dark:text-blue-400" />}
+                                <div className="w-16 h-16 rounded-full bg-orange-50 dark:bg-orange-500/10 flex items-center justify-center mb-8 border border-orange-100 dark:border-orange-500/20">
+                                    {activeTab === 'founders' && <BarChart className="w-8 h-8 text-orange-500 dark:text-orange-400" />}
+                                    {activeTab === 'creators' && <MessageSquare className="w-8 h-8 text-amber-500 dark:text-amber-400" />}
+                                    {activeTab === 'execs' && <Clock className="w-8 h-8 text-yellow-600 dark:text-yellow-500" />}
                                 </div>
                                 <h3 className="text-3xl md:text-4xl font-medium text-zinc-900 dark:text-white mb-6 leading-tight">
                                     {/* @ts-ignore */}
@@ -849,15 +889,15 @@ function UseCases() {
                                     {/* @ts-ignore */}
                                     {useCasesT.content?.[activeTab]?.desc}
                                 </p>
-                                <div className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white rounded-lg font-mono text-sm font-semibold">
-                                    <Sparkles className="w-4 h-4 text-violet-500" />
+                                <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-50 dark:bg-orange-500/10 border border-orange-100 dark:border-orange-500/20 text-zinc-900 dark:text-white rounded-xl font-mono text-sm font-semibold">
+                                    <Sparkles className="w-4 h-4 text-orange-500" />
                                     {/* @ts-ignore */}
                                     {useCasesT.content?.[activeTab]?.stat}
                                 </div>
                             </div>
                         </motion.div>
                     </AnimatePresence>
-                </div>
+                </motion.div>
             </div>
         </section>
     );
@@ -871,33 +911,57 @@ function CommandSection() {
     return (
         <section className="py-32 bg-white dark:bg-[#050505] border-t border-zinc-200 dark:border-white/[0.06]">
             <div className="max-w-[1000px] mx-auto px-6 text-center">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-[28px] bg-zinc-100 dark:bg-white/5 mb-10 shadow-inner">
-                    <Command className="w-10 h-10 text-zinc-900 dark:text-white" />
-                </div>
-                <h2 className="text-5xl md:text-7xl font-medium tracking-tight mb-8 text-zinc-900 dark:text-white">
+                <motion.div 
+                    initial={{ opacity: 0, y: -50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
+                    className="inline-flex items-center justify-center w-20 h-20 rounded-[28px] bg-orange-100 dark:bg-orange-500/10 mb-10 shadow-inner"
+                >
+                    <Command className="w-10 h-10 text-orange-600 dark:text-orange-400" />
+                </motion.div>
+                <motion.h2 
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.8, type: "spring", bounce: 0.4, delay: 0.1 }}
+                    className="text-5xl md:text-7xl font-medium tracking-tight mb-8 text-zinc-900 dark:text-white"
+                >
                     {cmdT.title}
-                </h2>
-                <p className="text-xl text-zinc-600 dark:text-zinc-400 mb-16 max-w-2xl mx-auto">
+                </motion.h2>
+                <motion.p 
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.8, type: "spring", bounce: 0.4, delay: 0.2 }}
+                    className="text-xl text-zinc-600 dark:text-zinc-400 mb-16 max-w-2xl mx-auto"
+                >
                     {cmdT.desc}
-                </p>
+                </motion.p>
 
-                <div className="relative group perspective-[1000px]">
-                    <div className="absolute -inset-10 bg-gradient-to-r from-violet-500/20 to-blue-500/20 blur-3xl opacity-50 group-hover:opacity-75 transition-opacity" />
+                <motion.div 
+                    initial={{ opacity: 0, scale: 0.9, y: 50 }}
+                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.8, type: "spring", bounce: 0.4, delay: 0.3 }}
+                    className="relative group perspective-[1000px]"
+                >
+                    <div className="absolute -inset-10 bg-gradient-to-r from-orange-500/20 to-yellow-500/20 blur-3xl opacity-50 group-hover:opacity-75 transition-opacity" />
 
-                    <div className="relative bg-white dark:bg-[#111] rounded-2xl border border-zinc-200 dark:border-white/[0.1] shadow-2xl overflow-hidden max-w-2xl mx-auto text-left transform transition-transform group-hover:rotate-x-2">
+                    <div className="relative bg-white dark:bg-[#111] rounded-[32px] border border-zinc-200 dark:border-white/[0.1] shadow-2xl overflow-hidden max-w-2xl mx-auto text-left transform transition-transform group-hover:rotate-x-2">
                         <div className="flex items-center gap-4 px-6 py-5 border-b border-zinc-100 dark:border-white/[0.06]">
                             <Search className="w-5 h-5 text-zinc-400" />
                             <span className="text-xl text-zinc-400 font-light">{cmdT.placeholder}</span>
-                            <div className="ml-auto px-2 py-1 rounded-md bg-zinc-100 dark:bg-white/10 text-xs text-zinc-500 font-medium">{cmdT.esc}</div>
+                            <div className="ml-auto px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-white/10 text-xs text-zinc-500 font-medium">{cmdT.esc}</div>
                         </div>
-                        <div className="p-3 space-y-1">
+                        <div className="p-3 space-y-2">
                             {(cmdT.actions || []).map((item: string, i: number) => (
-                                <div key={i} className={`flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer ${i === 0 ? 'bg-violet-600 text-white shadow-lg shadow-violet-500/30' : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5'}`}>
+                                <div key={i} className={`flex items-center justify-between px-4 py-3 rounded-2xl cursor-pointer ${i === 0 ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30' : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5'}`}>
                                     <div className="flex items-center gap-3">
                                         <Sparkles className={`w-4 h-4 ${i === 0 ? 'text-white' : 'text-zinc-400'}`} />
                                         <span className="font-medium">{item}</span>
                                     </div>
-                                    {i === 0 && <span className="text-xs bg-white/20 px-2 py-0.5 rounded">↵</span>}
+                                    {i === 0 && <span className="text-xs bg-white/20 px-2.5 py-1 rounded-xl">↵</span>}
                                 </div>
                             ))}
                         </div>
@@ -906,7 +970,7 @@ function CommandSection() {
                             <div className="flex items-center gap-1.5"><Globe className="w-3 h-3" /> <span>{cmdT.footer?.search}</span></div>
                         </div>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </section>
     );
@@ -918,36 +982,88 @@ function FAQ() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section className="py-32 bg-zinc-50 dark:bg-[#050505]">
-            <div className="max-w-[800px] mx-auto px-6">
-                <h2 className="text-3xl font-medium mb-12 text-zinc-900 dark:text-white">{faqT.title}</h2>
+        <section className="py-32 bg-zinc-50 dark:bg-[#050505] relative overflow-hidden">
+            {/* Ambient background glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-orange-500/5 blur-[120px] rounded-full pointer-events-none" />
+            
+            <div className="max-w-[800px] mx-auto px-6 relative z-10">
+                <div className="text-center mb-16">
+                    <span className="text-sm font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-3 block">
+                        FAQ
+                    </span>
+                    <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-zinc-900 dark:text-white">
+                        {faqT.title}
+                    </h2>
+                </div>
+                
                 <div className="space-y-4">
-                    {(faqT.items || []).map((item: { q: string; a: string }, i: number) => (
-                        <div
-                            key={i}
-                            onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                            className="p-6 rounded-3xl bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/[0.06] cursor-pointer hover:border-zinc-300 dark:hover:border-white/20 transition-all"
-                        >
-                            <div className="flex justify-between items-center">
-                                <h3 className="text-lg font-medium text-zinc-900 dark:text-white">{item.q}</h3>
-                                {openIndex === i ? <Minus className="w-5 h-5 text-zinc-500" /> : <Plus className="w-5 h-5 text-zinc-500" />}
-                            </div>
-                            <AnimatePresence>
-                                {openIndex === i && (
-                                    <motion.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: "auto", opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        className="overflow-hidden"
-                                    >
-                                        <p className="pt-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                                            {item.a}
-                                        </p>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    ))}
+                    {(faqT.items || []).map((item: { q: string; a: string }, i: number) => {
+                        const isOpen = openIndex === i;
+                        return (
+                            <motion.div
+                                initial={{ opacity: 0, x: i % 2 === 0 ? -100 : 100 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true, margin: "-50px" }}
+                                transition={{ duration: 0.8, type: "spring", bounce: 0.4, delay: i * 0.1 }}
+                                key={i}
+                            >
+                                <div
+                                    onClick={() => setOpenIndex(isOpen ? null : i)}
+                                    className={cn(
+                                        "p-6 md:p-8 rounded-[32px] border cursor-pointer transition-all duration-300 relative overflow-hidden group",
+                                        isOpen 
+                                            ? "bg-white dark:bg-[#111] border-orange-500/30 shadow-[0_0_40px_-15px_rgba(249,115,22,0.15)]"
+                                            : "bg-white/50 dark:bg-[#0A0A0A]/50 border-zinc-200 dark:border-white/[0.06] hover:bg-white dark:hover:bg-[#111] hover:border-zinc-300 dark:hover:border-white/20 hover:shadow-lg"
+                                    )}
+                                >
+                                    {/* Inner glow when open */}
+                                    {isOpen && (
+                                        <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/10 blur-[60px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/4" />
+                                    )}
+                                    
+                                    <div className="flex justify-between items-center relative z-10">
+                                        <h3 className={cn(
+                                            "text-lg md:text-xl font-medium transition-colors duration-300 pr-8",
+                                            isOpen 
+                                                ? "text-orange-600 dark:text-orange-400" 
+                                                : "text-zinc-900 dark:text-white group-hover:text-zinc-600 dark:group-hover:text-zinc-300"
+                                        )}>
+                                            {item.q}
+                                        </h3>
+                                        
+                                        <div className={cn(
+                                            "flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 shrink-0",
+                                            isOpen 
+                                                ? "bg-orange-100 dark:bg-orange-500/20 rotate-180" 
+                                                : "bg-zinc-100 dark:bg-zinc-800/80 group-hover:bg-zinc-200 dark:group-hover:bg-zinc-700"
+                                        )}>
+                                            {isOpen ? (
+                                                <Minus className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+                                            ) : (
+                                                <Plus className="w-5 h-5 text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200" />
+                                            )}
+                                        </div>
+                                    </div>
+                                    
+                                    <AnimatePresence>
+                                        {isOpen && (
+                                            <motion.div
+                                                initial={{ height: 0, opacity: 0 }}
+                                                animate={{ height: "auto", opacity: 1 }}
+                                                exit={{ height: 0, opacity: 0 }}
+                                                transition={{ duration: 0.3, ease: "easeInOut" }}
+                                                className="overflow-hidden relative z-10"
+                                            >
+                                                <p className="pt-6 text-zinc-600 dark:text-zinc-400 leading-relaxed text-base md:text-lg">
+                                                    {item.a}
+                                                </p>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+                                </div>
+                            </motion.div>
+                        );
+                    })}
                 </div>
             </div>
         </section>
@@ -989,10 +1105,10 @@ function CTA() {
 
 function HowItWorksSection() {
     const { language } = useLanguage();
-    
+
     const title = language === 'tr' ? "Nasıl Çalışır?" : "How It Works";
     const subtitle = language === 'tr' ? "Yapay zeka ikizinizi dakikalar içinde hazırlayın" : "Launch your AI digital twin in minutes, not months";
-    
+
     const steps = language === 'tr' ? [
         {
             step: "01",
@@ -1068,11 +1184,11 @@ function HowItWorksSection() {
                             )}>
                                 {item.step}
                             </div>
-                            
+
                             <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mt-8 mb-4 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
                                 {item.title}
                             </h3>
-                            
+
                             <p className="text-sm md:text-base text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm">
                                 {item.desc}
                             </p>

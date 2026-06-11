@@ -78,7 +78,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldCompany")}</FormLabel>
-                                            <FormControl><Input placeholder="Acme Inc." {...field} className="bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                            <FormControl><Input placeholder="Acme Inc." {...field} className="h-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -89,7 +89,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldRole")}</FormLabel>
-                                            <FormControl><Input placeholder="Senior Designer" {...field} className="bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                            <FormControl><Input placeholder="Senior Designer" {...field} className="h-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -102,7 +102,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldStartYear")}</FormLabel>
-                                            <FormControl><Input placeholder="2020" {...field} className="bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                            <FormControl><Input placeholder="2020" {...field} className="h-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -113,7 +113,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldEndYear")}</FormLabel>
-                                            <FormControl><Input placeholder="Present" {...field} className="bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                            <FormControl><Input placeholder="Present" {...field} className="h-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -126,7 +126,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldAchievements")}</FormLabel>
-                                            <FormControl><Textarea placeholder="Led design team..." {...field} className="min-h-[80px] bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                            <FormControl><Textarea placeholder="Led design team..." {...field} className="min-h-[80px] rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -194,7 +194,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldSchool")}</FormLabel>
-                                            <FormControl><Input placeholder="Stanford University" {...field} className="bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                            <FormControl><Input placeholder="Stanford University" {...field} className="h-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -205,7 +205,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldDegree")}</FormLabel>
-                                            <FormControl><Input placeholder="Bachelor's" {...field} className="bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                            <FormControl><Input placeholder="Bachelor's" {...field} className="h-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}
@@ -219,7 +219,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                         render={({ field }) => (
                                             <FormItem>
                                                 <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldField")}</FormLabel>
-                                                <FormControl><Input placeholder="Computer Science" {...field} className="bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                                <FormControl><Input placeholder="Computer Science" {...field} className="h-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                                 <FormMessage />
                                             </FormItem>
                                         )}
@@ -231,7 +231,7 @@ export function ExperienceTab({ tier }: ExperienceTabProps) {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel className="text-xs uppercase text-zinc-500">{t("profile.fieldGradYear")}</FormLabel>
-                                            <FormControl><Input placeholder="2022" {...field} className="bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
+                                            <FormControl><Input placeholder="2022" {...field} className="h-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )}

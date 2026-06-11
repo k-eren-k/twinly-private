@@ -20,6 +20,7 @@ const geistMono = Geist_Mono({
 
 import { getEffectiveBranding } from "@/lib/branding";
 import { BrandingProvider } from "@/components/BrandingProvider";
+import { getCanonicalAppOrigin } from "@/lib/paddle-utils";
 
 
 export const viewport = {
@@ -63,10 +64,22 @@ export async function generateMetadata(): Promise<Metadata> {
       default: siteTitle,
     },
     description: siteDescription,
-    keywords: ["AI Digital Twin", "Personal AI", "Automation", "Twinly", "Digital Presence", "AI Chatbot", "Creator Economy"],
+    applicationName: "Twinly",
+    category: "technology",
+    keywords: [
+      "Twinly", 
+      "Twinly AI", 
+      "AI Digital Twin", 
+      "Personal AI", 
+      "AI Clone", 
+      "Digital Presence", 
+      "AI Chatbot", 
+      "Creator Economy", 
+      "Automation"
+    ],
     authors: [{ name: "Twinly Team", url: "https://twinly.me" }],
     creator: "Twinly",
-    publisher: "Twinly AI",
+    publisher: "Twinly",
     formatDetection: {
       email: false,
       address: false,
@@ -106,7 +119,8 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: siteTitle,
       description: siteDescription,
-      creator: "@twinly_ai",
+      creator: "@twinly",
+      site: "@twinly",
       images: [twitterImage],
     },
     robots: {

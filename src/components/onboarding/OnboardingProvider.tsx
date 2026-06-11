@@ -42,7 +42,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, [session?.user?.id]);
 
-  const handleModalComplete = async (username: string, cvUrl?: string) => {
+  const handleModalComplete = async (username: string, cvUrl?: string, gender?: string, avatarUrl?: string) => {
     setIsLoading(true);
     try {
       const response = await fetch('/api/user/update-profile', {
@@ -51,6 +51,8 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({
           username,
           cvUrl,
+          gender,
+          avatarUrl,
         }),
       });
 

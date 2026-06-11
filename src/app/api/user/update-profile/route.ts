@@ -13,7 +13,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { username, cvUrl } = await request.json();
+    const { username, cvUrl, avatarUrl, gender } = await request.json();
 
     if (!username || username.length < 3) {
       return NextResponse.json(
@@ -34,13 +34,16 @@ export async function POST(request: Request) {
       );
     }
 
-    // Update user username
+    // Update user username and image if avatarUrl is provided
     await prisma.user.update({
       where: { id: session.user.id },
-      data: { username },
+      data: { 
+        username,
+        ...(avatarUrl && { image: avatarUrl })
+      },
     });
 
-    // Update profile with CV URL
+    // Update profile with CV URL, gender, and avatarUrl
     let profile = await prisma.profile.findUnique({
       where: { userId: session.user.id },
     });
@@ -50,12 +53,18 @@ export async function POST(request: Request) {
         data: {
           userId: session.user.id,
           cvUrl: cvUrl || null,
+          gender: gender || null,
+          avatarUrl: avatarUrl || null,
         },
       });
     } else {
       profile = await prisma.profile.update({
         where: { userId: session.user.id },
-        data: { cvUrl: cvUrl || profile.cvUrl },
+        data: { 
+          cvUrl: cvUrl || profile.cvUrl,
+          gender: gender || profile.gender,
+          avatarUrl: avatarUrl || profile.avatarUrl,
+        },
       });
     }
 

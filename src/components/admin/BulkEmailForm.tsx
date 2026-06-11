@@ -43,8 +43,8 @@ export function BulkEmailForm() {
     };
 
     return (
-        <Card className="w-full max-w-4xl mx-auto border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden rounded-[2rem]">
-            <CardHeader className="bg-zinc-900 text-white p-8">
+        <Card className="w-full max-w-4xl mx-auto border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden rounded-[1.25rem]">
+            <CardHeader className="bg-zinc-900 text-white p-4 sm:p-6">
                 <div className="flex items-center gap-4 mb-2">
                     <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-md">
                         <Mail className="w-6 h-6 text-indigo-400" />
@@ -57,7 +57,7 @@ export function BulkEmailForm() {
                     </div>
                 </div>
             </CardHeader>
-            <CardContent className="p-8 space-y-6">
+            <CardContent className="p-4 sm:p-6 space-y-6">
                 <div className="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 p-4 rounded-2xl flex items-start gap-3">
                     <Info className="w-5 h-5 text-indigo-600 dark:text-indigo-400 mt-0.5" />
                     <p className="text-sm text-indigo-700 dark:text-indigo-300">
@@ -73,7 +73,7 @@ export function BulkEmailForm() {
                         placeholder="e.g. Exciting New Features in Twinly!"
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
-                        className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500"
+                        className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500 w-full"
                     />
                 </div>
 
@@ -82,21 +82,21 @@ export function BulkEmailForm() {
                     <Textarea
                         id="content"
                         placeholder="Type your message here..."
-                        rows={12}
+                        rows={8}
                         value={content}
                         onChange={(e) => setContent(e.target.value)}
-                        className="rounded-xl bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500 font-sans"
+                        className="rounded-xl bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500 font-sans w-full"
                     />
                 </div>
             </CardContent>
-            <CardFooter className="p-8 bg-zinc-50 dark:bg-zinc-900/50 border-t border-zinc-100 dark:border-zinc-800 flex justify-between items-center">
+            <CardFooter className="p-4 sm:p-6 bg-zinc-50 dark:bg-zinc-900/50 border-t border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
                 <p className="text-xs text-zinc-500 italic">
                     Always double-check your content before sending.
                 </p>
                 <Button 
                     onClick={handleSend} 
                     disabled={loading || !subject || !content}
-                    className="h-12 px-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all transform hover:scale-105"
+                    className="h-12 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all transform hover:scale-105 w-full sm:w-auto"
                 >
                     {loading ? (
                         <Loader2 className="w-5 h-5 animate-spin mr-2" />

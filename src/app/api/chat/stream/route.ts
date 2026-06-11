@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rate-limiter";
-import { GeminiProvider } from "@/lib/ai-providers";
 import prisma from "@/lib/db";
+import { getGeminiResponse } from "@/lib/gemini";
 
 export async function POST(request: NextRequest) {
     try {
@@ -12,9 +12,9 @@ export async function POST(request: NextRequest) {
 
         const rateLimit = await checkRateLimit(clientIP, "/api/chat");
         if (!rateLimit.allowed) {
-            return new NextResponse(
-                "Rate limit exceeded",
-                { status: 429, headers: { "X-RateLimit-Remaining": "0" } }
+            return NextResponse.json(
+                { error: rateLimit.blocked ? "Erişim geçici olarak engellendi. 🚫" : "Çok hızlı gidiyorsun! 🚦", code: rateLimit.blocked ? "BLOCKED" : "RATE_LIMITED" },
+                { status: rateLimit.blocked ? 403 : 429 }
             );
         }
 
@@ -23,45 +23,30 @@ export async function POST(request: NextRequest) {
         const { username, message, history = [] } = body;
 
         if (!username || !message) {
-            return new NextResponse("Bad Request", { status: 400 });
+            return NextResponse.json({ error: "Bad Request", code: "BAD_REQUEST" }, { status: 400 });
         }
 
-        // 3. User Check (basic validation for stream)
-        const user = await prisma.user.findUnique({
-            where: { username },
-            select: { id: true, name: true, publicProfile: { select: { systemPrompt: true } } }
-        });
-
+        // 3. User Check
+        const user = await prisma.user.findUnique({ where: { username }, select: { id: true } });
         if (!user) {
-            return new NextResponse("User not found", { status: 404 });
+            return NextResponse.json({ error: "User not found", code: "NOT_FOUND" }, { status: 404 });
         }
 
-        // Prepare context
-        let systemInstruction = user.publicProfile?.systemPrompt || `Sen ${user.name} adlı kişinin AI dijital ikizisin.`;
+        // 4. Use existing non-streaming AI path to generate response
+        const sanitizedHistory = (Array.isArray(history) ? history : []).slice(-20).map((h: any) => ({ role: h.role === "user" ? "user" : "model", content: h.content }));
 
-        // 4. Initialize Provider and Stream
-        const gemini = new GeminiProvider();
-        
-        // Format history
-        const sanitizedHistory = history.map((h: any) => ({
-            role: h.role === "user" ? "user" : "model",
-            content: h.content
-        }));
-        sanitizedHistory.push({ role: "user", content: message });
+        const start = Date.now();
+        const result = await getGeminiResponse(username, message, sanitizedHistory);
+        const duration = Date.now() - start;
 
-        const geminiResponse = await gemini.streamResponse(sanitizedHistory, systemInstruction);
+        if (result.error && !result.response) {
+            return NextResponse.json({ error: result.error, code: "AI_ERROR" }, { status: 500 });
+        }
 
-        // We return the raw SSE response stream directly to the client!
-        return new NextResponse(geminiResponse.body, {
-            headers: {
-                "Content-Type": "text/event-stream",
-                "Cache-Control": "no-cache",
-                "Connection": "keep-alive",
-            },
-        });
+        return NextResponse.json({ response: result.response, bookingIntent: null, provider: result.provider, duration });
 
     } catch (error: any) {
-        console.error("Streaming API Error:", error);
-        return new NextResponse("Internal Server Error", { status: 500 });
+        console.error("Streaming API (now JSON) Error:", error);
+        return NextResponse.json({ error: "Internal Server Error", code: "INTERNAL_ERROR" }, { status: 500 });
     }
 }

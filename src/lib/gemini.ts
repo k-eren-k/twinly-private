@@ -322,6 +322,19 @@ Today: ${new Date().toLocaleDateString("tr-TR", { weekday: "long", year: "numeri
 // MAIN ORCHESTRATION
 // ================================
 
+const FAST_REPLY_PATTERNS: Array<[RegExp, string]> = [
+    [/^\s*(merhaba|selam|sa|hey|hi|hello)\b/i, "Merhaba! Profiline bakanlara yardımcı olmak için buradayım. Bana ne hakkında bilgi istediğini söyle, hemen yardımcı olayım."],
+    [/\b(neler yaparsın|neler yapıyorsun|ne yapabilirsin|what can you do|what do you do)\b/i, "Profilini, yeteneklerini ve sunduğun hizmetleri ziyaretçilere anlatabilirim. İster tekliflerini, ister çalışma tarzını, ister iletişim biçimlerini paylaşabilirim."],
+    [/\b(nasılsın|ne haber|how are you|nasıl gidiyor)\b/i, "İyiyim, teşekkürler! Sana profilini ziyaret edenlere nasıl daha iyi yardımcı olabileceğin konusunda destek olabilirim."],
+];
+
+function getFastReply(message: string): string | null {
+    for (const [pattern, reply] of FAST_REPLY_PATTERNS) {
+        if (pattern.test(message)) return reply;
+    }
+    return null;
+}
+
 export async function getSmartAIResponse(
     username: string,
     message: string,
@@ -336,6 +349,15 @@ export async function getSmartAIResponse(
     const t0 = Date.now();
 
     try {
+        const fastReply = getFastReply(message);
+        if (fastReply) {
+            return {
+                response: fastReply,
+                provider: "quick-reply",
+                metadata: { processingTime: Date.now() - t0, quickReply: true },
+            };
+        }
+
         // 0. Cache check
         const cached = getCached(username, message);
         if (cached) {

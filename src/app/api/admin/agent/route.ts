@@ -127,6 +127,7 @@ export async function POST(request: Request) {
 
     const body = await request.json();
     const command = typeof body.command === "string" ? body.command.trim() : "";
+    const repoName = typeof body.repoName === "string" ? body.repoName.trim() : "";
     if (!command) {
       return NextResponse.json({ success: false, message: "Komut boş olamaz." }, { status: 400 });
     }
@@ -178,9 +179,8 @@ ${repositoryOverview.adminFiles.map((file) => `- ${file.path} (${file.snippet.le
 
 If the user asks to inspect or fix the repository, use the files above and make precise patch edits. Do not invent file paths outside the repo. Use the actual file names. If a file does not exist and the user wants a new feature, create it.`;
 
-    const userPrompt = `User command: ${command}
-
-${repoSummary}`;
+    const repoContext = repoName ? `Bağlı GitHub repo: ${repoName}\n\n` : "";
+    const userPrompt = `User command: ${command}\n\n${repoContext}${repoSummary}`;
 
     let aiResult;
     let lastError: any;

@@ -200,3 +200,26 @@ html, body {
   touch-action: pan-x pan-y;
   -webkit-text-size-adjust: 100%;
 }
+
+/* Admin-specific responsive helpers */
+.admin-root table {
+  width: 100%;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.admin-root table thead tr {
+  display: table-row;
+}
+.admin-root img, .admin-root svg {
+  max-width: 100%;
+  height: auto;
+}
+.admin-root .wide-grid, .admin-root .responsive-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.admin-root .card-content {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}

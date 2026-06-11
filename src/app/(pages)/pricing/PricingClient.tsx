@@ -14,6 +14,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { usePaddle } from "@/components/PaddleProvider";
+import {
+    getCanonicalAppOrigin,
+    normalizePaddlePriceId,
+    isValidPaddlePriceId,
+    DEFAULT_PADDLE_PRO_PRICE_ID,
+    DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID,
+    DEFAULT_PADDLE_PRO_PLUS_PRICE_ID,
+    DEFAULT_PADDLE_PRO_PLUS_YEARLY_PRICE_ID,
+} from "@/lib/paddle-utils";
 
 function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
     const { t, language } = useLanguage();
@@ -37,14 +46,17 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
 
         let priceId = "";
         if (isYearly) {
-            if (planKey === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_YEARLY_PRICE_ID || "";
-            if (planKey === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_YEARLY_PRICE_ID || "";
+            if (planKey === "pro") priceId = DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID;
+            if (planKey === "pro_plus") priceId = DEFAULT_PADDLE_PRO_PLUS_YEARLY_PRICE_ID;
         } else {
-            if (planKey === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || "";
-            if (planKey === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || "";
+            if (planKey === "pro") priceId = DEFAULT_PADDLE_PRO_PRICE_ID;
+            if (planKey === "pro_plus") priceId = DEFAULT_PADDLE_PRO_PLUS_PRICE_ID;
         }
 
-        if (!priceId) {
+        priceId = normalizePaddlePriceId(priceId);
+
+        if (!priceId || !isValidPaddlePriceId(priceId)) {
+            console.error("Invalid Paddle priceId:", priceId);
             alert(language === "tr" ? "Fiyatlandırma yapılandırması eksik." : "Pricing configuration missing.");
             return;
         }
@@ -53,8 +65,9 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
         try {
             paddle?.Checkout.open({
                 items: [{ priceId: priceId, quantity: 1 }],
-                customer: {
-                    email: session.user.email || undefined
+                customer: session.user.email ? { email: session.user.email } : undefined,
+                settings: {
+                    successUrl: `${getCanonicalAppOrigin()}/pricing`
                 }
             });
         } catch (err) {

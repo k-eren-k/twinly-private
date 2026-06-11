@@ -41,7 +41,7 @@ export function IdentityTab() {
                                     <FormItem>
                                         <FormLabel>{t("profile.labelName")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="John Doe" {...field} className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50" />
+                                            <Input placeholder="John Doe" {...field} className="h-12 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -54,7 +54,7 @@ export function IdentityTab() {
                                     <FormItem>
                                         <FormLabel>{t("profile.labelHeadline")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Product Designer at Acme" {...field} className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50" />
+                                            <Input placeholder="Product Designer at Acme" {...field} className="h-12 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -76,7 +76,7 @@ export function IdentityTab() {
                                                     type="button"
                                                     onClick={() => field.onChange(g)}
                                                     className={cn(
-                                                        "px-5 py-2.5 rounded-xl border-2 transition-all font-medium text-sm capitalize",
+                                                        "px-5 py-2.5 rounded-2xl border-2 transition-all font-medium text-sm capitalize",
                                                         field.value === g
                                                             ? g === "male" ? "border-indigo-500 bg-indigo-500/10 text-indigo-500"
                                                                 : g === "female" ? "border-pink-500 bg-pink-500/10 text-pink-500"
@@ -101,7 +101,7 @@ export function IdentityTab() {
                                 <FormItem>
                                     <FormLabel className="text-xs font-normal text-zinc-500">Avatar URL</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="https://..." {...field} className="h-10 rounded-xl bg-zinc-50 text-xs dark:bg-zinc-900/50" />
+                                        <Input placeholder="https://..." {...field} className="h-10 rounded-2xl bg-zinc-50 text-xs dark:bg-zinc-900/50" />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -115,7 +115,7 @@ export function IdentityTab() {
                                 <FormItem>
                                     <FormLabel>{t("profile.labelSkills")}</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="Next.js, Tailwind, TypeScript..." {...field} className="h-10 rounded-xl bg-zinc-50 dark:bg-zinc-900/50" />
+                                        <Input placeholder="Next.js, Tailwind, TypeScript..." {...field} className="h-10 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50" />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -129,7 +129,7 @@ export function IdentityTab() {
                                 <FormItem>
                                     <FormLabel>{t("profile.labelBio")}</FormLabel>
                                     <FormControl>
-                                        <Textarea placeholder="Tell us about yourself..." {...field} className="min-h-[120px] resize-none rounded-xl bg-zinc-50 leading-relaxed dark:bg-zinc-900/50" />
+                                        <Textarea placeholder="Tell us about yourself..." {...field} className="min-h-[120px] resize-none rounded-2xl bg-zinc-50 leading-relaxed dark:bg-zinc-900/50" />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>

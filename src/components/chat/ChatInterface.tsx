@@ -535,7 +535,7 @@ export function ChatInterface({
       const loadingMsg: Message = {
         id: loadingId,
         role: "model",
-        content: "",
+        content: "Cevap hazırlanıyor...",
         isLoading: true,
         timestamp: Date.now(),
       };
@@ -545,33 +545,31 @@ export function ChatInterface({
       setIsLoading(true);
 
       try {
-        // Server Action — /api/chat HTTP yok, direkt sunucu fonksiyonu çağrısı
-        const { executeChatAction } = await import("@/app/actions/chat");
-        const data = await executeChatAction({
-          username,
-          message: trimmed,
-          history: messages.slice(-10).map(m => ({
-            role: m.role as "user" | "model",
-            content: m.content,
-          })),
+        const resp = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username,
+            message: trimmed,
+            history: messages.slice(-10).map((m) => ({ role: m.role as "user" | "model", content: m.content })),
+            source: "web",
+          }),
         });
 
-        if (data.error) {
-          throw new Error(data.error);
+        if (!resp.ok) {
+          const data = await resp.json().catch(() => null);
+          const err = data?.error || resp.statusText || "Yanıt alınamadı.";
+          throw new Error(err);
         }
 
-        const reply: string = data.response || "Yanıt alınamadı.";
+        const data = await resp.json().catch(() => null);
+        const reply: string = data?.response || "Yanıt alınamadı.";
 
-        // Tek seferde, typewriter olmadan göster → hızlı!
         setMessages((prev) =>
-          prev.map((m) =>
-            m.id === loadingId
-              ? { ...m, content: reply, isLoading: false }
-              : m
-          )
+          prev.map((m) => (m.id === loadingId ? { ...m, content: reply, isLoading: false } : m))
         );
 
-        if (data.bookingIntent?.isBookingIntent && onBookingIntent) onBookingIntent();
+        if (data?.bookingIntent?.isBookingIntent && onBookingIntent) onBookingIntent();
         return reply;
       } catch (error: any) {
         let errMsg = error?.message || "Bağlantı hatası. Lütfen tekrar deneyin.";

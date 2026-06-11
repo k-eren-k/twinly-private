@@ -18,12 +18,12 @@ import {
   X,
 } from 'lucide-react';
 
-type OnboardingStep = 'username' | 'cv' | 'complete';
+type OnboardingStep = 'username' | 'avatar' | 'cv' | 'complete';
 
 interface OnboardingModalProps {
   isOpen: boolean;
   currentUsername: string;
-  onComplete: (username: string, cvUrl?: string) => Promise<void>;
+  onComplete: (username: string, cvUrl?: string, gender?: string, avatarUrl?: string) => Promise<void>;
 }
 
 export function OnboardingModal({
@@ -39,8 +39,14 @@ export function OnboardingModal({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>('');
   const [dragOver, setDragOver] = useState(false);
+  
+  // New states for Avatar & CV Parsing
+  const [gender, setGender] = useState<'male' | 'female' | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string>('');
+  const [parsedProfile, setParsedProfile] = useState<any>(null);
+  const [cvError, setCvError] = useState(false);
 
-  const stepIndex = step === 'username' ? 0 : step === 'cv' ? 1 : 2;
+  const stepIndex = step === 'username' ? 0 : step === 'avatar' ? 1 : step === 'cv' ? 2 : 3;
 
   const handleUsernameSubmit = async () => {
     if (!username.trim()) {
@@ -69,7 +75,7 @@ export function OnboardingModal({
         setLoading(false);
         return;
       }
-      setStep('cv');
+      setStep('avatar');
       setError('');
     } catch {
       setError(t('onboarding.errors.checkFailed') || 'Kontrol başarısız');
@@ -78,14 +84,29 @@ export function OnboardingModal({
     }
   };
 
+  const handleAvatarSubmit = () => {
+    if (!gender || !avatarUrl) {
+      setError('Lütfen bir cinsiyet ve avatar seçin.');
+      return;
+    }
+    setStep('cv');
+    setError('');
+  };
+
   const handleCVUpload = async () => {
     if (!cvFile) {
-      // CV optional – skip
-      setStep('complete');
-      return;
+      if (!cvError) {
+        setError('Lütfen CV dosyanızı yükleyin. Profilinizi oluşturmak için bu adım zorunludur.');
+        return;
+      } else {
+        // Allow skipping if there was an error parsing previously
+        setStep('complete');
+        return;
+      }
     }
     setLoading(true);
     setError('');
+    setCvError(false);
     try {
       const formData = new FormData();
       formData.append('file', cvFile);
@@ -114,23 +135,29 @@ export function OnboardingModal({
         if (!saveResponse.ok) {
           console.warn('Failed to save parsed profile data during onboarding');
         }
+        setParsedProfile(parseData.profileData);
       }
 
       setCvUrl('/profile'); // We don't need the physical URL as much as the data, but we pass something to onComplete
-      setStep('complete');
+      // Instead of going to complete immediately, wait for user to review the data
     } catch (err: any) {
       console.error(err);
-      setError(err.message || t('onboarding.errors.uploadFailed') || 'CV yükleme başarısız');
+      setError(err.message || t('onboarding.errors.uploadFailed') || 'CV yükleme başarısız. Lütfen tekrar deneyin veya atlayın.');
+      setCvError(true);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleProceedToComplete = () => {
+    setStep('complete');
   };
 
   const handleComplete = async () => {
     setLoading(true);
     setError('');
     try {
-      await onComplete(username, cvUrl);
+      await onComplete(username, cvUrl, gender || undefined, avatarUrl);
     } catch {
       setError(t('onboarding.errors.completeFailed') || 'Tamamlama başarısız');
       setLoading(false);
@@ -170,7 +197,7 @@ export function OnboardingModal({
         <div className="px-8 pt-7 pb-8">
           {/* Step indicators */}
           <div className="flex items-center gap-2 mb-7">
-            {['username', 'cv', 'complete'].map((s, i) => (
+            {['username', 'avatar', 'cv', 'complete'].map((s, i) => (
               <div
                 key={s}
                 className={`h-1 rounded-full transition-all duration-500 ${
@@ -194,7 +221,7 @@ export function OnboardingModal({
                     {t('onboarding.title.username') || 'Profilinizi Oluşturun'}
                   </h2>
                   <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-                    {t('onboarding.description.username') || 'Herkese açık profiliniz için bir kullanıcı adı seçin'}
+                    Bu sizin <strong>kalıcı</strong> kullanıcı adınızdır ve sonradan <strong>değiştirilemez</strong>. Bir nickname (takma ad) değil, profil URL'niz için kullanılacaktır.
                   </p>
                 </div>
               </div>
@@ -244,6 +271,94 @@ export function OnboardingModal({
             </div>
           )}
 
+          {/* ─── STEP 1.5: AVATAR SELECTION ─── */}
+          {step === 'avatar' && (
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-2xl shrink-0">
+                  <User className="w-6 h-6 text-indigo-500" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold text-zinc-900 dark:text-white leading-tight">
+                    Avatarınızı Seçin
+                  </h2>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                    Cinsiyetinizi ve sizi en iyi yansıtan avatarı belirleyin.
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <label className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Cinsiyetiniz
+                </label>
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => { setGender('male'); setAvatarUrl(''); setError(''); }}
+                    className={`flex-1 py-3 px-4 rounded-xl border-2 transition-all ${gender === 'male' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold' : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-indigo-300'}`}
+                  >
+                    Erkek
+                  </button>
+                  <button
+                    onClick={() => { setGender('female'); setAvatarUrl(''); setError(''); }}
+                    className={`flex-1 py-3 px-4 rounded-xl border-2 transition-all ${gender === 'female' ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold' : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-indigo-300'}`}
+                  >
+                    Kız
+                  </button>
+                </div>
+              </div>
+
+              {gender && (
+                <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                  <label className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    Avatarınız
+                  </label>
+                  <div className="grid grid-cols-5 gap-3">
+                    {[1, 2, 3, 4, 5].map((num) => {
+                      const url = `/avatars/${gender}-${num}.svg`;
+                      return (
+                        <button
+                          key={num}
+                          onClick={() => { setAvatarUrl(url); setError(''); }}
+                          className={`aspect-square rounded-2xl overflow-hidden border-4 transition-all ${avatarUrl === url ? 'border-amber-500 scale-105 shadow-lg' : 'border-transparent hover:scale-105 hover:shadow bg-zinc-100 dark:bg-zinc-800'}`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={url} alt={`Avatar ${num}`} className="w-full h-full object-cover" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {error && (
+                <div className="flex items-start gap-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/50 p-3">
+                  <AlertCircle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
+                  <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                </div>
+              )}
+
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  onClick={() => setStep('username')}
+                  className="h-12 px-5 rounded-full border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                >
+                  <ArrowLeft className="w-4 h-4 mr-1.5" />
+                  Geri
+                </Button>
+                <Button
+                  onClick={handleAvatarSubmit}
+                  disabled={!gender || !avatarUrl}
+                  className="flex-1 h-12 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100 text-white font-bold text-sm transition-all"
+                >
+                  {t('onboarding.buttons.next') || 'Devam Et'}
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
           {/* ─── STEP 2: CV UPLOAD ─── */}
           {step === 'cv' && (
             <div className="space-y-6">
@@ -264,7 +379,7 @@ export function OnboardingModal({
               <div className="space-y-3">
                 <label className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   {t('onboarding.labels.cvFile') || 'CV Dosyası'}
-                  <span className="ml-2 normal-case font-normal text-zinc-400">({t('common.optional') || 'isteğe bağlı'})</span>
+                  <span className="ml-2 normal-case font-normal text-red-500">* Zorunlu</span>
                 </label>
 
                 <label
@@ -321,6 +436,22 @@ export function OnboardingModal({
                 )}
               </div>
 
+              {parsedProfile && (
+                <div className="p-4 bg-zinc-50 dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 animate-in fade-in slide-in-from-bottom-2">
+                  <div className="flex items-center gap-2 mb-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-500" />
+                    <h3 className="font-bold text-zinc-900 dark:text-white">CV Başarıyla Okundu</h3>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    {parsedProfile.name && <p><span className="text-zinc-500 font-medium">İsim:</span> <span className="text-zinc-900 dark:text-zinc-100 font-semibold">{parsedProfile.name}</span></p>}
+                    {parsedProfile.headline && <p><span className="text-zinc-500 font-medium">Unvan:</span> <span className="text-zinc-900 dark:text-zinc-100">{parsedProfile.headline}</span></p>}
+                    {parsedProfile.skills && parsedProfile.skills.length > 0 && (
+                      <p><span className="text-zinc-500 font-medium">Yetenekler:</span> <span className="text-zinc-900 dark:text-zinc-100">{parsedProfile.skills.slice(0, 5).join(', ')}{parsedProfile.skills.length > 5 ? '...' : ''}</span></p>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {error && (
                 <div className="flex items-start gap-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/50 p-3">
                   <AlertCircle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
@@ -331,26 +462,37 @@ export function OnboardingModal({
               <div className="flex gap-3">
                 <Button
                   variant="outline"
-                  onClick={() => setStep('username')}
+                  onClick={() => setStep('avatar')}
                   disabled={loading}
                   className="h-12 px-5 rounded-full border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900"
                 >
                   <ArrowLeft className="w-4 h-4 mr-1.5" />
                   {t('common.back') || 'Geri'}
                 </Button>
-                <Button
-                  onClick={handleCVUpload}
-                  disabled={loading}
-                  className="flex-1 h-12 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100 text-white font-bold text-sm"
-                >
-                  {loading ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : cvFile ? (
-                    <>{t('onboarding.buttons.upload') || 'Yükle & Devam Et'} <ArrowRight className="w-4 h-4 ml-2" /></>
-                  ) : (
-                    <>{t('onboarding.buttons.skip') || 'Atla'} <ArrowRight className="w-4 h-4 ml-2" /></>
-                  )}
-                </Button>
+                
+                {parsedProfile ? (
+                  <Button
+                    onClick={handleProceedToComplete}
+                    disabled={loading}
+                    className="flex-1 h-12 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100 text-white font-bold text-sm"
+                  >
+                    {t('onboarding.buttons.next') || 'Devam Et'} <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={handleCVUpload}
+                    disabled={loading || (!cvFile && !cvError)}
+                    className="flex-1 h-12 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100 text-white font-bold text-sm"
+                  >
+                    {loading ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : cvFile ? (
+                      <>{t('onboarding.buttons.upload') || 'Yükle ve Oku'} <ArrowRight className="w-4 h-4 ml-2" /></>
+                    ) : (
+                      <>Atla <ArrowRight className="w-4 h-4 ml-2" /></>
+                    )}
+                  </Button>
+                )}
               </div>
             </div>
           )}

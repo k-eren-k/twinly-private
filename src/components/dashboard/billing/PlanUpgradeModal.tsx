@@ -12,12 +12,16 @@ import { validateDiscountCode } from "@/app/actions/discounts";
 import { useSession } from "next-auth/react";
 import confetti from "canvas-confetti";
 import { usePaddle } from "@/components/PaddleProvider";
-
-declare global {
-    interface Window {
-        Paddle?: any;
-    }
-}
+import {
+    normalizePaddlePriceId,
+    isValidPaddlePriceId,
+    DEFAULT_PADDLE_PRO_PRICE_ID,
+    DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID,
+    DEFAULT_PADDLE_PRO_PLUS_PRICE_ID,
+    DEFAULT_PADDLE_PRO_PLUS_YEARLY_PRICE_ID,
+    DEFAULT_PADDLE_ENTERPRISE_PRICE_ID,
+    DEFAULT_PADDLE_ENTERPRISE_YEARLY_PRICE_ID,
+} from "@/lib/paddle-utils";
 
 interface PlanUpgradeModalProps {
     open: boolean;
@@ -85,27 +89,30 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
     const handleUpgrade = async (planId: string) => {
         let priceId = "";
         if (isYearly) {
-            if (planId === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_YEARLY_PRICE_ID || "";
-            if (planId === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_YEARLY_PRICE_ID || "";
-            if (planId === "enterprise") priceId = process.env.NEXT_PUBLIC_PADDLE_ENTERPRISE_YEARLY_PRICE_ID || "";
+            if (planId === "pro") priceId = DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID;
+            if (planId === "pro_plus") priceId = DEFAULT_PADDLE_PRO_PLUS_YEARLY_PRICE_ID;
+            if (planId === "enterprise") priceId = DEFAULT_PADDLE_ENTERPRISE_YEARLY_PRICE_ID;
         } else {
-            if (planId === "pro") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID || "";
-            if (planId === "pro_plus") priceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PLUS_PRICE_ID || "";
-            if (planId === "enterprise") priceId = process.env.NEXT_PUBLIC_PADDLE_ENTERPRISE_PRICE_ID || "";
+            if (planId === "pro") priceId = DEFAULT_PADDLE_PRO_PRICE_ID;
+            if (planId === "pro_plus") priceId = DEFAULT_PADDLE_PRO_PLUS_PRICE_ID;
+            if (planId === "enterprise") priceId = DEFAULT_PADDLE_ENTERPRISE_PRICE_ID;
         }
 
-        if (!priceId) {
+        priceId = normalizePaddlePriceId(priceId);
+
+        if (!priceId || !isValidPaddlePriceId(priceId)) {
+            console.error("Invalid Paddle priceId:", priceId);
             toast.error(language === "tr" ? "Fiyatlandırma yapılandırması eksik." : "Pricing configuration missing.");
             return;
         }
+
+        const customer = session?.user?.email ? { email: session.user.email } : undefined;
 
         setLoading(true);
         try {
             paddle?.Checkout.open({
                 items: [{ priceId: priceId, quantity: 1 }],
-                customer: {
-                    email: session?.user?.email || undefined
-                },
+                customer,
                 discountId: appliedDiscount?.paddleDiscountId || undefined
             });
             onOpenChange(false);

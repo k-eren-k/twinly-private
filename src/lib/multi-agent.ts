@@ -48,7 +48,7 @@ async function callGeminiAgent(
     messages: ChatMessage[],
     systemInstruction: string,
     agentRole: string = "Specialized Agent",
-    timeoutMs = 25000
+    timeoutMs = 12000
 ): Promise<string> {
     // Metrik başlat veya güncelle
     const metricId = `agent_${agentRole.replace(/\s+/g, "_").toLowerCase()}`;
@@ -79,8 +79,8 @@ async function callGeminiAgent(
     const requestBody: any = {
         contents,
         generationConfig: {
-            maxOutputTokens: 4096,
-            temperature: 0.4,
+            maxOutputTokens: 1800,
+            temperature: 0.3,
         },
         systemInstruction: {
             parts: [{ text: systemInstruction }],
@@ -148,18 +148,15 @@ async function knowledgeAgent(
 ): Promise<AgentResult> {
     const t0 = Date.now();
     try {
-        const systemPrompt = `Sen bir bilgi çıkarma uzmanısın. Sana verilen knowledge base'den kullanıcının sorusuyla en alakalı bilgileri bul ve özetle.
+        const systemPrompt = `Bilgi çıkarma uzmanısı olarak hareket et.
 
 KNOWLEDGE BASE:
 ${knowledgeContext}
 
-KURALLAR:
-- Sadece knowledge base'deki bilgileri kullan
-- Soruyla alakalı TÜM detayları çıkar
-- Tarihleri, sayıları, isimleri kesinlikle doğru aktar
-- Eğer bilgi yoksa "BİLGİ YOK" de
-- Kısa ve öz ol, maksimum 300 kelime
-- Türkçe veya İngilizce — sorunun dilinde yanıtla`;
+GÖREV:
+- Soruyla alakalı bilgileri bul
+- Kısa ve öz yanıt ver (max 200 kelime)
+- Bilgi yoksa "BİLGİ YOK" de`;
 
         const agentMessages: ChatMessage[] = [
             { role: "user", content: `Kullanıcı sorusu: "${query}"\n\nBu soruyla ilgili knowledge base'deki tüm bilgileri çıkar.` },
@@ -195,18 +192,15 @@ async function personaAgent(
 ): Promise<AgentResult> {
     const t0 = Date.now();
     try {
-        const systemPrompt = `Sen bir kişilik ve ton analiz uzmanısın. Verilen profil bilgilerine göre bu kişinin nasıl konuşacağını, hangi tonda yanıt vereceğini belirle.
+        const systemPrompt = `Kişilik analiz uzmanı. Bu profil sahibinin ton ve tarzını belirle.
 
-PROFİL BİLGİLERİ:
+PROFİL:
 ${profileContext}
 
-KURALLAR:
-- Bu kişinin mesleki geçmişine, becerilerine ve biyografisine göre konuşma tarzını belirle
-- Resmi mi yoksa samimi mi konuşur?
-- Teknik terimler kullanır mı?
-- Hangi konularda uzman olduğunu vurgula
-- Kısa bir "kişilik rehberi" oluştur (maksimum 200 kelime)
-- Bu kişi olarak soruya nasıl yaklaşılacağını öner`;
+Kısa rehber oluştur (max 150 kelime):
+- Konuşma stili
+- Uzmanlık alanları
+- Soruya nasıl yaklaşması gerektiği`;
 
         const agentMessages: ChatMessage[] = [
             { role: "user", content: `Kullanıcı sorusu: "${query}"\n\nBu kişi bu soruya nasıl yaklaşır? Ton ve tarz rehberi oluştur.` },
@@ -242,19 +236,16 @@ async function contextAgent(
     const t0 = Date.now();
     try {
         const historyText = conversationHistory
-            .slice(-10)
-            .map(m => `${m.role === "user" ? "Kullanıcı" : "AI"}: ${m.content}`)
+            .slice(-6)
+            .map(m => `${m.role === "user" ? "K" : "A"}: ${m.content.slice(0, 150)}`)
             .join("\n");
 
-        const systemPrompt = `Sen bir konuşma bağlamı analiz uzmanısın. Verilen konuşma geçmişini analiz et.
+        const systemPrompt = `Konuşma bağlamı analiz et (max 100 kelime).
 
-KURALLAR:
-- Konuşmanın ana konusunu belirle
-- Kullanıcının asıl niyetini anla
-- Daha önce konuşulan konuları özetle
-- Yanıtta nelere dikkat edilmesi gerektiğini belirt
-- Maksimum 200 kelime
-- Eğer geçmiş yoksa "İLK MESAJ" de`;
+Geçmiş:
+${historyText || "İlk mesaj"}
+
+Ana tema, niyet ve dikkat edilmesi gerekenler?`;
 
         const agentMessages: ChatMessage[] = [
             { role: "user", content: `Yeni soru: "${query}"\n\nKonuşma geçmişi:\n${historyText || "Geçmiş yok — ilk mesaj"}\n\nBağlam analizi yap.` },
@@ -295,25 +286,15 @@ async function synthesizerAgent(
     try {
         const enrichedPrompt = `${mainSystemPrompt}
 
-## MULTI-AGENT ENRİCHED DATA
+---MULTI-AGENT DATA---
+Knowledge: ${knowledgeResult?.slice(0, 300) || "—"}
+Persona: ${personaResult?.slice(0, 200) || "—"}
+Context: ${contextResult?.slice(0, 200) || "—"}
 
-### Knowledge Agent Findings:
-${knowledgeResult || "No additional knowledge found."}
+---SYNTHESIS---
+Bilgiler, ton ve bağlamı doğal olarak entegre et. Kısa, net ve kaliteli cevap.`;
 
-### Persona Analysis:
-${personaResult || "Use default persona."}
-
-### Conversation Context:
-${contextResult || "First message — no prior context."}
-
-## SYNTHESIS RULES:
-- Knowledge Agent'ın bulduğu bilgileri yanıtına entegre et
-- Persona Agent'ın belirlediği ton ve tarzda konuş
-- Context Agent'ın bağlam analizini dikkate al
-- Doğal ve akıcı bir yanıt oluştur — asla "agent" veya "analiz" kelimelerini kullanma
-- Sanki tek bir kişi konuşuyormuş gibi doğal ol`;
-
-        const response = await callGeminiAgent(AGENT_KEYS.SYNTHESIZER, messages, enrichedPrompt, "Synthesizer Agent", 30000);
+        const response = await callGeminiAgent(AGENT_KEYS.SYNTHESIZER, messages, enrichedPrompt, "Synthesizer Agent", 16000);
         return {
             agentName: "Synthesizer",
             response,
@@ -357,7 +338,7 @@ export async function runMultiAgentResponse(
                 messages,
                 mainSystemPrompt,
                 "FREE Agent",
-                30000
+                14000
             );
             return {
                 response,
@@ -418,7 +399,7 @@ export async function runMultiAgentResponse(
             messages,
             mainSystemPrompt,
             "PRO Fallback Agent",
-            30000
+            16000
         );
         return {
             response: fallbackResponse,
