@@ -4,6 +4,16 @@ Bu doküman, sisteminize eklenen Paddle abonelik (billing) ve ödeme (pricing) a
 
 ---
 
+## Quick integration checklist
+
+1. Create products and prices in Paddle Catalog to get valid `pri_...` price IDs.
+2. Set your default payment link under Paddle Checkout settings (must match your site domain).
+3. Create a client-side token under Paddle Developer Tools > Authentication.
+4. Add the token, price IDs, API key, and webhook secret to your `.env` file.
+5. Restart Next.js and open checkout from the Pricing page to verify.
+
+---
+
 ## 1. Paddle Hesabı Oluşturma ve Ayarlama
 1. [Paddle](https://www.paddle.com/) web sitesine gidin ve bir satıcı (Seller) hesabı oluşturun.
 2. Geliştirme sürecindeyken **Sandbox (Test)** ortamını kullanmanız zorunludur: [sandbox.paddle.com](https://sandbox.paddle.com) adresinden giriş yapabilirsiniz.
