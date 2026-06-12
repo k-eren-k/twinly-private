@@ -68,7 +68,7 @@ export default function TourPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1 }}
-                className={\`absolute inset-0 bg-gradient-to-br \${currentData.gradient} opacity-50\`}
+                className={`absolute inset-0 bg-gradient-to-br ${currentData.gradient} opacity-50`}
             />
 
             {/* Skip Button */}
@@ -115,7 +115,7 @@ export default function TourPage() {
                     {slides.map((_, idx) => (
                         <div 
                             key={idx}
-                            className={\`h-1.5 rounded-full transition-all duration-300 \${idx === currentSlide ? "w-8 bg-white" : "w-2 bg-white/20"}\`}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? "w-8 bg-white" : "w-2 bg-white/20"}`}
                         />
                     ))}
                 </div>
