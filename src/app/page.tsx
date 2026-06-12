@@ -32,7 +32,8 @@ import {
     BarChart,
     Plus,
     Minus,
-    Menu
+    Menu,
+    Brain
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage, Language } from "@/components/LanguageProvider";
@@ -414,9 +415,9 @@ function HeroSection() {
                     initial={{ opacity: 0, x: -100 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.8, delay: 0.1, type: "spring", stiffness: 80 }}
-                    className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-zinc-900 dark:text-white mb-8 leading-tight select-none"
+                    className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-zinc-900 dark:text-white mb-8 leading-[1.1] md:leading-[1.05] lg:leading-[0.95] select-none"
                 >
-                    <span className="block drop-shadow-sm">{heroT.title1}</span>
+                    <span className="block drop-shadow-sm -mb-2 md:-mb-4">{heroT.title1}</span>
                     <span className="block bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-500 bg-clip-text text-transparent pb-6 drop-shadow-[0_0_50px_rgba(249,115,22,0.4)] dark:drop-shadow-[0_0_50px_rgba(249,115,22,0.3)]">
                         {heroT.title2}
                     </span>
@@ -1288,10 +1289,11 @@ export default function Home() {
     }
 
     if (isNative === true) {
-        // App is native: Bypass homepage entirely and force them into Auth or Dashboard.
-        // The deep link listener or NextAuth session will handle redirecting authenticated users to dashboard.
-        // We just redirect to login here.
-        router.push("/auth/login");
+        if (showMobileOnboarding) {
+            router.push("/tour");
+        } else {
+            router.push("/auth/login");
+        }
         
         return (
             <div className="min-h-screen bg-[#050505] flex items-center justify-center">

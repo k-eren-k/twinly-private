@@ -15,7 +15,13 @@ export default async function MobileSuccessPage() {
 
     // Pass the raw cookie value securely via deep link
     // The Capacitor app will catch this link, extract the token, and send it to the exchange API
-    const deepLinkUrl = `app.twinly.me://auth?token=${encodeURIComponent(sessionCookie.value)}`;
+    const token = encodeURIComponent(sessionCookie.value);
+    
+    // Fallback standard deep link
+    const deepLinkUrl = `twinly://auth?token=${token}`;
+    
+    // Android Intent URI forces Chrome to open the app (bypasses some click restrictions)
+    const intentUrl = `intent://auth?token=${token}#Intent;scheme=twinly;package=app.blackbeark.twinly;end`;
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-[#050505] text-white p-6 text-center">
@@ -27,18 +33,26 @@ export default async function MobileSuccessPage() {
             <h1 className="text-2xl font-bold mb-2">Giriş Başarılı!</h1>
             <p className="text-zinc-400 mb-8">Twinly uygulamasına yönlendiriliyorsunuz...</p>
             
-            <a 
-                href={deepLinkUrl}
-                className="px-6 py-3 bg-white text-black font-bold rounded-full hover:bg-zinc-200 transition"
-            >
-                Uygulamaya Dön
-            </a>
+            <div className="flex flex-col gap-4">
+                <a 
+                    href={intentUrl}
+                    className="px-6 py-3 bg-white text-black font-bold rounded-full hover:bg-zinc-200 transition"
+                >
+                    Uygulamaya Dön
+                </a>
+                <a 
+                    href={deepLinkUrl}
+                    className="text-sm text-zinc-500 underline"
+                >
+                    Açılmazsa buraya tıkla
+                </a>
+            </div>
 
             <script dangerouslySetInnerHTML={{
                 __html: `
                     setTimeout(() => {
-                        window.location.href = "${deepLinkUrl}";
-                    }, 1000);
+                        window.location.href = "${intentUrl}";
+                    }, 500);
                 `
             }} />
         </div>
