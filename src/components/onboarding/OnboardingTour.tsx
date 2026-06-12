@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/components/LanguageProvider';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard,
   User,
@@ -16,6 +17,7 @@ import {
   X,
   Loader2,
   CheckCircle2,
+  Sparkles
 } from 'lucide-react';
 
 interface OnboardingTourProps {
@@ -28,6 +30,7 @@ interface TourFeature {
   icon: React.ElementType;
   iconColor: string;
   iconBg: string;
+  dotColor: string;
   gradientFrom: string;
   gradientTo: string;
 }
@@ -38,48 +41,54 @@ const tourFeatures: TourFeature[] = [
     icon: LayoutDashboard,
     iconColor: 'text-violet-500',
     iconBg: 'bg-violet-50 dark:bg-violet-500/10',
-    gradientFrom: 'from-violet-500/10',
-    gradientTo: 'to-transparent',
+    dotColor: 'bg-violet-500',
+    gradientFrom: 'from-violet-500/20',
+    gradientTo: 'to-violet-500/0',
   },
   {
     id: 'profile',
     icon: User,
     iconColor: 'text-blue-500',
     iconBg: 'bg-blue-50 dark:bg-blue-500/10',
-    gradientFrom: 'from-blue-500/10',
-    gradientTo: 'to-transparent',
+    dotColor: 'bg-blue-500',
+    gradientFrom: 'from-blue-500/20',
+    gradientTo: 'to-blue-500/0',
   },
   {
     id: 'knowledge',
     icon: Brain,
     iconColor: 'text-amber-500',
     iconBg: 'bg-amber-50 dark:bg-amber-500/10',
-    gradientFrom: 'from-amber-500/10',
-    gradientTo: 'to-transparent',
+    dotColor: 'bg-amber-500',
+    gradientFrom: 'from-amber-500/20',
+    gradientTo: 'to-amber-500/0',
   },
   {
     id: 'analytics',
     icon: BarChart2,
-    iconColor: 'text-green-500',
-    iconBg: 'bg-green-50 dark:bg-green-500/10',
-    gradientFrom: 'from-green-500/10',
-    gradientTo: 'to-transparent',
+    iconColor: 'text-emerald-500',
+    iconBg: 'bg-emerald-50 dark:bg-emerald-500/10',
+    dotColor: 'bg-emerald-500',
+    gradientFrom: 'from-emerald-500/20',
+    gradientTo: 'to-emerald-500/0',
   },
   {
     id: 'links',
     icon: Link2,
     iconColor: 'text-pink-500',
     iconBg: 'bg-pink-50 dark:bg-pink-500/10',
-    gradientFrom: 'from-pink-500/10',
-    gradientTo: 'to-transparent',
+    dotColor: 'bg-pink-500',
+    gradientFrom: 'from-pink-500/20',
+    gradientTo: 'to-pink-500/0',
   },
   {
     id: 'settings',
     icon: Settings,
-    iconColor: 'text-zinc-500',
-    iconBg: 'bg-zinc-100 dark:bg-zinc-800',
-    gradientFrom: 'from-zinc-500/10',
-    gradientTo: 'to-transparent',
+    iconColor: 'text-zinc-500 dark:text-zinc-400',
+    iconBg: 'bg-zinc-100 dark:bg-zinc-800/50',
+    dotColor: 'bg-zinc-500 dark:bg-zinc-400',
+    gradientFrom: 'from-zinc-500/20',
+    gradientTo: 'to-zinc-500/0',
   },
 ];
 
@@ -128,131 +137,168 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
     handleComplete();
   };
 
+  const variants = {
+    enter: (direction: 'forward' | 'backward') => ({
+      x: direction === 'forward' ? 50 : -50,
+      opacity: 0,
+      scale: 0.95
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1,
+      scale: 1
+    },
+    exit: (direction: 'forward' | 'backward') => ({
+      zIndex: 0,
+      x: direction === 'forward' ? -50 : 50,
+      opacity: 0,
+      scale: 0.95
+    })
+  };
+
   if (!isOpen) return null;
 
   return (
     <Dialog open={isOpen}>
       <DialogContent
-        className="sm:max-w-[520px] p-0 overflow-hidden bg-white dark:bg-[#0f0f0f] border-zinc-200 dark:border-zinc-800 sm:rounded-[32px] shadow-2xl"
+        className="sm:max-w-[560px] p-0 overflow-hidden bg-white/90 dark:bg-[#050505]/95 backdrop-blur-3xl border border-white/20 dark:border-white/10 sm:rounded-[40px] shadow-[0_0_50px_rgba(0,0,0,0.05)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)]"
         showCloseButton={false}
       >
-        {/* Top gradient accent based on step */}
-        <div
-          className={`h-1.5 w-full bg-gradient-to-r transition-all duration-500 ${
-            currentStep === 0
-              ? 'from-violet-400 to-violet-600'
-              : currentStep === 1
-              ? 'from-blue-400 to-blue-600'
-              : currentStep === 2
-              ? 'from-amber-400 to-orange-500'
-              : currentStep === 3
-              ? 'from-green-400 to-emerald-600'
-              : currentStep === 4
-              ? 'from-pink-400 to-rose-500'
-              : 'from-zinc-400 to-zinc-600'
-          }`}
-        />
+        {/* Dynamic Background Glow based on active step */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[40px] z-0">
+          <AnimatePresence mode="popLayout">
+            <motion.div
+              key={currentStep}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+              className={`absolute top-0 right-0 w-[400px] h-[400px] bg-gradient-to-br ${feature.gradientFrom} to-transparent opacity-60 blur-[80px] -translate-y-1/2 translate-x-1/4`}
+            />
+          </AnimatePresence>
+        </div>
 
-        <div className="px-8 pt-7 pb-8 space-y-6">
-          {/* Step dots */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
+        <div className="relative z-10 px-8 pt-8 pb-8 flex flex-col h-full min-h-[520px]">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex gap-2">
               {tourFeatures.map((_, i) => (
-                <button
+                <motion.div
                   key={i}
-                  onClick={() => {
-                    setDirection(i > currentStep ? 'forward' : 'backward');
-                    setCurrentStep(i);
+                  className={`h-1.5 rounded-full ${i === currentStep ? feature.dotColor : 'bg-zinc-200 dark:bg-zinc-800'}`}
+                  initial={false}
+                  animate={{
+                    width: i === currentStep ? 32 : 12,
                   }}
-                  className={`rounded-full transition-all duration-300 ${
-                    i === currentStep
-                      ? 'w-6 h-2 bg-zinc-900 dark:bg-white'
-                      : i < currentStep
-                      ? 'w-2 h-2 bg-zinc-400 dark:bg-zinc-500'
-                      : 'w-2 h-2 bg-zinc-200 dark:bg-zinc-800'
-                  }`}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 />
               ))}
             </div>
             <button
               onClick={handleSkip}
-              className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors"
+              className="group flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-white/5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-all"
             >
-              <X className="w-3 h-3" />
-              {t('tour.skip') || 'Geç'}
+              <X className="w-3.5 h-3.5 group-hover:rotate-90 transition-transform duration-300" />
+              {t('tour.skip') || 'Atla'}
             </button>
           </div>
 
-          {/* Icon & content area */}
-          <div className={`relative rounded-3xl p-6 overflow-hidden bg-gradient-to-br ${feature.gradientFrom} ${feature.gradientTo} border border-zinc-100 dark:border-zinc-800`}>
-            {/* Background icon watermark */}
-            <Icon
-              className={`absolute -right-4 -bottom-4 w-28 h-28 opacity-5 ${feature.iconColor}`}
-              strokeWidth={1}
-            />
+          {/* Content Body */}
+          <div className="flex-1 relative flex flex-col items-center justify-center min-h-[300px]">
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={currentStep}
+                custom={direction}
+                variants={variants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                className="absolute inset-0 flex flex-col items-center text-center mt-2"
+              >
+                <motion.div 
+                  initial={{ scale: 0.8, rotate: -10 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", bounce: 0.5, delay: 0.1 }}
+                  className={`relative w-28 h-28 rounded-[28px] flex items-center justify-center mb-8 shadow-xl ${feature.iconBg} border border-white/50 dark:border-white/5`}
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-tr ${feature.gradientFrom} to-transparent rounded-[28px] opacity-50`} />
+                  <Icon className={`relative z-10 w-12 h-12 ${feature.iconColor}`} />
+                  {/* Subtle pulsing ring */}
+                  <div className={`absolute inset-0 rounded-[28px] border-2 border-current opacity-10 animate-ping`} style={{ animationDuration: '3s', color: 'inherit' }} />
+                </motion.div>
 
-            <div className="relative space-y-4">
-              <div className={`inline-flex p-3.5 rounded-2xl ${feature.iconBg}`}>
-                <Icon className={`w-7 h-7 ${feature.iconColor}`} />
-              </div>
-
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
-                  {t('tour.featureLabel') || 'Özellik'} {currentStep + 1}/{totalSteps}
-                </p>
-                <h2 className="text-2xl font-bold text-zinc-900 dark:text-white leading-tight">
-                  {stepTitle}
-                </h2>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
-                  {stepDescription || t(`tour.steps.${feature.id}.fallback`) || 'Bu bölümde profilinizi ve ayarlarınızı yönetebilirsiniz.'}
-                </p>
-              </div>
-
-              {stepTip && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/50 p-3">
-                  <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />
-                  <p className="text-xs text-zinc-600 dark:text-zinc-300">{stepTip}</p>
-                </div>
-              )}
-            </div>
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.2 }}
+                  className="space-y-4"
+                >
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/5 text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                     <Sparkles className="w-3 h-3" />
+                     {t('tour.featureLabel') || 'Özellik'} {currentStep + 1}/{totalSteps}
+                  </div>
+                  <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+                    {stepTitle}
+                  </h2>
+                  <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-[400px] mx-auto">
+                    {stepDescription || t(`tour.steps.${feature.id}.fallback`) || 'Bu bölümde profilinizi ve ayarlarınızı yönetebilirsiniz.'}
+                  </p>
+                </motion.div>
+                
+                {stepTip && (
+                  <motion.div
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.3 }}
+                    className="mt-6 flex items-center gap-3 rounded-2xl border border-white/40 dark:border-white/5 bg-white/60 dark:bg-[#0a0a0a]/60 backdrop-blur-xl px-4 py-3.5 max-w-[420px] shadow-sm mx-auto"
+                  >
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center bg-emerald-500/10 text-emerald-500 shrink-0">
+                      <CheckCircle2 className="w-4 h-4" />
+                    </div>
+                    <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300 text-left leading-snug">{stepTip}</p>
+                  </motion.div>
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* Navigation */}
-          <div className="flex gap-3">
+          {/* Footer Controls */}
+          <div className="mt-8 pt-6 border-t border-zinc-100 dark:border-white/5 flex items-center gap-4 relative z-20">
             <Button
               variant="outline"
               onClick={handlePrev}
               disabled={currentStep === 0 || loading}
-              className="h-12 px-5 rounded-full border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 disabled:opacity-40"
+              className="h-14 px-6 rounded-full border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-white/5 font-semibold text-zinc-700 dark:text-zinc-300 disabled:opacity-30 transition-all hover:scale-[1.02] active:scale-95 bg-white dark:bg-transparent"
             >
-              <ArrowLeft className="w-4 h-4 mr-1.5" />
+              <ArrowLeft className="w-4 h-4 mr-2" />
               {t('common.back') || 'Geri'}
             </Button>
 
-            {currentStep < totalSteps - 1 ? (
-              <Button
-                onClick={handleNext}
-                className="flex-1 h-12 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100 text-white font-bold text-sm"
-              >
-                {t('common.next') || 'İleri'}
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            ) : (
-              <Button
-                onClick={handleComplete}
-                disabled={loading}
-                className="flex-1 h-12 rounded-full bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100 text-white font-bold text-sm"
-              >
-                {loading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <>
-                    {t('onboarding.buttons.finish') || 'Tamamla'}
-                    <CheckCircle2 className="w-4 h-4 ml-2" />
-                  </>
-                )}
-              </Button>
-            )}
+            <Button
+              onClick={currentStep < totalSteps - 1 ? handleNext : handleComplete}
+              disabled={loading}
+              className={`flex-1 h-14 rounded-full font-bold text-white shadow-lg transition-all hover:scale-[1.02] active:scale-95 text-sm ${
+                 currentStep === totalSteps - 1 
+                 ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 shadow-emerald-500/25 border-none text-white' 
+                 : 'bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:shadow-white/10'
+              }`}
+            >
+              {loading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : currentStep < totalSteps - 1 ? (
+                <>
+                  {t('common.next') || 'Devam Et'}
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </>
+              ) : (
+                <>
+                  {t('onboarding.buttons.finish') || 'Keşfetmeye Başla'}
+                  <CheckCircle2 className="w-4 h-4 ml-2" />
+                </>
+              )}
+            </Button>
           </div>
         </div>
       </DialogContent>

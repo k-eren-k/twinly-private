@@ -30,7 +30,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
         
         if (!data.completed) {
           setCurrentUsername(session.user?.username || '');
-          setShowModal(true);
+          setShowTour(true);
         }
       } catch (error) {
         console.error('Failed to check onboarding status:', error);

@@ -106,145 +106,156 @@ function MobileOnboardingScreen({
 }) {
     const slides = [
         {
-            title: "Hoş geldin!",
-            subtitle: "Twinly mobil ekrandan başlıyor.",
-            description: "Cebindeki AI asistanınla anında tanış. Günlük ajandan, hatırlatmaların ve notların artık tek bir mobil ekranda toplanıyor.",
+            title: "Twinly'ye Hoş Geldin",
+            subtitle: "Yapay Zeka İkizin Artık Cebinde",
+            description: "Günlük işlerini, notlarını ve projelerini seninle birlikte yöneten kişisel dijital ikizin Twinly ile tanış.",
+            accent: "from-orange-500 to-amber-500",
+            icon: <Sparkles className="w-10 h-10 text-white" />
+        },
+        {
+            title: "Kişisel Asistanın",
+            subtitle: "Seni her gün daha iyi anlar",
+            description: "Twinly, sen kullandıkça alışkanlıklarını öğrenir, iletişim tarzına uyum sağlar ve sana özel çözümler üretir.",
             accent: "from-violet-500 to-fuchsia-500",
-        },
-        {
-            title: "Kişisel Akışın",
-            subtitle: "Seni kullandıkça öğrenir.",
-            description: "Twinly, mobil alışkanlıklarına göre öneriler üretir. Sık kullandığın görevleri, notları ve iletişim tarzını hızla kavrar.",
-            accent: "from-cyan-500 to-blue-500",
-        },
-        {
-            title: "2. Hedef Belirleme",
-            subtitle: "Kısa ve uzun vadeli hedeflerini ayarla.",
-            description: "Holgeindin, hedeflerine göre planlar oluşturur, sana hatırlatmalar gönderir ve ilerlemeni takip eder.",
-            accent: "from-emerald-500 to-teal-500",
+            icon: <Brain className="w-10 h-10 text-white" />
         },
         {
             title: "Hızlı İçerik Üretimi",
-            subtitle: "Mesaj, e-posta, not anında.",
-            description: "Twinly mobilde yazı taslağı, mesaj veya paylaşım metni hazırlamana yardım eder. Tek dokunuşla fikirlerin hazır hale gelir.",
-            accent: "from-amber-500 to-orange-500",
+            subtitle: "Düşüncelerini anında metne dök",
+            description: "E-postalarını yanıtla, mesaj taslakları oluştur veya sıfırdan içerik üret. Twinly ile saatler süren işler saniyeler sürer.",
+            accent: "from-blue-500 to-cyan-500",
+            icon: <Zap className="w-10 h-10 text-white" />
         },
         {
-            title: "Her An Yardımcı",
-            subtitle: "Sorularına anında cevap.",
-            description: "Mobildeki ihtiyaçlarına uygun öneriler ve adımlar sunar. Twinly, yeni fikir üretiminden günlük işleri tamamlamaya kadar yanınında.",
-            accent: "from-pink-500 to-rose-500",
-        },
-        {
-            title: "5. Güvenli ve Anlamlı",
-            subtitle: "Verilerin senin kontrolünde.",
-            description: "Twinly, kullandığın veriyi güvende tutar. Senin ihtiyaçlarına göre önerir ve kişisel deneyimini sürekli geliştirir.",
-            accent: "from-slate-500 to-zinc-500",
-        },
+            title: "Güvenli ve Gizli",
+            subtitle: "Kontrol tamamen senin elinde",
+            description: "Twinly'ye yüklediğin tüm kişisel bilgiler ve belgeler en üst düzey güvenlik standartlarıyla korunur ve şifrelenir.",
+            accent: "from-emerald-500 to-teal-500",
+            icon: <Shield className="w-10 h-10 text-white" />
+        }
     ];
+    
     const [currentSlide, setCurrentSlide] = useState(0);
-
     const slide = slides[currentSlide];
     const isLastSlide = currentSlide === slides.length - 1;
 
     return (
-        <div className="min-h-screen bg-[#050505] text-white flex flex-col">
-            <div className="relative flex-1 flex flex-col justify-center items-center px-6 py-8 text-center">
-                <div className="max-w-md w-full rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl overflow-hidden">
-                    <motion.div initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45 }} className={`p-6 bg-gradient-to-r ${slide.accent} text-white`}>
-                        <div className="flex flex-col items-center gap-4">
-                            <motion.div initial={{ scale: 0.85 }} animate={{ scale: 1 }} transition={{ duration: 0.45 }} className="w-24 h-24 rounded-3xl bg-white/10 flex items-center justify-center shadow-lg">
-                                <img src="/mobilelogo.png" alt="Twinly Logo" className="w-16 h-16 object-contain" />
-                            </motion.div>
-                            <div>
-                                <h1 className="text-3xl font-bold">
-                                    <motion.span key={slide.title} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>{slide.title}</motion.span>
-                                </h1>
-                                <p className="mt-2 text-sm text-white/80">
-                                    <motion.span key={slide.subtitle} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.04 }}>{slide.subtitle}</motion.span>
-                                </p>
-                            </div>
-                        </div>
-                    </motion.div>
+        <div className="min-h-[100dvh] bg-[#050505] text-white flex flex-col relative overflow-hidden font-sans">
+            {/* Background Ambient Glow */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <AnimatePresence mode="popLayout">
+                    <motion.div
+                        key={currentSlide}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className={`absolute top-0 right-0 w-[400px] h-[400px] bg-gradient-to-br ${slide.accent} opacity-20 blur-[100px] -translate-y-1/2 translate-x-1/4 rounded-full`}
+                    />
+                </AnimatePresence>
+            </div>
 
-                    <div className="p-6 bg-[#060606] text-left space-y-6">
-                        <AnimatePresence mode="wait">
+            {/* Content Area */}
+            <div className="relative flex-1 flex flex-col justify-end px-6 pb-12 pt-safe z-10">
+                {/* Visual / Icon Area */}
+                <div className="flex-1 flex flex-col items-center justify-center min-h-[300px]">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={currentSlide}
+                            initial={{ scale: 0.5, opacity: 0, rotate: -15 }}
+                            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                            exit={{ scale: 0.5, opacity: 0, rotate: 15 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                            className={`w-32 h-32 rounded-[32px] bg-gradient-to-tr ${slide.accent} p-1 shadow-2xl relative`}
+                        >
+                            <div className="absolute inset-0 bg-white/10 rounded-[32px] animate-pulse" />
+                            <div className="w-full h-full bg-[#050505]/40 backdrop-blur-md rounded-[28px] flex items-center justify-center border border-white/20">
+                                {slide.icon}
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+
+                {/* Text & Controls Box */}
+                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[40px] p-8 shadow-2xl relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+                    
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={currentSlide}
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -20 }}
+                            transition={{ duration: 0.3 }}
+                            className="space-y-4 relative z-10"
+                        >
+                            <div className="space-y-1">
+                                <h2 className="text-2xl font-bold tracking-tight text-white">{slide.title}</h2>
+                                <p className="text-sm font-medium text-zinc-400">{slide.subtitle}</p>
+                            </div>
+                            <p className="text-sm text-zinc-300 leading-relaxed min-h-[60px]">
+                                {slide.description}
+                            </p>
+                        </motion.div>
+                    </AnimatePresence>
+
+                    {/* Indicators */}
+                    <div className="flex items-center gap-2 mt-8 mb-6">
+                        {slides.map((_, index) => (
                             <motion.div
-                                key={currentSlide}
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -20 }}
-                                transition={{ duration: 0.35 }}
-                                drag="x"
-                                dragConstraints={{ left: 0, right: 0 }}
-                                onDragEnd={(event, info) => {
-                                    const threshold = 50;
-                                    if (info.offset.x < -threshold) {
-                                        setCurrentSlide((s) => Math.min(s + 1, slides.length - 1));
-                                    } else if (info.offset.x > threshold) {
-                                        setCurrentSlide((s) => Math.max(s - 1, 0));
-                                    }
+                                key={index}
+                                className={`h-1.5 rounded-full ${index === currentSlide ? 'bg-white' : 'bg-white/20'}`}
+                                animate={{
+                                    width: index === currentSlide ? 32 : 12
                                 }}
-                            >
-                                <p className="text-sm text-zinc-300 leading-7">{slide.description}</p>
-                            </motion.div>
-                        </AnimatePresence>
+                                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                            />
+                        ))}
+                    </div>
 
-                        <div className="flex items-center justify-center gap-2">
-                            {slides.map((_, index) => (
-                                <motion.button
-                                    key={index}
-                                    type="button"
-                                    onClick={() => setCurrentSlide(index)}
-                                    aria-current={index === currentSlide}
-                                    initial={{ scale: 1 }}
-                                    animate={{ scale: index === currentSlide ? 1.25 : 1 }}
-                                    transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-                                    className={`h-2.5 w-2.5 rounded-full transition ${index === currentSlide ? 'bg-white' : 'bg-zinc-600'}`}
-                                />
-                            ))}
-                        </div>
-
-                        <div className="grid gap-3 sm:grid-cols-2">
-                            <Button
-                                variant="outline"
-                                onClick={() => setCurrentSlide((prev) => Math.max(prev - 1, 0))}
-                                disabled={currentSlide === 0}
-                                className="w-full rounded-full border-white/20 text-white hover:bg-white/10 disabled:opacity-40"
-                            >
-                                Geri
-                            </Button>
+                    {/* Actions */}
+                    <div className="space-y-4">
+                        <Button
+                            onClick={isLastSlide ? onLogin : () => setCurrentSlide((s) => s + 1)}
+                            className="w-full h-14 rounded-full bg-white text-black font-bold text-base hover:bg-zinc-200 transition-transform active:scale-95"
+                        >
+                            {isLastSlide ? 'Giriş Yap / Başla' : 'Devam Et'}
+                        </Button>
+                        
+                        <AnimatePresence>
                             {isLastSlide ? (
-                                <Button onClick={onLogin} className="w-full rounded-full bg-white text-black hover:bg-zinc-100">
-                                    Başlayalım
-                                </Button>
+                                <motion.div
+                                    initial={{ opacity: 0, height: 0 }}
+                                    animate={{ opacity: 1, height: 'auto' }}
+                                    className="text-center"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={onSignup}
+                                        className="text-sm font-semibold text-zinc-400 hover:text-white transition-colors"
+                                    >
+                                        Hesabın yok mu? Kayıt Ol
+                                    </button>
+                                </motion.div>
                             ) : (
-                                <Button
-                                    onClick={() => setCurrentSlide((prev) => Math.min(prev + 1, slides.length - 1))}
-                                    className="w-full rounded-full bg-white text-black hover:bg-zinc-100"
+                                <motion.div
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    className="text-center"
                                 >
-                                    Devam Et
-                                </Button>
+                                    <button
+                                        type="button"
+                                        onClick={onLogin}
+                                        className="text-sm font-medium text-zinc-500 hover:text-white transition-colors"
+                                    >
+                                        Atla ve Giriş Yap
+                                    </button>
+                                </motion.div>
                             )}
-                        </div>
-
-                        {isLastSlide && (
-                            <div className="text-center text-xs text-zinc-500">
-                                <p>Hemen hesabına giriş yapabilir veya yeni bir hesap açabilirsin.</p>
-                                <button
-                                    type="button"
-                                    onClick={onSignup}
-                                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white underline underline-offset-4"
-                                >
-                                    Kaydolmak istiyorum
-                                </button>
-                            </div>
-                        )}
+                        </AnimatePresence>
                     </div>
                 </div>
-            </div>
-            <div className="px-6 pb-8 text-center text-xs text-zinc-500">
-                <p>Bu kısa onboarding, Twinly mobil uygulamasını senin için en hızlı şekilde hazırlar.</p>
             </div>
         </div>
     );
@@ -403,7 +414,7 @@ function HeroSection() {
                     initial={{ opacity: 0, x: -100 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.8, delay: 0.1, type: "spring", stiffness: 80 }}
-                    className="text-8xl md:text-[11rem] font-black tracking-[-0.06em] text-zinc-900 dark:text-white mb-8 leading-[0.8] select-none"
+                    className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-zinc-900 dark:text-white mb-8 leading-tight select-none"
                 >
                     <span className="block drop-shadow-sm">{heroT.title1}</span>
                     <span className="block bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-500 bg-clip-text text-transparent pb-6 drop-shadow-[0_0_50px_rgba(249,115,22,0.4)] dark:drop-shadow-[0_0_50px_rgba(249,115,22,0.3)]">
@@ -1256,12 +1267,12 @@ export default function Home() {
 
     const handleMobileLogin = () => {
         localStorage.setItem("twinly_mobile_onboarding_seen", "1");
-        router.push("/auth/login");
+        router.push("/auth/signin?callbackUrl=/dashboard");
     };
 
     const handleMobileSignup = () => {
         localStorage.setItem("twinly_mobile_onboarding_seen", "1");
-        router.push("/auth/signup");
+        router.push("/auth/signup?callbackUrl=/dashboard");
     };
 
     if (!platformChecked && isProbablyMobile) {
