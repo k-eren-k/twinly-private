@@ -50,9 +50,13 @@ export default async function MobileSuccessPage() {
 
             <script dangerouslySetInnerHTML={{
                 __html: `
+                    // Try to redirect immediately using standard custom protocol
+                    window.location.replace("${deepLinkUrl}");
+                    
+                    // Fallback to intent URL after a tiny delay if browser didn't handle scheme
                     setTimeout(() => {
-                        window.location.href = "${intentUrl}";
-                    }, 500);
+                        window.location.replace("${intentUrl}");
+                    }, 250);
                 `
             }} />
         </div>

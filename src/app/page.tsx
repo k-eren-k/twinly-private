@@ -1257,7 +1257,7 @@ export default function Home() {
                     setPlatformChecked(true);
                     return;
                 }
-                router.push("/auth/login");
+                router.replace("/auth/login");
             }
             setPlatformChecked(true);
         }).catch(() => {
@@ -1290,9 +1290,9 @@ export default function Home() {
 
     if (isNative === true) {
         if (showMobileOnboarding) {
-            router.push("/tour");
+            router.replace("/tour");
         } else {
-            router.push("/auth/login");
+            router.replace("/auth/login");
         }
         
         return (

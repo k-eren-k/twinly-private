@@ -154,10 +154,10 @@ function LoginPageContent() {
     }
 
     return (
-        <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-white dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-2 bg-white dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
 
             {/* LEFT: FORM SECTION */}
-            <div className="relative flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 border-r border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black/50">
+            <div className="relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 border-r border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black/50">
                 <div className="absolute top-6 right-6 z-50 flex items-center gap-2">
                     <LanguageSelector variant="minimal" />
                     <ThemeToggle />
@@ -379,8 +379,14 @@ function LoginPageContent() {
                                     className="h-12 rounded-4xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
                                     onClick={async () => {
                                         const { Capacitor } = await import("@capacitor/core");
-                                        const callback = Capacitor.isNativePlatform() ? "/auth/mobile-success" : "/dashboard";
-                                        signIn("google", { callbackUrl: callback });
+                                        if (Capacitor.isNativePlatform()) {
+                                            const { Browser } = await import("@capacitor/browser");
+                                            const origin = window.location.origin;
+                                            const loginUrl = `${origin}/api/auth/signin/google?callbackUrl=${encodeURIComponent(origin + "/auth/mobile-success")}`;
+                                            await Browser.open({ url: loginUrl });
+                                        } else {
+                                            signIn("google", { callbackUrl: "/dashboard" });
+                                        }
                                     }}
                                 >
                                     <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
@@ -409,8 +415,14 @@ function LoginPageContent() {
                                     className="h-12 rounded-4xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
                                     onClick={async () => {
                                         const { Capacitor } = await import("@capacitor/core");
-                                        const callback = Capacitor.isNativePlatform() ? "/auth/mobile-success" : "/dashboard";
-                                        signIn("github", { callbackUrl: callback });
+                                        if (Capacitor.isNativePlatform()) {
+                                            const { Browser } = await import("@capacitor/browser");
+                                            const origin = window.location.origin;
+                                            const loginUrl = `${origin}/api/auth/signin/github?callbackUrl=${encodeURIComponent(origin + "/auth/mobile-success")}`;
+                                            await Browser.open({ url: loginUrl });
+                                        } else {
+                                            signIn("github", { callbackUrl: "/dashboard" });
+                                        }
                                     }}
                                 >
                                     <svg className="mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
