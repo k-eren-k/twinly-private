@@ -1287,12 +1287,12 @@ export default function Home() {
         );
     }
 
-    if (isNative === true && showMobileOnboarding) {
-        return <MobileOnboardingScreen onLogin={handleMobileLogin} onSignup={handleMobileSignup} />;
-    }
-
-    // Eğer mobil cihazsa, login sayfasına yönlendirilirken boş sayfa gösteriyoruz
     if (isNative === true) {
+        // App is native: Bypass homepage entirely and force them into Auth or Dashboard.
+        // The deep link listener or NextAuth session will handle redirecting authenticated users to dashboard.
+        // We just redirect to login here.
+        router.push("/auth/login");
+        
         return (
             <div className="min-h-screen bg-[#050505] flex items-center justify-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500"></div>

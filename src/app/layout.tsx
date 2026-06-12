@@ -144,6 +144,8 @@ import { MaintenancePage } from "@/components/MaintenancePage";
 import { PageStatusGuard } from "@/components/PageStatusGuard";
 import { headers } from "next/headers";
 
+import { MobileAppListener } from "@/components/MobileAppListener";
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -151,11 +153,7 @@ export default async function RootLayout({
 }>) {
   const brandingSettings = await getEffectiveBranding();
   const headersList = await headers();
-  const fullUrl = headersList.get("referer") || ""; // Not reliable for pathname
-  // Better: use middleware to set a header or just check path in server components where possible
-  // For RootLayout, we can use a trick or just check if it's a known admin path if we had it.
-  
-  // Since we want to allow admin to fix it:
+  const fullUrl = headersList.get("referer") || ""; 
   const isAdminPath = headersList.get("x-admin-path") === "true"; 
 
   if (brandingSettings.isMaintenance && !isAdminPath) {
@@ -180,6 +178,7 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20`}
       >
+        <MobileAppListener />
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-HF6N0CYE26"
@@ -239,7 +238,6 @@ export default async function RootLayout({
           >
             <LanguageProvider>
               <BrandingProvider settings={brandingSettings}>
-
                 <SmoothScroll>
                   <PageStatusGuard>
                     <PaddleProvider>
