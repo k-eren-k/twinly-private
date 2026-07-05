@@ -2,7 +2,6 @@
 
 import { useState, useEffect, createContext, useContext, ReactNode } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { checkAdminAuth, adminLogout } from "@/app/actions/admin-auth";
 
 interface AdminAuthContextType {
     isAuthenticated: boolean;
@@ -29,7 +28,9 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         async function verifyAuth() {
             try {
-                const isAuth = await checkAdminAuth();
+                const res = await fetch("/api/admin/check");
+                const data = await res.json();
+                const isAuth = !!data?.authenticated;
                 setIsAuthenticated(isAuth);
 
                 if (!isAuth && pathname?.startsWith("/admin")) {
@@ -50,7 +51,11 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     }, [pathname, router]);
 
     const logout = async () => {
-        await adminLogout();
+        try {
+            await fetch("/api/admin/logout", { method: "POST" });
+        } catch (e) {
+            console.error("Logout failed:", e);
+        }
         setIsAuthenticated(false);
         router.replace("/admin-login");
     };

@@ -48,7 +48,7 @@ async function callGeminiAgent(
     messages: ChatMessage[],
     systemInstruction: string,
     agentRole: string = "Specialized Agent",
-    timeoutMs = 12000
+    timeoutMs = 7000
 ): Promise<string> {
     // Metrik başlat veya güncelle
     const metricId = `agent_${agentRole.replace(/\s+/g, "_").toLowerCase()}`;
@@ -294,7 +294,7 @@ Context: ${contextResult?.slice(0, 200) || "—"}
 ---SYNTHESIS---
 Bilgiler, ton ve bağlamı doğal olarak entegre et. Kısa, net ve kaliteli cevap.`;
 
-        const response = await callGeminiAgent(AGENT_KEYS.SYNTHESIZER, messages, enrichedPrompt, "Synthesizer Agent", 16000);
+        const response = await callGeminiAgent(AGENT_KEYS.SYNTHESIZER, messages, enrichedPrompt, "Synthesizer Agent", 10000);
         return {
             agentName: "Synthesizer",
             response,
@@ -338,7 +338,7 @@ export async function runMultiAgentResponse(
                 messages,
                 mainSystemPrompt,
                 "FREE Agent",
-                14000
+                8000
             );
             return {
                 response,
@@ -399,7 +399,7 @@ export async function runMultiAgentResponse(
             messages,
             mainSystemPrompt,
             "PRO Fallback Agent",
-            16000
+            10000
         );
         return {
             response: fallbackResponse,

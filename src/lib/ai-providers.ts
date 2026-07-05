@@ -151,7 +151,7 @@ export class GeminiProvider implements AIProvider {
                     console.log(`[Gemini REST] key=${idx} attempt=${attempt + 1} model=${modelName}`);
 
                     const controller = new AbortController();
-                    const timeout = setTimeout(() => controller.abort(), 30000); // 30sn timeout
+                    const timeout = setTimeout(() => controller.abort(), 15000); // 15s timeout (was 30s)
 
                     const response = await fetch(url, {
                         method: "POST",
