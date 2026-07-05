@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { PublicNavbar } from "@/components/PublicNavbar";
+import { SEO } from "@/components/SEO";
 import { Footer } from "@/components/Footer";
 
 import { useState, useEffect, MouseEvent } from "react";
@@ -142,6 +143,13 @@ function MobileOnboardingScreen({
 
     return (
         <div className="min-h-[100dvh] bg-[#050505] text-white flex flex-col relative overflow-hidden font-sans">
+            <SEO
+                title="Twinly — Personal AI Digital Twin"
+                description="Twinly ile kişisel yapay zeka ikizini oluştur, işlerini otomatikleştir ve çevrimiçi varlığını güçlendir."
+                url="/"
+                image="/mobilelogo.png"
+                keywords={["AI Digital Twin", "personal AI", "productivity", "Twinly"]}
+            />
             {/* Background Ambient Glow */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <AnimatePresence mode="popLayout">
