@@ -112,6 +112,8 @@ export function PlanUpgradeModal({ open, onOpenChange, currentPlan }: PlanUpgrad
         try {
             paddle?.Checkout.open({
                 items: [{ priceId: priceId, quantity: 1 }],
+                // Webhook ödemeyi bu kimlikle hesaba bağlar
+                customData: session?.user?.id ? { userId: session.user.id } : undefined,
                 customer,
                 discountId: appliedDiscount?.paddleDiscountId || undefined
             });

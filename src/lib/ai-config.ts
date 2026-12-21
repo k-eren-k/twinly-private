@@ -9,7 +9,7 @@ export const AI_CONFIG = {
     ).toUpperCase() as "GEMINI" | "OPENAI" | "OLLAMA",
 
     get GEMINI() {
-        // Önce env'den oku, yoksa sabit key kullan (canlıda env bazen okunamıyor)
+        // Anahtarlar yalnızca ortam değişkeninden okunur.
         const envKeys = (
             process.env.GOOGLE_API_KEYS ||
             process.env.GOOGLE_API_KEY ||
@@ -17,11 +17,9 @@ export const AI_CONFIG = {
             ""
         ).split(",").map(k => k.trim()).filter(Boolean);
         
-        const fallbackKey = "AIzaSyB8nsbRytp_2oILqr7SE66_gyJepefxikg";
-        const keys = envKeys.length > 0 ? envKeys : [fallbackKey];
         
         return {
-            API_KEYS: keys,
+            API_KEYS: envKeys,
             MODEL_NAME: process.env.GOOGLE_MODEL_NAME || "gemini-3.5-flash-lite",
         };
     },
@@ -66,7 +64,7 @@ export function validateAIConfig() {
     console.log(
         "[AI_CONFIG] Aktif providerlar:",
         [
-            hasGemini  && `Gemini(Sabit Tekli Key Aktif)`,
+            hasGemini  && `Gemini`,
             hasOpenAI  && "OpenAI",
             hasOllama  && "Ollama",
         ]

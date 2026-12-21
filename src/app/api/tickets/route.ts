@@ -1,3 +1,4 @@
+import { getTicketViewer } from "@/lib/ticket-access";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 
@@ -5,15 +6,20 @@ import prisma from "@/lib/db";
 export async function GET(request: NextRequest) {
     try {
         const { searchParams } = new URL(request.url);
-        const userId = searchParams.get("userId");
+        const viewer = await getTicketViewer();
+        if (!viewer.isAdmin && !viewer.userId) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
         const status = searchParams.get("status");
-        const isAdmin = searchParams.get("isAdmin") === "true";
 
         const where: Record<string, unknown> = {};
 
-        // If not admin, only show user's own tickets
-        if (!isAdmin && userId) {
-            where.userId = userId;
+        // Admin paneli ?isAdmin=true ister; diğer herkes yalnızca kendi taleplerini görür.
+        if (!viewer.isAdmin || searchParams.get("isAdmin") !== "true") {
+            if (!viewer.userId) {
+                return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+            }
+            where.userId = viewer.userId;
         }
 
         if (status && status !== "all") {
@@ -48,7 +54,8 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
     try {
         const body = await request.json();
-        const { subject, category, content, userId, guestEmail, guestName } = body;
+        const { subject, category, content, guestEmail, guestName } = body;
+        const { userId } = await getTicketViewer(); // istemciden gelen userId yok sayılır
 
         if (!subject || !content) {
             return NextResponse.json({ error: "Subject and content are required" }, { status: 400 });

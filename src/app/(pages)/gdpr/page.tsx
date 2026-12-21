@@ -23,7 +23,7 @@ function BackgroundPattern() {
 }
 
 function GDPRContent() {
-    const { t } = useLanguage();
+    const { t, tObj } = useLanguage();
     const { scrollYProgress } = useScroll();
     const scalePath = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     const [showTopBtn, setShowTopBtn] = useState(false);
@@ -84,19 +84,19 @@ function GDPRContent() {
             basis: t("public.gdpr.bases.contract.title"),
             article: "Article 6(1)(b)",
             description: t("public.gdpr.bases.contract.desc"),
-            examples: t("public.gdpr.bases.contract.ex") as string[] || []
+            examples: (tObj("public.gdpr.bases.contract.ex") as string[] | undefined) ?? []
         },
         {
             basis: t("public.gdpr.bases.interests.title"),
             article: "Article 6(1)(f)",
             description: t("public.gdpr.bases.interests.desc"),
-            examples: t("public.gdpr.bases.interests.ex") as string[] || []
+            examples: (tObj("public.gdpr.bases.interests.ex") as string[] | undefined) ?? []
         },
         {
             basis: t("public.gdpr.bases.legal.title"),
             article: "Article 6(1)(c)",
             description: t("public.gdpr.bases.legal.desc"),
-            examples: t("public.gdpr.bases.legal.ex") as string[] || []
+            examples: (tObj("public.gdpr.bases.legal.ex") as string[] | undefined) ?? []
         }
     ], [t]);
 

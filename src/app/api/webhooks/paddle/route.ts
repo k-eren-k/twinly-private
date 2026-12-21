@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { paddle } from "@/lib/paddle";
 import prisma from "@/lib/db";
+import { planFromPriceId } from "@/lib/paddle-plan";
 import { EventName } from "@paddle/paddle-node-sdk";
 
 export async function POST(req: Request) {
@@ -11,7 +12,7 @@ export async function POST(req: Request) {
         const secretKey = process.env.PADDLE_WEBHOOK_SECRET || "";
         
         if (signature && secretKey) {
-            const eventData = paddle.webhooks.unmarshal(body, secretKey, signature);
+            const eventData = await paddle.webhooks.unmarshal(body, secretKey, signature);
 
             if (eventData) {
                 switch (eventData.eventType) {
@@ -20,18 +21,19 @@ export async function POST(req: Request) {
                     case EventName.SubscriptionActivated:
                         {
                             const subscription = eventData.data;
-                            const customData = subscription.customData as { userId?: string, plan?: string } | undefined;
+                            const customData = subscription.customData as { userId?: string } | undefined;
                             
-                            if (customData?.userId) {
+                            const period = subscription.currentBillingPeriod;
+                            const plan = planFromPriceId(subscription.items[0]?.price?.id);
+                            if (customData?.userId && period && plan) {
                                 // Müşteri bilgisini kaydet veya güncelle
                                 await prisma.user.update({
                                     where: { id: customData.userId },
                                     data: {
-                                        paddleCustomerId: subscription.customerId,
                                         isPremium: true,
-                                        subscriptionType: customData.plan || "pro",
+                                        subscriptionType: plan,
                                         // Bir sonraki fatura tarihi veya bitiş
-                                        subscriptionEndsAt: new Date(subscription.currentBillingPeriod.endsAt)
+                                        subscriptionEndsAt: new Date(period.endsAt)
                                     }
                                 });
 
@@ -40,27 +42,19 @@ export async function POST(req: Request) {
                                     where: { userId: customData.userId },
                                     create: {
                                         userId: customData.userId,
-                                        paddleSubscriptionId: subscription.id,
-                                        paddlePriceId: subscription.items[0]?.price?.id,
                                         status: subscription.status,
-                                        plan: customData.plan || "pro",
-                                        currentPeriodStart: new Date(subscription.currentBillingPeriod.startsAt),
-                                        currentPeriodEnd: new Date(subscription.currentBillingPeriod.endsAt),
-                                        updateUrl: subscription.managementUrls?.updatePaymentMethod,
-                                        cancelUrl: subscription.managementUrls?.cancel,
+                                        plan: plan,
+                                        currentPeriodStart: new Date(period.startsAt),
+                                        currentPeriodEnd: new Date(period.endsAt),
                                         amount: parseInt(subscription.items[0]?.price?.unitPrice?.amount || "0"),
                                         currency: subscription.items[0]?.price?.unitPrice?.currencyCode || "USD",
                                         interval: "monthly"
                                     },
                                     update: {
-                                        paddleSubscriptionId: subscription.id,
-                                        paddlePriceId: subscription.items[0]?.price?.id,
                                         status: subscription.status,
-                                        plan: customData.plan || "pro",
-                                        currentPeriodStart: new Date(subscription.currentBillingPeriod.startsAt),
-                                        currentPeriodEnd: new Date(subscription.currentBillingPeriod.endsAt),
-                                        updateUrl: subscription.managementUrls?.updatePaymentMethod,
-                                        cancelUrl: subscription.managementUrls?.cancel,
+                                        plan: plan,
+                                        currentPeriodStart: new Date(period.startsAt),
+                                        currentPeriodEnd: new Date(period.endsAt),
                                     }
                                 });
                             }
@@ -82,7 +76,7 @@ export async function POST(req: Request) {
                                     }
                                 });
                                 await prisma.subscription.update({
-                                    where: { paddleSubscriptionId: subscription.id },
+                                    where: { userId: customData.userId },
                                     data: {
                                         status: "canceled",
                                         canceledAt: new Date(),
@@ -98,6 +92,7 @@ export async function POST(req: Request) {
             }
         } else {
             console.warn("Signature or secret missing");
+            return NextResponse.json({ error: "Missing signature or secret" }, { status: 401 });
         }
 
         return NextResponse.json({ success: true });

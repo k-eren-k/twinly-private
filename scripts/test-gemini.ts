@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 async function test() {
-    const apiKey = "AIzaSyB8nsbRytp_2oILqr7SE66_gyJepefxikg"; // One of the keys from .env
+    const apiKey = process.env.GOOGLE_API_KEY || "";
     const genAI = new GoogleGenerativeAI(apiKey);
     
     console.log("Testing gemini-2.5-flash...");

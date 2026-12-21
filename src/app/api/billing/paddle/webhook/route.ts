@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import crypto from "crypto";
+import { planFromPriceId } from "@/lib/paddle-plan";
+import { paddle } from "@/lib/paddle";
 
 export async function POST(req: Request) {
     try {
@@ -11,12 +12,16 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "No signature provided" }, { status: 400 });
         }
 
-        const secret = process.env.PADDLE_WEBHOOK_SECRET || "test_webhook";
-        // Paddle signature verification involves parsing ts=...;h1=...
-        // For simplicity in this implementation, we parse the basic payload.
-        // In a real production app, use the Paddle Node SDK for signature verification:
-        // const paddle = new Paddle(process.env.PADDLE_API_KEY);
-        // paddle.webhooks.unmarshal(body, secret, signature);
+        const secret = process.env.PADDLE_WEBHOOK_SECRET;
+        if (!secret) {
+            console.error("PADDLE_WEBHOOK_SECRET tanımlı değil, webhook reddedildi.");
+            return NextResponse.json({ error: "Webhook not configured" }, { status: 503 });
+        }
+        try {
+            await paddle.webhooks.unmarshal(body, secret, signature);
+        } catch {
+            return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
+        }
 
         const event = JSON.parse(body);
         console.log("Paddle Webhook Event:", event.event_type);
@@ -31,9 +36,8 @@ export async function POST(req: Request) {
                 
                 if (userId) {
                     const priceId = event.data?.items[0]?.price?.id;
-                    let planName = "pro";
-                    if (priceId === process.env.NEXT_PUBLIC_PADDLE_PRICE_PRO_PLUS) planName = "pro_plus";
-                    if (priceId === process.env.NEXT_PUBLIC_PADDLE_PRICE_ENTERPRISE) planName = "enterprise";
+                    const planName = planFromPriceId(priceId);
+                    if (!planName) break;
 
                     await prisma.user.update({
                         where: { id: userId },

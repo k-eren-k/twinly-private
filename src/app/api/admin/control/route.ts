@@ -1,3 +1,4 @@
+import { isAdminRequest } from "@/lib/admin-guard";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { auth } from "@/lib/auth";
@@ -20,6 +21,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+    if (!(await isAdminRequest())) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     try {
         const session = await auth();
         const body = await request.json();

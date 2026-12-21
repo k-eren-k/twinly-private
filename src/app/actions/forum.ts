@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/lib/admin-guard";
+
 import prisma from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
@@ -60,10 +62,7 @@ export async function createForumCategory(data: {
     icon?: string;
     color?: string;
 }) {
-    const session = await auth();
-    if (!session?.user) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     const category = await prisma.forumCategory.create({
         data: {
@@ -89,10 +88,7 @@ export async function updateForumCategory(id: string, data: {
     order?: number;
     isLocked?: boolean;
 }) {
-    const session = await auth();
-    if (!session?.user) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     const category = await prisma.forumCategory.update({
         where: { id },
@@ -105,10 +101,7 @@ export async function updateForumCategory(id: string, data: {
 }
 
 export async function deleteForumCategory(id: string) {
-    const session = await auth();
-    if (!session?.user) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     await prisma.forumCategory.delete({ where: { id } });
     revalidatePath("/forum");
@@ -358,10 +351,7 @@ export async function getForumStats() {
 }
 
 export async function getAdminForumTopics() {
-    const session = await auth();
-    if (!session?.user) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     const topics = await prisma.forumTopic.findMany({
         orderBy: { createdAt: "desc" },
@@ -376,10 +366,7 @@ export async function getAdminForumTopics() {
 }
 
 export async function deleteAdminForumTopic(id: string) {
-    const session = await auth();
-    if (!session?.user) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     await prisma.forumTopic.delete({ where: { id } });
     revalidatePath("/forum");

@@ -21,7 +21,7 @@ const nextConfig: any = {
   },
   serverExternalPackages: ['iyzipay', '@prisma/client', 'nodemailer'],
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   eslint: {
     ignoreDuringBuilds: true,

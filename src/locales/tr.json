@@ -56,7 +56,15 @@
             "viewPublicProfile": "Profili Görüntüle",
             "comingSoon": "Yakında Gelecek",
             "visibility": "Görünürlük",
-            "engagement": "Etkileşim"
+            "engagement": "Etkileşim",
+            "featured": "ÖNE ÇIKAN",
+            "language": "Dil",
+            "new": "YENİ",
+            "pagination": {
+                "of": "/",
+                "showing": "Gösterilen sayfa"
+            },
+            "status": "Durum"
         },
         "notfound": {
             "pageNotFound": "Sayfa Bulunamadı",
@@ -340,7 +348,16 @@
                 {
                     "title": "Ofis Hayatı"
                 }
-            ]
+            ],
+            "applyNow": "Hemen başvur",
+            "dontSeeRole": "Sana uygun rol yok mu?",
+            "emailResume": "Özgeçmişini e-postayla gönder",
+            "exceptionalPeople": "Olağanüstü insanlar için her zaman yeni roller açıyoruz. Özgeçmişini gönder ve ne inşa etmek istediğini anlat.",
+            "fetching": "Pozisyonlar yükleniyor...",
+            "joinTalentNetwork": "Yetenek ağına katıl",
+            "noRolesDesc": "Bu departmanda şu an açık pozisyon yok ama her zaman yetenek arıyoruz.",
+            "noRolesTitle": "Burada açık pozisyon yok",
+            "openRoles": "Açık pozisyonlar"
         },
         "pricing": {
             "badge": "14 gün ücretsiz Pro deneme",
@@ -629,7 +646,8 @@
             "termsLink": "Hizmet Şartları",
             "privacyLink": "Gizlilik Politikası",
             "refundLink": "İade ve İptal Politikası",
-            "andCookies": "ve Çerezler."
+            "andCookies": "ve Çerezler.",
+            "usernameTaken": "Bu kullanıcı adı alınmış"
         },
         "language": {
             "en": "English",
@@ -690,7 +708,10 @@
             "noDataSelling": "Veri Satışı Yok",
             "noDataSellingDesc": "Kişisel verilerinizi asla reklamverenlere veya üçüncü taraflara satmayız. Asla.",
             "breachNotification": "İhlal Bildirimi",
-            "breachNotificationDesc": "Olası bir veri ihlali durumunda, 72 saat içinde bildirim yapmayı garanti ediyoruz."
+            "breachNotificationDesc": "Olası bir veri ihlali durumunda, 72 saat içinde bildirim yapmayı garanti ediyoruz.",
+            "contactDesc": "Veri Koruma Sorumlumuz gizlilik soruların ve veri taleplerin için yardıma hazır.",
+            "contactTitle": "Verilerinle ilgili sorun mu var?",
+            "onThisPage": "Bu sayfada"
         },
         "refund": {
             "badge": "Fatura Politikası",
@@ -818,7 +839,8 @@
                     "title": "Building with AI Workshop",
                     "desc": "Learn how to integrate the new Twinly API into your workflow."
                 }
-            }
+            },
+            "followTwinly": "Twinly'yi takip et"
         },
         "cookies": {
             "backToHome": "Ana sayfaya dön",
@@ -2059,7 +2081,8 @@
         "last7Days": "Son 7 Gün",
         "last30Days": "Son 30 Gün",
         "allTime": "Tüm Zamanlar",
-        "avgSessionTime": "Ort. Oturum Süresi"
+        "avgSessionTime": "Ort. Oturum Süresi",
+        "linkPerformance": "Bağlantı performansı"
     },
     "profile": {
         "title": "Profil Ayarları",
@@ -2233,7 +2256,8 @@
             "updatesDesc": "Receive updates about new features",
             "marketing": "Marketing Communications",
             "marketingDesc": "Receive marketing emails and promotions"
-        }
+        },
+        "labelSkills": "Yetenekler"
     },
     "cursorSelector": {
         "title": "İmleç Koleksiyonu",
@@ -2307,7 +2331,8 @@
         "googleDesc": "Başkalarının sizinle kolayca toplantı ayarlayabilmesi için uygunluk durumunuzu senkronize edin.",
         "spotifyDesc": "Müzik zevkinizi sergileyin. Profilinizde mevcut parçanızı veya son dinlediklerinizi gösterin.",
         "comingSoonTitle": "Çok Yakında",
-        "comingSoonDesc": "Burası yakında tamamlanacak. Harika özellikler yolda!"
+        "comingSoonDesc": "Burası yakında tamamlanacak. Harika özellikler yolda!",
+        "aiSetupStarted": "Yapay zeka kurulumu başladı. Entegrasyonda size yol göstereceğiz."
     },
     "themeGallery": {
         "title": "Tema Galerisi",
@@ -2336,7 +2361,8 @@
         "mobile": "Mobil",
         "desktop": "Masaüstü",
         "refresh": "Yenile",
-        "openNewTab": "Yeni Sekmede Aç"
+        "openNewTab": "Yeni Sekmede Aç",
+        "premiumOnly": "Yalnızca Premium"
     },
     "themes": {
         "apply": "Uygula"
@@ -2399,6 +2425,18 @@
             "addDocument": "Dosya Ekle",
             "documentName": "Dosya Adı",
             "documentUrl": "Dosya Linki / URL"
+        },
+        "saveSuccess": "Ayarlar kaydedildi!",
+        "storage": {
+            "blocks": "Bloklar",
+            "bookmarks": "Yer imleri",
+            "charts": "Grafikler",
+            "code": "Kod",
+            "images": "Görseller",
+            "limit": "Limit",
+            "text": "Metin",
+            "title": "Depolama",
+            "upgrade": "Yükselt"
         }
     },
     "billing": {
@@ -2479,7 +2517,8 @@
         "pm_deleteSuccess": "Ödeme yöntemi kaldırıldı",
         "pm_deleteError": "Ödeme yöntemi kaldırılamadı",
         "pm_defaultSuccess": "Varsayılan ödeme yöntemi güncellendi",
-        "pm_defaultError": "Varsayılan ödeme yöntemi güncellenemedi"
+        "pm_defaultError": "Varsayılan ödeme yöntemi güncellenemedi",
+        "pm_invalidCvc": "Geçerli bir CVC kodu girin"
     },
     "docs": {
         "backToHome": "Ana Sayfaya Dön",
@@ -2508,7 +2547,8 @@
         "installation": "Kurulum",
         "editOnGithub": "Bu sayfayı GitHub'da düzenle",
         "learnConfigureTitle": "Nasıl yapılandırılacağını ve kullanılacağını öğrenin",
-        "learnConfigureSuffix": "projenizde."
+        "learnConfigureSuffix": "projenizde.",
+        "breadcrumbDocs": "Dokümanlar"
     },
     "forum": {
         "communityLive": "Topluluk Canlı",
@@ -2615,7 +2655,14 @@
         "badgeNew": "Yeni",
         "justNow": "Az önce",
         "minsAgo": "dk önce",
-        "hoursAgo": "saat önce"
+        "hoursAgo": "saat önce",
+        "activeCategories": "Aktif kategoriler",
+        "exploreTrending": "Gündemi keşfet",
+        "locked": "Kilitli",
+        "popular": "Popüler",
+        "repliesCount": "Yanıtlar",
+        "topContributors": "En çok katkı sağlayanlar",
+        "viewsCount": "Görüntülenme"
     },
     "careers": {
         "badge": "İşe alım yapıyoruz",
@@ -3048,7 +3095,8 @@
             "popularQuestions": "Popüler Sorular",
             "recentQuestions": "Son Sorular",
             "noQuestions": "Henüz soru sorulmadı",
-            "fetchError": "Analiz verileri alınamadı"
+            "fetchError": "Analiz verileri alınamadı",
+            "trend": "Soru trendi"
         },
         "urlImport": {
             "enterUrl": "Lütfen bir URL girin",
@@ -3111,7 +3159,8 @@
             "report_analytics": "Analitik Raporu",
             "search_knowledge": "Arama Sonuçları",
             "chat_response": "Yapay Zeka Yanıtı"
-        }
+        },
+        "confirm_clear": "Tüm sohbet geçmişini silmek istediğinize emin misiniz?"
     },
     "localization": {
         "formats": {
@@ -3268,9 +3317,15 @@
                 "location": "Konum"
             },
             "culture": {
-                "0": { "title": "Hackathon '24" },
-                "1": { "title": "Lizbon İnzivası" },
-                "2": { "title": "Ofis Yaşamı" }
+                "0": {
+                    "title": "Hackathon '24"
+                },
+                "1": {
+                    "title": "Lizbon İnzivası"
+                },
+                "2": {
+                    "title": "Ofis Yaşamı"
+                }
             },
             "viewGallery": "Galeriyi Görüntüle",
             "perksBadge": "Ayrıcalıklar & Avantajlar",
@@ -3326,7 +3381,9 @@
             "confirmDesc": "Bu işlem geri alınamaz. Bu, hesabınızı kalıcı olarak silecek ve verilerinizi sunucularımızdan kaldıracaktır. Onaylamak için şifrenizi girin.",
             "enterPassword": "Şifre",
             "deleteBtn": "Silmeyi Onayla"
-        }
+        },
+        "currency": "Para birimi",
+        "preferencesUpdated": "Tercihler güncellendi"
     },
     "tab": "account",
     "theme": "blockpixel",
@@ -3382,43 +3439,43 @@
             "fileTooLarge": "Dosya 5MB'den küçük olmalı"
         },
         "refund": {
-        "backToHome": "Ana Sayfaya Dön",
-        "badge": "İade Politikası",
-        "title": "İade ve İptal",
-        "titleHighlight": "Koşulları",
-        "subtitle": "Şeffaflığa inanıyoruz. Bu politika, Twinly platformundaki iadeler, iptaller ve abonelik değişikliklerine ilişkin şartları ve prosedürleri belirtmektedir.",
-        "updated": "Son Güncelleme: 27 Mayıs 2026",
-        "sectionLabel": "BÖLÜM",
-        "sections": {
-            "cancellation": {
-                "title": "Abonelik İptalleri",
-                "summary": "Aboneliğinizi nasıl iptal edeceğiniz ve iptal durumunda ne olacağı hakkında bilgi.",
-                "content": "Aboneliğinizi dilediğiniz zaman iptal edebilirsiniz. İptal işlemi için **Kontrol Paneli Ayarları** > **Fatura** kısmına giderek **Aboneliği İptal Et** seçeneğine tıklayabilir veya **support@twinly.me** adresi üzerinden destek ekibimizle iletişime geçebilirsiniz.\n\nİptal işlemi sonrasında aboneliğiniz, mevcut faturalandırma döneminizin sonuna kadar aktif kalacaktır. Bu tarihe kadar tüm premium özelliklere tam erişim sağlamaya devam edebilirsiniz. Fatura dönemi sonunda hesabınız ücretsiz plana aktarılacak ve kayıtlı ödeme yönteminizden yeni bir çekim yapılmayacaktır."
+            "backToHome": "Ana Sayfaya Dön",
+            "badge": "İade Politikası",
+            "title": "İade ve İptal",
+            "titleHighlight": "Koşulları",
+            "subtitle": "Şeffaflığa inanıyoruz. Bu politika, Twinly platformundaki iadeler, iptaller ve abonelik değişikliklerine ilişkin şartları ve prosedürleri belirtmektedir.",
+            "updated": "Son Güncelleme: 27 Mayıs 2026",
+            "sectionLabel": "BÖLÜM",
+            "sections": {
+                "cancellation": {
+                    "title": "Abonelik İptalleri",
+                    "summary": "Aboneliğinizi nasıl iptal edeceğiniz ve iptal durumunda ne olacağı hakkında bilgi.",
+                    "content": "Aboneliğinizi dilediğiniz zaman iptal edebilirsiniz. İptal işlemi için **Kontrol Paneli Ayarları** > **Fatura** kısmına giderek **Aboneliği İptal Et** seçeneğine tıklayabilir veya **support@twinly.me** adresi üzerinden destek ekibimizle iletişime geçebilirsiniz.\n\nİptal işlemi sonrasında aboneliğiniz, mevcut faturalandırma döneminizin sonuna kadar aktif kalacaktır. Bu tarihe kadar tüm premium özelliklere tam erişim sağlamaya devam edebilirsiniz. Fatura dönemi sonunda hesabınız ücretsiz plana aktarılacak ve kayıtlı ödeme yönteminizden yeni bir çekim yapılmayacaktır."
+                },
+                "eligibility": {
+                    "title": "İade Şartları ve Koşulları",
+                    "summary": "Hangi durumlarda ve ne kadar sürede iade talep edebileceğiniz.",
+                    "content": "Yeni aboneliklerde **14 günlük koşulsuz para iade garantisi** sunuyoruz. Herhangi bir nedenle hizmetimizden memnun kalmazsanız, ilk satın alma işleminizden sonraki 14 gün içinde tam iade talebinde bulunabilirsiniz.\n\n**İstisnalar ve Detaylar**:\n• İlk 14 günlük sürenin ardından kısmi fatura dönemleri veya aylık döngüler için iade yapılmamaktadır.\n• Yıllık abonelikler, yalnızca satın alma veya yenileme tarihinden itibaren 14 gün içinde talep edilirse iadeye tabidir.\n• Kullanım Koşulları ihlali nedeniyle askıya alınan veya feshedilen hesaplar iade hakkına sahip değildir."
+                },
+                "disputes": {
+                    "title": "Hatalı İşlemler ve İtirazlar",
+                    "summary": "Fatura uyuşmazlıkları ve yetkisiz ödemelerin çözümü.",
+                    "content": "Hatalı bir çekim yapıldığını düşünüyorsanız veya yetkisiz bir işlem tespit ettiyseniz, bankanız veya kredi kartı sağlayıcınız üzerinden resmi bir itiraz (chargeback) başlatmadan önce lütfen hemen **support@twinly.me** adresinden bizimle iletişime geçin.\n\nÖdeme uyuşmazlıklarını hızlı ve adil bir şekilde araştırmaya ve çözmeye kararlıyız. Bizimle iletişime geçmeden doğrudan resmi itiraz başlatılması, inceleme süreci tamamlanana kadar hesap hizmetlerinizin geçici olarak askıya alınmasına neden olabilir."
+                },
+                "pricing": {
+                    "title": "Fiyatlandırma ve Plan Değişiklikleri",
+                    "summary": "Yükseltme, düşürme veya plan değişikliklerinin faturanıza etkisi.",
+                    "content": "Abonelik planınızı dilediğiniz zaman yükseltebilir veya düşürebilirsiniz.\n\n**Plan Yükseltme**: Abonelik seviyenizi yükselttiğinizde değişiklik anında geçerli olur. Mevcut fatura döneminizin kalan günleri için aradaki fiyat farkı hesaplanır ve orantılı (pro-rated) olarak tahsil edilir.\n\n**Plan Düşürme**: Abonelik seviyenizi düşürdüğünüzde değişiklik bir sonraki fatura döneminizin başında geçerli olur. Mevcut fatura dönemi içerisinde plan düşürme yapıldığında kısmi kullanım için herhangi bir iade veya kredi tanımlanmamaktadır."
+                }
             },
-            "eligibility": {
-                "title": "İade Şartları ve Koşulları",
-                "summary": "Hangi durumlarda ve ne kadar sürede iade talep edebileceğiniz.",
-                "content": "Yeni aboneliklerde **14 günlük koşulsuz para iade garantisi** sunuyoruz. Herhangi bir nedenle hizmetimizden memnun kalmazsanız, ilk satın alma işleminizden sonraki 14 gün içinde tam iade talebinde bulunabilirsiniz.\n\n**İstisnalar ve Detaylar**:\n• İlk 14 günlük sürenin ardından kısmi fatura dönemleri veya aylık döngüler için iade yapılmamaktadır.\n• Yıllık abonelikler, yalnızca satın alma veya yenileme tarihinden itibaren 14 gün içinde talep edilirse iadeye tabidir.\n• Kullanım Koşulları ihlali nedeniyle askıya alınan veya feshedilen hesaplar iade hakkına sahip değildir."
-            },
-            "disputes": {
-                "title": "Hatalı İşlemler ve İtirazlar",
-                "summary": "Fatura uyuşmazlıkları ve yetkisiz ödemelerin çözümü.",
-                "content": "Hatalı bir çekim yapıldığını düşünüyorsanız veya yetkisiz bir işlem tespit ettiyseniz, bankanız veya kredi kartı sağlayıcınız üzerinden resmi bir itiraz (chargeback) başlatmadan önce lütfen hemen **support@twinly.me** adresinden bizimle iletişime geçin.\n\nÖdeme uyuşmazlıklarını hızlı ve adil bir şekilde araştırmaya ve çözmeye kararlıyız. Bizimle iletişime geçmeden doğrudan resmi itiraz başlatılması, inceleme süreci tamamlanana kadar hesap hizmetlerinizin geçici olarak askıya alınmasına neden olabilir."
-            },
-            "pricing": {
-                "title": "Fiyatlandırma ve Plan Değişiklikleri",
-                "summary": "Yükseltme, düşürme veya plan değişikliklerinin faturanıza etkisi.",
-                "content": "Abonelik planınızı dilediğiniz zaman yükseltebilir veya düşürebilirsiniz.\n\n**Plan Yükseltme**: Abonelik seviyenizi yükselttiğinizde değişiklik anında geçerli olur. Mevcut fatura döneminizin kalan günleri için aradaki fiyat farkı hesaplanır ve orantılı (pro-rated) olarak tahsil edilir.\n\n**Plan Düşürme**: Abonelik seviyenizi düşürdüğünüzde değişiklik bir sonraki fatura döneminizin başında geçerli olur. Mevcut fatura dönemi içerisinde plan düşürme yapıldığında kısmi kullanım için herhangi bir iade veya kredi tanımlanmamaktadır."
+            "questions": {
+                "title": "Ödeme Sorularınız mı Var?",
+                "desc": "İadeler, iptaller veya fatura dönemleri hakkında bilgiye mi ihtiyacınız var? Destek ekibimiz size yardımcı olmaktan mutluluk duyar.",
+                "contact": "Destekle İletişime Geç",
+                "support": "Destek Merkezi"
             }
-        },
-        "questions": {
-            "title": "Ödeme Sorularınız mı Var?",
-            "desc": "İadeler, iptaller veya fatura dönemleri hakkında bilgiye mi ihtiyacınız var? Destek ekibimiz size yardımcı olmaktan mutluluk duyar.",
-            "contact": "Destekle İletişime Geç",
-            "support": "Destek Merkezi"
         }
-    }
-},
+    },
     "tour": {
         "skip": "Geç",
         "featureLabel": "Özellik",
@@ -3460,5 +3517,8 @@
                 "fallback": "Tüm hesap ve sistem ayarlarını buradan yapılandırabilirsiniz."
             }
         }
+    },
+    "page": {
+        "title": "Başlık"
     }
 }

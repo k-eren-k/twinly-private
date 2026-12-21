@@ -49,7 +49,9 @@ export interface LanguageContextType {
   isHydrated: boolean;
   error: string | null;
   setLanguage: (lang: Language) => void;
-  t: (key: string, data?: Record<string, string | number>) => string | Record<string, unknown>;
+  t: (key: string, data?: Record<string, string | number>) => string;
+  /** Metin yerine nesne/dizi olan çeviri dalları için. */
+  tObj: (key: string) => any;
   tc: (key: string, count: number, data?: Record<string, string | number>) => string;
 }
 
@@ -416,36 +418,41 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
    *   t("common.save")              // → "Kaydet"
    *   t("greeting", { name: "Ali" }) // → "Merhaba, Ali!"
    */
-  const t = useCallback(
-    (key: string, data?: Record<string, string | number>): string | Record<string, unknown> => {
+  const lookup = useCallback(
+    (key: string): unknown => {
       function resolve(lang: Language): unknown {
-        const parts = key.split(".");
         let node: unknown = translations[lang];
-        for (const part of parts) {
+        for (const part of key.split(".")) {
           if (node == null || typeof node !== "object") return undefined;
           node = (node as Record<string, unknown>)[part];
         }
         return node;
       }
-
-      const node = resolve(state.language) ?? resolve(DEFAULT_LANGUAGE);
-
-      if (typeof node === "string") {
-        if (!data) return node;
-
-        return node.replace(/\{\{(\s*[\w.]+\s*)\}\}/g, (_, placeholder: string) => {
-          const val = data[placeholder.trim()];
-          return val !== undefined ? String(val) : `{{${placeholder}}}`;
-        });
-      }
-
-      if (typeof node === "object" && node !== null) {
-        return node as Record<string, unknown>;
-      }
-
-      return key;
+      return resolve(state.language) ?? resolve(DEFAULT_LANGUAGE);
     },
     [state.language],
+  );
+
+  const t = useCallback(
+    (key: string, data?: Record<string, string | number>): string => {
+      const node = lookup(key);
+      // Nesne döndürülmez: React bir nesneyi ekrana basmaya çalışırsa sayfa çöker.
+      if (typeof node !== "string") return key;
+      if (!data) return node;
+      return node.replace(/\{\{(\s*[\w.]+\s*)\}\}/g, (_, placeholder: string) => {
+        const val = data[placeholder.trim()];
+        return val !== undefined ? String(val) : `{{${placeholder}}}`;
+      });
+    },
+    [lookup],
+  );
+
+  const tObj = useCallback(
+    (key: string): any => {
+      const node = lookup(key);
+      return typeof node === "object" && node !== null ? node : undefined;
+    },
+    [lookup],
   );
 
   /**
@@ -458,8 +465,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
    */
   const tc = useCallback(
     (key: string, count: number, data?: Record<string, string | number>): string => {
-      const translation = t(count === 1 ? `${key}.one` : `${key}.other`, { count, ...data });
-      return typeof translation === "string" ? translation : String(translation);
+      return t(count === 1 ? `${key}.one` : `${key}.other`, { count, ...data });
     },
     [t],
   );
@@ -475,9 +481,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       error: state.error,
       setLanguage,
       t,
+      tObj,
       tc,
     }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       state.language,
       state.enabledLanguages,
@@ -487,6 +493,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       direction,
       setLanguage,
       t,
+      tObj,
       tc,
     ],
   );

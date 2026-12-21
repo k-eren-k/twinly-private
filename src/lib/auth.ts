@@ -58,6 +58,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                     image: profile.picture,
                     username: `${cleanName}${Math.floor(Math.random() * 1000)}`,
                     emailVerified: profile.email_verified ? new Date() : null,
+                    isAdmin: false,
                 }
             }
         }),
@@ -69,10 +70,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 return {
                     id: profile.id.toString(),
                     name: profile.name || profile.login,
-                    email: profile.email,
+                    email: profile.email!,
                     image: profile.avatar_url,
                     username: `${cleanName}${Math.floor(Math.random() * 1000)}`,
                     emailVerified: new Date(), // GitHub emails are usually verified
+                    isAdmin: false,
                 }
             }
         }),
@@ -106,7 +108,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
                 console.log("User found:", user.email, "Checking password...");
 
-                const isPasswordValid = await bcrypt.compare(password, user.password);
+                // OAuth hesaplarının şifresi yoktur
+                const isPasswordValid = !!user.password && (await bcrypt.compare(password, user.password));
                 console.log("Password valid:", isPasswordValid);
 
                 if (!isPasswordValid) {

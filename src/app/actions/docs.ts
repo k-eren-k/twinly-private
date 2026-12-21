@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/lib/admin-guard";
+
 import prisma from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
@@ -39,8 +41,7 @@ export async function createDocCategory(data: {
     slug: string;
     icon?: string;
 }) {
-    const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
+    await requireAdmin();
 
     const category = await prisma.docCategory.create({
         data: {
@@ -61,8 +62,7 @@ export async function updateDocCategory(id: string, data: {
     icon?: string;
     order?: number;
 }) {
-    const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
+    await requireAdmin();
 
     const category = await prisma.docCategory.update({
         where: { id },
@@ -75,8 +75,7 @@ export async function updateDocCategory(id: string, data: {
 }
 
 export async function deleteDocCategory(id: string) {
-    const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
+    await requireAdmin();
 
     await prisma.docCategory.delete({ where: { id } });
     revalidatePath("/docs");
@@ -116,8 +115,7 @@ export async function createDocArticle(data: {
     content: string;
     isPublished?: boolean;
 }) {
-    const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
+    await requireAdmin();
 
     const article = await prisma.docArticle.create({
         data: {
@@ -142,8 +140,7 @@ export async function updateDocArticle(id: string, data: {
     order?: number;
     isPublished?: boolean;
 }) {
-    const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
+    await requireAdmin();
 
     const article = await prisma.docArticle.update({
         where: { id },
@@ -156,8 +153,7 @@ export async function updateDocArticle(id: string, data: {
 }
 
 export async function deleteDocArticle(id: string) {
-    const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
+    await requireAdmin();
 
     await prisma.docArticle.delete({ where: { id } });
     revalidatePath("/docs");

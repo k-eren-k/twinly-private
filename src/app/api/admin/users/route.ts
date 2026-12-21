@@ -1,8 +1,13 @@
+import { isAdminRequest } from "@/lib/admin-guard";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 
 // GET - List all users
 export async function GET(request: NextRequest) {
+    if (!(await isAdminRequest())) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     try {
         const { searchParams } = new URL(request.url);
         const search = searchParams.get("search");
@@ -53,6 +58,10 @@ export async function GET(request: NextRequest) {
 
 // PATCH - Update user
 export async function PATCH(request: NextRequest) {
+    if (!(await isAdminRequest())) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     try {
         const body = await request.json();
         const { id, isAdmin, isPremium, subscriptionType, subscriptionEndsAt } = body;

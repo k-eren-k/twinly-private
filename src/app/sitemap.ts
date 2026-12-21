@@ -30,8 +30,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         });
 
         const profileRoutes: MetadataRoute.Sitemap = profiles
-            .filter(p => p.user?.username)
-            .map((p) => ({
+            .filter((p: any) => p.user?.username)
+            .map((p: any) => ({
                 url: `${baseUrl}/${p.user.username}`,
                 lastModified: new Date(), // Ideally we'd use profile.updatedAt if available
                 changeFrequency: 'daily',
@@ -45,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             take: 5000
         });
 
-        const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+        const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post: { slug: string; updatedAt: Date }) => ({
             url: `${baseUrl}/blog/${post.slug}`,
             lastModified: post.updatedAt,
             changeFrequency: 'weekly',
@@ -58,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             take: 5000
         });
 
-        const forumRoutes: MetadataRoute.Sitemap = forumTopics.map((topic) => ({
+        const forumRoutes: MetadataRoute.Sitemap = forumTopics.map((topic: { slug: string; updatedAt: Date }) => ({
             url: `${baseUrl}/forum/t/${topic.slug}`, // Assumes forum URLs follow this pattern
             lastModified: topic.updatedAt,
             changeFrequency: 'daily',

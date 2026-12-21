@@ -553,6 +553,7 @@ export function ChatInterface({
             message: trimmed,
             history: messages.slice(-10).map((m) => ({ role: m.role as "user" | "model", content: m.content })),
             source: "web",
+            stream: true,
           }),
         });
 
@@ -562,14 +563,28 @@ export function ChatInterface({
           throw new Error(err);
         }
 
-        const data = await resp.json().catch(() => null);
-        const reply: string = data?.response || "Yanıt alınamadı.";
+        // Cevabı geldikçe ekrana yaz.
+        const reader = resp.body?.getReader();
+        const decoder = new TextDecoder();
+        let reply = "";
+        const show = (content: string) =>
+          setMessages((prev) =>
+            prev.map((m) => (m.id === loadingId ? { ...m, content, isLoading: false } : m))
+          );
+        while (reader) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          reply += decoder.decode(value, { stream: true });
+          if (reply) show(reply);
+        }
+        reply += decoder.decode();
+        if (reply) show(reply);
+        if (!reply) {
+          reply = "Yanıt alınamadı.";
+          show(reply);
+        }
 
-        setMessages((prev) =>
-          prev.map((m) => (m.id === loadingId ? { ...m, content: reply, isLoading: false } : m))
-        );
-
-        if (data?.bookingIntent?.isBookingIntent && onBookingIntent) onBookingIntent();
+        if (resp.headers.get("x-booking-intent") === "1" && onBookingIntent) onBookingIntent();
         return reply;
       } catch (error: any) {
         let errMsg = error?.message || "Bağlantı hatası. Lütfen tekrar deneyin.";

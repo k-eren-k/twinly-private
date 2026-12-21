@@ -12,6 +12,10 @@ import { DEFAULT_PADDLE_CLIENT_TOKEN } from '@/lib/paddle-utils';
  * Updates user to premium and creates a fake invoice.
  */
 export async function createDevPurchase(plan: "pro" | "pro_plus" | "enterprise") {
+    // Ödemesiz satın alma yalnızca geliştirme ortamında.
+    if (process.env.NODE_ENV === "production") {
+        return { success: false, error: "Not available" };
+    }
     try {
         const session = await auth();
         if (!session?.user?.email) {
@@ -389,6 +393,12 @@ export async function claimFreeTrialGift(plan: "pro" | "pro_plus") {
 
         if (!user) {
             return { success: false, error: "User not found" };
+        }
+
+        // Deneme hediyesi hesap başına bir kez; mevcut aboneliğin üzerine yazılmaz.
+        const existing = await prisma.subscription.findUnique({ where: { userId: user.id } });
+        if (existing) {
+            return { success: false, error: "Deneme üyeliği daha önce kullanılmış" };
         }
 
         const now = new Date();

@@ -1,3 +1,4 @@
+import { safeFetch } from "@/lib/safe-fetch";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { GeminiProvider } from "@/lib/ai-providers";
@@ -25,7 +26,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Fetch the page content
-        const response = await fetch(url, {
+        const response = await safeFetch(url, {
             headers: {
                 "User-Agent": "Mozilla/5.0 (compatible; KnowledgeBot/1.0)",
             },

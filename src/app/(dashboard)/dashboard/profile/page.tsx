@@ -64,7 +64,7 @@ export default function ProfilePage() {
                     headline: profile.headline || "",
                     bio: profile.bio || "",
                     avatarUrl: profile.avatarUrl || "",
-                    gender: profile.gender || "",
+                    gender: (profile.gender || "") as "" | "male" | "female" | "other",
                     skills: profile.skills?.join(", ") || "",
                     isPublic: profile.isPublic,
                     theme: profile.theme || "blue",
