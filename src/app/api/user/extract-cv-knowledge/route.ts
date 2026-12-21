@@ -1,3 +1,4 @@
+import { encrypt } from "@/lib/encryption";
 import { auth } from '@/lib/auth';
 import prisma from '@/lib/db';
 import { NextResponse } from 'next/server';
@@ -46,10 +47,9 @@ export async function POST(request: Request) {
       data: {
         userId: session.user.id,
         title: 'CV Information',
-        content: `Imported from CV: ${cvUrl}`,
-        tags: ['cv', 'bio', 'experience'],
-        isPublic: true,
-        order: 0,
+        content: encrypt(`Imported from CV: ${cvUrl}`),
+        category: 'cv',
+        source: 'cv',
       },
     });
 

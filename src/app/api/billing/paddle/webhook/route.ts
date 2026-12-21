@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/db";
+import { planFromPriceId } from "@/lib/paddle-plan";
 import { paddle } from "@/lib/paddle";
 
 export async function POST(req: Request) {
@@ -35,9 +36,8 @@ export async function POST(req: Request) {
                 
                 if (userId) {
                     const priceId = event.data?.items[0]?.price?.id;
-                    let planName = "pro";
-                    if (priceId === process.env.NEXT_PUBLIC_PADDLE_PRICE_PRO_PLUS) planName = "pro_plus";
-                    if (priceId === process.env.NEXT_PUBLIC_PADDLE_PRICE_ENTERPRISE) planName = "enterprise";
+                    const planName = planFromPriceId(priceId);
+                    if (!planName) break;
 
                     await prisma.user.update({
                         where: { id: userId },

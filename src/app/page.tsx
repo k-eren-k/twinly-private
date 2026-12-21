@@ -346,8 +346,8 @@ const floatingAvatars = [
 ];
 
 function HeroSection() {
-    const { t } = useLanguage();
-    const home = t("public.home") || {};
+    const { t, tObj } = useLanguage();
+    const home = tObj("public.home") || {};
     const heroT = home.hero || {};
     const navT = home.nav || {};
 
@@ -560,8 +560,8 @@ function LogoMarquee() {
 }
 
 function ProblemSection() {
-    const { t } = useLanguage();
-    const probT = (t("public.home") || {}).problem || {};
+    const { t, tObj } = useLanguage();
+    const probT = (tObj("public.home") || {}).problem || {};
 
     return (
         <section className="py-32 bg-zinc-50 dark:bg-[#050505]">
@@ -628,8 +628,8 @@ function ProblemSection() {
 }
 
 function BentoGridSection() {
-    const { t } = useLanguage();
-    const bentoT = (t("public.home") || {}).bento || {};
+    const { t, tObj } = useLanguage();
+    const bentoT = (tObj("public.home") || {}).bento || {};
     const [latency, setLatency] = useState(24);
     const [avatars, setAvatars] = useState<{ avatarUrl: string; name: string }[]>([]);
 
@@ -842,8 +842,8 @@ function BentoGridSection() {
 
 // --- USE CASES (HOVER TO REVEAL) ---
 function UseCases() {
-    const { t } = useLanguage();
-    const useCasesT = (t("public.home") || {}).tabs || {};
+    const { t, tObj } = useLanguage();
+    const useCasesT = (tObj("public.home") || {}).tabs || {};
     const [activeTab, setActiveTab] = useState("founders");
 
     return (
@@ -926,8 +926,8 @@ function UseCases() {
 
 
 function CommandSection() {
-    const { t } = useLanguage();
-    const cmdT = (t("public.home") || {}).command || {};
+    const { t, tObj } = useLanguage();
+    const cmdT = (tObj("public.home") || {}).command || {};
     return (
         <section className="py-32 bg-white dark:bg-[#050505] border-t border-zinc-200 dark:border-white/[0.06]">
             <div className="max-w-[1000px] mx-auto px-6 text-center">
@@ -997,8 +997,8 @@ function CommandSection() {
 }
 
 function FAQ() {
-    const { t } = useLanguage();
-    const faqT = (t("public.home") || {}).faq || {};
+    const { t, tObj } = useLanguage();
+    const faqT = (tObj("public.home") || {}).faq || {};
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
@@ -1091,8 +1091,8 @@ function FAQ() {
 }
 
 function CTA() {
-    const { t } = useLanguage();
-    const ctaT = (t("public.home") || {}).cta || {};
+    const { t, tObj } = useLanguage();
+    const ctaT = (tObj("public.home") || {}).cta || {};
 
     return (
         <section className="py-40 relative overflow-hidden bg-zinc-900 dark:bg-black">

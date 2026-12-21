@@ -93,12 +93,12 @@ async function getAdminAnalyticsInternal() {
     ]);
 
     // Fetch users for recent events to join in memory
-    const userIds = [...new Set(recentEvents.map(e => e.userId))];
+    const userIds = [...new Set(recentEvents.map((e: { userId: string | null }) => e.userId).filter((id: string | null): id is string => !!id))];
     const users = await prisma.user.findMany({
         where: { id: { in: userIds } },
         select: { id: true, username: true, name: true }
     });
-    const userMap = Object.fromEntries(users.map(u => [u.id, u]));
+    const userMap = Object.fromEntries(users.map((u: { id: string }) => [u.id, u]));
 
     // Serialize BigInt if any remained or from queryRaw result
     const formattedDailyEvents = (dailyEvents || []).map((day: any) => ({
@@ -123,9 +123,9 @@ async function getAdminAnalyticsInternal() {
         dailyEvents: formattedDailyEvents,
         topReferrers: topReferrers.map((r: any) => ({ ...r, _count: { _all: Number(r._count._all) } })),
         eventTypes: formattedEventTypes,
-        recentEvents: recentEvents.map(e => ({
+        recentEvents: recentEvents.map((e: any) => ({
             ...e,
-            user: userMap[e.userId] || null,
+            user: (e.userId && userMap[e.userId]) || null,
             metadata: e.metadata ? JSON.parse(e.metadata) : {}
         }))
     };

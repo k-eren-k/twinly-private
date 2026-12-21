@@ -16,5 +16,8 @@ if (process.env.DATABASE_URL) {
     console.warn("DATABASE_URL not set — Prisma client not initialized.");
 }
 
-export default prisma;
-export { prisma };
+// Build sırasında DATABASE_URL yoksa çalışma anında undefined olabilir; tip tarafında dolu kabul edilir.
+const client = prisma as PrismaClient;
+
+export default client;
+export { client as prisma };

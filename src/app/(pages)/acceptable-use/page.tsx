@@ -80,7 +80,7 @@ function SpotlightCard({ children, className = "", variant = "neutral" }: { chil
 // --- MAIN CONTENT ---
 
 function AcceptableUseContent() {
-    const { t } = useLanguage();
+    const { t, tObj } = useLanguage();
     const { scrollYProgress } = useScroll();
     const yHero = useTransform(scrollYProgress, [0, 0.2], [0, -50]);
     const opacityHero = useTransform(scrollYProgress, [0, 0.2], [1, 0.5]);
@@ -97,25 +97,25 @@ function AcceptableUseContent() {
             category: t("public.acceptableUse.prohibited.impersonation.category"),
             icon: Ban,
             color: "text-rose-500",
-            items: t("public.acceptableUse.prohibited.impersonation.items") as string[] || []
+            items: (tObj("public.acceptableUse.prohibited.impersonation.items") as string[] | undefined) ?? []
         },
         {
             category: t("public.acceptableUse.prohibited.harmful.category"),
             icon: AlertTriangle,
             color: "text-orange-500",
-            items: t("public.acceptableUse.prohibited.harmful.items") as string[] || []
+            items: (tObj("public.acceptableUse.prohibited.harmful.items") as string[] | undefined) ?? []
         },
         {
             category: t("public.acceptableUse.prohibited.illegal.category"),
             icon: Scale,
             color: "text-purple-500",
-            items: t("public.acceptableUse.prohibited.illegal.items") as string[] || []
+            items: (tObj("public.acceptableUse.prohibited.illegal.items") as string[] | undefined) ?? []
         },
         {
             category: t("public.acceptableUse.prohibited.manipulation.category"),
             icon: XCircle,
             color: "text-zinc-500",
-            items: t("public.acceptableUse.prohibited.manipulation.items") as string[] || []
+            items: (tObj("public.acceptableUse.prohibited.manipulation.items") as string[] | undefined) ?? []
         }
     ], [t]);
 

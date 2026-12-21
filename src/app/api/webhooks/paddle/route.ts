@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { paddle } from "@/lib/paddle";
 import prisma from "@/lib/db";
+import { planFromPriceId } from "@/lib/paddle-plan";
 import { EventName } from "@paddle/paddle-node-sdk";
 
 export async function POST(req: Request) {
@@ -20,17 +21,17 @@ export async function POST(req: Request) {
                     case EventName.SubscriptionActivated:
                         {
                             const subscription = eventData.data;
-                            const customData = subscription.customData as { userId?: string, plan?: string } | undefined;
+                            const customData = subscription.customData as { userId?: string } | undefined;
                             
                             const period = subscription.currentBillingPeriod;
-                            if (customData?.userId && period) {
+                            const plan = planFromPriceId(subscription.items[0]?.price?.id);
+                            if (customData?.userId && period && plan) {
                                 // Müşteri bilgisini kaydet veya güncelle
                                 await prisma.user.update({
                                     where: { id: customData.userId },
                                     data: {
-                                        paddleCustomerId: subscription.customerId,
                                         isPremium: true,
-                                        subscriptionType: customData.plan || "pro",
+                                        subscriptionType: plan,
                                         // Bir sonraki fatura tarihi veya bitiş
                                         subscriptionEndsAt: new Date(period.endsAt)
                                     }
@@ -41,27 +42,19 @@ export async function POST(req: Request) {
                                     where: { userId: customData.userId },
                                     create: {
                                         userId: customData.userId,
-                                        paddleSubscriptionId: subscription.id,
-                                        paddlePriceId: subscription.items[0]?.price?.id,
                                         status: subscription.status,
-                                        plan: customData.plan || "pro",
+                                        plan: plan,
                                         currentPeriodStart: new Date(period.startsAt),
                                         currentPeriodEnd: new Date(period.endsAt),
-                                        updateUrl: (subscription as any).managementUrls?.updatePaymentMethod,
-                                        cancelUrl: (subscription as any).managementUrls?.cancel,
                                         amount: parseInt(subscription.items[0]?.price?.unitPrice?.amount || "0"),
                                         currency: subscription.items[0]?.price?.unitPrice?.currencyCode || "USD",
                                         interval: "monthly"
                                     },
                                     update: {
-                                        paddleSubscriptionId: subscription.id,
-                                        paddlePriceId: subscription.items[0]?.price?.id,
                                         status: subscription.status,
-                                        plan: customData.plan || "pro",
+                                        plan: plan,
                                         currentPeriodStart: new Date(period.startsAt),
                                         currentPeriodEnd: new Date(period.endsAt),
-                                        updateUrl: (subscription as any).managementUrls?.updatePaymentMethod,
-                                        cancelUrl: (subscription as any).managementUrls?.cancel,
                                     }
                                 });
                             }
@@ -83,7 +76,7 @@ export async function POST(req: Request) {
                                     }
                                 });
                                 await prisma.subscription.update({
-                                    where: { paddleSubscriptionId: subscription.id },
+                                    where: { userId: customData.userId },
                                     data: {
                                         status: "canceled",
                                         canceledAt: new Date(),

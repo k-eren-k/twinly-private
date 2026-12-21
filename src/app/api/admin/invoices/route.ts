@@ -34,26 +34,6 @@ export async function GET() {
         // For now assuming middleware or page level check is sufficient for prototype
         // But let's add a basic check if possible, though 'isAdmin' isn't in default session type here without augmentation
 
-        const invoices = await prisma.invoice.findMany({
-            take: 20,
-            orderBy: { createdAt: "desc" },
-            include: {
-                subscription: true,
-                user: {
-                    select: {
-                        name: true,
-                        email: true,
-                        image: true
-                    }
-                }
-            }
-        });
-
-        // Map to flatter structure if needed or return as is
-        // The query above fails because Invoice is related to Subscription, and Subscription-User relation is 
-        // Subscription -> User. Invoice -> Subscription.
-        // So we need to fetch user via subscription
-
         const detailedInvoices = await prisma.invoice.findMany({
             take: 20,
             orderBy: { createdAt: "desc" },
@@ -108,7 +88,7 @@ export async function GET() {
             select: { amount: true, interval: true }
         });
 
-        const mrr = activeSubscriptions.reduce((acc, sub) => {
+        const mrr = activeSubscriptions.reduce((acc: number, sub: { amount: number | null; interval: string | null }) => {
             const amount = sub.amount || 0;
             if (sub.interval === "yearly") {
                 return acc + (amount / 12);

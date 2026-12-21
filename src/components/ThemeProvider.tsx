@@ -11,7 +11,7 @@ function rgbToHex(rgb: string) {
 
 function updateThemeColorMeta() {
     const meta = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(document.createElement("meta"));
-    if (meta && meta.getAttribute) {
+    if (meta) {
         meta.setAttribute("name", "theme-color");
         const body = document.body;
         const color = rgbToHex(getComputedStyle(body).backgroundColor || "#050505");

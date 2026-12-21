@@ -56,7 +56,14 @@
             "visibility": "Visibility",
             "engagement": "Engagement",
             "blocks": "Blocks",
-            "comingSoon": "Coming Soon"
+            "comingSoon": "Coming Soon",
+            "featured": "FEATURED",
+            "finish": "Finish",
+            "new": "NEW",
+            "pagination": {
+                "of": "of",
+                "showing": "Showing page"
+            }
         },
         "notfound": {
             "pageNotFound": "Page Not Found",
@@ -606,7 +613,38 @@
             "termsLink": "Terms of Service",
             "privacyLink": "Privacy Policy",
             "refundLink": "Refund Policy",
-            "andCookies": "and Cookies."
+            "andCookies": "and Cookies.",
+            "allSet": "All set!",
+            "automatedProtection": "Automated protection",
+            "backToLogin": "Back to sign in",
+            "confirmNewPassword": "Confirm new password",
+            "continueToLogin": "Sign in",
+            "editEmail": "Edit email",
+            "emailSentTitle": "Email sent",
+            "forgotPasswordSubtitle": "Enter your email and we will send you a link to reset your password.",
+            "forgotPasswordTitle": "Forgot password",
+            "invalidToken": "Invalid or missing reset key.",
+            "newPassword": "New password",
+            "passwordMismatch": "Passwords do not match",
+            "passwordResetFailed": "Could not reset the password.",
+            "passwordResetSuccess": "Your password has been reset! Redirecting...",
+            "resendCode": "Didn't get the code? Resend",
+            "resetError": "Something went wrong.",
+            "resetLinkSent": "Reset link sent.",
+            "resetPasswordSubtitle": "Choose a secure new password for your account.",
+            "resetPasswordTitle": "Set a new password",
+            "resetQuote": "Security is a journey, not a destination. Continue yours with your new password.",
+            "returnToLogin": "Return to sign in",
+            "secureAccess": "Secure access",
+            "securityProtectionTeam": "Security and Protection Team",
+            "securityQuote": "Your security is our priority. Recovering your account takes just a few steps.",
+            "sendResetLink": "Send reset link",
+            "tokenMissingDesc": "This password reset link is invalid. Please try again.",
+            "updatePassword": "Update password",
+            "usernameTaken": "This username is already taken",
+            "verifyButton": "Verify",
+            "verifyEmailSent": "A verification code was sent to",
+            "verifyEmailTitle": "Verify your email"
         },
         "privacy": {
             "badge": "Legal & Transparency",
@@ -658,7 +696,10 @@
             "noDataSelling": "No Data Selling",
             "noDataSellingDesc": "We do not sell your personal data to advertisers or third parties. Ever.",
             "breachNotification": "Breach Notification",
-            "breachNotificationDesc": "In the unlikely event of a breach, we guarantee notification within 72 hours."
+            "breachNotificationDesc": "In the unlikely event of a breach, we guarantee notification within 72 hours.",
+            "contactDesc": "Our Data Protection Officer can help with any privacy concern or data request.",
+            "contactTitle": "Questions about your data?",
+            "onThisPage": "On this page"
         },
         "refund": {
             "badge": "Billing Policy",
@@ -2287,7 +2328,8 @@
                     "desc": "Learn how to integrate the new Twinly API into your workflow."
                 }
             },
-            "register": "Register"
+            "register": "Register",
+            "followTwinly": "Follow Twinly"
         },
         "careersDetail": {
             "backToOpenings": "Açık Pozisyonlara Dön",
@@ -2641,7 +2683,8 @@
             "popularQuestions": "Popular Questions",
             "recentQuestions": "Recent Questions",
             "noQuestions": "No questions asked yet",
-            "fetchError": "Failed to fetch analytics data"
+            "fetchError": "Failed to fetch analytics data",
+            "trend": "Question trend"
         },
         "urlImport": {
             "enterUrl": "Please enter a URL",
@@ -2731,7 +2774,23 @@
         "appointmentTypes": "Appointment Types",
         "appointmentTypesDesc": "Define the types of sessions that can be booked.",
         "blockedDates": "Blocked Dates",
-        "blockedDatesDesc": "Add specific dates when you are not available."
+        "blockedDatesDesc": "Add specific dates when you are not available.",
+        "addDate": "Add date",
+        "addNew": "Add new type",
+        "closed": "Closed",
+        "create": "Create",
+        "description": "Description",
+        "duration": "Duration (min)",
+        "name": "Name",
+        "newType": "New appointment type",
+        "newTypeDesc": "Create a new service option.",
+        "noBlockedDates": "No blocked dates.",
+        "reason": "Reason (e.g. vacation)",
+        "saveChanges": "Save changes",
+        "savedSuccess": "Availability settings saved.",
+        "tipDesc": "Blocking holidays and special days in advance prevents surprises for your clients.",
+        "tipTitle": "Tip",
+        "weeklyScheduleDesc": "Set your working hours for each day."
     },
     "integrations": {
         "title": "Integrations",
@@ -2757,7 +2816,8 @@
         "spotifyDesc": "Showcase your music taste. Displays your current track or recent jams on your profile.",
         "connectSpotifyDesc": "Connect Spotify to enable the live music player widget on your profile.",
         "comingSoonTitle": "Coming Soon",
-        "comingSoonDesc": "This section will be completed soon. Amazing features are on the way!"
+        "comingSoonDesc": "This section will be completed soon. Amazing features are on the way!",
+        "aiSetupStarted": "AI setup has started. We will guide you through the integration."
     },
     "themeGallery": {
         "title": "Theme Gallery",
@@ -2786,7 +2846,8 @@
         "mobile": "Mobile",
         "desktop": "Desktop",
         "refresh": "Refresh",
-        "openNewTab": "Open New Tab"
+        "openNewTab": "Open New Tab",
+        "premiumOnly": "Premium only"
     },
     "calendarWidget": {
         "upcoming": "Upcoming",
@@ -2839,7 +2900,8 @@
         "clicks": "clicks",
         "noLinkData": "No link activity recorded.",
         "liveActivity": "Live Activity",
-        "waitingVisitors": "Waiting for visitors..."
+        "waitingVisitors": "Waiting for visitors...",
+        "linkPerformance": "Link performance"
     },
     "profile": {
         "title": "Profile Settings",
@@ -3012,7 +3074,9 @@
             "updatesDesc": "Receive updates about new features",
             "marketing": "Marketing Communications",
             "marketingDesc": "Receive marketing emails and promotions"
-        }
+        },
+        "labelSkills": "Skills",
+        "viewPublicPage": "View public page"
     },
     "cursorSelector": {
         "title": "Cursor Collection",
@@ -3140,7 +3204,8 @@
         "pm_deleteSuccess": "Payment method removed",
         "pm_deleteError": "Failed to remove payment method",
         "pm_defaultSuccess": "Default payment method updated",
-        "pm_defaultError": "Failed to update default payment method"
+        "pm_defaultError": "Failed to update default payment method",
+        "pm_invalidCvc": "Enter a valid CVC code"
     },
     "docs": {
         "backToHome": "Back to Home",
@@ -3169,7 +3234,8 @@
         "installation": "Installation",
         "editOnGithub": "Edit this page on GitHub",
         "learnConfigureTitle": "Learn how to configure and use",
-        "learnConfigureSuffix": "in your project."
+        "learnConfigureSuffix": "in your project.",
+        "breadcrumbDocs": "Docs"
     },
     "forum": {
         "communityLive": "Community Live",
@@ -3276,7 +3342,14 @@
         "badgeNew": "New",
         "justNow": "Just now",
         "minsAgo": "m ago",
-        "hoursAgo": "h ago"
+        "hoursAgo": "h ago",
+        "activeCategories": "Active categories",
+        "exploreTrending": "Explore trending",
+        "locked": "Locked",
+        "popular": "Popular",
+        "repliesCount": "Replies",
+        "topContributors": "Top contributors",
+        "viewsCount": "Views"
     },
     "careersDetail": {
         "backToOpenings": "Back to Openings",
@@ -3411,9 +3484,15 @@
                 "location": "Location"
             },
             "culture": {
-                "0": { "title": "Hackathon '24" },
-                "1": { "title": "Lizbon Retreat" },
-                "2": { "title": "Office Life" }
+                "0": {
+                    "title": "Hackathon '24"
+                },
+                "1": {
+                    "title": "Lizbon Retreat"
+                },
+                "2": {
+                    "title": "Office Life"
+                }
             },
             "viewGallery": "View Gallery",
             "perksBadge": "Perks & Benefits",
@@ -3469,7 +3548,9 @@
             "confirmDesc": "This action cannot be undone. This will permanently delete your account and remove your data from our servers. Type your password to confirm.",
             "enterPassword": "Password",
             "deleteBtn": "Confirm Deletion"
-        }
+        },
+        "currency": "Currency",
+        "preferencesUpdated": "Preferences updated"
     },
     "aiCommand": {
         "title": "AI Command Center",
@@ -3508,7 +3589,8 @@
             "report_analytics": "Analytics Report",
             "search_knowledge": "Search Results",
             "chat_response": "AI Response"
-        }
+        },
+        "confirm_clear": "Are you sure you want to delete the entire chat history?"
     },
     "themes": {
         "apply": "Apply"
@@ -3570,7 +3652,20 @@
             "files": "Files",
             "addDocument": "Add Document",
             "documentName": "Document Name",
-            "documentUrl": "Document URL / Link"
+            "documentUrl": "Document URL / Link",
+            "nowPlayingDesc": "Show what you are listening to on Spotify on your profile."
+        },
+        "saveSuccess": "Settings saved!",
+        "storage": {
+            "blocks": "Blocks",
+            "bookmarks": "Bookmarks",
+            "charts": "Charts",
+            "code": "Code",
+            "images": "Images",
+            "limit": "Limit",
+            "text": "Text",
+            "title": "Storage",
+            "upgrade": "Upgrade"
         }
     },
     "tab": "account",
@@ -3627,43 +3722,43 @@
             "fileTooLarge": "File size must be less than 5MB"
         },
         "refund": {
-        "backToHome": "Return Home",
-        "badge": "Refund Policy",
-        "title": "Refund &",
-        "titleHighlight": "Cancellation Policy",
-        "subtitle": "We believe in transparency. This policy outlines the terms and procedures for refunds, cancellations, and subscription changes on the Twinly platform.",
-        "updated": "Last Updated: May 27, 2026",
-        "sectionLabel": "SECTION",
-        "sections": {
-            "cancellation": {
-                "title": "Subscription Cancellations",
-                "summary": "How to cancel your subscription and what happens to your account.",
-                "content": "You can cancel your subscription at any time. To cancel, navigate to your **Dashboard Settings** > **Billing** and click **Cancel Subscription**, or contact our support team at **support@twinly.me**.\n\nUpon cancellation, your subscription will remain active until the end of your current billing period. You will continue to have full access to all premium features until that date, after which your account will transition to the free tier. No future recurring charges will be made to your payment method."
+            "backToHome": "Return Home",
+            "badge": "Refund Policy",
+            "title": "Refund &",
+            "titleHighlight": "Cancellation Policy",
+            "subtitle": "We believe in transparency. This policy outlines the terms and procedures for refunds, cancellations, and subscription changes on the Twinly platform.",
+            "updated": "Last Updated: May 27, 2026",
+            "sectionLabel": "SECTION",
+            "sections": {
+                "cancellation": {
+                    "title": "Subscription Cancellations",
+                    "summary": "How to cancel your subscription and what happens to your account.",
+                    "content": "You can cancel your subscription at any time. To cancel, navigate to your **Dashboard Settings** > **Billing** and click **Cancel Subscription**, or contact our support team at **support@twinly.me**.\n\nUpon cancellation, your subscription will remain active until the end of your current billing period. You will continue to have full access to all premium features until that date, after which your account will transition to the free tier. No future recurring charges will be made to your payment method."
+                },
+                "eligibility": {
+                    "title": "Refund Eligibility",
+                    "summary": "Conditions and timeframes under which refunds may be granted.",
+                    "content": "We offer a **14-day money-back guarantee** for first-time subscriptions. If you are unsatisfied with our service for any reason, you can request a full refund within 14 days of your initial purchase.\n\n**Exceptions and Details**:\n• Refunds are not provided for partial billing periods or monthly cycles after the initial 14-day window.\n• Yearly subscriptions are eligible for a refund only if requested within 14 days of the purchase or renewal date.\n• Accounts terminated due to violations of our Terms of Service are not eligible for refunds."
+                },
+                "disputes": {
+                    "title": "Chargebacks and Disputes",
+                    "summary": "Handling billing discrepancies and unauthorized charges.",
+                    "content": "If you believe you were charged in error or have identified unauthorized transactions, please contact us immediately at **support@twinly.me** before initiating a dispute or chargeback with your bank or credit card provider.\n\nWe are committed to investigating and resolving billing discrepancies swiftly and fairly. Initiating a formal dispute without contacting us first may result in a temporary suspension of your account services while the investigation is pending."
+                },
+                "pricing": {
+                    "title": "Pricing and Plan Changes",
+                    "summary": "Upgrading, downgrading, or modifications to our pricing model.",
+                    "content": "You can upgrade or downgrade your subscription tier at any time.\n\n**Upgrades**: When you upgrade, the change takes effect immediately. The difference in price will be calculated and billed on a pro-rated basis for the remainder of your current billing cycle.\n\n**Downgrades**: When you downgrade, the change will take effect at the start of your next billing cycle. No refunds or credits are issued for partial usage during the billing cycle in which you downgraded."
+                }
             },
-            "eligibility": {
-                "title": "Refund Eligibility",
-                "summary": "Conditions and timeframes under which refunds may be granted.",
-                "content": "We offer a **14-day money-back guarantee** for first-time subscriptions. If you are unsatisfied with our service for any reason, you can request a full refund within 14 days of your initial purchase.\n\n**Exceptions and Details**:\n• Refunds are not provided for partial billing periods or monthly cycles after the initial 14-day window.\n• Yearly subscriptions are eligible for a refund only if requested within 14 days of the purchase or renewal date.\n• Accounts terminated due to violations of our Terms of Service are not eligible for refunds."
-            },
-            "disputes": {
-                "title": "Chargebacks and Disputes",
-                "summary": "Handling billing discrepancies and unauthorized charges.",
-                "content": "If you believe you were charged in error or have identified unauthorized transactions, please contact us immediately at **support@twinly.me** before initiating a dispute or chargeback with your bank or credit card provider.\n\nWe are committed to investigating and resolving billing discrepancies swiftly and fairly. Initiating a formal dispute without contacting us first may result in a temporary suspension of your account services while the investigation is pending."
-            },
-            "pricing": {
-                "title": "Pricing and Plan Changes",
-                "summary": "Upgrading, downgrading, or modifications to our pricing model.",
-                "content": "You can upgrade or downgrade your subscription tier at any time.\n\n**Upgrades**: When you upgrade, the change takes effect immediately. The difference in price will be calculated and billed on a pro-rated basis for the remainder of your current billing cycle.\n\n**Downgrades**: When you downgrade, the change will take effect at the start of your next billing cycle. No refunds or credits are issued for partial usage during the billing cycle in which you downgraded."
+            "questions": {
+                "title": "Billing Questions?",
+                "desc": "Need clarification about refunds, cancellations, or billing cycles? Our support team is here to assist you.",
+                "contact": "Contact Billing",
+                "support": "Support Center"
             }
-        },
-        "questions": {
-            "title": "Billing Questions?",
-            "desc": "Need clarification about refunds, cancellations, or billing cycles? Our support team is here to assist you.",
-            "contact": "Contact Billing",
-            "support": "Support Center"
         }
-    }
-},
+    },
     "tour": {
         "skip": "Skip",
         "featureLabel": "Feature",
@@ -3705,5 +3800,8 @@
                 "fallback": "Configure all account and system integration settings here."
             }
         }
+    },
+    "page": {
+        "title": "Title"
     }
 }
