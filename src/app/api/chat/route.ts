@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getGeminiResponse, detectBookingIntent } from "@/lib/gemini";
+import { getGeminiResponse, streamSmartAIResponse, detectBookingIntent } from "@/lib/gemini";
 import { prisma } from "@/lib/db";
 import { getUserSubscriptionById } from "@/lib/subscription";
 import { checkRateLimit, getClientIP, getAbuseScore } from "@/lib/rate-limiter";
@@ -170,14 +170,37 @@ export async function POST(request: NextRequest) {
             }, { status: 403 });
         }
 
-        // AI Yanıtı Al (PRO: 4 AI parallel | FREE: 1 AI)
-        console.log(`[Chat API] AI call starting for @${username} (${isPro ? "PRO: Multi-Agent 4x" : "FREE: Single-Agent"})...`);
-        const aiStart = Date.now();
         const intentResult = detectBookingIntent(message);
-        const result = await getGeminiResponse(username, message, sanitizedHistory, isPro);
-        const aiDuration = Date.now() - aiStart;
+        const sessionId = request.headers.get("x-session-id") || "anonymous";
 
-        console.log(`[Chat API] AI call completed in ${aiDuration}ms | provider=${result.provider || 'unknown'} | hasResponse=${!!result.response} | error=${result.error || 'none'}`);
+        if (body.stream === true) {
+            const parts = streamSmartAIResponse(username, message, sanitizedHistory);
+            const encoder = new TextEncoder();
+            let full = "";
+            saveChatMessage(username, sessionId, "user", message, source).catch(console.error);
+            return new Response(new ReadableStream<Uint8Array>({
+                async pull(controller) {
+                    const { done, value } = await parts.next();
+                    if (!done) {
+                        full += value;
+                        controller.enqueue(encoder.encode(value));
+                        return;
+                    }
+                    if (full) await saveChatMessage(username, sessionId, "assistant", full, source).catch(console.error);
+                    controller.close();
+                },
+                async cancel() { await parts.return(undefined); },
+            }), {
+                headers: {
+                    "Content-Type": "text/plain; charset=utf-8",
+                    "Cache-Control": "no-store",
+                    "X-Accel-Buffering": "no",
+                    "X-Booking-Intent": intentResult.isBookingIntent ? "1" : "0",
+                },
+            });
+        }
+
+        const result = await getGeminiResponse(username, message, sanitizedHistory);
 
         if (result.error) {
             if (result.error === "User not found") {
@@ -191,7 +214,6 @@ export async function POST(request: NextRequest) {
         }
 
         // Analytics (Arka planda çalışır)
-        const sessionId = request.headers.get("x-session-id") || "anonymous";
         saveChatMessage(username, sessionId, "user", message, source).catch(console.error);
         if (result.response) {
             saveChatMessage(username, sessionId, "assistant", result.response, source).catch(console.error);

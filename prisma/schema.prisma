@@ -251,6 +251,20 @@ model KnowledgeBlock {
   
   // Analytics relation
   chatMessages ChatMessage[] @relation("ReferencedBlock")
+  chunks       KnowledgeChunk[]
+}
+
+// Sadece vektörler tutulur; metin KnowledgeBlock'ta şifreli kalır. Kurulum: prisma/sql/knowledge_chunks.sql
+model KnowledgeChunk {
+  blockId    String
+  idx        Int
+  userId     String
+  sourceHash String
+  embedding  Unsupported("vector(768)")
+  block      KnowledgeBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+
+  @@id([blockId, idx])
+  @@index([userId])
 }
 
 // Chat Analytics Model

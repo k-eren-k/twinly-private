@@ -124,7 +124,7 @@ export class GeminiProvider implements AIProvider {
             const requestBody: any = {
                 contents,
                 generationConfig: {
-                    maxOutputTokens: 512,
+                    maxOutputTokens: 1024,
                     temperature: 0.2,
                     topP: 0.85,
                     topK: 40,
@@ -277,35 +277,66 @@ export class GeminiProvider implements AIProvider {
         throw lastError || new Error("All Gemini keys failed");
     }
 
-    async streamResponse(
-        messages: ChatMessage[],
-        systemInstruction?: string
-    ): Promise<{ body: ReadableStream<Uint8Array> }> {
-        const encoder = new TextEncoder();
-        const self = this;
-
-        const stream = new ReadableStream<Uint8Array>({
-            async start(controller) {
-                controller.enqueue(encoder.encode("...\n"));
-                try {
-                    const result = await self.generateResponse(messages, systemInstruction);
-                    const responseText = result.text || "";
-                    const chunkSize = 128;
-
-                    for (let offset = 0; offset < responseText.length; offset += chunkSize) {
-                        const chunk = responseText.slice(offset, offset + chunkSize);
-                        controller.enqueue(encoder.encode(chunk));
-                        await new Promise((res) => setTimeout(res, 10));
-                    }
-
-                    controller.close();
-                } catch (error) {
-                    controller.error(error);
-                }
-            }
+    /** Gerçek streaming (SSE). İlk parçadan önce hata olursa sıradaki anahtarı dener. */
+    async *stream(messages: ChatMessage[], systemInstruction?: string): AsyncGenerator<string> {
+        const keys = AI_CONFIG.GEMINI.API_KEYS;
+        let lastError: unknown = new Error("No Gemini API keys configured");
+        const body = JSON.stringify({
+            contents: messages
+                .filter((m) => m.role !== "system")
+                .map((m) => ({ role: m.role, parts: [{ text: m.content }] })),
+            systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined,
+            generationConfig: { maxOutputTokens: 1024, temperature: 0.3 },
         });
 
-        return { body: stream };
+        for (const key of keys) {
+            let sent = false;
+            const controller = new AbortController();
+            // Süre her parçada yenilenir: uzun cevap kesilmez, takılan istek iptal olur.
+            let timer = setTimeout(() => controller.abort(), 15_000);
+            try {
+                const res = await fetch(`${GEMINI_API_BASE}/${AI_CONFIG.GEMINI.MODEL_NAME}:streamGenerateContent?alt=sse`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+                    body,
+                    signal: controller.signal,
+                });
+                if (!res.ok || !res.body) throw new Error(`Gemini API HTTP ${res.status}`);
+
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = "";
+                for (;;) {
+                    const { done, value } = await reader.read();
+                    clearTimeout(timer);
+                    timer = setTimeout(() => controller.abort(), 15_000);
+                    buffer += done ? decoder.decode() + "\n" : decoder.decode(value, { stream: true });
+                    const lines = buffer.split("\n");
+                    buffer = lines.pop()!;
+                    for (const line of lines) {
+                        if (!line.startsWith("data:")) continue;
+                        const data = JSON.parse(line.slice(5));
+                        const text = (data?.candidates?.[0]?.content?.parts ?? [])
+                            .map((p: { text?: string }) => p.text || "")
+                            .join("");
+                        if (text) {
+                            sent = true;
+                            yield text;
+                        }
+                    }
+                    if (done) break;
+                }
+                if (!sent) throw new Error("Gemini returned empty response");
+                return;
+            } catch (error) {
+                if (sent) throw error;
+                lastError = error;
+            } finally {
+                clearTimeout(timer);
+                controller.abort();
+            }
+        }
+        throw lastError;
     }
 }
 
