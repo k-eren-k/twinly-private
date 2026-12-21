@@ -2,15 +2,16 @@ import { ChatMessage, keyMetrics } from "./ai-providers";
 import { AI_CONFIG } from "./ai-config";
 
 // Agent-specific API keys — her agent kendi key'ini kullanır
+const agentKey = (i: number) => {
+    const keys = AI_CONFIG.GEMINI.API_KEYS;
+    return keys.length ? keys[i % keys.length] : "";
+};
+
 export const AGENT_KEYS = {
-    // Agent 1: Ana response agent (mevcut key)
-    RESPONDER: AI_CONFIG.GEMINI.API_KEYS[0] || "AIzaSyB8nsbRytp_2oILqr7SE66_gyJepefxikg",
-    // Agent 2: Knowledge deep reader
-    KNOWLEDGE: "AIzaSyAMya7UAsQd_8VfhmYEvloC3FCuSbadEIE",
-    // Agent 3: Persona & tone agent
-    PERSONA: "AIzaSyB8nsbRytp_2oILqr7SE66_gyJepefxikg",
-    // Agent 4: Context & synthesis agent
-    SYNTHESIZER: "AIzaSyAMya7UAsQd_8VfhmYEvloC3FCuSbadEIE",
+    get RESPONDER() { return agentKey(0); },
+    get KNOWLEDGE() { return agentKey(1); },
+    get PERSONA() { return agentKey(0); },
+    get SYNTHESIZER() { return agentKey(1); },
 };
 
 const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
@@ -55,7 +56,7 @@ async function callGeminiAgent(
     if (!keyMetrics[metricId]) {
         keyMetrics[metricId] = {
             index: Object.keys(keyMetrics).length,
-            key: apiKey,
+            key: `…${apiKey.slice(-4)}`,
             role: agentRole,
             requests: 0,
             errors: 0,

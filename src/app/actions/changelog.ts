@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/lib/admin-guard";
+
 import prisma from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
@@ -26,10 +28,7 @@ export async function createChangelog(data: {
     type: string;
     isPublished?: boolean;
 }) {
-    const session = await auth();
-    if (!session?.user) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     const changelog = await prisma.changelogEntry.create({
         data: {
@@ -54,10 +53,7 @@ export async function updateChangelog(id: string, data: {
     type?: string;
     isPublished?: boolean;
 }) {
-    const session = await auth();
-    if (!session?.user) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     const existing = await prisma.changelogEntry.findUnique({ where: { id } });
     if (!existing) throw new Error("Changelog entry not found");
@@ -82,10 +78,7 @@ export async function updateChangelog(id: string, data: {
 }
 
 export async function deleteChangelog(id: string) {
-    const session = await auth();
-    if (!session?.user) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     await prisma.changelogEntry.delete({ where: { id } });
     revalidatePath("/changelog");

@@ -1,3 +1,4 @@
+import { isAdminRequest } from "@/lib/admin-guard";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 
@@ -6,6 +7,10 @@ export async function POST(
     request: NextRequest,
     { params }: { params: Promise<{ ticketId: string }> }
 ) {
+    if (!(await isAdminRequest())) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     try {
         const { ticketId } = await params;
 

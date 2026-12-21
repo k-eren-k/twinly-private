@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/lib/admin-guard";
+
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
@@ -17,6 +19,7 @@ export type Career = {
 };
 
 export async function getCareers() {
+    await requireAdmin();
     try {
         const careers = await prisma.career.findMany({
             orderBy: { createdAt: "desc" },
@@ -55,6 +58,7 @@ export async function getCareerById(id: string) {
 }
 
 export async function createCareer(data: Omit<Career, "id" | "createdAt" | "updatedAt">) {
+    await requireAdmin();
     try {
         const career = await prisma.career.create({
             data,
@@ -69,6 +73,7 @@ export async function createCareer(data: Omit<Career, "id" | "createdAt" | "upda
 }
 
 export async function updateCareer(id: string, data: Partial<Omit<Career, "id" | "createdAt" | "updatedAt">>) {
+    await requireAdmin();
     try {
         const career = await prisma.career.update({
             where: { id },
@@ -85,6 +90,7 @@ export async function updateCareer(id: string, data: Partial<Omit<Career, "id" |
 }
 
 export async function deleteCareer(id: string) {
+    await requireAdmin();
     try {
         await prisma.career.delete({
             where: { id },

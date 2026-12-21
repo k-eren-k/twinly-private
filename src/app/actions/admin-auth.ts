@@ -1,29 +1,34 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { createHash, timingSafeEqual } from "node:crypto";
+import { ADMIN_SESSION_COOKIE as SESSION_NAME, ADMIN_SESSION_MS, createAdminToken } from "@/lib/admin-token";
+import { isAdminRequest } from "@/lib/admin-guard";
+import { checkRateLimit } from "@/lib/rate-limiter";
 
-// Admin credentials - hashed for security
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "mevlana12mevana";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "mevlana12mevana";
-const SESSION_NAME = "admin_session";
-const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
-
-// Simple hash function for session token
-function generateSessionToken(): string {
-    const timestamp = Date.now().toString();
-    const random = Math.random().toString(36).substring(2, 15);
-    return Buffer.from(`${timestamp}-${random}`).toString("base64");
-}
+const same = (a: string, b: string) =>
+    timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
 
 export async function adminLogin(username: string, password: string) {
-    // Validate credentials
-    if (username !== ADMIN_USERNAME || password !== ADMIN_PASSWORD) {
+    const requestHeaders = await headers();
+    const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    const rate = await checkRateLimit(ip, "/login");
+    if (!rate.allowed) return { success: false, error: "Çok fazla deneme. Biraz sonra tekrar dene." };
+
+    // Varsayılan şifre yok: env tanımlı değilse giriş kapalı.
+    const { ADMIN_USERNAME, ADMIN_PASSWORD } = process.env;
+    if (!ADMIN_USERNAME || !ADMIN_PASSWORD) {
+        console.error("[admin] ADMIN_USERNAME / ADMIN_PASSWORD tanımlı değil, giriş kapalı.");
+        return { success: false, error: "Geçersiz kullanıcı adı veya şifre" };
+    }
+    const userOk = same(String(username), ADMIN_USERNAME);
+    const passOk = same(String(password), ADMIN_PASSWORD);
+    if (!userOk || !passOk) {
         return { success: false, error: "Geçersiz kullanıcı adı veya şifre" };
     }
 
-    // Generate session token
-    const sessionToken = generateSessionToken();
-    const expiresAt = new Date(Date.now() + SESSION_DURATION);
+    const sessionToken = await createAdminToken();
+    const expiresAt = new Date(Date.now() + ADMIN_SESSION_MS);
 
     // Set session cookie
     const cookieStore = await cookies();
@@ -45,8 +50,5 @@ export async function adminLogout() {
 }
 
 export async function checkAdminAuth(): Promise<boolean> {
-    const cookieStore = await cookies();
-    const session = cookieStore.get(SESSION_NAME);
-    return !!session?.value;
+    return isAdminRequest();
 }
-

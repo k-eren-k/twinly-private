@@ -1,3 +1,4 @@
+import { canAccessTicket, getTicketViewer } from "@/lib/ticket-access";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 
@@ -30,6 +31,10 @@ export async function GET(
             return NextResponse.json({ error: "Ticket not found" }, { status: 404 });
         }
 
+        if (!canAccessTicket(await getTicketViewer(), ticket.userId)) {
+            return NextResponse.json({ error: "Ticket not found" }, { status: 404 });
+        }
+
         return NextResponse.json({ ticket });
     } catch (error) {
         console.error("Error fetching ticket:", error);
@@ -44,6 +49,9 @@ export async function PATCH(
 ) {
     try {
         const { ticketId } = await params;
+        if (!(await getTicketViewer()).isAdmin) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+        }
         const body = await request.json();
         const { status, priority } = body;
 
@@ -76,7 +84,15 @@ export async function POST(
     try {
         const { ticketId } = await params;
         const body = await request.json();
-        const { content, senderId, isAdmin, senderName } = body;
+        const { content } = body;
+
+        const viewer = await getTicketViewer();
+        const existing = await prisma.supportTicket.findUnique({ where: { id: ticketId }, select: { userId: true } });
+        if (!existing || !canAccessTicket(viewer, existing.userId)) {
+            return NextResponse.json({ error: "Ticket not found" }, { status: 404 });
+        }
+        // Kimlik bilgileri istemciden değil oturumdan alınır.
+        const isAdmin = viewer.isAdmin && body.isAdmin === true;
 
         if (!content) {
             return NextResponse.json({ error: "Content is required" }, { status: 400 });
@@ -85,9 +101,9 @@ export async function POST(
         const message = await prisma.ticketMessage.create({
             data: {
                 ticketId,
-                senderId: senderId || null,
-                isAdmin: isAdmin || false,
-                senderName: senderName || "User",
+                senderId: viewer.userId,
+                isAdmin,
+                senderName: isAdmin ? "Support" : viewer.userName || "User",
                 content
             }
         });

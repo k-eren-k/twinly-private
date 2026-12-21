@@ -60,7 +60,7 @@ export class GeminiProvider implements AIProvider {
         if (!keyMetrics[metricId]) {
             keyMetrics[metricId] = {
                 index: idx,
-                key: key,
+                key: `…${key.slice(-4)}`,
                 role: `Gemini Provider ${idx + 1}`,
                 requests: 0,
                 errors: 0,

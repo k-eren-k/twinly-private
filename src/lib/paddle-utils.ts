@@ -1,5 +1,4 @@
 export const DEFAULT_PADDLE_CLIENT_TOKEN = "live_82e0c768694bb5f2162d0169754";
-export const DEFAULT_PADDLE_API_KEY = "apikey_01ksfyjehwf59b08fnfb1makf0";
 
 export const DEFAULT_PADDLE_PRO_PRICE_ID = "pri_01ksfz0x6jtgzmd5qkacaz1vm6";
 export const DEFAULT_PADDLE_PRO_YEARLY_PRICE_ID = "pri_01ksfzhghf1qnj4tf0t7dmm39b";

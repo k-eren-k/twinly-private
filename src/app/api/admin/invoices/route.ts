@@ -1,3 +1,4 @@
+import { isAdminRequest } from "@/lib/admin-guard";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
@@ -19,6 +20,10 @@ interface MappedInvoice {
 }
 
 export async function GET() {
+    if (!(await isAdminRequest())) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     try {
         const session = await auth();
 

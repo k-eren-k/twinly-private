@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { authConfig } from "@/lib/auth.config";
+import { ADMIN_SESSION_COOKIE, verifyAdminToken } from "@/lib/admin-token";
 import { applySecurityHeaders } from "@/lib/security-headers";
 
 // Auth.js yapılandırması
@@ -136,8 +137,8 @@ export default auth(async function middleware(request: NextRequest) {
 
     // 3. Admin Rotası Koruması
     if (path.startsWith("/admin") && !path.startsWith("/admin-login")) {
-        const adminSession = request.cookies.get("admin_session");
-        if (!adminSession) {
+        const adminSession = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+        if (!(await verifyAdminToken(adminSession)) && !(request as any).auth?.user?.isAdmin) {
             return NextResponse.redirect(new URL("/admin-login", request.url));
         }
     }

@@ -11,7 +11,7 @@ export async function POST(req: Request) {
         const secretKey = process.env.PADDLE_WEBHOOK_SECRET || "";
         
         if (signature && secretKey) {
-            const eventData = paddle.webhooks.unmarshal(body, secretKey, signature);
+            const eventData = await paddle.webhooks.unmarshal(body, secretKey, signature);
 
             if (eventData) {
                 switch (eventData.eventType) {
@@ -22,7 +22,8 @@ export async function POST(req: Request) {
                             const subscription = eventData.data;
                             const customData = subscription.customData as { userId?: string, plan?: string } | undefined;
                             
-                            if (customData?.userId) {
+                            const period = subscription.currentBillingPeriod;
+                            if (customData?.userId && period) {
                                 // Müşteri bilgisini kaydet veya güncelle
                                 await prisma.user.update({
                                     where: { id: customData.userId },
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
                                         isPremium: true,
                                         subscriptionType: customData.plan || "pro",
                                         // Bir sonraki fatura tarihi veya bitiş
-                                        subscriptionEndsAt: new Date(subscription.currentBillingPeriod.endsAt)
+                                        subscriptionEndsAt: new Date(period.endsAt)
                                     }
                                 });
 
@@ -44,10 +45,10 @@ export async function POST(req: Request) {
                                         paddlePriceId: subscription.items[0]?.price?.id,
                                         status: subscription.status,
                                         plan: customData.plan || "pro",
-                                        currentPeriodStart: new Date(subscription.currentBillingPeriod.startsAt),
-                                        currentPeriodEnd: new Date(subscription.currentBillingPeriod.endsAt),
-                                        updateUrl: subscription.managementUrls?.updatePaymentMethod,
-                                        cancelUrl: subscription.managementUrls?.cancel,
+                                        currentPeriodStart: new Date(period.startsAt),
+                                        currentPeriodEnd: new Date(period.endsAt),
+                                        updateUrl: (subscription as any).managementUrls?.updatePaymentMethod,
+                                        cancelUrl: (subscription as any).managementUrls?.cancel,
                                         amount: parseInt(subscription.items[0]?.price?.unitPrice?.amount || "0"),
                                         currency: subscription.items[0]?.price?.unitPrice?.currencyCode || "USD",
                                         interval: "monthly"
@@ -57,10 +58,10 @@ export async function POST(req: Request) {
                                         paddlePriceId: subscription.items[0]?.price?.id,
                                         status: subscription.status,
                                         plan: customData.plan || "pro",
-                                        currentPeriodStart: new Date(subscription.currentBillingPeriod.startsAt),
-                                        currentPeriodEnd: new Date(subscription.currentBillingPeriod.endsAt),
-                                        updateUrl: subscription.managementUrls?.updatePaymentMethod,
-                                        cancelUrl: subscription.managementUrls?.cancel,
+                                        currentPeriodStart: new Date(period.startsAt),
+                                        currentPeriodEnd: new Date(period.endsAt),
+                                        updateUrl: (subscription as any).managementUrls?.updatePaymentMethod,
+                                        cancelUrl: (subscription as any).managementUrls?.cancel,
                                     }
                                 });
                             }
@@ -98,6 +99,7 @@ export async function POST(req: Request) {
             }
         } else {
             console.warn("Signature or secret missing");
+            return NextResponse.json({ error: "Missing signature or secret" }, { status: 401 });
         }
 
         return NextResponse.json({ success: true });

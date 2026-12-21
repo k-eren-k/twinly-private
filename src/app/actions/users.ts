@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/lib/admin-guard";
+
 import prisma from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
@@ -15,6 +17,7 @@ export async function getUsers(filters?: {
     isBanned?: boolean;
     isAdmin?: boolean;
 }) {
+    await requireAdmin();
     const where: Record<string, unknown> = {};
 
     if (filters?.search) {
@@ -66,6 +69,7 @@ export async function getUsers(filters?: {
 }
 
 export async function getUserById(id: string) {
+    await requireAdmin();
     const user = await prisma.user.findUnique({
         where: { id },
         include: {
@@ -89,8 +93,7 @@ export async function updateUserSubscription(userId: string, data: {
     subscriptionType: string;
     subscriptionEndsAt?: Date | null;
 }) {
-    const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
+    await requireAdmin();
 
     const isPremium = data.subscriptionType !== "free";
 
@@ -110,8 +113,7 @@ export async function updateUserSubscription(userId: string, data: {
 // ============== Admin Role Management ==============
 
 export async function toggleUserAdmin(userId: string) {
-    const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
+    await requireAdmin();
 
     const user = await prisma.user.findUnique({ where: { id: userId } });
     if (!user) throw new Error("User not found");
@@ -131,8 +133,8 @@ export async function banUser(userId: string, data: {
     reason: string;
     expiresAt?: Date | null; // null = permanent
 }) {
+    await requireAdmin();
     const session = await auth();
-    if (!session?.user?.id) throw new Error("Unauthorized");
 
     const user = await prisma.user.update({
         where: { id: userId },
@@ -141,7 +143,7 @@ export async function banUser(userId: string, data: {
             banReason: data.reason,
             banExpiresAt: data.expiresAt,
             bannedAt: new Date(),
-            bannedBy: session.user.id
+            bannedBy: session?.user?.id ?? "admin-panel"
         }
     });
 
@@ -152,7 +154,7 @@ export async function banUser(userId: string, data: {
         userId: userId,
         reason: data.reason,
         expiresAt: data.expiresAt,
-        bannedBy: session.user.id
+        bannedBy: session?.user?.id ?? "admin-panel"
     });
 
     revalidatePath("/admin/users");
@@ -160,8 +162,8 @@ export async function banUser(userId: string, data: {
 }
 
 export async function unbanUser(userId: string) {
+    await requireAdmin();
     const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
 
     const user = await prisma.user.update({
         where: { id: userId },
@@ -179,7 +181,7 @@ export async function unbanUser(userId: string) {
 
     await logSecurityEvent("USER_UNBLOCKED", ip, {
         userId: userId,
-        unbannedBy: session.user.id
+        unbannedBy: session?.user?.id ?? "admin-panel"
     });
 
     revalidatePath("/admin/users");
@@ -192,10 +194,7 @@ export async function updateUserDetails(userId: string, data: {
     username?: string;
     password?: string;
 }) {
-    const session = await auth();
-    if (!(await prisma.user.findUnique({ where: { id: session?.user?.id || "" } }))?.isAdmin) {
-        throw new Error("Unauthorized");
-    }
+    await requireAdmin();
 
     const updateData: any = {};
     if (data.name) updateData.name = data.name;
@@ -218,11 +217,11 @@ export async function updateUserDetails(userId: string, data: {
 // ============== Account Deletion ==============
 
 export async function deleteUser(userId: string) {
+    await requireAdmin();
     const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
 
     // Don't allow deleting own account from admin panel
-    if (session.user.id === userId) {
+    if (session?.user?.id === userId) {
         throw new Error("Cannot delete your own account from admin panel");
     }
 
@@ -233,6 +232,7 @@ export async function deleteUser(userId: string) {
 // ============== IP Ban Management ==============
 
 export async function getIPBans() {
+    await requireAdmin();
     const bans = await prisma.iPBan.findMany({
         orderBy: { createdAt: "desc" }
     });
@@ -243,8 +243,8 @@ export async function banIP(ip: string, data: {
     reason?: string;
     expiresAt?: Date | null;
 }) {
+    await requireAdmin();
     const session = await auth();
-    if (!session?.user?.id) throw new Error("Unauthorized");
 
     // Add to database
     const ban = await prisma.iPBan.upsert({
@@ -252,13 +252,13 @@ export async function banIP(ip: string, data: {
         update: {
             reason: data.reason,
             expiresAt: data.expiresAt,
-            bannedBy: session.user.id
+            bannedBy: session?.user?.id ?? "admin-panel"
         },
         create: {
             ip,
             reason: data.reason,
             expiresAt: data.expiresAt,
-            bannedBy: session.user.id
+            bannedBy: session?.user?.id ?? "admin-panel"
         }
     });
 
@@ -274,7 +274,7 @@ export async function banIP(ip: string, data: {
     await logSecurityEvent("IP_BLOCKED", ip, {
         reason: data.reason,
         expiresAt: data.expiresAt,
-        bannedBy: session.user.id,
+        bannedBy: session?.user?.id ?? "admin-panel",
         adminIp: adminIp
     });
 
@@ -283,8 +283,8 @@ export async function banIP(ip: string, data: {
 }
 
 export async function unbanIP(ip: string) {
+    await requireAdmin();
     const session = await auth();
-    if (!session?.user) throw new Error("Unauthorized");
 
     await prisma.iPBan.delete({ where: { ip } }).catch(() => { });
     await unblockIP(ip);
@@ -293,7 +293,7 @@ export async function unbanIP(ip: string) {
     const adminIp = headersList.get("x-forwarded-for")?.split(",")[0] || "unknown";
 
     await logSecurityEvent("IP_UNBLOCKED", ip, {
-        unbannedBy: session.user.id,
+        unbannedBy: session?.user?.id ?? "admin-panel",
         adminIp: adminIp
     });
 
@@ -308,6 +308,7 @@ export async function getSecurityLogs(filters?: {
     ip?: string;
     limit?: number;
 }) {
+    await requireAdmin();
     // Get from in-memory security logger
     const events = await getSecurityEvents({
         type: filters?.type as never,
@@ -320,6 +321,7 @@ export async function getSecurityLogs(filters?: {
 }
 
 export async function getSecurityDashboard() {
+    await requireAdmin();
     const [stats, blockedIPs] = await Promise.all([
         getSecurityStats(3600000), // Last hour
         getBlockedIPs()
@@ -335,6 +337,7 @@ export async function getSecurityDashboard() {
 // ============== Admin Stats ==============
 
 export async function getAdminUserStats() {
+    await requireAdmin();
     const [
         totalUsers,
         premiumUsers,
