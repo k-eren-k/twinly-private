@@ -131,16 +131,15 @@ export default function TranslationsAdmin() {
     };
 
     return (
-        <div className="min-h-screen bg-background text-zinc-100 flex font-sans selection:bg-blue-500/30">
+        <div className="w-full">
             <AdminSidebar />
 
-            <main className="flex-1 min-h-screen flex flex-col relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-96 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none" />
+            <main className="w-full">
 
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50  flex items-center justify-between px-8 sticky top-0 z-10">
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h1 className="text-lg font-semibold tracking-tight">Translation Management</h1>
-                        <p className="text-xs text-zinc-500">Manage multi-language keys from JSON files</p>
+                        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Translation Management</h1>
+                        <p className="text-xs text-muted-foreground">Manage multi-language keys from JSON files</p>
                     </div>
                     <div className="flex items-center gap-3">
                         <button 
@@ -153,17 +152,17 @@ export default function TranslationsAdmin() {
                     </div>
                 </header>
 
-                <div className="p-8 max-w-7xl mx-auto w-full space-y-6 relative z-0">
+                <div className="space-y-6">
                     {/* Controls */}
-                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-4 flex flex-wrap items-center gap-4 ">
+                    <div className="bg-zinc-900/40 border border-border rounded-xl p-4 flex flex-wrap items-center gap-4 ">
                         <div className="relative flex-1 min-w-[300px]">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                             <input 
                                 type="text"
                                 placeholder="Search keys or values..."
                                 value={search}
                                 onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
-                                className="w-full bg-zinc-950/50 border border-zinc-800 rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40 transition-all"
+                                className="w-full bg-zinc-950/50 border border-border rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500/40 transition-all"
                             />
                         </div>
                         
@@ -172,24 +171,24 @@ export default function TranslationsAdmin() {
                             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm border transition-all ${
                                 onlyEmpty 
                                 ? "bg-amber-500/10 border-amber-500/30 text-amber-400" 
-                                : "bg-zinc-800/50 border-zinc-700/50 text-zinc-400 hover:text-zinc-200"
+                                : "bg-zinc-800/50 border-border text-zinc-400 hover:text-foreground"
                             }`}
                         >
                             <Filter className="w-4 h-4" />
                             {onlyEmpty ? "Showing Missing Only" : "Show Missing Only"}
                         </button>
 
-                        <div className="text-xs text-zinc-500 ml-auto">
+                        <div className="text-xs text-muted-foreground ml-auto">
                             {allKeys.length} keys found
                         </div>
                     </div>
 
                     {/* Table */}
-                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl  overflow-hidden">
+                    <div className="bg-zinc-900/40 border border-border rounded-xl  overflow-hidden">
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm border-collapse">
                                 <thead>
-                                    <tr className="border-b border-zinc-800/50 bg-zinc-950/30">
+                                    <tr className="border-b border-border bg-zinc-950/30">
                                         <th className="px-6 py-4 font-semibold text-zinc-400 w-1/4">Key</th>
                                         {data?.languages.map(lang => (
                                             <th key={lang} className="px-6 py-4 font-semibold text-zinc-400">
@@ -211,7 +210,7 @@ export default function TranslationsAdmin() {
                                         ))
                                     ) : paginatedKeys.length === 0 ? (
                                         <tr>
-                                            <td colSpan={100} className="px-6 py-20 text-center text-zinc-500">
+                                            <td colSpan={100} className="px-6 py-20 text-center text-muted-foreground">
                                                 <div className="flex flex-col items-center gap-2">
                                                     <Globe className="w-10 h-10 opacity-20" />
                                                     <p>No keys found matching your criteria</p>
@@ -221,7 +220,7 @@ export default function TranslationsAdmin() {
                                     ) : (
                                         paginatedKeys.map((key) => (
                                             <tr key={key} className="hover:bg-zinc-800/10 transition-colors">
-                                                <td className="px-6 py-4 font-mono text-[11px] text-zinc-400 break-all border-r border-zinc-800/30">
+                                                <td className="px-6 py-4 font-mono text-[11px] text-zinc-400 break-all border-r border-border">
                                                     {key}
                                                 </td>
                                                 {data?.languages.map(lang => {
@@ -240,10 +239,10 @@ export default function TranslationsAdmin() {
                                                                     onChange={(e) => handleInputChange(key, lang, e.target.value)}
                                                                     className={`w-full bg-transparent border-b outline-none text-sm py-1 transition-all resize-none overflow-hidden ${
                                                                         isChanged 
-                                                                        ? "border-blue-500/50 text-blue-100" 
+                                                                        ? "border-lime-500/50 text-lime-100" 
                                                                         : isEmpty
                                                                         ? "border-amber-500/20 placeholder-amber-500/30 text-amber-200/50 italic"
-                                                                        : "border-zinc-800 focus:border-zinc-500 text-zinc-300"
+                                                                        : "border-border focus:border-zinc-500 text-zinc-300"
                                                                     }`}
                                                                     placeholder={lang === 'tr' ? "" : "(Empty)"}
                                                                     onInput={(e) => {
@@ -262,10 +261,10 @@ export default function TranslationsAdmin() {
                                                         disabled={savingKey === key || !editingValues[key]}
                                                         className={`p-2 rounded-lg transition-all ${
                                                             savingKey === key 
-                                                            ? "bg-zinc-800 text-zinc-500 cursor-wait" 
+                                                            ? "bg-zinc-800 text-muted-foreground cursor-wait" 
                                                             : editingValues[key]
-                                                            ? "bg-blue-500 text-white hover:bg-blue-600 shadow-lg"
-                                                            : "text-zinc-600 hover:text-zinc-400 hover:bg-zinc-800/50"
+                                                            ? "bg-lime-500 text-[#0B0B0C] hover:bg-lime-600 shadow-lg"
+                                                            : "text-muted-foreground hover:text-zinc-400 hover:bg-zinc-800/50"
                                                         }`}
                                                     >
                                                         {savingKey === key ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
@@ -280,8 +279,8 @@ export default function TranslationsAdmin() {
                         
                         {/* Pagination */}
                         {totalPages > 1 && (
-                            <div className="px-6 py-4 bg-zinc-950/30 border-t border-zinc-800/50 flex items-center justify-between">
-                                <div className="text-xs text-zinc-500">
+                            <div className="px-6 py-4 bg-zinc-950/30 border-t border-border flex items-center justify-between">
+                                <div className="text-xs text-muted-foreground">
                                     Showing {(currentPage - 1) * itemsPerPage + 1} to {Math.min(currentPage * itemsPerPage, allKeys.length)} of {allKeys.length} keys
                                 </div>
                                 <div className="flex items-center gap-1">
@@ -307,8 +306,8 @@ export default function TranslationsAdmin() {
                                                     onClick={() => setCurrentPage(pageNum)}
                                                     className={`w-7 h-7 rounded text-xs font-medium transition-all ${
                                                         currentPage === pageNum 
-                                                        ? "bg-blue-500 text-white" 
-                                                        : "text-zinc-500 hover:text-white hover:bg-zinc-800"
+                                                        ? "bg-lime-500 text-[#0B0B0C]" 
+                                                        : "text-muted-foreground hover:text-[#0B0B0C] hover:bg-zinc-800"
                                                     }`}
                                                 >
                                                     {pageNum}

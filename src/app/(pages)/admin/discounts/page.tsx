@@ -99,17 +99,17 @@ export default function AdminDiscountsPage() {
     };
 
     return (
-        <div className="flex min-h-screen bg-zinc-50 dark:bg-zinc-950">
+        <div className="w-full">
             <AdminSidebar />
             <main className="flex-1 overflow-auto">
-        <div className="p-8 max-w-7xl mx-auto space-y-8">
+        <div className="space-y-8">
             <div>
                 <h1 className="text-3xl font-bold tracking-tight">İndirim Kodları</h1>
-                <p className="text-zinc-500 mt-2">Platform genelinde kullanılacak indirim kodlarını yönetin.</p>
+                <p className="text-muted-foreground mt-2">Platform genelinde kullanılacak indirim kodlarını yönetin.</p>
             </div>
 
             {/* Create Form */}
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 shadow-sm">
+            <div className="bg-white dark:bg-card border border-zinc-200 dark:border-border rounded-xl p-6 shadow-sm">
                 <h2 className="text-lg font-semibold mb-4">Yeni İndirim Kodu Oluştur</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div className="space-y-2">
@@ -165,10 +165,10 @@ export default function AdminDiscountsPage() {
             </div>
 
             {/* List */}
-            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm">
+            <div className="bg-white dark:bg-card border border-zinc-200 dark:border-border rounded-xl overflow-hidden shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                        <thead className="bg-zinc-50 dark:bg-zinc-800/50 text-zinc-500 border-b border-zinc-200 dark:border-zinc-800">
+                        <thead className="bg-zinc-50 dark:bg-zinc-800/50 text-muted-foreground border-b border-zinc-200 dark:border-border">
                             <tr>
                                 <th className="px-6 py-4 font-medium">Kod</th>
                                 <th className="px-6 py-4 font-medium">Paddle ID</th>
@@ -182,11 +182,11 @@ export default function AdminDiscountsPage() {
                         <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
                             {loading ? (
                                 <tr>
-                                    <td colSpan={6} className="px-6 py-8 text-center text-zinc-500">Yükleniyor...</td>
+                                    <td colSpan={6} className="px-6 py-8 text-center text-muted-foreground">Yükleniyor...</td>
                                 </tr>
                             ) : discounts.length === 0 ? (
                                 <tr>
-                                    <td colSpan={6} className="px-6 py-8 text-center text-zinc-500">Henüz indirim kodu bulunmuyor.</td>
+                                    <td colSpan={6} className="px-6 py-8 text-center text-muted-foreground">Henüz indirim kodu bulunmuyor.</td>
                                 </tr>
                             ) : (
                                 discounts.map((discount) => (
@@ -194,7 +194,7 @@ export default function AdminDiscountsPage() {
                                         <td className="px-6 py-4 font-bold text-zinc-900 dark:text-white">
                                             {discount.code}
                                         </td>
-                                        <td className="px-6 py-4 font-mono text-xs text-zinc-500">
+                                        <td className="px-6 py-4 font-mono text-xs text-muted-foreground">
                                             {discount.paddleDiscountId || '-'}
                                         </td>
                                         <td className="px-6 py-4">
@@ -203,13 +203,13 @@ export default function AdminDiscountsPage() {
                                             </Badge>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <div className="flex items-center gap-1.5 text-zinc-500">
+                                            <div className="flex items-center gap-1.5 text-muted-foreground">
                                                 <Users className="w-4 h-4" />
                                                 <span>{discount.currentUses} / {discount.maxUses ? discount.maxUses : '∞'}</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <div className="text-xs text-zinc-500 space-y-1">
+                                            <div className="text-xs text-muted-foreground space-y-1">
                                                 {discount.validFrom && <div>Baş: {new Date(discount.validFrom).toLocaleDateString()}</div>}
                                                 {discount.validUntil ? <div>Bit: {new Date(discount.validUntil).toLocaleDateString()}</div> : <div>Süresiz</div>}
                                             </div>

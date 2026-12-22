@@ -1,16 +1,11 @@
 import { AdminAuthProvider } from "@/components/admin/AdminAuthProvider";
+import { AdminShell } from "@/components/admin/AdminShell";
 
-export default function AdminLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
     return (
         <AdminAuthProvider>
-            <div className="admin-root min-h-screen bg-background text-zinc-100">
-                <div className="max-w-full lg:max-w-[1200px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
-                    {children}
-                </div>
+            <div className="admin-root min-h-screen bg-background text-foreground">
+                <AdminShell>{children}</AdminShell>
             </div>
         </AdminAuthProvider>
     );

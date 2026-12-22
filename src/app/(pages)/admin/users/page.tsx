@@ -211,12 +211,12 @@ export default function AdminUsersPage() {
     return (
         <AdminPageWrapper>
             <div>
-                <header className="h-14 border-b border-zinc-800 flex items-center justify-between px-6">
-                    <h1 className="text-sm font-medium text-white">Users</h1>
-                    {userStats && <span className="text-xs text-zinc-500">{userStats.totalUsers} total</span>}
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                    <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Users</h1>
+                    {userStats && <span className="text-xs text-muted-foreground">{userStats.totalUsers} total</span>}
                 </header>
 
-                <div className="p-6">
+                <div>
                     {/* Stats */}
                     {userStats && (
                         <div className="grid grid-cols-4 gap-4 mb-6">
@@ -226,7 +226,7 @@ export default function AdminUsersPage() {
                                 { label: "Banned", value: userStats.bannedUsers },
                                 { label: "Admins", value: userStats.admins }
                             ].map(s => (
-                                <div key={s.label} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 sm:p-4">
+                                <div key={s.label} className="bg-card border border-border rounded-lg p-2 sm:p-4">
                                     <p className="text-[10px] sm:text-xs text-zinc-400 mb-1">{s.label}</p>
                                     <p className="text-lg sm:text-xl font-semibold text-white">{s.value}</p>
                                 </div>
@@ -235,7 +235,7 @@ export default function AdminUsersPage() {
                     )}
 
                     {/* Tabs */}
-                    <div className="flex items-center gap-1 mb-6 border-b border-zinc-800 overflow-x-auto">
+                    <div className="flex items-center gap-1 mb-6 border-b border-border overflow-x-auto">
                         {[
                             { id: "users", label: "Active" },
                             { id: "banned", label: "Banned" },
@@ -257,13 +257,13 @@ export default function AdminUsersPage() {
                     {/* Search & Actions */}
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 mb-4">
                         <div className="relative flex-1 min-w-0 sm:max-w-xs">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                             <input
                                 type="text"
                                 placeholder="Search..."
                                 value={searchQuery}
                                 onChange={e => setSearchQuery(e.target.value)}
-                                className="w-full h-9 pl-9 pr-3 bg-zinc-900 border border-zinc-800 rounded-md text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-zinc-700"
+                                className="w-full h-9 pl-9 pr-3 bg-card border border-border rounded-md text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-border"
                             />
                         </div>
                         <div className="flex gap-2 sm:gap-3">
@@ -275,25 +275,25 @@ export default function AdminUsersPage() {
                                     Ban IP
                                 </button>
                             )}
-                            <button onClick={loadData} className="h-9 w-9 flex items-center justify-center border border-zinc-800 rounded-md text-zinc-400 hover:text-white transition-colors flex-shrink-0">
+                            <button onClick={loadData} className="h-9 w-9 flex items-center justify-center border border-border rounded-md text-zinc-400 hover:text-white transition-colors flex-shrink-0">
                                 <RefreshCw className="w-4 h-4" />
                             </button>
                         </div>
                     </div>
 
                     {/* Content */}
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-x-auto">
+                    <div className="bg-card border border-border rounded-lg overflow-x-auto">
                         {loading ? (
                             <div className="p-8 text-center">
-                                <div className="w-5 h-5 border-2 border-zinc-700 border-t-white rounded-full animate-spin mx-auto"></div>
+                                <div className="w-5 h-5 border-2 border-border border-t-white rounded-full animate-spin mx-auto"></div>
                             </div>
                         ) : activeTab === "ip-bans" ? (
                             ipBans.length === 0 ? (
-                                <div className="p-8 text-center text-zinc-500 text-sm">No IP bans</div>
+                                <div className="p-8 text-center text-muted-foreground text-sm">No IP bans</div>
                             ) : (
                                 <table className="w-full min-w-max">
                                     <thead>
-                                        <tr className="border-b border-zinc-800">
+                                        <tr className="border-b border-border">
                                             <th className="text-left text-xs font-medium text-zinc-400 px-2 sm:px-4 py-2 sm:py-3">IP</th>
                                             <th className="text-left text-xs font-medium text-zinc-400 px-2 sm:px-4 py-2 sm:py-3">Reason</th>
                                             <th className="text-left text-xs font-medium text-zinc-400 px-2 sm:px-4 py-2 sm:py-3">Expires</th>
@@ -305,7 +305,7 @@ export default function AdminUsersPage() {
                                             <tr key={ban.id} className="hover:bg-zinc-800/50">
                                                 <td className="px-4 py-3 font-mono text-sm text-white">{ban.ip}</td>
                                                 <td className="px-4 py-3 text-sm text-zinc-400">{ban.reason || "-"}</td>
-                                                <td className="px-4 py-3 text-sm text-zinc-500">{ban.expiresAt ? new Date(ban.expiresAt).toLocaleDateString() : "Permanent"}</td>
+                                                <td className="px-4 py-3 text-sm text-muted-foreground">{ban.expiresAt ? new Date(ban.expiresAt).toLocaleDateString() : "Permanent"}</td>
                                                 <td className="px-4 py-3">
                                                     <button onClick={() => handleUnbanIP(ban.ip)} className="text-xs text-red-400 hover:text-red-300">Remove</button>
                                                 </td>
@@ -315,11 +315,11 @@ export default function AdminUsersPage() {
                                 </table>
                             )
                         ) : filteredUsers.length === 0 ? (
-                            <div className="p-8 text-center text-zinc-500 text-sm">No users found</div>
+                            <div className="p-8 text-center text-muted-foreground text-sm">No users found</div>
                         ) : (
                             <table className="w-full">
                                 <thead>
-                                    <tr className="border-b border-zinc-800">
+                                    <tr className="border-b border-border">
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">User</th>
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Plan</th>
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Role</th>
@@ -337,7 +337,7 @@ export default function AdminUsersPage() {
                                                     </div>
                                                     <div>
                                                         <p className="text-sm text-white">{user.name || "No name"}</p>
-                                                        <p className="text-xs text-zinc-500">{user.email}</p>
+                                                        <p className="text-xs text-muted-foreground">{user.email}</p>
                                                     </div>
                                                 </div>
                                             </td>
@@ -349,12 +349,12 @@ export default function AdminUsersPage() {
                                             </td>
                                             <td className="px-4 py-3">
                                                 {user.isAdmin ? (
-                                                    <span className="text-xs text-blue-400">Admin</span>
+                                                    <span className="text-xs text-lime-400">Admin</span>
                                                 ) : (
-                                                    <span className="text-xs text-zinc-500">User</span>
+                                                    <span className="text-xs text-muted-foreground">User</span>
                                                 )}
                                             </td>
-                                            <td className="px-4 py-3 text-sm text-zinc-500">
+                                            <td className="px-4 py-3 text-sm text-muted-foreground">
                                                 {new Date(user.createdAt).toLocaleDateString()}
                                             </td>
                                             <td className="px-4 py-3">
@@ -365,7 +365,7 @@ export default function AdminUsersPage() {
                                                             setEditForm({ name: user.name || "", email: user.email, username: user.username, password: "" });
                                                             setShowEditModal(true);
                                                         }}
-                                                        className="p-1.5 text-zinc-400 hover:text-blue-400 transition-colors"
+                                                        className="p-1.5 text-zinc-400 hover:text-lime-400 transition-colors"
                                                         title="Edit Details"
                                                     ><Edit2 className="w-4 h-4" /></button>
                                                     <button
@@ -380,7 +380,7 @@ export default function AdminUsersPage() {
                                                     ><Crown className="w-4 h-4" /></button>
                                                     <button
                                                         onClick={() => handleToggleAdmin(user.id)}
-                                                        className={`p-1.5 transition-colors ${user.isAdmin ? "text-blue-400" : "text-zinc-400 hover:text-blue-400"}`}
+                                                        className={`p-1.5 transition-colors ${user.isAdmin ? "text-lime-400" : "text-zinc-400 hover:text-lime-400"}`}
                                                         title="Toggle admin"
                                                     ><Shield className="w-4 h-4" /></button>
                                                     {user.isBanned ? (
@@ -402,19 +402,19 @@ export default function AdminUsersPage() {
             {/* Ban Modal */}
             {showBanModal && selectedUser && (
                 <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-md">
-                        <div className="flex items-center justify-between p-4 border-b border-zinc-800">
+                    <div className="bg-card border border-border rounded-lg w-full max-w-md">
+                        <div className="flex items-center justify-between p-4 border-b border-border">
                             <h2 className="text-sm font-medium text-white">Ban User</h2>
                             <button onClick={() => setShowBanModal(false)} className="text-zinc-400 hover:text-white"><X className="w-4 h-4" /></button>
                         </div>
                         <div className="p-4 space-y-4">
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Reason</label>
-                                <input type="text" value={banForm.reason} onChange={e => setBanForm({ ...banForm, reason: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700" placeholder="Reason..." />
+                                <input type="text" value={banForm.reason} onChange={e => setBanForm({ ...banForm, reason: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border" placeholder="Reason..." />
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Duration</label>
-                                <select value={banForm.duration} onChange={e => setBanForm({ ...banForm, duration: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700">
+                                <select value={banForm.duration} onChange={e => setBanForm({ ...banForm, duration: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border">
                                     <option value="1">1 hour</option>
                                     <option value="24">24 hours</option>
                                     <option value="168">7 days</option>
@@ -423,7 +423,7 @@ export default function AdminUsersPage() {
                                 </select>
                             </div>
                         </div>
-                        <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
+                        <div className="flex justify-end gap-2 p-4 border-t border-border">
                             <button onClick={() => setShowBanModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
                             <button onClick={handleBanUser} className="h-9 px-3 bg-red-500 text-white text-sm font-medium rounded-md hover:bg-red-600">Ban</button>
                         </div>
@@ -434,15 +434,15 @@ export default function AdminUsersPage() {
             {/* Subscription Modal */}
             {showSubModal && selectedUser && (
                 <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-md">
-                        <div className="flex items-center justify-between p-4 border-b border-zinc-800">
+                    <div className="bg-card border border-border rounded-lg w-full max-w-md">
+                        <div className="flex items-center justify-between p-4 border-b border-border">
                             <h2 className="text-sm font-medium text-white">Edit Subscription</h2>
                             <button onClick={() => setShowSubModal(false)} className="text-zinc-400 hover:text-white"><X className="w-4 h-4" /></button>
                         </div>
                         <div className="p-4 space-y-4">
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Plan</label>
-                                <select value={subForm.type} onChange={e => setSubForm({ ...subForm, type: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700">
+                                <select value={subForm.type} onChange={e => setSubForm({ ...subForm, type: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border">
                                     <option value="free">Free</option>
                                     <option value="pro">Pro</option>
                                     <option value="enterprise">Enterprise</option>
@@ -450,10 +450,10 @@ export default function AdminUsersPage() {
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Expires (optional)</label>
-                                <input type="datetime-local" value={subForm.endsAt} onChange={e => setSubForm({ ...subForm, endsAt: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700" />
+                                <input type="datetime-local" value={subForm.endsAt} onChange={e => setSubForm({ ...subForm, endsAt: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border" />
                             </div>
                         </div>
-                        <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
+                        <div className="flex justify-end gap-2 p-4 border-t border-border">
                             <button onClick={() => setShowSubModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
                             <button onClick={handleUpdateSub} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">Save</button>
                         </div>
@@ -464,23 +464,23 @@ export default function AdminUsersPage() {
             {/* IP Ban Modal */}
             {showIPModal && (
                 <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-md">
-                        <div className="flex items-center justify-between p-4 border-b border-zinc-800">
+                    <div className="bg-card border border-border rounded-lg w-full max-w-md">
+                        <div className="flex items-center justify-between p-4 border-b border-border">
                             <h2 className="text-sm font-medium text-white">Ban IP</h2>
                             <button onClick={() => setShowIPModal(false)} className="text-zinc-400 hover:text-white"><X className="w-4 h-4" /></button>
                         </div>
                         <div className="p-4 space-y-4">
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">IP Address</label>
-                                <input type="text" value={ipForm.ip} onChange={e => setIPForm({ ...ipForm, ip: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white font-mono focus:outline-none focus:border-zinc-700" placeholder="192.168.1.1" />
+                                <input type="text" value={ipForm.ip} onChange={e => setIPForm({ ...ipForm, ip: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white font-mono focus:outline-none focus:border-border" placeholder="192.168.1.1" />
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Reason</label>
-                                <input type="text" value={ipForm.reason} onChange={e => setIPForm({ ...ipForm, reason: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700" placeholder="Reason..." />
+                                <input type="text" value={ipForm.reason} onChange={e => setIPForm({ ...ipForm, reason: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border" placeholder="Reason..." />
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Duration</label>
-                                <select value={ipForm.duration} onChange={e => setIPForm({ ...ipForm, duration: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700">
+                                <select value={ipForm.duration} onChange={e => setIPForm({ ...ipForm, duration: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border">
                                     <option value="24">24 hours</option>
                                     <option value="168">7 days</option>
                                     <option value="720">30 days</option>
@@ -488,7 +488,7 @@ export default function AdminUsersPage() {
                                 </select>
                             </div>
                         </div>
-                        <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
+                        <div className="flex justify-end gap-2 p-4 border-t border-border">
                             <button onClick={() => setShowIPModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
                             <button onClick={handleBanIP} className="h-9 px-3 bg-red-500 text-white text-sm font-medium rounded-md hover:bg-red-600">Ban</button>
                         </div>
@@ -499,30 +499,30 @@ export default function AdminUsersPage() {
             {/* Edit User Modal */}
             {showEditModal && selectedUser && (
                 <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-md">
-                        <div className="flex items-center justify-between p-4 border-b border-zinc-800">
+                    <div className="bg-card border border-border rounded-lg w-full max-w-md">
+                        <div className="flex items-center justify-between p-4 border-b border-border">
                             <h2 className="text-sm font-medium text-white">Edit User: {selectedUser.username}</h2>
                             <button onClick={() => setShowEditModal(false)} className="text-zinc-400 hover:text-white"><X className="w-4 h-4" /></button>
                         </div>
                         <div className="p-4 space-y-4">
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Full Name</label>
-                                <input type="text" value={editForm.name} onChange={e => setEditForm({ ...editForm, name: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700" />
+                                <input type="text" value={editForm.name} onChange={e => setEditForm({ ...editForm, name: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border" />
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Email</label>
-                                <input type="email" value={editForm.email} onChange={e => setEditForm({ ...editForm, email: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700" />
+                                <input type="email" value={editForm.email} onChange={e => setEditForm({ ...editForm, email: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border" />
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Username</label>
-                                <input type="text" value={editForm.username} onChange={e => setEditForm({ ...editForm, username: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700" />
+                                <input type="text" value={editForm.username} onChange={e => setEditForm({ ...editForm, username: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border" />
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">New Password (leave blank to keep current)</label>
-                                <input type="password" value={editForm.password} onChange={e => setEditForm({ ...editForm, password: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700" placeholder="••••••••" />
+                                <input type="password" value={editForm.password} onChange={e => setEditForm({ ...editForm, password: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white focus:outline-none focus:border-border" placeholder="••••••••" />
                             </div>
                         </div>
-                        <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
+                        <div className="flex justify-end gap-2 p-4 border-t border-border">
                             <button onClick={() => setShowEditModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
                             <button onClick={handleUpdateUser} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">Save Changes</button>
                         </div>
@@ -533,8 +533,8 @@ export default function AdminUsersPage() {
             {/* Stats Modal */}
             {showStatsModal && selectedUser && (
                 <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-lg">
-                        <div className="flex items-center justify-between p-4 border-b border-zinc-800">
+                    <div className="bg-card border border-border rounded-lg w-full max-w-lg">
+                        <div className="flex items-center justify-between p-4 border-b border-border">
                             <div className="flex items-center gap-3">
                                 <BarChart3 className="w-4 h-4 text-indigo-400" />
                                 <h2 className="text-sm font-medium text-white">Security & Activity: {selectedUser.username}</h2>
@@ -543,35 +543,35 @@ export default function AdminUsersPage() {
                         </div>
                         <div className="p-6 space-y-6">
                             <div className="grid grid-cols-2 gap-4">
-                                <div className="bg-black/40 border border-zinc-800 p-4 rounded-xl">
-                                    <p className="text-[10px] text-zinc-500 uppercase tracking-wider font-bold mb-1">Last Login IP</p>
+                                <div className="bg-black/40 border border-border p-4 rounded-xl">
+                                    <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Last Login IP</p>
                                     <p className="text-sm font-mono text-zinc-300">{selectedUser.lastLoginIp || "Never"}</p>
                                 </div>
-                                <div className="bg-black/40 border border-zinc-800 p-4 rounded-xl">
-                                    <p className="text-[10px] text-zinc-500 uppercase tracking-wider font-bold mb-1">Last Activity</p>
+                                <div className="bg-black/40 border border-border p-4 rounded-xl">
+                                    <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Last Activity</p>
                                     <p className="text-sm text-zinc-300">{selectedUser.lastLoginAt ? new Date(selectedUser.lastLoginAt).toLocaleString() : "Never"}</p>
                                 </div>
                             </div>
 
                             <div className="space-y-3">
-                                <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Engagement</h3>
+                                <h3 className="text-xs font-bold text-zinc-400 uppercase">Engagement</h3>
                                 <div className="grid grid-cols-3 gap-2">
                                     <div className="bg-zinc-800/50 p-3 rounded-lg text-center">
                                         <p className="text-lg font-bold text-white">{selectedUser._count.forumTopics}</p>
-                                        <p className="text-[10px] text-zinc-500">Topics</p>
+                                        <p className="text-[10px] text-muted-foreground">Topics</p>
                                     </div>
                                     <div className="bg-zinc-800/50 p-3 rounded-lg text-center">
                                         <p className="text-lg font-bold text-white">{selectedUser._count.forumReplies}</p>
-                                        <p className="text-[10px] text-zinc-500">Replies</p>
+                                        <p className="text-[10px] text-muted-foreground">Replies</p>
                                     </div>
                                     <div className="bg-zinc-800/50 p-3 rounded-lg text-center">
                                         <p className="text-lg font-bold text-white">{selectedUser._count.supportTickets}</p>
-                                        <p className="text-[10px] text-zinc-500">Tickets</p>
+                                        <p className="text-[10px] text-muted-foreground">Tickets</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="p-4 border-t border-zinc-800 flex justify-end">
+                        <div className="p-4 border-t border-border flex justify-end">
                             <button onClick={() => setShowStatsModal(false)} className="h-9 px-4 bg-zinc-800 text-white text-xs font-bold rounded-lg hover:bg-zinc-700 transition-colors">
                                 Close
                             </button>

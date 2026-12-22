@@ -80,19 +80,19 @@ export default function AdminChangelogPage() {
     };
 
     return (
-        <div className="min-h-screen bg-black flex">
+        <div className="w-full">
             <AdminSidebar />
 
-            <main className="flex-1 min-h-screen">
-                <header className="h-14 border-b border-zinc-800 flex items-center justify-between px-6">
-                    <h1 className="text-sm font-medium text-white">Changelog</h1>
+            <main className="w-full">
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                    <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Changelog</h1>
                     <button onClick={openNew} className="h-8 px-3 bg-lime-400 text-[#0B0B0C] text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-lime-300">
                         <Plus className="w-3.5 h-3.5" />
                         New Entry
                     </button>
                 </header>
 
-                <div className="p-6">
+                <div>
                     {/* Stats */}
                     <div className="grid grid-cols-3 gap-4 mb-6">
                         {[
@@ -100,7 +100,7 @@ export default function AdminChangelogPage() {
                             { label: "Published", value: entries.filter(e => e.isPublished).length },
                             { label: "Drafts", value: entries.filter(e => !e.isPublished).length }
                         ].map(s => (
-                            <div key={s.label} className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
+                            <div key={s.label} className="bg-card border border-border rounded-lg p-4">
                                 <p className="text-xs text-zinc-400 mb-1">{s.label}</p>
                                 <p className="text-xl font-semibold text-white">{s.value}</p>
                             </div>
@@ -108,13 +108,13 @@ export default function AdminChangelogPage() {
                     </div>
 
                     {/* Entries */}
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                    <div className="bg-card border border-border rounded-lg overflow-hidden">
                         {loading ? (
                             <div className="p-8 text-center">
-                                <div className="w-5 h-5 border-2 border-zinc-700 border-t-white rounded-full animate-spin mx-auto"></div>
+                                <div className="w-5 h-5 border-2 border-border border-t-white rounded-full animate-spin mx-auto"></div>
                             </div>
                         ) : entries.length === 0 ? (
-                            <div className="p-8 text-center text-zinc-500 text-sm">No entries yet</div>
+                            <div className="p-8 text-center text-muted-foreground text-sm">No entries yet</div>
                         ) : (
                             <div className="divide-y divide-zinc-800">
                                 {entries.map(entry => {
@@ -128,7 +128,7 @@ export default function AdminChangelogPage() {
                                                     <div className="flex items-center gap-2">
                                                         <span className="text-xs px-1.5 py-0.5 bg-zinc-800 rounded text-zinc-400">v{entry.version}</span>
                                                         <span className="text-sm text-white">{entry.title}</span>
-                                                        {!entry.isPublished && <span className="text-xs text-zinc-500">Draft</span>}
+                                                        {!entry.isPublished && <span className="text-xs text-muted-foreground">Draft</span>}
                                                     </div>
                                                 </div>
                                             </div>
@@ -151,8 +151,8 @@ export default function AdminChangelogPage() {
             {/* Modal */}
             {showModal && (
                 <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-lg max-h-[90vh] overflow-y-auto">
-                        <div className="flex items-center justify-between p-4 border-b border-zinc-800">
+                    <div className="bg-card border border-border rounded-lg w-full max-w-lg max-h-[90vh] overflow-y-auto">
+                        <div className="flex items-center justify-between p-4 border-b border-border">
                             <h2 className="text-sm font-medium text-white">{editing ? "Edit Entry" : "New Entry"}</h2>
                             <button onClick={() => setShowModal(false)} className="text-zinc-400 hover:text-white"><X className="w-4 h-4" /></button>
                         </div>
@@ -160,29 +160,29 @@ export default function AdminChangelogPage() {
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-xs text-zinc-400 mb-1.5">Version</label>
-                                    <input type="text" value={form.version} onChange={e => setForm({ ...form, version: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white" placeholder="1.0.0" />
+                                    <input type="text" value={form.version} onChange={e => setForm({ ...form, version: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white" placeholder="1.0.0" />
                                 </div>
                                 <div>
                                     <label className="block text-xs text-zinc-400 mb-1.5">Type</label>
-                                    <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white">
+                                    <select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white">
                                         {types.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
                                     </select>
                                 </div>
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Title</label>
-                                <input type="text" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white" />
+                                <input type="text" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white" />
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Content</label>
-                                <textarea value={form.content} onChange={e => setForm({ ...form, content: e.target.value })} rows={6} className="w-full px-3 py-2 bg-black border border-zinc-800 rounded-md text-sm text-white resize-none" />
+                                <textarea value={form.content} onChange={e => setForm({ ...form, content: e.target.value })} rows={6} className="w-full px-3 py-2 bg-black border border-border rounded-md text-sm text-white resize-none" />
                             </div>
                             <div className="flex items-center gap-2">
-                                <input type="checkbox" id="pub" checked={form.isPublished} onChange={e => setForm({ ...form, isPublished: e.target.checked })} className="w-4 h-4 rounded bg-black border-zinc-700" />
+                                <input type="checkbox" id="pub" checked={form.isPublished} onChange={e => setForm({ ...form, isPublished: e.target.checked })} className="w-4 h-4 rounded bg-black border-border" />
                                 <label htmlFor="pub" className="text-xs text-zinc-400">Publish immediately</label>
                             </div>
                         </div>
-                        <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
+                        <div className="flex justify-end gap-2 p-4 border-t border-border">
                             <button onClick={() => setShowModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
                             <button onClick={handleSubmit} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">{editing ? "Update" : "Create"}</button>
                         </div>

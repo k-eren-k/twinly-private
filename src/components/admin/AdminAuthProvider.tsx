@@ -62,11 +62,11 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-card flex items-center justify-center">
+            <div className="min-h-screen bg-background flex items-center justify-center">
                 <div className="text-center">
                     <div className="relative w-16 h-16 mx-auto mb-4">
-                        <div className="absolute inset-0 rounded-full border-4 border-indigo-500/20"></div>
-                        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-indigo-500 animate-spin"></div>
+                        <div className="absolute inset-0 rounded-full border-4 border-lime/20"></div>
+                        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-lime animate-spin"></div>
                     </div>
                     <p className="text-zinc-400 text-sm">Yükleniyor...</p>
                 </div>

@@ -13,14 +13,14 @@ export default async function AdminAgentPage() {
 
   return (
         <AdminPageWrapper>
-        <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50  flex items-center justify-between px-8 sticky top-0 z-10">
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-lg font-semibold tracking-tight">AI Agent</h1>
+            <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">AI Agent</h1>
             <p className="text-sm text-zinc-400">Bu panelde repoya bağlı komutlar verin, hata düzeltme ve dosya güncellemelerini doğrudan uygulayın.</p>
           </div>
         </header>
 
-        <div className="p-8 max-w-7xl mx-auto w-full">
+        <div className="space-y-6">
           <AdminAgentClient />
         </div>
       </AdminPageWrapper>

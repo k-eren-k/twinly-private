@@ -38,7 +38,7 @@ export default function EditBlogPostPage() {
     };
 
     return (
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex">
+        <div className="w-full">
             <AdminSidebar />
             <main className="flex-1 p-8">
                 {loading ? (
@@ -48,7 +48,7 @@ export default function EditBlogPostPage() {
                 ) : post ? (
                     <BlogForm initialData={post} isEditing={true} />
                 ) : (
-                    <div className="text-center text-zinc-500">Post not found</div>
+                    <div className="text-center text-muted-foreground">Post not found</div>
                 )}
             </main>
         </div>

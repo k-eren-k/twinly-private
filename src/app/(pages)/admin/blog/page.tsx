@@ -61,12 +61,12 @@ export default function AdminBlogPage() {
     });
 
     return (
-        <div className="min-h-screen bg-black flex">
+        <div className="w-full">
             <AdminSidebar />
 
-            <main className="flex-1 min-h-screen">
-                <header className="h-14 border-b border-zinc-800 flex items-center justify-between px-6">
-                    <h1 className="text-sm font-medium text-white">Blog</h1>
+            <main className="w-full">
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                    <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Blog</h1>
                     <Link
                         href="/admin/blog/new"
                         className="h-8 px-3 bg-lime-400 text-[#0B0B0C] text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-lime-300 transition-colors"
@@ -76,7 +76,7 @@ export default function AdminBlogPage() {
                     </Link>
                 </header>
 
-                <div className="p-6">
+                <div>
                     {/* Stats */}
                     <div className="grid grid-cols-3 gap-4 mb-6">
                         {[
@@ -84,7 +84,7 @@ export default function AdminBlogPage() {
                             { label: "Published", value: posts.filter(p => p.published).length },
                             { label: "Drafts", value: posts.filter(p => !p.published).length }
                         ].map(s => (
-                            <div key={s.label} className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
+                            <div key={s.label} className="bg-card border border-border rounded-lg p-4">
                                 <p className="text-xs text-zinc-400 mb-1">{s.label}</p>
                                 <p className="text-xl font-semibold text-white">{s.value}</p>
                             </div>
@@ -94,29 +94,29 @@ export default function AdminBlogPage() {
                     {/* Search */}
                     <div className="flex items-center gap-3 mb-4">
                         <div className="relative flex-1 max-w-xs">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                             <input
                                 type="text"
                                 placeholder="Search posts..."
                                 value={searchQuery}
                                 onChange={e => setSearchQuery(e.target.value)}
-                                className="w-full h-9 pl-9 pr-3 bg-zinc-900 border border-zinc-800 rounded-md text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-zinc-700"
+                                className="w-full h-9 pl-9 pr-3 bg-card border border-border rounded-md text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-border"
                             />
                         </div>
                     </div>
 
                     {/* Posts Table */}
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                    <div className="bg-card border border-border rounded-lg overflow-hidden">
                         {loading ? (
                             <div className="p-8 text-center">
-                                <div className="w-5 h-5 border-2 border-zinc-700 border-t-white rounded-full animate-spin mx-auto"></div>
+                                <div className="w-5 h-5 border-2 border-border border-t-white rounded-full animate-spin mx-auto"></div>
                             </div>
                         ) : filteredPosts.length === 0 ? (
-                            <div className="p-8 text-center text-zinc-500 text-sm">No posts found</div>
+                            <div className="p-8 text-center text-muted-foreground text-sm">No posts found</div>
                         ) : (
                             <table className="w-full">
                                 <thead>
-                                    <tr className="border-b border-zinc-800">
+                                    <tr className="border-b border-border">
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Title</th>
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Author</th>
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Category</th>
@@ -131,7 +131,7 @@ export default function AdminBlogPage() {
                                             <td className="px-4 py-3">
                                                 <div>
                                                     <p className="text-sm text-white">{post.title}</p>
-                                                    <p className="text-xs text-zinc-500">/{post.slug}</p>
+                                                    <p className="text-xs text-muted-foreground">/{post.slug}</p>
                                                 </div>
                                             </td>
                                             <td className="px-4 py-3 text-sm text-zinc-400">{post.author}</td>
@@ -139,12 +139,12 @@ export default function AdminBlogPage() {
                                                 <span className="text-xs px-2 py-1 rounded bg-zinc-800 text-zinc-400">{post.category}</span>
                                             </td>
                                             <td className="px-4 py-3">
-                                                <span className={`inline-flex items-center gap-1.5 text-xs ${post.published ? "text-green-400" : "text-zinc-500"}`}>
+                                                <span className={`inline-flex items-center gap-1.5 text-xs ${post.published ? "text-green-400" : "text-muted-foreground"}`}>
                                                     {post.published ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                                                     {post.published ? "Published" : "Draft"}
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-3 text-sm text-zinc-500">
+                                            <td className="px-4 py-3 text-sm text-muted-foreground">
                                                 {new Date(post.createdAt).toLocaleDateString()}
                                             </td>
                                             <td className="px-4 py-3">

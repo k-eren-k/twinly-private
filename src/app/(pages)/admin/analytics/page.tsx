@@ -3,7 +3,7 @@ import { AdminAnalyticsClient } from "./AdminAnalyticsClient";
 
 export default async function AdminAnalyticsPage() {
     return (
-        <div className="flex min-h-screen bg-zinc-50 dark:bg-zinc-950">
+        <div className="w-full">
             <AdminSidebar />
             <main className="flex-1 overflow-auto">
                 <div className="max-w-7xl mx-auto py-8 px-6">

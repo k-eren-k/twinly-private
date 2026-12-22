@@ -75,32 +75,32 @@ export default function AdminTicketsPage() {
     };
 
     return (
-        <div className="min-h-screen bg-black flex">
+        <div className="w-full">
             <AdminSidebar />
 
-            <main className="flex-1 min-h-screen">
-                <header className="h-14 border-b border-zinc-800 flex items-center justify-between px-6">
-                    <h1 className="text-sm font-medium text-white">Tickets</h1>
-                    <span className="text-xs text-zinc-500">{tickets.length} total</span>
+            <main className="w-full">
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                    <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Tickets</h1>
+                    <span className="text-xs text-muted-foreground">{tickets.length} total</span>
                 </header>
 
-                <div className="p-6">
+                <div>
                     {/* Filters */}
                     <div className="flex items-center gap-3 mb-6">
                         <div className="relative flex-1 max-w-xs">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                             <input
                                 type="text"
                                 placeholder="Search tickets..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full h-9 pl-9 pr-3 bg-zinc-900 border border-zinc-800 rounded-md text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-zinc-700"
+                                className="w-full h-9 pl-9 pr-3 bg-card border border-border rounded-md text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-border"
                             />
                         </div>
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="h-9 px-3 bg-zinc-900 border border-zinc-800 rounded-md text-sm text-white focus:outline-none focus:border-zinc-700"
+                            className="h-9 px-3 bg-card border border-border rounded-md text-sm text-white focus:outline-none focus:border-border"
                         >
                             <option value="all">All Status</option>
                             <option value="open">Open</option>
@@ -111,19 +111,19 @@ export default function AdminTicketsPage() {
                     </div>
 
                     {/* Tickets Table */}
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                    <div className="bg-card border border-border rounded-lg overflow-hidden">
                         {loading ? (
                             <div className="p-8 text-center">
-                                <div className="w-5 h-5 border-2 border-zinc-700 border-t-white rounded-full animate-spin mx-auto"></div>
+                                <div className="w-5 h-5 border-2 border-border border-t-white rounded-full animate-spin mx-auto"></div>
                             </div>
                         ) : filteredTickets.length === 0 ? (
-                            <div className="p-8 text-center text-zinc-500 text-sm">
+                            <div className="p-8 text-center text-muted-foreground text-sm">
                                 No tickets found
                             </div>
                         ) : (
                             <table className="w-full">
                                 <thead>
-                                    <tr className="border-b border-zinc-800">
+                                    <tr className="border-b border-border">
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Subject</th>
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">User</th>
                                         <th className="text-left text-xs font-medium text-zinc-400 px-4 py-3">Status</th>
@@ -139,7 +139,7 @@ export default function AdminTicketsPage() {
                                                 <div className="flex items-center gap-2">
                                                     <span className="text-sm text-white">{ticket.subject}</span>
                                                     {ticket._count.messages > 0 && (
-                                                        <span className="flex items-center gap-1 text-xs text-zinc-500">
+                                                        <span className="flex items-center gap-1 text-xs text-muted-foreground">
                                                             <MessageSquare className="w-3 h-3" />
                                                             {ticket._count.messages}
                                                         </span>
@@ -149,7 +149,7 @@ export default function AdminTicketsPage() {
                                             <td className="px-4 py-3">
                                                 <div>
                                                     <p className="text-sm text-white">{ticket.user?.name || ticket.guestName || "Guest"}</p>
-                                                    <p className="text-xs text-zinc-500">{ticket.user?.email || ticket.guestEmail}</p>
+                                                    <p className="text-xs text-muted-foreground">{ticket.user?.email || ticket.guestEmail}</p>
                                                 </div>
                                             </td>
                                             <td className="px-4 py-3">
@@ -163,7 +163,7 @@ export default function AdminTicketsPage() {
                                                     <span className="text-sm text-zinc-400 capitalize">{ticket.priority}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3 text-sm text-zinc-500">
+                                            <td className="px-4 py-3 text-sm text-muted-foreground">
                                                 {new Date(ticket.createdAt).toLocaleDateString()}
                                             </td>
                                             <td className="px-4 py-3">
