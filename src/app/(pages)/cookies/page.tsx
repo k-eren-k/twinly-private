@@ -27,7 +27,7 @@ function ScrollProgress() {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-lime-500 to-rose-500 z-50 origin-left"
             style={{ scaleX } as any}
         />
     );
@@ -138,7 +138,7 @@ function CookiesContent() {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-amber-500/20 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 selection:bg-amber-500/20 font-sans">
             <ScrollProgress />
             <BackgroundGlow />
             <PublicNavbar />

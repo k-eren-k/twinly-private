@@ -70,7 +70,7 @@ export function BillingOverview({ subscription, paymentMethod, onUpgrade, onCanc
 
                 <CardFooter className="flex gap-3 relative z-10">
                     {isFree && (
-                        <Button onClick={onUpgrade} className="bg-indigo-600 hover:bg-indigo-700 text-white">
+                        <Button onClick={onUpgrade} className="bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C]">
                             {t("billing.upgradeToPro")} <ArrowUpRight className="ml-2 w-4 h-4" />
                         </Button>
                     )}

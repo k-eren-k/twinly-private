@@ -154,7 +154,7 @@ function LoginPageContent() {
     }
 
     return (
-        <div className="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-2 bg-white dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-2 bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
 
             {/* LEFT: FORM SECTION */}
             <div className="relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 border-r border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black/50">
@@ -212,7 +212,7 @@ function LoginPageContent() {
                             <Button
                                 onClick={handleVerify}
                                 disabled={isLoading || verificationCode.length !== 6}
-                                className="w-full h-12 rounded-4xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-lg"
+                                className="w-full h-12 rounded-4xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-lg"
                             >
                                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : t("public.auth.verifyButton")}
                             </Button>
@@ -265,7 +265,7 @@ function LoginPageContent() {
                             <Button
                                 onClick={handleVerify2FA}
                                 disabled={isLoading || twoFactorCode.length !== 6}
-                                className="w-full h-12 rounded-4xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-lg"
+                                className="w-full h-12 rounded-4xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-lg"
                             >
                                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Verify & Sign In"}
                             </Button>
@@ -352,7 +352,7 @@ function LoginPageContent() {
                                     />
                                 </div>
 
-                                <Button type="submit" disabled={isLoading} className="w-full h-12 rounded-4xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-lg shadow-zinc-900/10 dark:shadow-white/10 transition-all hover:scale-[1.02]">
+                                <Button type="submit" disabled={isLoading} className="w-full h-12 rounded-4xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-lg shadow-zinc-900/10 dark:shadow-white/10 transition-all hover:scale-[1.02]">
                                     {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : t("public.auth.signIn")}
                                 </Button>
                             </form>
@@ -366,7 +366,7 @@ function LoginPageContent() {
                                     <span className="w-full border-t border-zinc-100 dark:border-zinc-800" />
                                 </div>
                                 <div className="relative flex justify-center text-xs uppercase">
-                                    <span className="bg-white dark:bg-[#050505] px-2 text-zinc-500 font-medium">
+                                    <span className="bg-white dark:bg-background px-2 text-zinc-500 font-medium">
                                         {t("public.auth.orContinueWith")}
                                     </span>
                                 </div>
@@ -443,7 +443,7 @@ function LoginPageContent() {
                 </div>
             </div>
 
-            <div className="hidden lg:flex relative bg-[#050505] overflow-hidden items-center justify-center">
+            <div className="hidden lg:flex relative bg-background overflow-hidden items-center justify-center">
                 <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] animate-pulse" />
                 <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px]" />
 

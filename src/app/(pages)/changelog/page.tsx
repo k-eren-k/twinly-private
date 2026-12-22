@@ -56,7 +56,7 @@ const typeConfig: Record<string, { icon: any; color: string; bg: string; border:
 // 1. Modern Background
 function ModernBackground() {
     return (
-        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-[#050505] transition-colors duration-500">
+        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-background transition-colors duration-500">
             <div
                 className="absolute inset-0 opacity-[0.3] dark:opacity-[0.15]"
                 style={{
@@ -305,7 +305,7 @@ export default function ChangelogPage() {
                                                 {/* Left Column: Date */}
                                                 <div className="md:w-48 md:shrink-0 flex md:flex-col items-center md:items-end md:text-right gap-3 md:pt-2 md:sticky md:top-40 self-start z-10">
                                                     {/* Timeline Dot */}
-                                                    <div className="hidden md:flex items-center justify-center w-4 h-4 rounded-full bg-white dark:bg-[#020202] border-[3px] border-zinc-200 dark:border-zinc-800 absolute right-[-38.5px] top-2 group-hover:border-emerald-500 group-hover:scale-125 transition-all duration-300 shadow-[0_0_0_4px_white] dark:shadow-[0_0_0_4px_#020202]" />
+                                                    <div className="hidden md:flex items-center justify-center w-4 h-4 rounded-full bg-white dark:bg-background border-[3px] border-zinc-200 dark:border-zinc-800 absolute right-[-38.5px] top-2 group-hover:border-emerald-500 group-hover:scale-125 transition-all duration-300 shadow-[0_0_0_4px_white] dark:shadow-[0_0_0_4px_#020202]" />
 
                                                     <span className="text-sm font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest font-mono">
                                                         {formatDate(entry.publishedAt)}

@@ -204,7 +204,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                                             <button
                                                 onClick={sendReply}
                                                 disabled={sending || !reply.trim()}
-                                                className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+                                                className="px-4 py-2.5 rounded-xl bg-indigo-600 text-[#0B0B0C] font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
                                             >
                                                 <Send className="w-4 h-4" />
                                                 {sending ? "Sending..." : "Send"}
@@ -272,7 +272,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                                         <button
                                             onClick={shareToFaq}
                                             disabled={sharing}
-                                            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-medium hover:opacity-90 disabled:opacity-50 transition-all"
+                                            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 text-[#0B0B0C] font-medium hover:opacity-90 disabled:opacity-50 transition-all"
                                         >
                                             <Sparkles className="w-4 h-4" />
                                             {sharing ? "Creating FAQ..." : "Share to FAQ"}

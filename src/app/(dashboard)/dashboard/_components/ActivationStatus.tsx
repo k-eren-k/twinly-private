@@ -36,7 +36,7 @@ export function ActivationStatus({ knowledgeCount }: ActivationStatusProps) {
                             </p>
                         </div>
                         <Link href="/dashboard/knowledge">
-                            <Button size="lg" className="h-16 rounded-xl px-10 bg-white text-black hover:bg-zinc-200 dark:bg-black dark:text-white dark:hover:bg-zinc-800 font-bold text-lg shadow-xl hover:scale-105 transition-transform">
+                            <Button size="lg" className="h-16 rounded-xl px-10 bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800 font-bold text-lg shadow-xl hover:scale-105 transition-transform">
                                 {t("knowledge.addBlock")} <ArrowUpRight className="ml-2 w-6 h-6" />
                             </Button>
                         </Link>

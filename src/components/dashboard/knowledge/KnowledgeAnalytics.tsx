@@ -108,7 +108,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
             title: t("knowledge.analytics.satisfaction"),
             value: `${analytics.satisfactionRate}%`,
             icon: <ThumbsUp className="w-5 h-5" />,
-            color: "from-amber-500 to-orange-500",
+            color: "from-amber-500 to-lime-500",
         },
     ];
 

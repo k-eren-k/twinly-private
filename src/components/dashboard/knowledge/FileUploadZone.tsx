@@ -212,7 +212,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
             >
                 {/* Background Glow Effect */}
                 <div className={cn(
-                    "absolute -inset-0.5 rounded-[2rem] bg-gradient-to-r from-amber-500/20 to-orange-500/20 dark:from-amber-500/10 dark:to-orange-500/10 blur opacity-0 transition duration-500",
+                    "absolute -inset-0.5 rounded-[2rem] bg-gradient-to-r from-amber-500/20 to-lime-500/20 dark:from-amber-500/10 dark:to-lime-500/10 blur opacity-0 transition duration-500",
                     isDragOver && "opacity-100"
                 )} />
 
@@ -255,7 +255,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
 
                                     {/* Particles */}
                                     <Sparkles className="absolute -right-4 -top-4 w-6 h-6 text-amber-400 animate-pulse" />
-                                    <Sparkles className="absolute -left-2 bottom-0 w-4 h-4 text-orange-400 animate-bounce delay-150" />
+                                    <Sparkles className="absolute -left-2 bottom-0 w-4 h-4 text-lime-400 animate-bounce delay-150" />
                                 </div>
 
                                 <div className="space-y-2 w-full">
@@ -270,7 +270,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                 {/* Modern Progress Bar */}
                                 <div className="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full mt-6 overflow-hidden">
                                     <motion.div
-                                        className="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500"
+                                        className="h-full bg-gradient-to-r from-amber-500 via-lime-500 to-yellow-500"
                                         initial={{ width: 0 }}
                                         animate={{ width: `${progress}%` }}
                                         transition={{ duration: 0.5, ease: "circOut" }}

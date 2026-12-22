@@ -8,7 +8,7 @@ export function AdminPageWrapper({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+    <div className="min-h-screen bg-background text-zinc-100">
       {/* Mobile Header */}
       <div className="md:hidden flex items-center justify-between h-12 px-4 border-b border-zinc-800 bg-zinc-950">
         <h1 className="text-white font-semibold text-sm">Twinly Admin</h1>

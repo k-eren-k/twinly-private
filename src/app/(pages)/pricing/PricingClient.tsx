@@ -232,7 +232,7 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                                 }`}
                         >
                             {plan.popular && (
-                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-violet-600 text-white px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">
+                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-violet-600 text-[#0B0B0C] px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">
                                     {t("public.pricing.mostPopular") || "En Popüler"}
                                 </div>
                             )}
@@ -417,7 +417,7 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                         </div>
                     </div>
 
-                    <div className="md:col-span-5 p-8 rounded-[2rem] bg-violet-600 text-white flex flex-col items-center justify-center text-center relative overflow-hidden shadow-2xl shadow-violet-500/20">
+                    <div className="md:col-span-5 p-8 rounded-[2rem] bg-violet-600 text-[#0B0B0C] flex flex-col items-center justify-center text-center relative overflow-hidden shadow-2xl shadow-violet-500/20">
                         <motion.div
                             animate={{ opacity: [0.5, 1, 0.5] }}
                             transition={{ duration: 4, repeat: Infinity }}

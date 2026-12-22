@@ -121,7 +121,7 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
     const statusStyle = getStatusStyle(ticket.status);
 
     return (
-        <div className="min-h-screen bg-zinc-50/50 pb-20 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100">
+        <div className="min-h-screen bg-zinc-50/50 pb-20 text-zinc-900 dark:bg-background dark:text-zinc-100">
             {/* Background Effects */}
             <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('/noise.svg')]" />
             <div className="fixed top-[-10%] right-[-10%] z-0 h-[500px] w-[500px] rounded-full bg-violet-500/10 blur-[120px]" />
@@ -218,7 +218,7 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
                         </BentoCard>
 
                         {/* Support Promo Card */}
-                        <BentoCard delay={0.2} className="border-0 bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-xl shadow-violet-500/20" noHover>
+                        <BentoCard delay={0.2} className="border-0 bg-gradient-to-br from-violet-600 to-indigo-700 text-[#0B0B0C] shadow-xl shadow-violet-500/20" noHover>
                             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
                                 <ShieldCheck className="h-6 w-6 text-white" />
                             </div>

@@ -78,7 +78,7 @@ export default function AdminLoginPage() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full h-10 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+                        className="w-full h-10 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                     >
                         {loading ? (
                             <div className="w-4 h-4 border-2 border-black/20 border-t-black rounded-full animate-spin"></div>

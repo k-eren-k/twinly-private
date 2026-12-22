@@ -177,7 +177,7 @@ function ThemeBuilderContent() {
     };
 
     return (
-        <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-indigo-500/30">
+        <div className="min-h-screen bg-background text-zinc-100 selection:bg-indigo-500/30">
             <PublicNavbar />
 
             <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -210,7 +210,7 @@ function ThemeBuilderContent() {
                             {copied ? <Check className="w-4 h-4 mr-2 text-emerald-500" /> : <Code className="w-4 h-4 mr-2" />}
                             {copied ? t("public.themeBuilder.copied") || "Copied" : t("public.themeBuilder.copyCss") || "Copy CSS"}
                         </Button>
-                        <Button size="sm" onClick={exportJSON} className="bg-indigo-600 hover:bg-indigo-500 text-white border-0">
+                        <Button size="sm" onClick={exportJSON} className="bg-indigo-600 hover:bg-indigo-500 text-[#0B0B0C] border-0">
                             <Download className="w-4 h-4 mr-2" /> {t("public.themeBuilder.export") || "Export"}
                         </Button>
                     </div>

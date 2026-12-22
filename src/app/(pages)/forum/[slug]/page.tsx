@@ -140,7 +140,7 @@ function CategoryContent() {
     };
 
     if (loading) return (
-        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#020202]">
+        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-background">
             <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -158,7 +158,7 @@ function CategoryContent() {
     if (!category) return null;
 
     return (
-        <div className="min-h-screen bg-[#fafafa] dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30 transition-colors duration-500">
+        <div className="min-h-screen bg-[#fafafa] dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30 transition-colors duration-500">
             <PublicNavbar />
             <BackgroundPattern />
 
@@ -283,7 +283,7 @@ function CategoryContent() {
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-center gap-3 mb-2">
                                             {topic.isPinned && (
-                                                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-600 text-white text-[9px] font-black uppercase tracking-widest shadow-lg shadow-indigo-600/20">
+                                                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-600 text-[#0B0B0C] text-[9px] font-black uppercase tracking-widest shadow-lg shadow-indigo-600/20">
                                                     <Pin className="w-3 h-3" /> {t("forum.pinned")}
                                                 </span>
                                             )}
@@ -313,7 +313,7 @@ function CategoryContent() {
                                             <div className="text-2xl font-black tracking-tighter">{topic.viewCount}</div>
                                             <div className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">{t("forum.viewsCount")}</div>
                                         </div>
-                                        <div className="w-14 h-14 rounded-full bg-zinc-50 dark:bg-zinc-800 flex items-center justify-center text-zinc-300 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                                        <div className="w-14 h-14 rounded-full bg-zinc-50 dark:bg-zinc-800 flex items-center justify-center text-zinc-300 group-hover:bg-indigo-600 group-hover:text-[#0B0B0C] transition-all duration-300">
                                             <ChevronRight className="w-6 h-6" />
                                         </div>
                                     </div>

@@ -34,7 +34,7 @@ export function CalendarWidget({ appointments }: CalendarWidgetProps) {
     };
 
     return (
-        <div className="rounded-[28px] bg-gradient-to-br from-purple-500 to-indigo-600 p-6 text-white">
+        <div className="rounded-[28px] bg-gradient-to-br from-purple-500 to-indigo-600 p-6 text-[#0B0B0C]">
             <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold">{t("calendarWidget.upcoming")}</h3>
                 <Calendar className="w-5 h-5 opacity-80" />

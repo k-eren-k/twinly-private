@@ -39,7 +39,7 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
   cute: "from-pink-500/10 to-rose-500/10",
   valorant: "from-red-600/10 to-zinc-900/10",
   minecraft: "from-green-500/10 to-emerald-500/10",
-  games: "from-amber-500/10 to-orange-500/10",
+  games: "from-amber-500/10 to-lime-500/10",
   neon: "from-cyan-400/10 to-blue-600/10",
   misc: "from-purple-500/10 to-fuchsia-500/10",
 };
@@ -358,7 +358,7 @@ export function CursorSelector({
                 <h2 className="text-3xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase italic leading-none">
                     İmleç Galerisi
                 </h2>
-                <span className="bg-indigo-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tighter">
+                <span className="bg-indigo-500 text-[#0B0B0C] text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tighter">
                     V2.0
                 </span>
               </div>

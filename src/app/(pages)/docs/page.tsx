@@ -30,7 +30,7 @@ interface DocCategory {
 // 1. Modern Background
 function ModernBackground() {
     return (
-        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-[#050505] transition-colors duration-500">
+        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-background transition-colors duration-500">
             <div
                 className="absolute inset-0 opacity-[0.3] dark:opacity-[0.15]"
                 style={{
@@ -366,10 +366,10 @@ function DocsContent() {
                                             <div className="pt-4 text-zinc-500">// Response</div>
                                             <div className="text-green-400">{`{`}</div>
                                             <div className="pl-4">
-                                                <span className="text-blue-300">"id"</span>: <span className="text-orange-300">"usr_8j291"</span>,
+                                                <span className="text-blue-300">"id"</span>: <span className="text-lime-300">"usr_8j291"</span>,
                                             </div>
                                             <div className="pl-4">
-                                                <span className="text-blue-300">"status"</span>: <span className="text-orange-300">"active"</span>
+                                                <span className="text-blue-300">"status"</span>: <span className="text-lime-300">"active"</span>
                                             </div>
                                             <div className="text-green-400">{`}`}</div>
                                         </div>

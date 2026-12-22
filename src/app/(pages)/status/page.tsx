@@ -302,7 +302,7 @@ function StatusContent() {
     ];
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-emerald-100 dark:selection:bg-emerald-900/30 flex flex-col">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-emerald-100 dark:selection:bg-emerald-900/30 flex flex-col">
             <BackgroundGlow />
 
             <div className="relative z-10 flex-grow">
@@ -568,7 +568,7 @@ function StatusContent() {
                                     placeholder={t("public.status.emailPlaceholder")}
                                     className="flex-1 px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
                                 />
-                                <button className="px-8 py-4 rounded-2xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-500 transition-all flex items-center justify-center gap-2 group">
+                                <button className="px-8 py-4 rounded-2xl bg-indigo-600 text-[#0B0B0C] text-sm font-bold hover:bg-indigo-500 transition-all flex items-center justify-center gap-2 group">
                                     {t("public.status.subscribe")} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </button>
                             </div>

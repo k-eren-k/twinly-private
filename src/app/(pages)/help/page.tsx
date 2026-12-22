@@ -45,7 +45,7 @@ const itemVariants: Variants = {
 // 1. Modern Background
 function ModernBackground() {
     return (
-        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-[#050505] transition-colors duration-500">
+        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-background transition-colors duration-500">
             <div
                 className="absolute inset-0 opacity-[0.3] dark:opacity-[0.15]"
                 style={{
@@ -139,7 +139,7 @@ function HelpContent() {
         { icon: HelpCircle, title: t("public.help.gettingStarted") || "Getting Started", category: "getting-started", color: "from-violet-500 to-purple-600" },
         { icon: MessageCircle, title: t("public.help.accountSettings") || "Account & Billing", category: "account", color: "from-emerald-500 to-teal-500" },
         { icon: Book, title: t("public.help.integrations") || "Integrations", category: "technical", color: "from-blue-500 to-indigo-500" },
-        { icon: Video, title: t("public.help.troubleshooting") || "Troubleshooting", category: "general", color: "from-amber-500 to-orange-500" },
+        { icon: Video, title: t("public.help.troubleshooting") || "Troubleshooting", category: "general", color: "from-amber-500 to-lime-500" },
     ];
 
     const defaultFaqs: FAQItem[] = [
@@ -421,7 +421,7 @@ function HelpContent() {
                                     {t("public.help.contactSupport") || "Our support team is ready to help you with any questions. We usually respond within 24 hours."}
                                 </p>
                                 <Link href="/support">
-                                    <button className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-black font-bold hover:bg-zinc-200 transition-colors text-lg">
+                                    <button className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-lime-400 text-[#0B0B0C] font-bold hover:bg-lime-300 transition-colors text-lg">
                                         {t("public.help.openSupportTicket") || "Open Support Ticket"}
                                         <ChevronRight className="w-5 h-5" />
                                     </button>

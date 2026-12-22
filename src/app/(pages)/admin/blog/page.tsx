@@ -69,7 +69,7 @@ export default function AdminBlogPage() {
                     <h1 className="text-sm font-medium text-white">Blog</h1>
                     <Link
                         href="/admin/blog/new"
-                        className="h-8 px-3 bg-white text-black text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-zinc-200 transition-colors"
+                        className="h-8 px-3 bg-lime-400 text-[#0B0B0C] text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-lime-300 transition-colors"
                     >
                         <Plus className="w-3.5 h-3.5" />
                         New Post

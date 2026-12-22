@@ -469,7 +469,7 @@ export function VoiceChatModal({
             >
                 {/* Background Decoration */}
                 <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/10 rounded-full blur-[120px] animate-pulse" />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-lime-500/10 rounded-full blur-[120px] animate-pulse" />
                     <div className="absolute top-1/4 left-1/4 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-[80px]" />
                 </div>
 
@@ -542,7 +542,7 @@ export function VoiceChatModal({
                         className={cn(
                             "relative w-48 h-48 rounded-full flex items-center justify-center transition-all duration-700",
                             "shadow-[0_0_80px_rgba(0,0,0,0.5)] border border-white/10",
-                            status === "listening" ? "bg-orange-500 shadow-orange-500/40" :
+                            status === "listening" ? "bg-lime-500 shadow-lime-500/40" :
                                 status === "thinking" ? "bg-zinc-800" :
                                     status === "speaking" ? "bg-blue-600 shadow-blue-500/40" :
                                         "bg-zinc-900"
@@ -619,11 +619,11 @@ export function VoiceChatModal({
                                 exit={{ opacity: 0, y: -10 }}
                                 className="text-left w-full bg-zinc-900/90 p-6 rounded-3xl border border-white/10 max-h-[350px] overflow-y-auto custom-scrollbar shadow-2xl"
                             >
-                                <div className="flex items-center gap-2 mb-4 text-orange-400 font-bold text-xs uppercase tracking-[0.2em]">
-                                    <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
+                                <div className="flex items-center gap-2 mb-4 text-lime-400 font-bold text-xs uppercase tracking-[0.2em]">
+                                    <div className="w-2 h-2 bg-lime-500 rounded-full animate-pulse" />
                                     {profileName} AI
                                 </div>
-                                <div className="prose prose-invert prose-p:!text-white prose-p:text-lg prose-p:leading-relaxed prose-headings:text-orange-300 max-w-none prose-strong:!text-orange-200">
+                                <div className="prose prose-invert prose-p:!text-white prose-p:text-lg prose-p:leading-relaxed prose-headings:text-lime-300 max-w-none prose-strong:!text-orange-200">
                                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                                         {aiResponse}
                                     </ReactMarkdown>
@@ -671,7 +671,7 @@ export function VoiceChatModal({
                     {(status === "error" || status === "idle") && (
                         <button
                             onClick={startListening}
-                            className="w-full max-w-xs px-10 py-4 bg-white text-black rounded-2xl font-bold hover:bg-zinc-200 transition-all active:scale-95 shadow-xl shadow-white/10 flex items-center justify-center gap-3"
+                            className="w-full max-w-xs px-10 py-4 bg-lime-400 text-[#0B0B0C] rounded-2xl font-bold hover:bg-lime-300 transition-all active:scale-95 shadow-xl shadow-white/10 flex items-center justify-center gap-3"
                         >
                             <Mic className="w-5 h-5" />
                             {status === "error" ? "Tekrar Dene" : "Mikrofonu Başlat"}

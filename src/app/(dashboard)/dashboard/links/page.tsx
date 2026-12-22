@@ -72,7 +72,7 @@ export default function LinksPage() {
 
     if (isFetching) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[80vh] gap-4 bg-zinc-50/50 dark:bg-[#09090b]">
+            <div className="flex flex-col items-center justify-center min-h-[80vh] gap-4 bg-zinc-50/50 dark:bg-background">
                 <div className="relative">
                     <div className="absolute inset-0 bg-indigo-500 blur-2xl opacity-20 animate-pulse"></div>
                     <Loader2 className="w-12 h-12 animate-spin text-zinc-900 dark:text-white relative z-10" />
@@ -83,7 +83,7 @@ export default function LinksPage() {
     }
 
     return (
-        <div className="min-h-screen pb-40 bg-zinc-50/50 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20">
+        <div className="min-h-screen pb-40 bg-zinc-50/50 dark:bg-background text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20">
 
             {/* Background Texture & Aurora */}
             <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('/noise.svg')]" />

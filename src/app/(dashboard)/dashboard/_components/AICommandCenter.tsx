@@ -464,7 +464,7 @@ export function AICommandCenter() {
                         <Button
                             type="submit"
                             disabled={loading || !input.trim()}
-                            className="h-11 px-4 rounded-2xl bg-violet-500 hover:bg-violet-600 text-white font-medium disabled:opacity-40 gap-1.5 shrink-0"
+                            className="h-11 px-4 rounded-2xl bg-violet-500 hover:bg-violet-600 text-[#0B0B0C] font-medium disabled:opacity-40 gap-1.5 shrink-0"
                         >
                             {loading ? (
                                 <Loader2 className="w-4 h-4 animate-spin" />

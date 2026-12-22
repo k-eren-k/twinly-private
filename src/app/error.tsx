@@ -56,7 +56,7 @@ function ErrorContent({ error, reset }: { error: Error & { digest?: string }; re
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 font-sans flex flex-col selection:bg-red-500/30">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans flex flex-col selection:bg-red-500/30">
             <PublicNavbar />
             <ErrorBackground />
 

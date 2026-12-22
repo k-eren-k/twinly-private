@@ -86,7 +86,7 @@ export default function AdminChangelogPage() {
             <main className="flex-1 min-h-screen">
                 <header className="h-14 border-b border-zinc-800 flex items-center justify-between px-6">
                     <h1 className="text-sm font-medium text-white">Changelog</h1>
-                    <button onClick={openNew} className="h-8 px-3 bg-white text-black text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-zinc-200">
+                    <button onClick={openNew} className="h-8 px-3 bg-lime-400 text-[#0B0B0C] text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-lime-300">
                         <Plus className="w-3.5 h-3.5" />
                         New Entry
                     </button>
@@ -184,7 +184,7 @@ export default function AdminChangelogPage() {
                         </div>
                         <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
                             <button onClick={() => setShowModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
-                            <button onClick={handleSubmit} className="h-9 px-3 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200">{editing ? "Update" : "Create"}</button>
+                            <button onClick={handleSubmit} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">{editing ? "Update" : "Create"}</button>
                         </div>
                     </div>
                 </div>

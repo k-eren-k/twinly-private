@@ -7,7 +7,7 @@ export default function AdminLayout({
 }) {
     return (
         <AdminAuthProvider>
-            <div className="admin-root min-h-screen bg-[#09090b] text-zinc-100">
+            <div className="admin-root min-h-screen bg-background text-zinc-100">
                 <div className="max-w-full lg:max-w-[1200px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
                     {children}
                 </div>

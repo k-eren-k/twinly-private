@@ -146,7 +146,7 @@ const floatingAvatars = [
         pos: "right-[10%] top-[70%] md:right-[15%] md:top-[62%] hidden sm:flex", 
         delay: 2.2, 
         duration: 8, 
-        glow: "from-amber-500/20 to-orange-500/20"
+        glow: "from-lime-500/20 to-lime-500/20"
     },
     { 
         src: "/avatars/kız3.png", 
@@ -177,7 +177,7 @@ function HeroSection() {
     const navT = home.nav || {};
 
     return (
-        <section className="relative pt-48 sm:pt-64 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-[#050505]">
+        <section className="relative pt-48 sm:pt-64 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-background">
             {/* Added ambient glow for premium look */}
             <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-violet-500/10 to-transparent pointer-events-none" />
             {/* Floating Avatars Background Elements */}
@@ -245,7 +245,7 @@ function HeroSection() {
                     className="text-5xl md:text-7xl font-medium tracking-[-0.03em] text-zinc-900 dark:text-white mb-8 leading-[0.95]"
                 >
                     <span className="block">{heroT.title1}</span>
-                    <span className="block bg-gradient-to-r from-violet-600 via-indigo-500 to-fuchsia-500 bg-[length:200%_auto] animate-gradient-x bg-clip-text text-transparent pb-3">
+                    <span className="block text-lime-400 pb-3">
                         {heroT.title2}
                     </span>
                 </motion.h1>
@@ -266,7 +266,7 @@ function HeroSection() {
                     className="flex flex-col sm:flex-row items-center justify-center gap-4"
                 >
                     <Link href="/start">
-                        <Button className="h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(124,58,237,0.3)]">
+                        <Button className="h-14 px-8 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(124,58,237,0.3)]">
                             {heroT.ctaPrimary} <ChevronRight className="w-4 h-4 ml-1" />
                         </Button>
                     </Link>
@@ -358,7 +358,7 @@ function HeroSection() {
 function LogoMarquee() {
     const logos = ["Vercel", "Stripe", "Linear", "Notion", "Supabase", "Prisma", "Raycast", "Figma", "OpenAI", "Anthropic"];
     return (
-        <div className="py-24 overflow-hidden relative border-b border-zinc-200 dark:border-white/[0.06] bg-white dark:bg-[#050505]">
+        <div className="py-24 overflow-hidden relative border-b border-zinc-200 dark:border-white/[0.06] bg-white dark:bg-background">
             <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white dark:from-[#050505] to-transparent z-10" />
             <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white dark:from-[#050505] to-transparent z-10" />
             <div className="flex w-full">
@@ -388,7 +388,7 @@ function ProblemSection() {
     const probT = (tObj("public.home") || {}).problem || {};
 
     return (
-        <section className="py-32 bg-zinc-50 dark:bg-[#050505]">
+        <section className="py-32 bg-zinc-50 dark:bg-background">
             <div className="max-w-[1200px] mx-auto px-6">
                 <div className="text-center mb-16">
                     <span className="text-sm font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">{probT.title}</span>
@@ -452,7 +452,7 @@ function BentoGridSection() {
     }, []);
 
     return (
-        <section className="py-32 bg-white dark:bg-[#050505] relative z-10 border-t border-zinc-200 dark:border-white/[0.06]">
+        <section className="py-32 bg-white dark:bg-background relative z-10 border-t border-zinc-200 dark:border-white/[0.06]">
             <div className="max-w-[1200px] mx-auto px-6">
                 <div className="mb-24 md:text-center max-w-3xl mx-auto">
                     <h2 className="text-4xl md:text-6xl font-medium tracking-tight mb-8 text-zinc-900 dark:text-white">
@@ -587,7 +587,7 @@ function UseCases() {
     const [activeTab, setActiveTab] = useState("founders");
 
     return (
-        <section id="usecases" className="py-32 bg-zinc-50 dark:bg-[#050505] border-t border-zinc-200 dark:border-white/[0.06]">
+        <section id="usecases" className="py-32 bg-zinc-50 dark:bg-background border-t border-zinc-200 dark:border-white/[0.06]">
             <div className="max-w-[1200px] mx-auto px-6">
                 <h2 className="text-4xl md:text-5xl font-medium text-center mb-12 text-zinc-900 dark:text-white">
                     {useCasesT.title}
@@ -654,7 +654,7 @@ function CommandSection() {
     const { t, tObj } = useLanguage();
     const cmdT = (tObj("public.home") || {}).command || {};
     return (
-        <section className="py-32 bg-white dark:bg-[#050505] border-t border-zinc-200 dark:border-white/[0.06]">
+        <section className="py-32 bg-white dark:bg-background border-t border-zinc-200 dark:border-white/[0.06]">
             <div className="max-w-[1000px] mx-auto px-6 text-center">
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-[28px] bg-zinc-100 dark:bg-white/5 mb-10 shadow-inner">
                     <Command className="w-10 h-10 text-zinc-900 dark:text-white" />
@@ -703,7 +703,7 @@ function FAQ() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section className="py-32 bg-zinc-50 dark:bg-[#050505]">
+        <section className="py-32 bg-zinc-50 dark:bg-background">
             <div className="max-w-[800px] mx-auto px-6">
                 <h2 className="text-3xl font-medium mb-12 text-zinc-900 dark:text-white">{faqT.title}</h2>
                 <div className="space-y-4">
@@ -757,7 +757,7 @@ function CTA() {
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                     <Link href="/signup" className="w-full sm:w-auto">
-                        <Button className="w-full sm:w-auto h-16 px-12 rounded-full bg-white text-black hover:bg-zinc-200 text-lg font-semibold transition-transform hover:scale-105">
+                        <Button className="w-full sm:w-auto h-16 px-12 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 text-lg font-semibold transition-transform hover:scale-105">
                             {ctaT.btn}
                         </Button>
                     </Link>
@@ -819,7 +819,7 @@ function HowItWorksSection() {
     ];
 
     return (
-        <section id="how-it-works" className="py-32 bg-white dark:bg-[#050505] relative z-10 border-t border-zinc-200 dark:border-white/[0.06] scroll-mt-24">
+        <section id="how-it-works" className="py-32 bg-white dark:bg-background relative z-10 border-t border-zinc-200 dark:border-white/[0.06] scroll-mt-24">
             <div className="max-w-[1200px] mx-auto px-6">
                 <div className="mb-24 text-center max-w-3xl mx-auto">
                     <span className="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
@@ -871,7 +871,7 @@ function HowItWorksSection() {
 
 function HomeContent() {
     return (
-        <div className="min-h-screen bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white font-sans antialiased selection:bg-violet-500/30">
+        <div className="min-h-screen bg-zinc-50 dark:bg-background text-zinc-900 dark:text-white font-sans antialiased selection:bg-violet-500/30">
             <PublicNavbar />
             <HeroSection />
             <LogoMarquee />

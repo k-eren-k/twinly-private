@@ -10,11 +10,11 @@ const slides = [
         id: 1,
         title: "Twinly'e Hoşgeldin",
         description: "Yapay zeka ile kendini klonla, müşterilerinle 7/24 kesintisiz iletişim kur.",
-        icon: <Sparkles className="w-16 h-16 text-orange-500" />,
-        gradient: "from-orange-600/25 to-amber-600/5",
-        bgGradient: "from-orange-500 to-amber-500",
-        shadowColor: "shadow-orange-500/20",
-        glowColor: "bg-orange-500",
+        icon: <Sparkles className="w-16 h-16 text-lime-500" />,
+        gradient: "from-lime-600/25 to-amber-600/5",
+        bgGradient: "from-lime-500 to-amber-500",
+        shadowColor: "shadow-lime-500/20",
+        glowColor: "bg-lime-500",
     },
     {
         id: 2,
@@ -90,7 +90,7 @@ export default function TourPage() {
     const currentData = slides[currentSlide];
 
     return (
-        <div className="fixed inset-0 bg-[#050505] text-white overflow-hidden flex flex-col">
+        <div className="fixed inset-0 bg-background text-white overflow-hidden flex flex-col">
             {/* Ambient Background Gradient Shift */}
             <motion.div 
                 key={currentData.id}
@@ -159,7 +159,7 @@ export default function TourPage() {
                                 className={`absolute -inset-0.5 rounded-full bg-gradient-to-r ${currentData.bgGradient} opacity-40 blur-[2px]`}
                             />
                             {/* Inner background shield */}
-                            <div className="absolute inset-1.5 rounded-full bg-[#09090b] border border-white/5" />
+                            <div className="absolute inset-1.5 rounded-full bg-background border border-white/5" />
                             
                             {/* Radial Glow */}
                             <div className={`absolute inset-0 rounded-full ${currentData.glowColor} opacity-15 blur-2xl`} />

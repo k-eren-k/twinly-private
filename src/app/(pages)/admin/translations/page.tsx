@@ -131,7 +131,7 @@ export default function TranslationsAdmin() {
     };
 
     return (
-        <div className="min-h-screen bg-[#09090b] text-zinc-100 flex font-sans selection:bg-blue-500/30">
+        <div className="min-h-screen bg-background text-zinc-100 flex font-sans selection:bg-blue-500/30">
             <AdminSidebar />
 
             <main className="flex-1 min-h-screen flex flex-col relative overflow-hidden">

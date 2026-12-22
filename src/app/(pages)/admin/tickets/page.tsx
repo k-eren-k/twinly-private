@@ -68,7 +68,7 @@ export default function AdminTicketsPage() {
         const colors: Record<string, string> = {
             low: "bg-zinc-400",
             normal: "bg-blue-400",
-            high: "bg-orange-400",
+            high: "bg-lime-400",
             urgent: "bg-red-400"
         };
         return colors[priority] || colors.normal;

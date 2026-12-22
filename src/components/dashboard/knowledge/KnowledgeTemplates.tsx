@@ -119,7 +119,7 @@ export function KnowledgeTemplates({ onTemplateApply, currentBlockCount, maxBloc
             name: t("knowledge.templates.freelancer.name"),
             description: t("knowledge.templates.freelancer.desc"),
             icon: <Briefcase className="w-5 h-5" />,
-            color: "from-amber-500 to-orange-500",
+            color: "from-amber-500 to-lime-500",
             blocks: [
                 {
                     title: t("knowledge.templates.freelancer.blocks.services"),

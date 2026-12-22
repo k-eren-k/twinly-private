@@ -70,7 +70,7 @@ export default function AdminBillingPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#09090b] text-zinc-100 flex font-sans">
+        <div className="min-h-screen bg-background text-zinc-100 flex font-sans">
             <AdminSidebar />
 
             <main className="flex-1 overflow-y-auto">
@@ -80,7 +80,7 @@ export default function AdminBillingPage() {
                         <p className="text-xs text-zinc-500">Manage subscriptions and payments</p>
                     </div>
                     <div className="flex items-center gap-3">
-                        <button className="flex items-center gap-2 px-4 py-2 bg-white text-black text-xs font-semibold rounded-lg hover:bg-zinc-200 transition-colors">
+                        <button className="flex items-center gap-2 px-4 py-2 bg-lime-400 text-[#0B0B0C] text-xs font-semibold rounded-lg hover:bg-lime-300 transition-colors">
                             <Download className="w-4 h-4" />
                             Export Report
                         </button>

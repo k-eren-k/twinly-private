@@ -108,14 +108,14 @@ function CareerDetailContent() {
     };
 
     if (loading) return (
-        <div className="min-h-screen bg-white dark:bg-[#020202]">
+        <div className="min-h-screen bg-white dark:bg-background">
             <PublicNavbar />
             <JobDetailSkeleton />
         </div>
     );
 
     if (!job) return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] flex flex-col items-center justify-center">
+        <div className="min-h-screen bg-white dark:bg-background flex flex-col items-center justify-center">
             <h1 className="text-2xl font-bold mb-4">{t("careersDetail.jobNotFound")}</h1>
             <Link href="/careers"><Button>{t("careersDetail.backToCareers")}</Button></Link>
         </div>
@@ -126,7 +126,7 @@ function CareerDetailContent() {
     const requirementsList = job.requirements ? job.requirements.split('\n') : [];
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 font-sans">
             <ScrollProgress />
             <BackgroundGlow />
             <PublicNavbar />
@@ -258,7 +258,7 @@ function CareerDetailContent() {
 
                                 {/* Hiring Manager Card */}
                                 <div className="p-6 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-[#0B0B0C] font-bold text-lg shadow-md">
                                         M
                                     </div>
                                     <div>

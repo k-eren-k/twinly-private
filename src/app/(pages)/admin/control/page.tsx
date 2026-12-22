@@ -412,7 +412,7 @@ export default function AdminControlPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#09090b] text-zinc-100 flex font-sans selection:bg-blue-500/30">
+        <div className="min-h-screen bg-background text-zinc-100 flex font-sans selection:bg-blue-500/30">
             <AdminSidebar />
 
             <main className="flex-1 min-h-screen flex flex-col relative overflow-hidden">
@@ -538,7 +538,7 @@ export default function AdminControlPage() {
                                                 <div className="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-800/50">
                                                     <div className="space-y-2">
                                                         <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
-                                                            <Zap className="w-3 h-3 text-orange-400" /> Forced Mode
+                                                            <Zap className="w-3 h-3 text-lime-400" /> Forced Mode
                                                         </label>
                                                         <Select
                                                             value={config.forcedMode || "auto"}
@@ -865,7 +865,7 @@ export default function AdminControlPage() {
                                         </div>
 
                                         <div className="pt-6 border-t border-zinc-800/50 flex justify-end">
-                                            <Button type="submit" disabled={saving === "branding"} className="bg-purple-600 hover:bg-purple-500 text-white font-bold h-11 px-8 rounded-xl shadow-lg shadow-purple-900/20">
+                                            <Button type="submit" disabled={saving === "branding"} className="bg-purple-600 hover:bg-purple-500 text-[#0B0B0C] font-bold h-11 px-8 rounded-xl shadow-lg shadow-purple-900/20">
                                                 {saving === "branding" ? (
                                                     <RefreshCw className="w-4 h-4 animate-spin mr-2" />
                                                 ) : (

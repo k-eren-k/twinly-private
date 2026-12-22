@@ -153,7 +153,7 @@ function PrivacyContent() {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-violet-500/20">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-violet-500/20">
             <PublicNavbar />
             <BackgroundPattern />
 
@@ -230,7 +230,7 @@ function PrivacyContent() {
                                             variants={itemVariants}
                                             className="group p-8 rounded-[2.5rem] bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 transition-all duration-500"
                                         >
-                                            <div className="w-12 h-12 rounded-2xl bg-white dark:bg-zinc-800 flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-white transition-all duration-500">
+                                            <div className="w-12 h-12 rounded-2xl bg-white dark:bg-zinc-800 flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-[#0B0B0C] transition-all duration-500">
                                                 <item.icon className="w-5 h-5" />
                                             </div>
                                             <h3 className="text-lg font-bold mb-3">{item.subtitle}</h3>
@@ -285,7 +285,7 @@ function PrivacyContent() {
 
                                 <div className="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md">
                                     <div className="flex items-center gap-3 mb-6 pb-6 border-b border-white/10">
-                                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center font-bold text-white">
+                                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center font-bold text-[#0B0B0C]">
                                             HQ
                                         </div>
                                         <div>

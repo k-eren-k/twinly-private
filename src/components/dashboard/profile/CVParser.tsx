@@ -318,7 +318,7 @@ export function CVParser({ onProfileParsed }: CVParserProps) {
                             <Button
                                 onClick={applyToProfile}
                                 disabled={isApplying}
-                                className="w-full rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold"
+                                className="w-full rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-[#0B0B0C] font-bold"
                             >
                                 {isApplying ? (
                                     <Loader2 className="w-4 h-4 animate-spin mr-2" />

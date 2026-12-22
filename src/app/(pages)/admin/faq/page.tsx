@@ -85,7 +85,7 @@ export default function AdminFAQPage() {
                     <h1 className="text-sm font-medium text-white">FAQ</h1>
                     <button
                         onClick={() => { setEditing(null); setForm({ question: "", answer: "", category: "general" }); setShowModal(true); }}
-                        className="h-8 px-3 bg-white text-black text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-zinc-200"
+                        className="h-8 px-3 bg-lime-400 text-[#0B0B0C] text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-lime-300"
                     >
                         <Plus className="w-3.5 h-3.5" />
                         Add FAQ
@@ -189,7 +189,7 @@ export default function AdminFAQPage() {
                         </div>
                         <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
                             <button onClick={() => setShowModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
-                            <button onClick={saveFAQ} className="h-9 px-3 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200">Save</button>
+                            <button onClick={saveFAQ} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">Save</button>
                         </div>
                     </div>
                 </div>

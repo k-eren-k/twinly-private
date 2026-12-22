@@ -54,7 +54,7 @@ export const Branding = ({ className, left, right }: BrandingProps) => {
 
                 {/* Main Content Box */}
                 <div className={cn(
-                    "relative h-full w-full flex items-center bg-white/95 dark:bg-[#050505]/95 backdrop-blur-xl rounded-full transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                    "relative h-full w-full flex items-center bg-white/95 dark:bg-background/95 backdrop-blur-xl rounded-full transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]",
                     isActive ? "pl-1.5 pr-4 py-1.5" : "p-1.5"
                 )}>
                     {/* Logo Box */}

@@ -96,7 +96,7 @@ export function BulkEmailForm() {
                 <Button 
                     onClick={handleSend} 
                     disabled={loading || !subject || !content}
-                    className="h-12 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all transform hover:scale-105 w-full sm:w-auto"
+                    className="h-12 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-bold transition-all transform hover:scale-105 w-full sm:w-auto"
                 >
                     {loading ? (
                         <Loader2 className="w-5 h-5 animate-spin mr-2" />

@@ -129,7 +129,7 @@ function RefundContent() {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-indigo-100 dark:selection:bg-indigo-900/30 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-indigo-100 dark:selection:bg-indigo-900/30 font-sans">
             <BackgroundGlow />
             <PublicNavbar />
 
@@ -212,7 +212,7 @@ function RefundContent() {
                                 className="scroll-mt-48"
                             >
                                 <div className="flex items-start gap-6 mb-8">
-                                    <div className="hidden md:flex w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 items-center justify-center text-white shadow-lg shadow-indigo-500/20 flex-shrink-0">
+                                    <div className="hidden md:flex w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 items-center justify-center text-[#0B0B0C] shadow-lg shadow-indigo-500/20 flex-shrink-0">
                                         <Icon className="w-7 h-7" />
                                     </div>
                                     <div className="flex-1">
@@ -296,7 +296,7 @@ function RefundContent() {
                                     {t("public.refund.questions.desc") || "Need clarification about refunds, cancellations, or billing cycles? Our support team is here to assist you."}
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-4">
-                                    <a href="mailto:support@twinly.me" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-900 font-bold hover:bg-zinc-200 transition-colors">
+                                    <a href="mailto:support@twinly.me" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lime-400 text-[#0B0B0C] font-bold hover:bg-lime-300 transition-colors">
                                         <Gavel className="w-4 h-4" />
                                         {t("public.refund.questions.contact") || "Contact Billing"}
                                     </a>

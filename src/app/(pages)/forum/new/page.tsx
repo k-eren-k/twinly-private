@@ -126,13 +126,13 @@ function NewTopicContent() {
     };
 
     if (status === "loading" || loading) return (
-        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#020202]">
+        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-background">
             <div className="w-10 h-10 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
     );
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans">
             <PublicNavbar />
             <BackgroundPattern />
 
@@ -283,7 +283,7 @@ function NewTopicContent() {
                                     <button
                                         type="submit"
                                         disabled={submitting || !categoryId || !title.trim() || !content.trim()}
-                                        className="px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-600/20 transition-all disabled:opacity-50 flex items-center gap-2"
+                                        className="px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-bold shadow-lg shadow-indigo-600/20 transition-all disabled:opacity-50 flex items-center gap-2"
                                     >
                                         {submitting ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Send className="w-4 h-4" />}
                                         {t("forum.postDiscussion")}

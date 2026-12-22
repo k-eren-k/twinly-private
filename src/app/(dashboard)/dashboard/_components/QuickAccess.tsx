@@ -13,7 +13,7 @@ export function QuickAccess() {
             desc: t("dashboard.trainModel"),
             icon: Zap,
             href: "/dashboard/knowledge",
-            gradient: "from-amber-500 to-orange-500"
+            gradient: "from-amber-500 to-lime-500"
         },
         {
             title: t("nav.schedule"),

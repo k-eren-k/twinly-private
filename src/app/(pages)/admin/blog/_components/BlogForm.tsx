@@ -112,7 +112,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                 <button
                     type="submit"
                     disabled={loading}
-                    className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {loading ? (
                         <>

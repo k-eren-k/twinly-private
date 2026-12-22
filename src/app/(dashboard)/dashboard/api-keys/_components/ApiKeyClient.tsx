@@ -126,7 +126,7 @@ export function ApiKeyClient({ initialData }: { initialData: ApiKeyData }) {
                 </p>
                 <Button
                     asChild
-                    className="h-14 px-10 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-lg shadow-xl shadow-indigo-500/20 hover:scale-105 active:scale-95 transition-all"
+                    className="h-14 px-10 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 text-[#0B0B0C] font-bold text-lg shadow-xl shadow-indigo-500/20 hover:scale-105 active:scale-95 transition-all"
                 >
                     <a href="/pricing">
                         <Crown className="w-5 h-5 mr-2" />
@@ -225,7 +225,7 @@ export function ApiKeyClient({ initialData }: { initialData: ApiKeyData }) {
                                                 <AlertDialogCancel className="rounded-full">{t("public.common.cancel")}</AlertDialogCancel>
                                                 <AlertDialogAction
                                                     onClick={generateKey}
-                                                    className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-white"
+                                                    className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C]"
                                                 >
                                                     {t("apiKeys.confirmRegenerate") || "Yes, Regenerate"}
                                                 </AlertDialogAction>
@@ -269,7 +269,7 @@ export function ApiKeyClient({ initialData }: { initialData: ApiKeyData }) {
                                 <Button
                                     onClick={generateKey}
                                     disabled={isLoading}
-                                    className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-white h-12 px-8"
+                                    className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] h-12 px-8"
                                 >
                                     {isLoading ? <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> : <Zap className="w-4 h-4 mr-2" />}
                                     {t("apiKeys.generateFirst") || "Generate First Key"}

@@ -18,7 +18,7 @@ const cn = (...classes: (string | undefined | null | false)[]) => classes.filter
 
 function ModernBackground() {
     return (
-        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-[#050505] transition-colors duration-500">
+        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-background transition-colors duration-500">
             <div
                 className="absolute inset-0 opacity-[0.3] dark:opacity-[0.15]"
                 style={{
@@ -102,7 +102,7 @@ function AcceptableUseContent() {
         {
             category: t("public.acceptableUse.prohibited.harmful.category"),
             icon: AlertTriangle,
-            color: "text-orange-500",
+            color: "text-lime-500",
             items: (tObj("public.acceptableUse.prohibited.harmful.items") as string[] | undefined) ?? []
         },
         {

@@ -150,7 +150,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
                             <button
                                 onClick={handleSave}
                                 disabled={saving}
-                                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50"
+                                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-[#0B0B0C] font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50"
                             >
                                 <Save className="w-4 h-4" />
                                 {saving ? "Saving..." : "Save"}

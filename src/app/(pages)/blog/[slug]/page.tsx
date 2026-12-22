@@ -119,7 +119,7 @@ function BlogPostContent() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-white dark:bg-[#020202] flex items-center justify-center">
+            <div className="min-h-screen bg-white dark:bg-background flex items-center justify-center">
                 <div className="flex flex-col items-center gap-4">
                     <div className="relative w-16 h-16">
                         <div className="absolute inset-0 border-4 border-violet-500/20 rounded-full" />
@@ -133,7 +133,7 @@ function BlogPostContent() {
 
     if (!post) {
         return (
-            <div className="min-h-screen bg-white dark:bg-[#020202] flex flex-col items-center justify-center p-4 text-center">
+            <div className="min-h-screen bg-white dark:bg-background flex flex-col items-center justify-center p-4 text-center">
                 <div className="w-20 h-20 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mb-6">
                     <Tag className="w-10 h-10 text-zinc-400" />
                 </div>
@@ -150,7 +150,7 @@ function BlogPostContent() {
     }
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20">
             <ScrollProgress />
             <BackgroundGlow />
             <PublicNavbar />
@@ -188,7 +188,7 @@ function BlogPostContent() {
                             className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-zinc-500"
                         >
                             <div className="flex items-center gap-2">
-                                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md">
+                                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-[#0B0B0C] font-bold shadow-md">
                                     {post.author.charAt(0)}
                                 </div>
                                 <span className="font-medium text-zinc-900 dark:text-white">{post.author}</span>
@@ -265,7 +265,7 @@ function BlogPostContent() {
 
                         {/* Author Bio */}
                         <div className="mt-16 p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
-                            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-white text-2xl font-bold shrink-0 shadow-lg">
+                            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-[#0B0B0C] text-2xl font-bold shrink-0 shadow-lg">
                                 {post.author.charAt(0)}
                             </div>
                             <div>

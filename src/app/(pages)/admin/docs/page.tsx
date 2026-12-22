@@ -97,7 +97,7 @@ export default function AdminDocsPage() {
             <main className="flex-1 min-h-screen">
                 <header className="h-14 border-b border-zinc-800 flex items-center justify-between px-6">
                     <h1 className="text-sm font-medium text-white">Docs</h1>
-                    <button onClick={() => openCatModal()} className="h-8 px-3 bg-white text-black text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-zinc-200">
+                    <button onClick={() => openCatModal()} className="h-8 px-3 bg-lime-400 text-[#0B0B0C] text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-lime-300">
                         <FolderPlus className="w-3.5 h-3.5" />New Category
                     </button>
                 </header>
@@ -179,7 +179,7 @@ export default function AdminDocsPage() {
                         </div>
                         <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
                             <button onClick={() => setShowCatModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
-                            <button onClick={saveCat} className="h-9 px-3 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200">Save</button>
+                            <button onClick={saveCat} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">Save</button>
                         </div>
                     </div>
                 </div>
@@ -200,7 +200,7 @@ export default function AdminDocsPage() {
                         </div>
                         <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
                             <button onClick={() => setShowArtModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
-                            <button onClick={saveArt} className="h-9 px-3 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200">Save</button>
+                            <button onClick={saveArt} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">Save</button>
                         </div>
                     </div>
                 </div>

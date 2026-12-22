@@ -164,7 +164,7 @@ function TermsContent() {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-blue-100 dark:selection:bg-blue-900/30 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-blue-100 dark:selection:bg-blue-900/30 font-sans">
             <BackgroundGlow />
             <PublicNavbar />
 
@@ -358,7 +358,7 @@ function TermsContent() {
                                     {t("public.terms.questions.desc") || "Understanding terms can be complex. Our legal team is available to clarify any points regarding your rights."}
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-4">
-                                    <a href="mailto:legal@twinly.me" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-900 font-bold hover:bg-zinc-200 transition-colors">
+                                    <a href="mailto:legal@twinly.me" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lime-400 text-[#0B0B0C] font-bold hover:bg-lime-300 transition-colors">
                                         <Gavel className="w-4 h-4" />
                                         {t("public.terms.questions.contact") || "Contact Legal"}
                                     </a>

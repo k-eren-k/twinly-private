@@ -105,7 +105,7 @@ function ContactContent() {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20 font-sans">
             <ScrollProgress />
             <BackgroundGlow />
             <PublicNavbar />

@@ -442,7 +442,7 @@ export function ThemeGalleryContent({
                                         "h-10 rounded-full px-5 text-xs font-bold transition-all hover:scale-105 active:scale-95",
                                         (selectedTemplateInfo.isPremium || selectedTemplateInfo.category === 'premium') && !isPremium
                                             ? "bg-amber-500 text-white hover:bg-amber-600"
-                                            : "bg-white text-black hover:bg-zinc-200 dark:bg-black dark:text-white dark:hover:bg-zinc-800"
+                                            : "bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800"
                                     )}
                                 >
                                     {isLoading ? (

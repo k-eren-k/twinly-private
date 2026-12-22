@@ -84,7 +84,7 @@ interface ShowcaseClientProps {
 
 export default function ShowcaseClient({ profiles, templates }: ShowcaseClientProps) {
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-violet-500/20">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-violet-500/20">
             <PublicNavbar />
 
             <main className="relative z-10 flex-grow">
@@ -208,7 +208,7 @@ export default function ShowcaseClient({ profiles, templates }: ShowcaseClientPr
                                         href={`/${profile.user.username}`}
                                         className="group block p-8 rounded-[2rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 shadow-sm hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-300 text-center h-full flex flex-col"
                                     >
-                                        <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 mx-auto mb-6 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-violet-500/25 group-hover:scale-110 transition-transform duration-500">
+                                        <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 mx-auto mb-6 flex items-center justify-center text-[#0B0B0C] text-2xl font-bold shadow-lg shadow-violet-500/25 group-hover:scale-110 transition-transform duration-500">
                                             {profile.user.name ? profile.user.name.charAt(0).toUpperCase() : profile.user.username.charAt(0).toUpperCase()}
                                         </div>
 

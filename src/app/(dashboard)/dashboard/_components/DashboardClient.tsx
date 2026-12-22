@@ -89,7 +89,7 @@ export function DashboardClient({ stats, session, profile }: DashboardClientProp
     }, []);
 
     return (
-        <div className="min-h-screen bg-zinc-50/50 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans pb-12 relative overflow-hidden">
+        <div className="min-h-screen bg-zinc-50/50 dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans pb-12 relative overflow-hidden">
 
             {/* Floating AI Agents Background */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
@@ -181,7 +181,7 @@ export function DashboardClient({ stats, session, profile }: DashboardClientProp
                     <DialogFooter className="mt-8 flex justify-center w-full">
                         <Button 
                             onClick={() => setShowGiftModal(false)}
-                            className="w-full h-12 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold transition-all shadow-lg shadow-violet-500/20"
+                            className="w-full h-12 rounded-xl bg-violet-600 hover:bg-violet-700 text-[#0B0B0C] font-bold transition-all shadow-lg shadow-violet-500/20"
                         >
                             {language === "tr" ? "Harika, Başlayalım!" : "Awesome, Let's Start!"}
                         </Button>

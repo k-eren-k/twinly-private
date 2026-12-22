@@ -789,7 +789,7 @@ export function WidgetCustomizer({
                                             <Button
                                                 onClick={saveSettings}
                                                 disabled={isSaving}
-                                                className="h-10 px-6 rounded-full bg-white text-black hover:bg-zinc-200 dark:bg-black dark:text-white dark:hover:bg-zinc-800 font-bold transition-all hover:scale-105 active:scale-95"
+                                                className="h-10 px-6 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800 font-bold transition-all hover:scale-105 active:scale-95"
                                             >
                                                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
                                                 {t('widgets.customizer.saveChanges') || "Save Changes"}

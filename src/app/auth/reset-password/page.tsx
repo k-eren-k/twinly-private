@@ -17,7 +17,7 @@ import { useBranding } from "@/components/BrandingProvider";
 export default function ResetPasswordPage() {
     return (
         <Suspense fallback={
-            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#050505]">
+            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-background">
                 <Loader2 className="w-8 h-8 animate-spin text-zinc-400" />
             </div>
         }>
@@ -76,7 +76,7 @@ function ResetPasswordContent() {
 
     // 4. Render
     return (
-        <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-white dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
 
             {/* --- LEFT: FORM SECTION --- */}
             <div className="relative flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 border-r border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black/50">
@@ -143,7 +143,7 @@ function ResetPasswordContent() {
                                 </div>
                                 <Button
                                     asChild
-                                    className="w-full h-12 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-xl shadow-zinc-500/10 dark:shadow-white/5 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                    className="w-full h-12 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-xl shadow-zinc-500/10 dark:shadow-white/5 transition-all hover:scale-[1.02] active:scale-[0.98]"
                                 >
                                     <Link href="/auth/login">
                                         {t("public.auth.continueToLogin")} <ArrowRight className="w-4 h-4 ml-2" />
@@ -193,7 +193,7 @@ function ResetPasswordContent() {
                                     <Button
                                         type="submit"
                                         disabled={isLoading || !password || password !== confirmPassword}
-                                        className="w-full h-12 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-xl shadow-zinc-900/10 dark:shadow-white/10 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                        className="w-full h-12 rounded-2xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-xl shadow-zinc-900/10 dark:shadow-white/10 transition-all hover:scale-[1.02] active:scale-[0.98]"
                                     >
                                         {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : t("public.auth.updatePassword")}
                                     </Button>
@@ -217,7 +217,7 @@ function ResetPasswordContent() {
             </div>
 
             {/* --- RIGHT: VISUAL EXPERIENCE --- */}
-            <div className="hidden lg:flex relative bg-[#050505] overflow-hidden items-center justify-center">
+            <div className="hidden lg:flex relative bg-background overflow-hidden items-center justify-center">
                 {/* Ambient Glows - Distinct color palette for Security (Teal/Blue) */}
                 <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[120px] animate-pulse" />
                 <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px]" />

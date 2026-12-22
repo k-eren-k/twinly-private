@@ -109,7 +109,7 @@ function SecurityContent() {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-emerald-500/20">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-emerald-500/20">
             <PublicNavbar />
             <BackgroundPattern />
 

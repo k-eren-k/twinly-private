@@ -221,7 +221,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                     initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }}
                                     className="flex flex-col items-center justify-center h-full text-center py-10"
                                 >
-                                    <div className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl flex items-center justify-center text-white shadow-xl shadow-indigo-500/30 mb-6 rotate-3">
+                                    <div className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl flex items-center justify-center text-[#0B0B0C] shadow-xl shadow-indigo-500/30 mb-6 rotate-3">
                                         <LogIn className="w-10 h-10" />
                                     </div>
                                     <h3 className="text-2xl font-bold mb-2">Başlamadan Önce</h3>
@@ -232,7 +232,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                         <Button variant="outline" className="flex-1 h-12 rounded-xl" onClick={() => signIn()}>
                                             Giriş Yap
                                         </Button>
-                                        <Button className="flex-1 h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/20">
+                                        <Button className="flex-1 h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] shadow-lg shadow-indigo-500/20">
                                             Kayıt Ol
                                         </Button>
                                     </div>
@@ -269,7 +269,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                                     onClick={() => handleTypeSelect(type)}
                                                     className="flex items-center p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl hover:border-indigo-500 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all text-left group relative cursor-pointer"
                                                 >
-                                                    <div className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 mr-5 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
+                                                    <div className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 mr-5 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 transition-colors group-hover:bg-indigo-600 group-hover:text-[#0B0B0C]">
                                                         {getTypeIcon(type.name)}
                                                     </div>
                                                     <div className="flex-1">
@@ -436,7 +436,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                     <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-3xl shadow-sm flex flex-col sm:flex-row items-center gap-6 relative overflow-hidden group">
                                         <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full -mr-10 -mt-10 blur-2xl group-hover:bg-indigo-500/10 transition-colors" />
 
-                                        <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex flex-col items-center justify-center text-white shadow-xl shadow-indigo-500/20 shrink-0 transform -rotate-3 group-hover:rotate-0 transition-transform">
+                                        <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex flex-col items-center justify-center text-[#0B0B0C] shadow-xl shadow-indigo-500/20 shrink-0 transform -rotate-3 group-hover:rotate-0 transition-transform">
                                             <span className="text-2xl font-black leading-none">{selectedDate ? format(selectedDate, "d") : ""}</span>
                                             <span className="text-[10px] uppercase font-black tracking-widest">{selectedDate ? format(selectedDate, "MMM", { locale: tr }) : ""}</span>
                                         </div>
@@ -491,7 +491,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                             <div className="flex gap-4 pt-4">
                                                 <Button
                                                     type="submit"
-                                                    className="w-full h-14 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-2xl font-bold text-lg shadow-xl shadow-indigo-500/20 transition-all flex items-center justify-center gap-3 relative overflow-hidden group"
+                                                    className="w-full h-14 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-[#0B0B0C] rounded-2xl font-bold text-lg shadow-xl shadow-indigo-500/20 transition-all flex items-center justify-center gap-3 relative overflow-hidden group"
                                                     disabled={isSubmitting}
                                                 >
                                                     <AnimatePresence mode="wait">

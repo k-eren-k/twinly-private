@@ -25,7 +25,7 @@ export function CreateTicketForm({ setShowForm, onTicketCreated }: CreateTicketF
     const categories = [
         { value: "general", label: t("public.support.categoryGeneral") || "General", icon: HelpCircle, bg: "bg-blue-500", text: "text-blue-600" },
         { value: "billing", label: t("public.support.categoryBilling") || "Billing", icon: CreditCard, bg: "bg-emerald-500", text: "text-emerald-600" },
-        { value: "technical", label: t("public.support.categoryTechnical") || "Technical", icon: Wrench, bg: "bg-orange-500", text: "text-orange-600" },
+        { value: "technical", label: t("public.support.categoryTechnical") || "Technical", icon: Wrench, bg: "bg-lime-500", text: "text-lime-600" },
         { value: "account", label: t("public.support.categoryAccount") || "Account", icon: User, bg: "bg-violet-500", text: "text-violet-600" },
         { value: "feature", label: t("public.support.categoryFeature") || "Feature", icon: Lightbulb, bg: "bg-pink-500", text: "text-pink-600" },
     ];

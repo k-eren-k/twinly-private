@@ -159,7 +159,7 @@ function TopicContent() {
     const otherReplies = topic.replies.filter(r => !r.isAccepted);
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans">
             <PublicNavbar />
             <BackgroundPattern />
 
@@ -320,7 +320,7 @@ function TopicContent() {
                                         <button
                                             onClick={handleSubmitReply}
                                             disabled={submitting || !replyContent.trim()}
-                                            className="px-8 py-2.5 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 transition-all disabled:opacity-50 flex items-center gap-2"
+                                            className="px-8 py-2.5 rounded-xl bg-indigo-600 text-[#0B0B0C] font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 transition-all disabled:opacity-50 flex items-center gap-2"
                                         >
                                             {submitting ? t("forum.posting") : t("forum.replyButton")}
                                             <Send className="w-4 h-4" />

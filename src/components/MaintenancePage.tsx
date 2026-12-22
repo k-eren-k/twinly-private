@@ -9,7 +9,7 @@ interface MaintenancePageProps {
 
 export function MaintenancePage({ message }: MaintenancePageProps) {
     return (
-        <div className="min-h-screen bg-[#09090b] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
+        <div className="min-h-screen bg-background text-white flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
             {/* Background Glow */}
             <div className="absolute top-0 left-0 w-full h-full">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
@@ -57,7 +57,7 @@ export function MaintenancePage({ message }: MaintenancePageProps) {
                 <div className="pt-12">
                     <Button 
                         onClick={() => window.location.reload()}
-                        className="bg-white text-black hover:bg-zinc-200 font-bold px-8 py-6 rounded-2xl transition-all hover:scale-105 active:scale-95 shadow-xl"
+                        className="bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold px-8 py-6 rounded-2xl transition-all hover:scale-105 active:scale-95 shadow-xl"
                     >
                         Check Again
                     </Button>

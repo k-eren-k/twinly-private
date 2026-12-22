@@ -19,7 +19,7 @@ const cn = (...classes: (string | undefined | null | false)[]) => classes.filter
 // 1. Modern Dinamik Arkaplan
 function ModernBackground() {
     return (
-        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-[#050505] transition-colors duration-500">
+        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-background transition-colors duration-500">
             {/* Çok ince, zarif grid */}
             <div
                 className="absolute inset-0 opacity-[0.3] dark:opacity-[0.15]"
@@ -113,8 +113,8 @@ const values = [
         descKey: "public.aboutPage.values.simplicity.desc",
         descFallback: "Complex AI tailored into a single intuitive interface.",
         icon: Target,
-        gradient: "from-orange-500/20 to-amber-500/20",
-        iconColor: "text-orange-500 dark:text-orange-400"
+        gradient: "from-lime-500/20 to-amber-500/20",
+        iconColor: "text-lime-500 dark:text-lime-400"
     },
     {
         titleKey: "public.aboutPage.values.identity.title",
@@ -136,7 +136,7 @@ function AboutContent() {
     const opacityHero = useTransform(scrollYProgress, [0, 0.2], [1, 0.5]);
 
     return (
-        <div className="min-h-screen text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30 transition-colors duration-500 bg-zinc-50/50 dark:bg-[#050505]">
+        <div className="min-h-screen text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30 transition-colors duration-500 bg-zinc-50/50 dark:bg-background">
             <PublicNavbar />
             <ModernBackground />
 
@@ -402,7 +402,7 @@ function AboutContent() {
                             </p>
 
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                                <Button size="lg" className="h-16 px-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xl shadow-xl hover:shadow-indigo-500/30 hover:scale-105 transition-all duration-300">
+                                <Button size="lg" className="h-16 px-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-bold text-xl shadow-xl hover:shadow-indigo-500/30 hover:scale-105 transition-all duration-300">
                                     {t("public.aboutPage.cta.button") || "Get Started Now"}
                                     <MoveRight className="w-6 h-6 ml-3" />
                                 </Button>

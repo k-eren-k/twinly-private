@@ -192,7 +192,7 @@ export function OnboardingModal({
         showCloseButton={false}
       >
         {/* Header gradient bar */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-amber-500 to-lime-500" />
 
         <div className="px-8 pt-7 pb-8">
           {/* Step indicators */}

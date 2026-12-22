@@ -162,7 +162,7 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
   return (
     <Dialog open={isOpen}>
       <DialogContent
-        className="sm:max-w-[560px] p-0 overflow-hidden bg-white/90 dark:bg-[#050505]/95 backdrop-blur-3xl border border-white/20 dark:border-white/10 sm:rounded-[40px] shadow-[0_0_50px_rgba(0,0,0,0.05)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)]"
+        className="sm:max-w-[560px] p-0 overflow-hidden bg-white/90 dark:bg-background/95 backdrop-blur-3xl border border-white/20 dark:border-white/10 sm:rounded-[40px] shadow-[0_0_50px_rgba(0,0,0,0.05)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)]"
         showCloseButton={false}
       >
         {/* Dynamic Background Glow based on active step */}
@@ -252,7 +252,7 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.3 }}
-                    className="mt-6 flex items-center gap-3 rounded-2xl border border-white/40 dark:border-white/5 bg-white/60 dark:bg-[#0a0a0a]/60 backdrop-blur-xl px-4 py-3.5 max-w-[420px] shadow-sm mx-auto"
+                    className="mt-6 flex items-center gap-3 rounded-2xl border border-white/40 dark:border-white/5 bg-white/60 dark:bg-background/60 backdrop-blur-xl px-4 py-3.5 max-w-[420px] shadow-sm mx-auto"
                   >
                     <div className="w-8 h-8 rounded-full flex items-center justify-center bg-emerald-500/10 text-emerald-500 shrink-0">
                       <CheckCircle2 className="w-4 h-4" />

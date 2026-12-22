@@ -177,16 +177,11 @@ export function PublicNavbar() {
                   <MagneticButton>
                     <Link href="/start" className="relative group block">
                       <button className={cn(
-                        "relative rounded-full px-5 py-2.5 text-sm font-bold flex items-center gap-2 overflow-hidden transition-all duration-300",
-                        "text-white shadow-xl hover:shadow-2xl hover:scale-105"
+                        "relative rounded-[10px] px-5 py-2.5 text-sm font-semibold flex items-center gap-2 overflow-hidden transition-colors duration-200",
+                        "bg-lime-400 text-[#0B0B0C] hover:bg-lime-300"
                       )}>
-                        <div
-                          className="absolute inset-0 z-0 bg-cover bg-center"
-                          style={{ backgroundImage: 'url("/images/turkey_background.png")' }}
-                        />
-                        <div className="absolute inset-0 z-1 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
-                        <span className="relative z-10 drop-shadow-md">{t("public.nav.getStarted") || "Get Started"}</span>
-                        <ArrowRight className="w-3.5 h-3.5 relative z-10 transition-transform duration-300 group-hover:translate-x-1 drop-shadow-md" />
+                        <span className="relative z-10">{t("public.nav.getStarted") || "Get Started"}</span>
+                        <ArrowRight className="w-3.5 h-3.5 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
                         <motion.div
                           className="absolute inset-0 z-2 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                           initial={{ x: "-100%" }}
@@ -204,7 +199,7 @@ export function PublicNavbar() {
                     {t("public.nav.login") || "Log in"}
                   </Link>
                   <Link href="/start">
-                    <button className="rounded-full px-4 py-1.5 text-xs font-black text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-500/20">
+                    <button className="rounded-full px-4 py-1.5 text-xs font-black text-[#0B0B0C] bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-500/20">
                       {t("public.nav.getStarted") || "Start"}
                     </button>
                   </Link>
@@ -238,7 +233,7 @@ export function PublicNavbar() {
                       "h-8 w-8 sm:h-9 sm:w-9 border-2 border-zinc-200 dark:border-zinc-800 transition-all duration-300 group-hover:scale-110 group-active:scale-95"
                     )}>
                       <AvatarImage src={session?.user?.image || ""} className="object-cover" />
-                      <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-bold">
+                      <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-[#0B0B0C] text-xs font-bold">
                         {session?.user?.name?.charAt(0)?.toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -361,7 +356,7 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
       href: "/features", 
       icon: Zap,
       description: language === 'tr' ? 'Güçlü özelliklerimizi keşfedin' : 'Explore our powerful features',
-      gradient: 'from-amber-500/10 to-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20'
+      gradient: 'from-lime-500/10 to-lime-500/10 text-lime-600 dark:text-lime-400 border-lime-500/20'
     },
     { 
       label: t("public.nav.about") || "About", 
@@ -483,7 +478,7 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
               onClick={() => setTheme(isDark ? "light" : "dark")}
               className="flex items-center justify-center gap-2 h-[42px] bg-white dark:bg-zinc-900 rounded-full border border-zinc-200/50 dark:border-white/5 p-2 font-bold text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-sm active:scale-95"
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-indigo-500" />}
+              {isDark ? <Sun className="w-4 h-4 text-lime-500" /> : <Moon className="w-4 h-4 text-indigo-500" />}
               <span>{isDark ? (language === 'tr' ? 'Açık' : 'Light') : (language === 'tr' ? 'Koyu' : 'Dark')}</span>
             </button>
           </div>
@@ -492,11 +487,6 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
           {!isAuthenticated ? (
             <div className="flex flex-col gap-3">
               <Link href="/start" onClick={onClose} className="relative group overflow-hidden flex items-center justify-center h-13 rounded-full text-white font-extrabold shadow-lg shadow-indigo-500/25 text-sm transition-all duration-300 hover:scale-[1.02] active:scale-95">
-                <div
-                  className="absolute inset-0 z-0 bg-cover bg-center"
-                  style={{ backgroundImage: 'url("/images/turkey_background.png")' }}
-                />
-                <div className="absolute inset-0 z-1 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
                 <span className="relative z-10 flex items-center gap-1.5">
                   {t("public.nav.getStarted") || "Get Started"}
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -513,7 +503,7 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
               <div className="flex items-center gap-3.5 p-3.5 bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/60 dark:border-white/10 shadow-sm">
                 <Avatar className="h-11 w-11 border border-zinc-200/80 dark:border-zinc-800">
                   <AvatarImage src={session?.user?.image || ""} className="object-cover" />
-                  <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-bold text-sm">
+                  <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-[#0B0B0C] font-bold text-sm">
                     {session?.user?.name?.charAt(0)?.toUpperCase()}
                   </AvatarFallback>
                 </Avatar>

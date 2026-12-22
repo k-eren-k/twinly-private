@@ -102,7 +102,7 @@ export function PendingRequests({ appointments }: PendingRequestsProps) {
                                         <div className="relative">
                                             <Avatar className="h-14 w-14 border-2 border-white dark:border-zinc-800 shadow-md ring-2 ring-zinc-100 dark:ring-zinc-800">
                                                 <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=${appointment.visitorName}`} />
-                                                <AvatarFallback className="bg-gradient-to-br from-amber-100 to-orange-100 text-amber-700 font-bold">{appointment.visitorName.charAt(0)}</AvatarFallback>
+                                                <AvatarFallback className="bg-gradient-to-br from-amber-100 to-lime-100 text-amber-700 font-bold">{appointment.visitorName.charAt(0)}</AvatarFallback>
                                             </Avatar>
                                             <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-amber-500 rounded-full border-2 border-white dark:border-zinc-900 flex items-center justify-center">
                                                 <ClockIcon className="w-3 h-3 text-white" />

@@ -270,7 +270,7 @@ export default function AdminUsersPage() {
                             {activeTab === "ip-bans" && (
                                 <button
                                     onClick={() => setShowIPModal(true)}
-                                    className="h-9 px-3 bg-white text-black text-xs sm:text-sm font-medium rounded-md hover:bg-zinc-200 transition-colors flex-1 sm:flex-none"
+                                    className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-xs sm:text-sm font-medium rounded-md hover:bg-lime-300 transition-colors flex-1 sm:flex-none"
                                 >
                                     Ban IP
                                 </button>
@@ -455,7 +455,7 @@ export default function AdminUsersPage() {
                         </div>
                         <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
                             <button onClick={() => setShowSubModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
-                            <button onClick={handleUpdateSub} className="h-9 px-3 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200">Save</button>
+                            <button onClick={handleUpdateSub} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">Save</button>
                         </div>
                     </div>
                 </div>
@@ -524,7 +524,7 @@ export default function AdminUsersPage() {
                         </div>
                         <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
                             <button onClick={() => setShowEditModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
-                            <button onClick={handleUpdateUser} className="h-9 px-3 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200">Save Changes</button>
+                            <button onClick={handleUpdateUser} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">Save Changes</button>
                         </div>
                     </div>
                 </div>

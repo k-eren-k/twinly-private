@@ -137,7 +137,7 @@ function FeaturesContent() {
             icon: Globe,
             title: t("public.features.languages95") || "95+ Languages",
             description: t("public.features.languages95Desc") || "Your twin speaks the world's languages fluently.",
-            color: "from-orange-500 to-amber-600",
+            color: "from-lime-500 to-amber-600",
             size: "md:col-span-1",
             items: [
                 t("public.features.realTimeTranslation") || "Real-time translation",
@@ -159,7 +159,7 @@ function FeaturesContent() {
     ];
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#050505] selection:bg-violet-500/30 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background selection:bg-violet-500/30 font-sans">
             <PublicNavbar />
 
             <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" />

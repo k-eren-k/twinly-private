@@ -43,7 +43,7 @@ interface ForumCategory {
 function Avatar({ name, className }: { name: string; className?: string }) {
     const colors = [
         "bg-gradient-to-br from-red-500 to-rose-600",
-        "bg-gradient-to-br from-orange-500 to-amber-600",
+        "bg-gradient-to-br from-lime-500 to-amber-600",
         "bg-gradient-to-br from-emerald-500 to-teal-600",
         "bg-gradient-to-br from-blue-500 to-indigo-600",
         "bg-gradient-to-br from-violet-500 to-purple-600",
@@ -159,7 +159,7 @@ function ForumContent() {
     };
 
     return (
-        <div className="min-h-screen bg-[#fafafa] dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/30 font-sans transition-colors duration-500">
+        <div className="min-h-screen bg-[#fafafa] dark:bg-background text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/30 font-sans transition-colors duration-500">
             <PublicNavbar />
             <BackgroundPattern />
 
@@ -211,7 +211,7 @@ function ForumContent() {
                                 </div>
                                 <Link
                                     href="/forum/new"
-                                    className="w-full md:w-auto h-16 px-10 rounded-[2rem] bg-indigo-600 hover:bg-indigo-700 text-white font-black flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/20 hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
+                                    className="w-full md:w-auto h-16 px-10 rounded-[2rem] bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-black flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/20 hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
                                 >
                                     <Sparkles className="w-5 h-5" />
                                     {t("forum.newTopic")}
@@ -346,7 +346,7 @@ function ForumContent() {
                                                         </div>
 
                                                         {/* Arrow Action */}
-                                                        <div className="hidden lg:flex self-center w-14 h-14 rounded-full bg-zinc-50 dark:bg-zinc-800 items-center justify-center text-zinc-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:rotate-[-45deg] transition-all duration-300">
+                                                        <div className="hidden lg:flex self-center w-14 h-14 rounded-full bg-zinc-50 dark:bg-zinc-800 items-center justify-center text-zinc-300 group-hover:bg-indigo-600 group-hover:text-[#0B0B0C] group-hover:rotate-[-45deg] transition-all duration-300">
                                                             <ArrowRight className="w-6 h-6" />
                                                         </div>
                                                     </div>
@@ -362,12 +362,12 @@ function ForumContent() {
                         <aside className="lg:col-span-4 space-y-10">
 
                             {/* Trending Topics Card */}
-                            <div className="relative group rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white shadow-[0_20px_50px_rgba(79,70,229,0.3)] overflow-hidden">
+                            <div className="relative group rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-[#0B0B0C] shadow-[0_20px_50px_rgba(79,70,229,0.3)] overflow-hidden">
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-white/20 rounded-full blur-[60px] -mr-16 -mt-16 animate-pulse" />
                                 <div className="relative z-10">
                                     <div className="flex items-center gap-3 mb-6">
                                         <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center">
-                                            <Flame className="w-6 h-6 text-orange-400" fill="currentColor" />
+                                            <Flame className="w-6 h-6 text-lime-400" fill="currentColor" />
                                         </div>
                                         <h3 className="text-xl font-black tracking-tight">{t("forum.trendingNow")}</h3>
                                     </div>
@@ -461,7 +461,7 @@ function ForumContent() {
                             { icon: Heart, title: t("forum.humanCentric") || "Human Centric", desc: t("forum.humanCentricDesc") || "Built by developers for developers. We value empathy and constructive feedback." }
                         ].map((item, i) => (
                             <div key={i} className="group">
-                                <div className="w-16 h-16 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 flex items-center justify-center mx-auto mb-8 shadow-sm group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                                <div className="w-16 h-16 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 flex items-center justify-center mx-auto mb-8 shadow-sm group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-[#0B0B0C] transition-all duration-300">
                                     <item.icon className="w-8 h-8" />
                                 </div>
                                 <h4 className="text-xl font-black mb-4 tracking-tight">{item.title}</h4>

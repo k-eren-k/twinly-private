@@ -101,7 +101,7 @@ function GDPRContent() {
     ], [t]);
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans">
             <PublicNavbar />
             <BackgroundPattern />
 
@@ -139,7 +139,7 @@ function GDPRContent() {
                         </div>
                     </div>
                     <div className="p-8 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm flex items-center gap-6 group hover:border-indigo-500/50 transition-all">
-                        <div className="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-xl shadow-indigo-500/20 group-hover:scale-110 transition-transform">
+                        <div className="w-16 h-16 rounded-2xl bg-indigo-600 text-[#0B0B0C] flex items-center justify-center shadow-xl shadow-indigo-500/20 group-hover:scale-110 transition-transform">
                             <Mail className="w-8 h-8" />
                         </div>
                         <div>

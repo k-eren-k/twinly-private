@@ -84,7 +84,7 @@ function BackgroundGlow() {
 export default function NotFound() {
     return (
         <LanguageProvider>
-            <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 font-sans flex flex-col selection:bg-violet-500/30">
+            <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans flex flex-col selection:bg-violet-500/30">
                 <PublicNavbar />
                 <BackgroundGlow />
 
@@ -179,7 +179,7 @@ function NotFoundContent() {
 
                         <Link
                             href={`/signup?username=${claimedUsername}`}
-                            className="group relative w-full flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold py-3.5 px-6 rounded-full transition-all shadow-lg hover:shadow-violet-500/25 overflow-hidden"
+                            className="group relative w-full flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-[#0B0B0C] font-bold py-3.5 px-6 rounded-full transition-all shadow-lg hover:shadow-violet-500/25 overflow-hidden"
                         >
                             <span className="relative z-10 text-sm">{t('public.notfound.signupAs', { claimedUsername })}</span>
                             <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
