@@ -36,7 +36,7 @@ function BackgroundPattern() {
     return (
         <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1f2937_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full bg-gradient-to-b from-violet-500/[0.03] to-transparent blur-3xl" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full bg-transparent blur-3xl" />
         </div>
     );
 }
@@ -57,7 +57,7 @@ function ScrollProgress() {
                 <motion.button
                     initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white dark:bg-zinc-900 rounded-full shadow-2xl border border-zinc-200 dark:border-zinc-800 hover:scale-110 transition-transform group"
+                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white dark:bg-zinc-900 rounded-full shadow-none border border-zinc-200 dark:border-zinc-800 transition-transform group"
                 >
                     <svg className="absolute w-full h-full -rotate-90 p-1" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="45" pathLength="1" className="stroke-zinc-200 dark:stroke-zinc-800 fill-none stroke-[3px]" />
@@ -144,10 +144,10 @@ function PrivacyContent() {
 
     const getColorClasses = (color: string) => {
         switch (color) {
-            case "blue": return "bg-blue-500 text-white shadow-blue-500/30";
-            case "violet": return "bg-violet-500 text-white shadow-violet-500/30";
-            case "emerald": return "bg-emerald-500 text-white shadow-emerald-500/30";
-            case "rose": return "bg-rose-500 text-white shadow-rose-500/30";
+            case "blue": return "bg-blue-500 text-white";
+            case "violet": return "bg-violet-500 text-white";
+            case "emerald": return "bg-emerald-500 text-white";
+            case "rose": return "bg-rose-500 text-white";
             default: return "bg-zinc-500 text-white";
         }
     };
@@ -191,9 +191,9 @@ function PrivacyContent() {
                                     key={section.id}
                                     onClick={() => document.getElementById(section.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
                                     className={cn(
-                                        "w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all",
+                                        "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all",
                                         activeSection === section.id
-                                            ? "bg-violet-600 text-white shadow-lg shadow-violet-600/20"
+                                            ? "bg-violet-600 text-white shadow-lg"
                                             : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                                     )}
                                 >
@@ -214,7 +214,7 @@ function PrivacyContent() {
                                 className="scroll-mt-32"
                             >
                                 <motion.div variants={itemVariants} className="flex items-center gap-4 mb-10">
-                                    <div className={cn("w-14 h-14 rounded-3xl flex items-center justify-center shadow-xl", getColorClasses(section.color))}>
+                                    <div className={cn("w-14 h-14 rounded-xl flex items-center justify-center shadow-none", getColorClasses(section.color))}>
                                         <section.icon className="w-7 h-7" />
                                     </div>
                                     <div>
@@ -228,9 +228,9 @@ function PrivacyContent() {
                                         <motion.div
                                             key={idx}
                                             variants={itemVariants}
-                                            className="group p-8 rounded-[2.5rem] bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 transition-all duration-500"
+                                            className="group p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 transition-all duration-500"
                                         >
-                                            <div className="w-12 h-12 rounded-2xl bg-white dark:bg-zinc-800 flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-[#0B0B0C] transition-all duration-500">
+                                            <div className="w-12 h-12 rounded-xl bg-white dark:bg-zinc-800 flex items-center justify-center mb-6 shadow-sm group-hover:bg-violet-600 group-hover:text-[#0B0B0C] transition-all duration-500">
                                                 <item.icon className="w-5 h-5" />
                                             </div>
                                             <h3 className="text-lg font-bold mb-3">{item.subtitle}</h3>
@@ -245,7 +245,7 @@ function PrivacyContent() {
 
                         <motion.section
                             variants={itemVariants}
-                            className="p-10 md:p-16 rounded-[3.5rem] bg-zinc-900 text-white relative overflow-hidden group"
+                            className="p-10 md:p-16 rounded-xl bg-zinc-900 text-white relative overflow-hidden group"
                         >
                             <div className="absolute top-0 right-0 w-96 h-96 bg-violet-600/20 blur-[100px] -mr-48 -mt-48 rounded-full" />
                             <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/10 blur-[100px] -ml-48 -mb-48 rounded-full" />
@@ -260,7 +260,7 @@ function PrivacyContent() {
                                     </p>
                                     <div className="space-y-4">
                                         <div className="flex items-center gap-4 group/item">
-                                            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center group-hover/item:bg-violet-600 transition-colors">
+                                            <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center group-hover/item:bg-violet-600 transition-colors">
                                                 <Mail className="w-5 h-5" />
                                             </div>
                                             <div>
@@ -269,13 +269,13 @@ function PrivacyContent() {
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-4">
-                                            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+                                            <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
                                                 <CheckCircle2 className="w-5 h-5" />
                                             </div>
                                             <span className="font-bold">GDPR & KVKK Compliant</span>
                                         </div>
                                         <div className="flex items-center gap-4">
-                                            <div className="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-500 flex items-center justify-center">
+                                            <div className="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-500 flex items-center justify-center">
                                                 <Clock className="w-5 h-5" />
                                             </div>
                                             <span>24h Response</span>
@@ -283,9 +283,9 @@ function PrivacyContent() {
                                     </div>
                                 </div>
 
-                                <div className="bg-white/5 border border-white/10 p-8 rounded-3xl backdrop-blur-md">
+                                <div className="bg-white/5 border border-white/10 p-8 rounded-xl ">
                                     <div className="flex items-center gap-3 mb-6 pb-6 border-b border-white/10">
-                                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center font-bold text-[#0B0B0C]">
+                                        <div className="w-10 h-10 rounded-full bg-lime-400 flex items-center justify-center font-bold text-[#0B0B0C]">
                                             HQ
                                         </div>
                                         <div>

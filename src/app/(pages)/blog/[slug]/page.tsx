@@ -28,7 +28,7 @@ function ScrollProgress() {
 
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-indigo-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1.5 bg-transparent z-50 origin-left"
             style={{ scaleX }}
         />
     );
@@ -188,7 +188,7 @@ function BlogPostContent() {
                             className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm text-zinc-500"
                         >
                             <div className="flex items-center gap-2">
-                                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-[#0B0B0C] font-bold shadow-md">
+                                <div className="w-8 h-8 rounded-full bg-lime-400 flex items-center justify-center text-[#0B0B0C] font-bold shadow-md">
                                     {post.author.charAt(0)}
                                 </div>
                                 <span className="font-medium text-zinc-900 dark:text-white">{post.author}</span>
@@ -234,7 +234,7 @@ function BlogPostContent() {
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 0.2 }}
-                                className={`w-full aspect-[21/9] rounded-3xl overflow-hidden mb-12 shadow-2xl ${post.coverImage.includes('from-') ? `bg-gradient-to-br ${post.coverImage}` : ''}`}
+                                className={`w-full aspect-[21/9] rounded-xl overflow-hidden mb-12 shadow-none ${post.coverImage.includes('from-') ? `bg-gradient-to-br ${post.coverImage}` : ''}`}
                             >
                                 {!post.coverImage.includes('from-') && (
                                     <img src={post.coverImage} alt={post.title} className="w-full h-full object-cover" />
@@ -249,7 +249,7 @@ function BlogPostContent() {
                             prose-p:text-zinc-600 dark:prose-p:text-zinc-300 prose-p:leading-relaxed 
                             prose-a:text-violet-600 dark:prose-a:text-violet-400 prose-a:no-underline hover:prose-a:underline
                             prose-blockquote:border-l-4 prose-blockquote:border-violet-500 prose-blockquote:bg-zinc-50 dark:prose-blockquote:bg-zinc-900/50 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-xl prose-blockquote:italic
-                            prose-img:rounded-2xl prose-img:shadow-xl
+                            prose-img:rounded-xl prose-img:shadow-none
                         ">
                             <div dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, '<br/>') }} />
                         </article>
@@ -264,8 +264,8 @@ function BlogPostContent() {
                         </div>
 
                         {/* Author Bio */}
-                        <div className="mt-16 p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
-                            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-[#0B0B0C] text-2xl font-bold shrink-0 shadow-lg">
+                        <div className="mt-16 p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
+                            <div className="w-20 h-20 rounded-full bg-lime-400 flex items-center justify-center text-[#0B0B0C] text-2xl font-bold shrink-0 shadow-lg">
                                 {post.author.charAt(0)}
                             </div>
                             <div>
@@ -299,10 +299,10 @@ function BlogPostContent() {
                     <div className="grid md:grid-cols-3 gap-8">
                         {[1, 2, 3].map((i) => (
                             <Link key={i} href="#" className="group">
-                                <div className="aspect-video rounded-2xl bg-zinc-100 dark:bg-zinc-900 overflow-hidden mb-4 relative">
-                                    <div className={`absolute inset-0 bg-gradient-to-br ${i === 1 ? 'from-blue-500 to-cyan-500' : i === 2 ? 'from-emerald-500 to-teal-500' : 'from-orange-500 to-red-500'} opacity-80`} />
+                                <div className="aspect-video rounded-xl bg-zinc-100 dark:bg-zinc-900 overflow-hidden mb-4 relative">
+                                    <div className={`absolute inset-0 bg-transparent ${i === 1 ? 'from-blue-500' : i === 2 ? 'from-emerald-500' : 'from-orange-500'} opacity-80`} />
                                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20">
-                                        <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+                                        <div className="w-12 h-12 rounded-full bg-white/20  flex items-center justify-center text-white">
                                             <PlayCircle className="w-6 h-6" />
                                         </div>
                                     </div>

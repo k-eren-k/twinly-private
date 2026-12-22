@@ -59,7 +59,7 @@ export function NeonZenith({ profile }: { profile: ProfileData }) {
                             />
                             <Avatar className="w-40 h-40 md:w-56 md:h-56 border-2 border-black relative z-10 p-1 bg-black">
                                 <AvatarImage src={profile.avatarUrl || ""} className="object-cover rounded-full" />
-                                <AvatarFallback className="bg-zinc-900 text-3xl font-black text-magenta-500">
+                                <AvatarFallback className="bg-o-zinc-900 text-3xl font-black text-magenta-500">
                                     {profile.name.slice(0, 2).toUpperCase()}
                                 </AvatarFallback>
                             </Avatar>
@@ -79,7 +79,7 @@ export function NeonZenith({ profile }: { profile: ProfileData }) {
                                 </h1>
                             </div>
 
-                            <p className="text-lg md:text-xl text-zinc-400 font-medium tracking-widest uppercase">
+                            <p className="text-lg md:text-xl text-o-zinc-400 font-medium tracking-widest uppercase">
                                 {profile.headline}
                             </p>
 
@@ -107,35 +107,35 @@ export function NeonZenith({ profile }: { profile: ProfileData }) {
 
                     {/* --- SPECS SECTION --- */}
                     <div className="grid md:grid-cols-3 gap-1 mb-24 bg-white/5 border border-white/5 p-[1px]">
-                        <div className="bg-[#0a0a0a] p-10 space-y-6 border border-white/5 transition-colors hover:bg-zinc-900/50">
-                            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Bio / Params</h2>
-                            <p className="text-sm leading-relaxed text-zinc-300">
+                        <div className="bg-[#0a0a0a] p-10 space-y-6 border border-white/5 transition-colors hover:bg-o-zinc-900/50">
+                            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-o-zinc-600">Bio / Params</h2>
+                            <p className="text-sm leading-relaxed text-o-zinc-300">
                                 {profile.bio}
                             </p>
                         </div>
-                        <div className="bg-[#0a0a0a] p-10 space-y-6 border border-white/5 transition-colors hover:bg-zinc-900/50">
-                            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Skills / Modules</h2>
+                        <div className="bg-[#0a0a0a] p-10 space-y-6 border border-white/5 transition-colors hover:bg-o-zinc-900/50">
+                            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-o-zinc-600">Skills / Modules</h2>
                             <div className="flex flex-col gap-3">
                                 {profile.skills.map((skill, i) => (
                                     <div key={i} className="flex items-center gap-3 group">
                                         <div className="w-1.5 h-1.5 bg-magenta-500 rounded-full group-hover:scale-150 transition-transform" />
-                                        <span className="text-xs font-bold text-zinc-400 group-hover:text-white transition-colors">{skill}</span>
+                                        <span className="text-xs font-bold text-o-zinc-400 group-hover:text-white transition-colors">{skill}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
-                        <div className="bg-[#0a0a0a] p-10 space-y-6 border border-white/5 transition-colors hover:bg-zinc-900/50">
-                            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Hardware / Data</h2>
+                        <div className="bg-[#0a0a0a] p-10 space-y-6 border border-white/5 transition-colors hover:bg-o-zinc-900/50">
+                            <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-o-zinc-600">Hardware / Data</h2>
                             <div className="space-y-4 pt-2">
                                 <div className="flex justify-between text-[10px] font-black text-cyan-400">
                                     <span>Signal</span>
                                     <span>Optimum</span>
                                 </div>
-                                <div className="h-1 bg-zinc-900 relative">
+                                <div className="h-1 bg-o-zinc-900 relative">
                                     <div className="absolute inset-0 bg-cyan-500/20 animate-pulse" />
                                     <div className="h-full bg-cyan-500 w-[88%]" />
                                 </div>
-                                <p className="text-[9px] text-zinc-600 leading-relaxed uppercase">Neural synchrony at 88% capacity. Connection status: Stable.</p>
+                                <p className="text-[9px] text-o-zinc-600 leading-relaxed uppercase">Neural synchrony at 88% capacity. Connection status: Stable.</p>
                             </div>
                         </div>
                     </div>
@@ -154,14 +154,14 @@ export function NeonZenith({ profile }: { profile: ProfileData }) {
                                     <Cpu className="w-16 h-16" />
                                 </div>
                                 <div className="relative z-10 flex flex-col items-center text-center gap-6">
-                                    <div className="w-14 h-14 rounded-full border border-zinc-800 flex items-center justify-center text-zinc-700 group-hover:border-cyan-500 group-hover:text-cyan-500 transition-all">
+                                    <div className="w-14 h-14 rounded-full border border-o-zinc-800 flex items-center justify-center text-o-zinc-700 group-hover:border-cyan-500 group-hover:text-cyan-500 transition-all">
                                         <Globe className="w-6 h-6" />
                                     </div>
                                     <div className="space-y-2">
-                                        <span className="block text-sm font-black uppercase tracking-widest text-zinc-300 group-hover:text-white transition-colors">
+                                        <span className="block text-sm font-black uppercase tracking-widest text-o-zinc-300 group-hover:text-white transition-colors">
                                             {link.title}
                                         </span>
-                                        <div className="text-[8px] font-black text-zinc-700 uppercase tracking-[0.3em]">Access Point {i + 1}</div>
+                                        <div className="text-[8px] font-black text-o-zinc-700 uppercase tracking-[0.3em]">Access Point {i + 1}</div>
                                     </div>
                                 </div>
                             </a>
@@ -172,7 +172,7 @@ export function NeonZenith({ profile }: { profile: ProfileData }) {
                     <div className="space-y-12 mb-24">
                         <div className="flex items-center gap-6">
                             <div className="h-[2px] w-12 bg-magenta-500" />
-                            <h2 className="text-xs font-black uppercase tracking-[0.5em] text-zinc-500 italic">Central Processing Unit</h2>
+                            <h2 className="text-xs font-black uppercase tracking-[0.5em] text-o-zinc-500 italic">Central Processing Unit</h2>
                         </div>
                         <div className="min-h-[400px]">
                             {profile.parsedWidgetSettings && (
@@ -195,7 +195,7 @@ export function NeonZenith({ profile }: { profile: ProfileData }) {
                             <h3 className="text-xl font-black tracking-tighter uppercase italic leading-none flex items-center gap-2">
                                 <span className="text-magenta-500">_</span>{profile.name}
                             </h3>
-                            <p className="text-[9px] font-black text-zinc-700 tracking-[0.4em] uppercase">Zenith Protocol — {new Date().getFullYear()}</p>
+                            <p className="text-[9px] font-black text-o-zinc-700 tracking-[0.4em] uppercase">Zenith Protocol — {new Date().getFullYear()}</p>
                         </div>
                         <Branding />
                         <div className="flex items-center gap-6 opacity-30 grayscale hover:grayscale-0 transition-all">
@@ -228,12 +228,12 @@ export function NeonZenith({ profile }: { profile: ProfileData }) {
                                 className="absolute left-0 right-0 h-40 bg-gradient-to-b from-transparent via-cyan-500/10 to-transparent pointer-events-none"
                             />
 
-                            <div className="p-8 border-b border-white/5 flex items-center justify-between bg-zinc-950">
+                            <div className="p-8 border-b border-white/5 flex items-center justify-between bg-o-zinc-950">
                                 <div className="flex items-center gap-4">
                                     <div className="w-2 h-2 bg-magenta-500 rounded-full animate-ping" />
                                     <span className="text-[10px] font-black uppercase tracking-[0.3em]">Zenith_Neural_Bot_v9.0</span>
                                 </div>
-                                <button onClick={() => setIsChatOpen(false)} className="text-zinc-500 hover:text-white transition-colors">
+                                <button onClick={() => setIsChatOpen(false)} className="text-o-zinc-500 hover:text-white transition-colors">
                                     <X className="w-4 h-4" />
                                 </button>
                             </div>

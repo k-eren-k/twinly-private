@@ -54,7 +54,7 @@ export function InvoiceDetailClient({ invoice, user }: InvoiceDetailClientProps)
                 {/* Invoice Header */}
                 <div className="flex justify-between items-start mb-12">
                     <div className="space-y-1">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-zinc-900 to-black dark:from-white dark:to-zinc-200 mb-4 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-xl bg-card mb-4 flex items-center justify-center">
                             <span className="font-bold text-white dark:text-black">F</span>
                         </div>
                         <h1 className="text-2xl font-bold">{t("billing.invoice")}</h1>

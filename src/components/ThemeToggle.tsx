@@ -45,7 +45,7 @@ export function ThemeToggle() {
             
             <DropdownMenuContent 
                 align="end" 
-                className="w-40 p-2 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl border-zinc-200 dark:border-zinc-800 shadow-xl rounded-2xl animate-in fade-in-0 zoom-in-95"
+                className="w-40 p-2 bg-white/90 dark:bg-zinc-950/90  border-zinc-200 dark:border-zinc-800 shadow-none rounded-xl animate-in fade-in-0 zoom-in-95"
             >
                 <DropdownMenuLabel className="text-xs font-medium text-zinc-400 px-2 py-1.5 uppercase tracking-wider">
                     Appearance

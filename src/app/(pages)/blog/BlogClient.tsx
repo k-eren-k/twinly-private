@@ -73,9 +73,9 @@ function SpotlightCard({
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
             className={cn(
-                "relative overflow-hidden rounded-[2rem] border transition-all duration-300 bg-white dark:bg-zinc-900",
+                "relative overflow-hidden rounded-xl border transition-all duration-300 bg-white dark:bg-zinc-900",
                 "border-zinc-200 dark:border-zinc-800",
-                !noHover && "hover:shadow-2xl hover:shadow-violet-500/5 hover:-translate-y-1",
+                !noHover && "hover:shadow-none hover:-translate-y-1",
                 className
             )}
         >
@@ -108,7 +108,7 @@ function ScrollProgress() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.5, y: 20 }}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md rounded-full shadow-lg border border-zinc-200 dark:border-zinc-800 group hover:scale-110 transition-transform"
+                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white/80 dark:bg-zinc-900/80  rounded-full shadow-lg border border-zinc-200 dark:border-zinc-800 group transition-transform"
                 >
                     <svg className="absolute w-full h-full -rotate-90 p-1" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="45" pathLength="1" className="stroke-zinc-200 dark:stroke-zinc-800 fill-none stroke-[3px]" />
@@ -125,7 +125,7 @@ function SkeletonLoader() {
     return (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="flex flex-col h-[400px] bg-white dark:bg-zinc-900 rounded-[2rem] border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+                <div key={i} className="flex flex-col h-[400px] bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
                     <div className="h-48 bg-zinc-100 dark:bg-zinc-800 animate-pulse" />
                     <div className="p-6 space-y-4 flex-1">
                         <div className="h-6 w-20 bg-zinc-100 dark:bg-zinc-800 rounded-full animate-pulse" />
@@ -192,13 +192,13 @@ export function BlogContent() {
             <main className="relative z-10 flex-grow pt-32 md:pt-40 pb-20 px-4">
                 <div className="max-w-7xl mx-auto">
                     <motion.div style={{ y: yHero, opacity: opacityHero }} className="text-center mb-20 md:mb-24">
-                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/10 backdrop-blur-md mb-8 shadow-sm">
+                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/10  mb-8 shadow-sm">
                             <Sparkles className="w-4 h-4 text-violet-500" />
                             <span className="text-sm font-medium text-zinc-600 dark:text-zinc-300">{t("public.blog.subtitle") || "The Twinly Journal"}</span>
                         </motion.div>
                         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8">
                             {t("public.blog.heroTitleLine1") || "Refining the"}<br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 dark:from-violet-400 dark:via-indigo-400 dark:to-violet-400 animate-gradient-x">
+                            <span className="text-lime-400">
                                 {t("public.blog.heroTitleHighlight") || "Narrative."}
                             </span>
                         </motion.h1>
@@ -208,17 +208,17 @@ export function BlogContent() {
                     </motion.div>
 
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="sticky top-24 z-30 mb-16 px-4">
-                        <div className="p-2 rounded-[2rem] bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/50 dark:border-white/10 shadow-xl shadow-zinc-200/20 dark:shadow-black/20 flex flex-col md:flex-row gap-2 max-w-4xl mx-auto">
+                        <div className="p-2 rounded-xl bg-white/80 dark:bg-zinc-900/80  border border-zinc-200/50 dark:border-white/10 shadow-none dark:shadow-black/20 flex flex-col md:flex-row gap-2 max-w-4xl mx-auto">
                             <div className="flex-1 overflow-x-auto thin-scrollbar flex items-center gap-1 p-1">
                                 {categories.map(cat => (
-                                    <button key={cat.value} onClick={() => setSelectedCategory(cat.value)} className={`px-5 py-2.5 rounded-[1.5rem] text-sm font-medium transition-all whitespace-nowrap ${selectedCategory === cat.value ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-md" : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:text-zinc-400"}`}>
+                                    <button key={cat.value} onClick={() => setSelectedCategory(cat.value)} className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap ${selectedCategory === cat.value ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-md" : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:text-zinc-400"}`}>
                                         {cat.label}
                                     </button>
                                 ))}
                             </div>
                             <div className="w-full md:w-72 relative group">
                                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 group-focus-within:text-violet-500 transition-colors" />
-                                <input type="text" placeholder={t("public.blog.searchPlaceholder") || "Search articles..."} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full h-full min-h-[48px] pl-11 pr-6 rounded-[1.5rem] bg-zinc-50 dark:bg-zinc-950/50 border-none focus:ring-2 focus:ring-violet-500/20 text-sm transition-all" />
+                                <input type="text" placeholder={t("public.blog.searchPlaceholder") || "Search articles..."} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full h-full min-h-[48px] pl-11 pr-6 rounded-xl bg-zinc-50 dark:bg-zinc-950/50 border-none focus:ring-2 focus:ring-violet-500/20 text-sm transition-all" />
                             </div>
                         </div>
                     </motion.div>
@@ -226,7 +226,7 @@ export function BlogContent() {
                     {loading ? (
                         <SkeletonLoader />
                     ) : regularPosts.length === 0 ? (
-                        <div className="text-center py-32 bg-zinc-50/50 dark:bg-zinc-900/30 rounded-[3rem] border border-zinc-200 dark:border-zinc-800">
+                        <div className="text-center py-32 bg-zinc-50/50 dark:bg-zinc-900/30 rounded-xl border border-zinc-200 dark:border-zinc-800">
                             <Search className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
                             <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">{t("public.blog.noPostsFound") || "No articles found"}</h3>
                             <p className="text-zinc-500 mb-6">{t("public.blog.tryAdjustingFilters") || "Try adjusting your filters."}</p>
@@ -244,12 +244,12 @@ export function BlogContent() {
                                     >
                                         <div className="w-full lg:w-3/5 relative min-h-[300px] lg:min-h-[600px] overflow-hidden shrink-0">
                                             {featuredPost.coverImage ? (
-                                                <img src={featuredPost.coverImage} alt={featuredPost.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                                <img src={featuredPost.coverImage} alt={featuredPost.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700" />
                                             ) : (
                                                 <div className="absolute inset-0 bg-zinc-100 dark:bg-zinc-800" />
                                             )}
                                             <div className="absolute top-6 left-6 z-20">
-                                                <span className="px-4 py-2 bg-white/90 dark:bg-black/80 backdrop-blur-md rounded-full text-xs font-bold text-violet-600 uppercase tracking-wider border border-white/20 shadow-lg flex items-center gap-2">
+                                                <span className="px-4 py-2 bg-white/90 dark:bg-black/80  rounded-full text-xs font-bold text-violet-600 uppercase tracking-wider border border-white/20 shadow-lg flex items-center gap-2">
                                                     <Flame className="w-3 h-3 fill-violet-600" />
                                                     {t("public.blog.featured") || "Featured"}
                                                 </span>
@@ -297,9 +297,9 @@ export function BlogContent() {
                                                 contentClassName="flex flex-col p-0 h-full w-full"
                                             >
                                                 <div className="relative aspect-[16/10] overflow-hidden border-b border-zinc-100 dark:border-zinc-800/50">
-                                                    {post.coverImage && <img src={post.coverImage} alt={post.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />}
+                                                    {post.coverImage && <img src={post.coverImage} alt={post.title} className="w-full h-full object-cover transition-transform duration-700" />}
                                                     <div className="absolute top-4 left-4">
-                                                        <span className={`px-2.5 py-1 rounded-[0.8rem] text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-sm border ${getCategoryStyle(post.category).bg} ${getCategoryStyle(post.category).text} ${getCategoryStyle(post.category).border} bg-opacity-90`}>
+                                                        <span className={`px-2.5 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider  shadow-sm border ${getCategoryStyle(post.category).bg} ${getCategoryStyle(post.category).text} ${getCategoryStyle(post.category).border} bg-opacity-90`}>
                                                             {post.category}
                                                         </span>
                                                     </div>
@@ -326,19 +326,19 @@ export function BlogContent() {
                         </div>
                     )}
 
-                    <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-32 relative rounded-[3rem] overflow-hidden px-6 py-20 text-center text-white isolate shadow-2xl shadow-violet-900/20">
+                    <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-32 relative rounded-xl overflow-hidden px-6 py-20 text-center text-white isolate shadow-none">
                         <div className="absolute inset-0 bg-zinc-900 dark:bg-black z-[-2]" />
-                        <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 via-transparent to-indigo-600/20 z-[-1]" />
+                        <div className="absolute inset-0 bg-transparent z-[-1]" />
                         <div className="absolute -top-24 -right-24 w-[500px] h-[500px] bg-violet-500 rounded-full blur-[120px] opacity-20 z-[-1]" />
                         <div className="absolute -bottom-24 -left-24 w-[400px] h-[400px] bg-indigo-500 rounded-full blur-[100px] opacity-20 z-[-1]" />
                         <div className="max-w-xl mx-auto space-y-8 relative z-10">
-                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-[1.5rem] bg-white/5 border border-white/10 backdrop-blur-xl mb-2 shadow-inner"><Mail className="w-7 h-7 text-white" /></div>
+                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-white/5 border border-white/10  mb-2 shadow-inner"><Mail className="w-7 h-7 text-white" /></div>
                             <div>
                                 <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">{t("public.blog.newsletter.title") || "Stay ahead of the curve"}</h2>
                                 <p className="text-lg text-zinc-400">{t("public.blog.newsletter.subtitle") || "Weekly insights on AI architecture and digital identity. No spam, ever."}</p>
                             </div>
                             <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-                                <input type="email" placeholder={t("public.blog.newsletter.emailPlaceholder") || "Enter your email address"} className="flex-1 px-6 py-4 rounded-full bg-white/5 border border-white/10 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:bg-white/10 backdrop-blur-sm transition-all" />
+                                <input type="email" placeholder={t("public.blog.newsletter.emailPlaceholder") || "Enter your email address"} className="flex-1 px-6 py-4 rounded-full bg-white/5 border border-white/10 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:bg-white/10  transition-all" />
                                 <Button size="lg" className="rounded-full bg-white text-zinc-950 hover:bg-zinc-200 h-auto py-4 px-8 font-bold text-base shadow-lg shadow-white/10">{t("public.blog.newsletter.subscribe") || "Subscribe"}</Button>
                             </form>
                         </div>

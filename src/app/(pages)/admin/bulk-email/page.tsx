@@ -15,7 +15,7 @@ export default function BulkEmailPage() {
                 <div className="absolute top-0 left-0 w-full h-96 bg-indigo-500/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none" />
 
                 {/* Header */}
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-10">
+                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50  flex items-center justify-between px-8 sticky top-0 z-10">
                     <div className="flex items-center gap-4">
                         <Link href="/admin" className="p-2 hover:bg-zinc-800 rounded-lg transition-colors group">
                             <LayoutDashboard className="w-5 h-5 text-zinc-400 group-hover:text-white" />

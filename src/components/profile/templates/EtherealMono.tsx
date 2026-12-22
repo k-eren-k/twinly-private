@@ -163,7 +163,7 @@ export function EtherealMono({ profile }: { profile: ProfileData }) {
                                 <div className="absolute -inset-2 border-[0.5px] border-black/5 rounded-full rotate-45 transition-transform duration-1000 group-hover:rotate-90" />
                                 <Avatar className="w-32 h-32 md:w-44 md:h-44 archival-border shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] bg-[#fbfaf5] p-1.5 transition-transform duration-700">
                                     <AvatarImage src={profile.avatarUrl || ""} className="object-cover rounded-full hover-image-reveal" />
-                                    <AvatarFallback className="bg-zinc-100 text-[#171717] text-3xl font-mono-eth font-light tracking-widest uppercase">
+                                    <AvatarFallback className="bg-o-zinc-100 text-[#171717] text-3xl font-mono-eth font-light tracking-widest uppercase">
                                         {profile.name ? profile.name.slice(0, 2).toUpperCase() : "??"}
                                     </AvatarFallback>
                                 </Avatar>

@@ -188,11 +188,11 @@ export function OnboardingModal({
   return (
     <Dialog open={isOpen}>
       <DialogContent
-        className="sm:max-w-[520px] p-0 overflow-hidden bg-white dark:bg-[#0f0f0f] border-zinc-200 dark:border-zinc-800 sm:rounded-[32px] shadow-2xl"
+        className="sm:max-w-[520px] p-0 overflow-hidden bg-white dark:bg-[#0f0f0f] border-zinc-200 dark:border-zinc-800 sm:rounded-[32px] shadow-none"
         showCloseButton={false}
       >
         {/* Header gradient bar */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-amber-500 to-lime-500" />
+        <div className="h-1.5 w-full bg-amber-400" />
 
         <div className="px-8 pt-7 pb-8">
           {/* Step indicators */}
@@ -213,7 +213,7 @@ export function OnboardingModal({
           {step === 'username' && (
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="p-3 bg-amber-50 dark:bg-amber-500/10 rounded-2xl shrink-0">
+                <div className="p-3 bg-amber-50 dark:bg-amber-500/10 rounded-xl shrink-0">
                   <User className="w-6 h-6 text-amber-500" />
                 </div>
                 <div>
@@ -275,7 +275,7 @@ export function OnboardingModal({
           {step === 'avatar' && (
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-2xl shrink-0">
+                <div className="p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl shrink-0">
                   <User className="w-6 h-6 text-indigo-500" />
                 </div>
                 <div>
@@ -320,7 +320,7 @@ export function OnboardingModal({
                         <button
                           key={num}
                           onClick={() => { setAvatarUrl(url); setError(''); }}
-                          className={`aspect-square rounded-2xl overflow-hidden border-4 transition-all ${avatarUrl === url ? 'border-amber-500 scale-105 shadow-lg' : 'border-transparent hover:scale-105 hover:shadow bg-zinc-100 dark:bg-zinc-800'}`}
+                          className={`aspect-square rounded-xl overflow-hidden border-4 transition-all ${avatarUrl === url ? 'border-amber-500 scale-105 shadow-lg' : 'border-transparent hover:shadow bg-zinc-100 dark:bg-zinc-800'}`}
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={url} alt={`Avatar ${num}`} className="w-full h-full object-cover" />
@@ -363,7 +363,7 @@ export function OnboardingModal({
           {step === 'cv' && (
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="p-3 bg-blue-50 dark:bg-blue-500/10 rounded-2xl shrink-0">
+                <div className="p-3 bg-blue-50 dark:bg-blue-500/10 rounded-xl shrink-0">
                   <FileText className="w-6 h-6 text-blue-500" />
                 </div>
                 <div>
@@ -383,7 +383,7 @@ export function OnboardingModal({
                 </label>
 
                 <label
-                  className={`flex flex-col items-center justify-center w-full h-36 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-200 ${
+                  className={`flex flex-col items-center justify-center w-full h-36 border-2 border-dashed rounded-xl cursor-pointer transition-all duration-200 ${
                     dragOver
                       ? 'border-amber-400 bg-amber-50 dark:bg-amber-500/10'
                       : cvFile
@@ -437,7 +437,7 @@ export function OnboardingModal({
               </div>
 
               {parsedProfile && (
-                <div className="p-4 bg-zinc-50 dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 animate-in fade-in slide-in-from-bottom-2">
+                <div className="p-4 bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 animate-in fade-in slide-in-from-bottom-2">
                   <div className="flex items-center gap-2 mb-3">
                     <CheckCircle2 className="w-5 h-5 text-green-500" />
                     <h3 className="font-bold text-zinc-900 dark:text-white">CV Başarıyla Okundu</h3>
@@ -501,7 +501,7 @@ export function OnboardingModal({
           {step === 'complete' && (
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="p-3 bg-amber-50 dark:bg-amber-500/10 rounded-2xl shrink-0">
+                <div className="p-3 bg-amber-50 dark:bg-amber-500/10 rounded-xl shrink-0">
                   <Sparkles className="w-6 h-6 text-amber-500" />
                 </div>
                 <div>
@@ -516,7 +516,7 @@ export function OnboardingModal({
 
               {/* Success summary */}
               <div className="space-y-3">
-                <div className="flex items-center gap-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-4">
+                <div className="flex items-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-4">
                   <div className="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400" />
                   </div>
@@ -529,7 +529,7 @@ export function OnboardingModal({
                 </div>
 
                 {cvUrl && (
-                  <div className="flex items-center gap-3 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-4">
+                  <div className="flex items-center gap-3 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-4">
                     <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     </div>
@@ -545,7 +545,7 @@ export function OnboardingModal({
                 )}
               </div>
 
-              <div className="rounded-2xl border border-amber-100 dark:border-amber-900/30 bg-amber-50/50 dark:bg-amber-500/5 p-4">
+              <div className="rounded-xl border border-amber-100 dark:border-amber-900/30 bg-amber-50/50 dark:bg-amber-500/5 p-4">
                 <p className="text-sm text-amber-700 dark:text-amber-400">
                   {t('onboarding.info.next') || 'Şimdi dashboard\'u tanıtacak ve tüm özellikleri keşfedeceksiniz.'}
                 </p>

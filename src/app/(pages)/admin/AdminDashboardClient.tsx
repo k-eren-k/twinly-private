@@ -65,7 +65,7 @@ export function AdminDashboardClient() {
         <AdminPageWrapper>
             <div className="text-zinc-400 font-sans">
                 {/* Header */}
-                <header className="hidden md:flex h-16 border-b border-zinc-800/60 bg-zinc-950/50 backdrop-blur-xl items-center justify-between px-4 md:px-6 -mx-3 md:-mx-6 -mt-3 md:-mt-6 mb-6 md:mb-8">
+                <header className="hidden md:flex h-16 border-b border-zinc-800/60 bg-zinc-950/50  items-center justify-between px-4 md:px-6 -mx-3 md:-mx-6 -mt-3 md:-mt-6 mb-6 md:mb-8">
                     <div className="flex items-center gap-4">
                         <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
                             <LayoutDashboard className="w-4 h-4" />
@@ -130,7 +130,7 @@ export function AdminDashboardClient() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
                         {/* System Health */}
                         <div className="lg:col-span-1 space-y-6">
-                            <div className="bg-zinc-950 border border-zinc-800/60 rounded-xl md:rounded-3xl p-4 md:p-6 shadow-2xl relative overflow-hidden group">
+                            <div className="bg-zinc-950 border border-zinc-800/60 rounded-xl md:rounded-xl p-4 md:p-6 shadow-none relative overflow-hidden group">
                                 <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                                     <Activity className="w-24 md:w-32 h-24 md:h-32 text-white" />
                                 </div>
@@ -164,7 +164,7 @@ export function AdminDashboardClient() {
                                         </div>
                                         <div className="h-2 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800/50">
                                             <div 
-                                                className="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-1000" 
+                                                className="h-full bg-blue-600 rounded-full transition-all duration-1000" 
                                                 style={{ width: `${((health?.memory?.used || 0) / (health?.memory?.total || 1)) * 100}%` }}
                                             />
                                         </div>
@@ -172,8 +172,8 @@ export function AdminDashboardClient() {
                                 </div>
                             </div>
 
-                            <Link href="/admin/analytics" className="block p-4 md:p-6 bg-blue-600 rounded-xl md:rounded-3xl group relative overflow-hidden transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-900/20">
-                                <div className="absolute top-0 right-0 p-4 opacity-20 -mr-4 -mt-4 group-hover:scale-110 transition-transform">
+                            <Link href="/admin/analytics" className="block p-4 md:p-6 bg-blue-600 rounded-xl md:rounded-xl group relative overflow-hidden transition-all shadow-lg">
+                                <div className="absolute top-0 right-0 p-4 opacity-20 -mr-4 -mt-4 transition-transform">
                                     <ArrowUpRight className="w-16 md:w-24 h-16 md:h-24 text-white" />
                                 </div>
                                 <p className="text-blue-100 text-[10px] font-bold uppercase tracking-widest mb-1">Deep Dive</p>
@@ -183,7 +183,7 @@ export function AdminDashboardClient() {
                         </div>
 
                         {/* Recent Activity */}
-                        <div className="lg:col-span-2 bg-zinc-950 border border-zinc-800/60 rounded-xl md:rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+                        <div className="lg:col-span-2 bg-zinc-950 border border-zinc-800/60 rounded-xl md:rounded-xl overflow-hidden shadow-none flex flex-col">
                             <div className="p-4 md:p-6 border-b border-zinc-800/60 flex items-center justify-between">
                                 <h3 className="text-xs md:text-sm font-bold text-white uppercase tracking-widest flex items-center gap-2">
                                     <Activity className="w-4 h-4 text-blue-500" /> Recent Pulse
@@ -235,14 +235,14 @@ export function AdminDashboardClient() {
 
 function StatCard({ title, value, subValue, icon: Icon, color, href }: any) {
     const colorClasses: any = {
-        blue: "text-blue-500 bg-blue-500/10 border-blue-500/20 shadow-blue-900/10",
-        amber: "text-amber-500 bg-amber-500/10 border-amber-500/20 shadow-amber-900/10",
-        purple: "text-purple-500 bg-purple-500/10 border-purple-500/20 shadow-purple-900/10",
-        rose: "text-rose-500 bg-rose-500/10 border-rose-500/20 shadow-rose-900/10",
+        blue: "text-blue-500 bg-blue-500/10 border-blue-500/20",
+        amber: "text-amber-500 bg-amber-500/10 border-amber-500/20",
+        purple: "text-purple-500 bg-purple-500/10 border-purple-500/20",
+        rose: "text-rose-500 bg-rose-500/10 border-rose-500/20",
     };
 
     return (
-        <Link href={href} className="bg-zinc-950 border border-zinc-800/60 p-6 rounded-3xl hover:bg-zinc-900 transition-all group shadow-xl">
+        <Link href={href} className="bg-zinc-950 border border-zinc-800/60 p-6 rounded-xl hover:bg-zinc-900 transition-all group shadow-none">
             <div className="flex items-start justify-between mb-4">
                 <div className={`p-2.5 rounded-xl ${colorClasses[color]} border`}>
                     <Icon className="w-5 h-5" />
@@ -264,7 +264,7 @@ function StatCard({ title, value, subValue, icon: Icon, color, href }: any) {
 
 function HealthItem({ label, status, value, icon: Icon }: any) {
     return (
-        <div className="flex items-center justify-between p-3 rounded-2xl bg-zinc-900/30 border border-zinc-800/50">
+        <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/30 border border-zinc-800/50">
             <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center">
                     <Icon className="w-4 h-4 text-zinc-500" />

@@ -116,7 +116,7 @@ export function VoiceTrainer() {
     };
 
     return (
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 shadow-sm">
             <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 bg-rose-50 dark:bg-rose-900/20 rounded-lg text-rose-600 dark:text-rose-400">
                     <Mic className="w-5 h-5" />
@@ -141,7 +141,7 @@ export function VoiceTrainer() {
                 </div>
             ) : (
                 <div className="space-y-6">
-                    <div className="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+                    <div className="bg-zinc-50 dark:bg-zinc-800/50 p-6 rounded-xl border border-zinc-100 dark:border-zinc-800">
                         <p className="text-lg font-medium text-zinc-800 dark:text-zinc-200 leading-relaxed text-center">
                             "{t("profile.voiceTwinText")}"
                         </p>

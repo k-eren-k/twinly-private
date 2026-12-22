@@ -15,7 +15,7 @@ export function HistoryTimeline({ pastAppointments }: HistoryTimelineProps) {
     const { t, language } = useLanguage();
 
     return (
-        <BentoCard delay={0.6} className="bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md">
+        <BentoCard delay={0.6} className="bg-white/40 dark:bg-zinc-900/40 ">
             <div className="flex items-center justify-between mb-6">
                 <h3 className="text-sm font-bold uppercase tracking-widest text-zinc-500 flex items-center gap-2">
                     <History className="w-4 h-4" /> {t("appointments.pastEvents")}
@@ -24,7 +24,7 @@ export function HistoryTimeline({ pastAppointments }: HistoryTimelineProps) {
 
             <div className="relative pl-3 space-y-8">
                 {/* Timeline Line */}
-                <div className="absolute left-[7px] top-2 bottom-4 w-[2px] bg-gradient-to-b from-zinc-200 via-zinc-200 to-transparent dark:from-zinc-800 dark:via-zinc-800 rounded-full" />
+                <div className="absolute left-[7px] top-2 bottom-4 w-[2px] bg-transparent rounded-full" />
 
                 {pastAppointments.length === 0 ? (
                     <div className="py-8 pl-6 text-center text-zinc-400 italic flex flex-col items-center gap-2">
@@ -50,7 +50,7 @@ export function HistoryTimeline({ pastAppointments }: HistoryTimelineProps) {
                             >
                                 {/* Timeline Dot */}
                                 <div className={cn(
-                                    "absolute left-0 top-1.5 w-4 h-4 rounded-full border-[3px] border-white dark:border-zinc-950 z-10 transition-all duration-300 group-hover:scale-125 shadow-sm",
+                                    "absolute left-0 top-1.5 w-4 h-4 rounded-full border-[3px] border-white dark:border-zinc-950 z-10 transition-all duration-300 shadow-sm",
                                     apt.status === 'cancelled' ? "bg-red-400 group-hover:bg-red-500" : "bg-zinc-300 dark:bg-zinc-600 group-hover:bg-zinc-500 dark:group-hover:bg-zinc-400"
                                 )} />
 

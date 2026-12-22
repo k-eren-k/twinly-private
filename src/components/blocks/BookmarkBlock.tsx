@@ -27,7 +27,7 @@ export function BookmarkBlock({ url, title, description, favicon }: BookmarkBloc
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-2xl bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 overflow-hidden hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-lg transition-all"
+            className="group block rounded-xl bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 overflow-hidden hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-lg transition-all"
         >
             <div className="p-4 flex items-start gap-4">
                 {/* Favicon */}
@@ -42,7 +42,7 @@ export function BookmarkBlock({ url, title, description, favicon }: BookmarkBloc
                             }}
                         />
                     ) : (
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-xl bg-lime-400 flex items-center justify-center">
                             <Globe className="w-6 h-6 text-white" />
                         </div>
                     )}

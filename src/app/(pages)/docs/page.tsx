@@ -64,7 +64,7 @@ function SpotlightCard({ children, className = "" }: { children: React.ReactNode
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
             className={cn(
-                "relative overflow-hidden rounded-[1.5rem] border transition-all duration-300 bg-white dark:bg-zinc-900",
+                "relative overflow-hidden rounded-xl border transition-all duration-300 bg-white dark:bg-zinc-900",
                 "border-zinc-200 dark:border-zinc-800",
                 className
             )}
@@ -87,7 +87,7 @@ function ScrollProgress() {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-cyan-500 to-blue-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1 bg-transparent z-50 origin-left"
             style={{ scaleX }}
         />
     );
@@ -188,7 +188,7 @@ function DocsContent() {
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/50 mb-6 backdrop-blur-sm"
+                                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/50 mb-6 "
                             >
                                 <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                                 <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide">{t("docs.developerHub")}</span>
@@ -228,7 +228,7 @@ function DocsContent() {
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder={t("docs.searchPlaceholder")}
-                                    className="w-full pl-12 pr-12 py-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/20 dark:shadow-black/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm"
+                                    className="w-full pl-12 pr-12 py-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-none dark:shadow-black/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm"
                                 />
                                 <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
                                     <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[10px] text-zinc-500 font-sans font-bold">
@@ -252,7 +252,7 @@ function DocsContent() {
                         {quickLinks.map((link) => (
                             <Link key={link.title} href={link.href}>
                                 <SpotlightCard className="h-full p-6 hover:shadow-lg transition-shadow group">
-                                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110 duration-300 ${link.bg} ${link.text}`}>
+                                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 ${link.bg} ${link.text}`}>
                                         <link.icon className="w-6 h-6" />
                                     </div>
                                     <h3 className="font-bold text-lg mb-2 text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
@@ -325,13 +325,13 @@ function DocsContent() {
                     {/* API CALLOUT SECTION */}
                     <div className="mt-24 mb-10">
                         <SpotlightCard className="p-0 border-0 bg-transparent shadow-none hover:shadow-none">
-                            <div className="relative rounded-[2.5rem] bg-gradient-to-br from-zinc-900 to-black dark:from-white dark:to-zinc-200 text-white dark:text-black overflow-hidden p-8 md:p-12 lg:p-16 flex flex-col md:flex-row items-center justify-between gap-12">
+                            <div className="relative rounded-xl bg-card text-white dark:text-black overflow-hidden p-8 md:p-12 lg:p-16 flex flex-col md:flex-row items-center justify-between gap-12">
                                 {/* Decorative Blurs */}
                                 <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/30 rounded-full blur-[100px] pointer-events-none" />
                                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500/30 rounded-full blur-[80px] pointer-events-none" />
 
                                 <div className="relative z-10 max-w-xl">
-                                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 dark:bg-black/5 border border-white/20 dark:border-black/10 mb-6 backdrop-blur-md">
+                                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 dark:bg-black/5 border border-white/20 dark:border-black/10 mb-6 ">
                                         <Code className="w-4 h-4" />
                                         <span className="text-xs font-bold uppercase tracking-wide">REST API</span>
                                     </div>
@@ -340,7 +340,7 @@ function DocsContent() {
                                         {t("docs.buildingCustomDesc")}
                                     </p>
                                     <Link href="/docs/api-reference">
-                                        <button className="px-8 py-4 rounded-full bg-white dark:bg-black text-black dark:text-white font-bold hover:scale-105 transition-transform flex items-center gap-2 shadow-xl">
+                                        <button className="px-8 py-4 rounded-full bg-white dark:bg-black text-black dark:text-white font-bold transition-transform flex items-center gap-2 shadow-none">
                                             {t("docs.exploreApi")} <ArrowUp className="w-4 h-4 rotate-45" />
                                         </button>
                                     </Link>
@@ -348,7 +348,7 @@ function DocsContent() {
 
                                 {/* Code Snippet Visual */}
                                 <div className="relative hidden md:block w-[450px] rotate-3 hover:rotate-0 transition-transform duration-500">
-                                    <div className="rounded-xl bg-[#1E1E1E] border border-white/10 p-6 shadow-2xl font-mono text-xs md:text-sm">
+                                    <div className="rounded-xl bg-[#1E1E1E] border border-white/10 p-6 shadow-none font-mono text-xs md:text-sm">
                                         <div className="flex gap-2 mb-4">
                                             <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
                                             <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />

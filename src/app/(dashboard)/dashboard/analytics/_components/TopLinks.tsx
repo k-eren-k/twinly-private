@@ -35,7 +35,7 @@ export function TopLinks({ data }: { data: any }) {
                                     initial={{ width: 0 }}
                                     whileInView={{ width: `${percent}%` }}
                                     transition={{ duration: 1, ease: "easeOut" }}
-                                    className="h-full rounded-full bg-gradient-to-r from-pink-500 to-rose-500 shadow-sm"
+                                    className="h-full rounded-full bg-pink-500 shadow-sm"
                                 />
                             </div>
                         </div>

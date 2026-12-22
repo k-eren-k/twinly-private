@@ -27,7 +27,7 @@ function ScrollProgress() {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-lime-500 to-rose-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1.5 bg-transparent z-50 origin-left"
             style={{ scaleX } as any}
         />
     );
@@ -164,7 +164,7 @@ function CookiesContent() {
                         </Link>
                     </motion.div>
 
-                    <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/50 mb-6 backdrop-blur-sm">
+                    <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/50 mb-6 ">
                         <Cookie className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                         <span className="text-xs font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wide">
                             {t("public.cookies.badge") || "Cookie Policy"}
@@ -193,7 +193,7 @@ function CookiesContent() {
                     variants={containerVariants}
                     className="container mx-auto px-4 mb-24 max-w-4xl"
                 >
-                    <motion.div variants={itemVariants} className="p-8 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 relative overflow-hidden">
+                    <motion.div variants={itemVariants} className="p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 relative overflow-hidden">
                         <div className="relative z-10 flex gap-6">
                             <div className="hidden md:flex shrink-0 w-12 h-12 rounded-xl bg-white dark:bg-zinc-800 items-center justify-center shadow-sm">
                                 <Info className="w-6 h-6 text-zinc-500" />
@@ -231,10 +231,10 @@ function CookiesContent() {
                                     variants={itemVariants}
                                     className="group relative"
                                 >
-                                    <div className="relative p-8 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-xl transition-all duration-300">
+                                    <div className="relative p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-none transition-all duration-300">
 
                                         <div className="flex flex-col md:flex-row gap-6 md:gap-8 mb-8">
-                                            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-inner ${type.bg} ${type.color}`}>
+                                            <div className={`w-16 h-16 rounded-xl flex items-center justify-center flex-shrink-0 shadow-inner ${type.bg} ${type.color}`}>
                                                 <Icon className="w-8 h-8" />
                                             </div>
                                             <div className="flex-1">
@@ -256,7 +256,7 @@ function CookiesContent() {
                                             </div>
                                         </div>
 
-                                        <div className="bg-zinc-50/50 dark:bg-black/40 rounded-2xl border border-zinc-100 dark:border-zinc-800 overflow-hidden">
+                                        <div className="bg-zinc-50/50 dark:bg-black/40 rounded-xl border border-zinc-100 dark:border-zinc-800 overflow-hidden">
                                             <div className="overflow-x-auto">
                                                 <table className="w-full text-sm text-left">
                                                     <thead>
@@ -294,12 +294,12 @@ function CookiesContent() {
                     variants={containerVariants}
                     className="container mx-auto px-4 mb-24 max-w-4xl"
                 >
-                    <motion.div variants={itemVariants} className="bg-zinc-900 dark:bg-zinc-800 text-white rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden">
+                    <motion.div variants={itemVariants} className="bg-zinc-900 dark:bg-zinc-800 text-white rounded-xl p-8 md:p-12 relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600 rounded-full blur-[120px] opacity-20 pointer-events-none" />
 
                         <div className="relative z-10">
                             <div className="flex items-center gap-4 mb-8">
-                                <div className="p-3 rounded-xl bg-white/10 backdrop-blur-md">
+                                <div className="p-3 rounded-xl bg-white/10 ">
                                     <ToggleLeft className="w-8 h-8" />
                                 </div>
                                 <div>
@@ -312,7 +312,7 @@ function CookiesContent() {
                                 {managementMethods.map((method, index) => {
                                     const Icon = method.icon;
                                     return (
-                                        <div key={index} className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group cursor-pointer">
+                                        <div key={index} className="p-6 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group cursor-pointer">
                                             <Icon className="w-6 h-6 mb-4 text-zinc-400 group-hover:text-white transition-colors" />
                                             <h3 className="font-bold mb-2">{method.title}</h3>
                                             <p className="text-sm text-zinc-400 mb-4 leading-relaxed h-16">{method.description}</p>
@@ -335,7 +335,7 @@ function CookiesContent() {
                     variants={containerVariants}
                     className="container mx-auto px-4 max-w-4xl"
                 >
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800">
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800">
                         <div className="flex items-center gap-4">
                             <div className="p-3 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
                                 <Mail className="w-5 h-5" />

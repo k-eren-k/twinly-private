@@ -179,7 +179,7 @@ function HeroSection() {
     return (
         <section className="relative pt-48 sm:pt-64 pb-20 md:pt-64 md:pb-32 overflow-hidden bg-zinc-50 dark:bg-background">
             {/* Added ambient glow for premium look */}
-            <div className="absolute top-0 inset-x-0 h-96 bg-gradient-to-b from-violet-500/10 to-transparent pointer-events-none" />
+            <div className="absolute top-0 inset-x-0 h-96 bg-transparent pointer-events-none" />
             {/* Floating Avatars Background Elements */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
                 {floatingAvatars.map((av, index) => (
@@ -204,7 +204,7 @@ function HeroSection() {
                         className={`absolute ${av.pos} ${av.size} pointer-events-auto group cursor-pointer`}
                     >
                         {/* Avatar Main Circle */}
-                        <div className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-tr from-white/90 via-white/60 to-white/40 dark:from-white/20 dark:via-white/10 dark:to-white/5 shadow-lg border border-white/30 dark:border-white/10 transition-transform duration-300 hover:scale-105">
+                        <div className="relative w-full h-full rounded-full p-[3px] bg-transparent shadow-lg border border-white/30 dark:border-white/10 transition-transform duration-300">
                             <div className="relative w-full h-full rounded-full overflow-hidden">
                                 <img
                                     src={av.src}
@@ -221,7 +221,7 @@ function HeroSection() {
                         </div>
 
                         {/* Beautiful Floating Interactive Tooltip */}
-                        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-zinc-900/95 dark:bg-white/95 text-white dark:text-zinc-900 px-3 py-1.5 rounded-2xl text-[11px] font-semibold whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none scale-75 group-hover:scale-100 border border-white/10 dark:border-zinc-200/10 backdrop-blur-md">
+                        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-zinc-900/95 dark:bg-white/95 text-white dark:text-zinc-900 px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap shadow-none opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none scale-75 border border-white/10 dark:border-zinc-200/10 ">
                             <p className="font-bold">{av.name}</p>
                             <p className="text-[9px] text-zinc-400 dark:text-zinc-500 font-medium">{av.status}</p>
                         </div>
@@ -230,7 +230,7 @@ function HeroSection() {
             </div>
             <div className="relative max-w-5xl mx-auto px-6 text-center z-10">
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 dark:bg-white/5 border border-zinc-200 dark:border-white/10 backdrop-blur-md text-sm text-zinc-600 dark:text-zinc-400 mb-8 hover:scale-105 transition-transform cursor-default shadow-sm">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 dark:bg-white/5 border border-zinc-200 dark:border-white/10  text-sm text-zinc-600 dark:text-zinc-400 mb-8 transition-transform cursor-default shadow-sm">
                         <span className="relative flex h-2 w-2">
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
                         </span>
@@ -266,12 +266,12 @@ function HeroSection() {
                     className="flex flex-col sm:flex-row items-center justify-center gap-4"
                 >
                     <Link href="/start">
-                        <Button className="h-14 px-8 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 text-base font-semibold transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(124,58,237,0.3)]">
+                        <Button className="h-14 px-8 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 text-base font-semibold transition-all shadow-none">
                             {heroT.ctaPrimary} <ChevronRight className="w-4 h-4 ml-1" />
                         </Button>
                     </Link>
                     <a href="#how-it-works">
-                        <Button variant="outline" className="h-14 px-8 rounded-full border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-900 dark:text-white transition-all backdrop-blur-sm cursor-pointer hover:scale-105">
+                        <Button variant="outline" className="h-14 px-8 rounded-full border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-900 dark:text-white transition-all  cursor-pointer">
                             {heroT.ctaSecondary}
                         </Button>
                     </a>
@@ -289,9 +289,9 @@ function HeroSection() {
                         <motion.div
                             animate={{ y: [0, -15, 0] }}
                             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                            className="relative rounded-[32px] md:rounded-[48px] border border-zinc-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-[#111]/50 backdrop-blur-xl p-2.5 shadow-2xl dark:shadow-violet-900/10 ring-1 ring-zinc-900/5 dark:ring-white/10 cursor-pointer hover:scale-[1.01] transition-transform"
+                            className="relative rounded-[32px] md:rounded-[48px] border border-zinc-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-[#111]/50  p-2.5 shadow-none ring-1 ring-zinc-900/5 dark:ring-white/10 cursor-pointer transition-transform"
                         >
-                            <div className="absolute inset-0 bg-gradient-to-tr from-violet-500/5 to-transparent rounded-[48px] pointer-events-none" />
+                            <div className="absolute inset-0 bg-transparent rounded-[48px] pointer-events-none" />
 
                             <div className="relative rounded-[24px] md:rounded-[40px] overflow-hidden bg-zinc-100 dark:bg-[#080808] aspect-[16/10] border border-zinc-200 dark:border-white/[0.06] shadow-inner">
                                 {/* Light Mode Dashboard */}
@@ -316,7 +316,7 @@ function HeroSection() {
                                     />
                                 </div>
                                 <div className="absolute inset-0 flex items-center justify-center bg-black/5 opacity-0 hover:opacity-100 transition-opacity">
-                                    <div className="bg-black/50 text-white px-4 py-2 rounded-full backdrop-blur-md text-sm font-medium">
+                                    <div className="bg-black/50 text-white px-4 py-2 rounded-full  text-sm font-medium">
                                         Click for Mobile View
                                     </div>
                                 </div>
@@ -324,7 +324,7 @@ function HeroSection() {
                         </motion.div>
                     </DialogTrigger>
                     <DialogContent className="max-w-[400px] p-0 overflow-hidden border-none bg-transparent shadow-none">
-                        <div className="relative w-full aspect-[9/19] rounded-[40px] overflow-hidden border-[8px] border-zinc-900 bg-zinc-950 shadow-2xl">
+                        <div className="relative w-full aspect-[9/19] rounded-[40px] overflow-hidden border-[8px] border-zinc-900 bg-zinc-950 shadow-none">
                             {/* Light Mode Mobile */}
                             <div className="block dark:hidden relative w-full h-full">
                                 <Image
@@ -345,7 +345,7 @@ function HeroSection() {
                                 />
                             </div>
                             {/* Mobile Status Bar Simulation */}
-                            <div className="absolute top-0 inset-x-0 h-6 bg-black/20 z-10 backdrop-blur-sm" />
+                            <div className="absolute top-0 inset-x-0 h-6 bg-black/20 z-10 " />
                             <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1/3 h-1 bg-white/20 rounded-full z-10" />
                         </div>
                     </DialogContent>
@@ -359,8 +359,8 @@ function LogoMarquee() {
     const logos = ["Vercel", "Stripe", "Linear", "Notion", "Supabase", "Prisma", "Raycast", "Figma", "OpenAI", "Anthropic"];
     return (
         <div className="py-24 overflow-hidden relative border-b border-zinc-200 dark:border-white/[0.06] bg-white dark:bg-background">
-            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white dark:from-[#050505] to-transparent z-10" />
-            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white dark:from-[#050505] to-transparent z-10" />
+            <div className="absolute inset-y-0 left-0 w-32 bg-transparent z-10" />
+            <div className="absolute inset-y-0 right-0 w-32 bg-transparent z-10" />
             <div className="flex w-full">
                 <style>{`
                     @keyframes marquee {
@@ -398,7 +398,7 @@ function ProblemSection() {
                     {/* The Old Way */}
                     <div className="p-8 md:p-12 rounded-[40px] bg-red-50/50 dark:bg-red-500/5 border border-red-100 dark:border-red-500/10">
                         <div className="flex items-center gap-4 mb-8">
-                            <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400">
+                            <div className="w-12 h-12 rounded-xl bg-red-100 dark:bg-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400">
                                 <X className="w-6 h-6" />
                             </div>
                             <h3 className="text-2xl font-medium text-red-900 dark:text-red-200">{probT.oldWay}</h3>
@@ -414,11 +414,11 @@ function ProblemSection() {
                     </div>
 
                     {/* The New Way */}
-                    <div className="relative p-8 md:p-12 rounded-[40px] bg-white dark:bg-[#0A0A0A] border border-violet-100 dark:border-violet-500/20 shadow-2xl shadow-violet-500/5">
-                        <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 to-transparent rounded-[40px]" />
+                    <div className="relative p-8 md:p-12 rounded-[40px] bg-white dark:bg-[#0A0A0A] border border-violet-100 dark:border-violet-500/20 shadow-none">
+                        <div className="absolute inset-0 bg-transparent rounded-[40px]" />
                         <div className="relative z-10">
                             <div className="flex items-center gap-4 mb-8">
-                                <div className="w-12 h-12 rounded-2xl bg-violet-100 dark:bg-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400">
+                                <div className="w-12 h-12 rounded-xl bg-violet-100 dark:bg-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400">
                                     <Check className="w-6 h-6" />
                                 </div>
                                 <h3 className="text-2xl font-medium text-zinc-900 dark:text-white">{probT.newWay}</h3>
@@ -466,7 +466,7 @@ function BentoGridSection() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <SpotlightCard className="md:col-span-2 rounded-[40px] p-10 min-h-[440px] flex flex-col justify-between">
                         <div className="relative z-10">
-                            <div className="w-14 h-14 rounded-2xl bg-zinc-900 dark:bg-white flex items-center justify-center mb-8 shadow-xl">
+                            <div className="w-14 h-14 rounded-xl bg-zinc-900 dark:bg-white flex items-center justify-center mb-8 shadow-none">
                                 <Cpu className="w-7 h-7 text-white dark:text-black" />
                             </div>
                             <h3 className="text-3xl font-medium text-zinc-900 dark:text-white mb-4">
@@ -476,8 +476,8 @@ function BentoGridSection() {
                                 {bentoT.cards?.core?.desc}
                             </p>
                         </div>
-                        <div className="absolute right-0 bottom-0 w-80 h-80 bg-gradient-to-br from-violet-500/20 to-transparent blur-3xl rounded-full pointer-events-none" />
-                        <div className="mt-8 relative h-32 w-full bg-zinc-100 dark:bg-white/5 rounded-2xl border border-zinc-200 dark:border-white/5 overflow-hidden flex items-center justify-center">
+                        <div className="absolute right-0 bottom-0 w-80 h-80 bg-transparent blur-3xl rounded-full pointer-events-none" />
+                        <div className="mt-8 relative h-32 w-full bg-zinc-100 dark:bg-white/5 rounded-xl border border-zinc-200 dark:border-white/5 overflow-hidden flex items-center justify-center">
                             <div className="font-mono text-xs text-violet-500 bg-violet-500/10 px-3 py-1 rounded-full animate-pulse">
                                 {bentoT.cards?.core?.status}
                             </div>
@@ -485,7 +485,7 @@ function BentoGridSection() {
                     </SpotlightCard>
 
                     <SpotlightCard className="md:col-span-1 rounded-[40px] p-10 flex flex-col">
-                        <div className="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-white/10 flex items-center justify-center mb-8">
+                        <div className="w-14 h-14 rounded-xl bg-zinc-100 dark:bg-white/10 flex items-center justify-center mb-8">
                             <Fingerprint className="w-7 h-7 text-zinc-900 dark:text-white" />
                         </div>
                         <h3 className="text-2xl font-medium text-zinc-900 dark:text-white mb-4">
@@ -500,7 +500,7 @@ function BentoGridSection() {
                         </div>
                     </SpotlightCard>
 
-                    <div className="group relative overflow-hidden rounded-[40px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-1 md:p-10 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/5">
+                    <div className="group relative overflow-hidden rounded-[40px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-1 md:p-10 transition-all duration-500 hover:shadow-none">
                         <div className="flex flex-col md:flex-row items-center gap-12 relative z-10">
 
                             {/* --- SOL İÇERİK --- */}
@@ -524,7 +524,7 @@ function BentoGridSection() {
                                             <motion.div
                                                 key={i}
                                                 whileHover={{ y: -4, zIndex: 10 }}
-                                                className="w-12 h-12 rounded-full bg-gradient-to-br from-zinc-100 to-zinc-300 dark:from-zinc-800 dark:to-zinc-700 border-2 border-white dark:border-zinc-900 shadow-sm cursor-pointer"
+                                                className="w-12 h-12 rounded-full bg-card border-2 border-white dark:border-zinc-900 shadow-sm cursor-pointer"
                                             />
                                         ))}
                                     </div>
@@ -540,7 +540,7 @@ function BentoGridSection() {
                                 {/* Arka plan parlaması */}
                                 <div className="absolute inset-0 bg-blue-500/20 blur-[100px] rounded-full group-hover/graph:bg-blue-500/30 transition-colors duration-700" />
 
-                                <div className="relative bg-white/50 dark:bg-[#0A0A0A]/80 backdrop-blur-xl rounded-[40px] p-8 border border-zinc-200 dark:border-white/10 shadow-2xl overflow-hidden">
+                                <div className="relative bg-white/50 dark:bg-[#0A0A0A]/80  rounded-[40px] p-8 border border-zinc-200 dark:border-white/10 shadow-none overflow-hidden">
                                     <div className="flex justify-between items-center mb-8">
                                         <div className="space-y-1">
                                             <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">Global Network</p>
@@ -618,7 +618,7 @@ function UseCases() {
                             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                             exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
                             transition={{ duration: 0.4, ease: "easeOut" }}
-                            className="bg-white dark:bg-[#0A0A0A] rounded-[48px] border border-zinc-200 dark:border-white/[0.06] p-8 md:p-12 overflow-hidden relative shadow-2xl shadow-zinc-200/50 dark:shadow-black/50 flex flex-col items-center justify-center text-center"
+                            className="bg-white dark:bg-[#0A0A0A] rounded-[48px] border border-zinc-200 dark:border-white/[0.06] p-8 md:p-12 overflow-hidden relative shadow-none dark:shadow-black/50 flex flex-col items-center justify-center text-center"
                         >
                             <div className="flex flex-col items-center max-w-3xl relative z-10">
                                 <div className="w-16 h-16 rounded-full bg-zinc-100 dark:bg-white/5 flex items-center justify-center mb-8 border border-zinc-200 dark:border-white/10">
@@ -667,9 +667,9 @@ function CommandSection() {
                 </p>
 
                 <div className="relative group perspective-[1000px]">
-                    <div className="absolute -inset-10 bg-gradient-to-r from-violet-500/20 to-blue-500/20 blur-3xl opacity-50 group-hover:opacity-75 transition-opacity" />
+                    <div className="absolute -inset-10 bg-transparent blur-3xl opacity-50 group-hover:opacity-75 transition-opacity" />
 
-                    <div className="relative bg-white dark:bg-[#111] rounded-2xl border border-zinc-200 dark:border-white/[0.1] shadow-2xl overflow-hidden max-w-2xl mx-auto text-left transform transition-transform group-hover:rotate-x-2">
+                    <div className="relative bg-white dark:bg-[#111] rounded-xl border border-zinc-200 dark:border-white/[0.1] shadow-none overflow-hidden max-w-2xl mx-auto text-left transform transition-transform group-hover:rotate-x-2">
                         <div className="flex items-center gap-4 px-6 py-5 border-b border-zinc-100 dark:border-white/[0.06]">
                             <Search className="w-5 h-5 text-zinc-400" />
                             <span className="text-xl text-zinc-400 font-light">{cmdT.placeholder}</span>
@@ -711,7 +711,7 @@ function FAQ() {
                         <div
                             key={i}
                             onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                            className="p-6 rounded-3xl bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/[0.06] cursor-pointer hover:border-zinc-300 dark:hover:border-white/20 transition-all"
+                            className="p-6 rounded-xl bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/[0.06] cursor-pointer hover:border-zinc-300 dark:hover:border-white/20 transition-all"
                         >
                             <div className="flex justify-between items-center">
                                 <h3 className="text-lg font-medium text-zinc-900 dark:text-white">{item.q}</h3>
@@ -757,7 +757,7 @@ function CTA() {
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                     <Link href="/signup" className="w-full sm:w-auto">
-                        <Button className="w-full sm:w-auto h-16 px-12 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 text-lg font-semibold transition-transform hover:scale-105">
+                        <Button className="w-full sm:w-auto h-16 px-12 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 text-lg font-semibold transition-transform">
                             {ctaT.btn}
                         </Button>
                     </Link>
@@ -783,38 +783,38 @@ function HowItWorksSection() {
             step: "01",
             title: "Belgelerinizi Yükleyin",
             desc: "CV'nizi, blog yazılarınızı, PDF notlarınızı veya dökümanlarınızı sisteme yükleyin.",
-            color: "from-blue-600 to-indigo-600 shadow-blue-500/20"
+            color: "from-blue-600 to-indigo-600"
         },
         {
             step: "02",
             title: "AI Sizi Tanır",
             desc: "Yapay zeka motorumuz tüm bilginizi analiz eder; kişiliğinizi, uzmanlığınızı ve iletişim tarzınızı öğrenir.",
-            color: "from-violet-600 to-fuchsia-600 shadow-violet-500/20"
+            color: "from-violet-600 to-fuchsia-600"
         },
         {
             step: "03",
             title: "Sizin Yerinize Konuşur",
             desc: "Dijital ikiziniz 7/24 canlı olarak ziyaretçilerinizle sizin tarzınızda iletişim kurar ve fırsatları yakalar.",
-            color: "from-emerald-600 to-teal-600 shadow-emerald-500/20"
+            color: "from-emerald-600 to-teal-600"
         }
     ] : [
         {
             step: "01",
             title: "Upload Your Documents",
             desc: "Upload your CV, blog posts, PDF notes, or any other documents to the system.",
-            color: "from-blue-600 to-indigo-600 shadow-blue-500/20"
+            color: "from-blue-600 to-indigo-600"
         },
         {
             step: "02",
             title: "AI Learns You",
             desc: "Our AI engine analyzes your knowledge; learning your personality, expertise, and communication style.",
-            color: "from-violet-600 to-fuchsia-600 shadow-violet-500/20"
+            color: "from-violet-600 to-fuchsia-600"
         },
         {
             step: "03",
             title: "It Speaks For You",
             desc: "Your digital twin interacts with your visitors 24/7 in your unique style and captures opportunities.",
-            color: "from-emerald-600 to-teal-600 shadow-emerald-500/20"
+            color: "from-emerald-600 to-teal-600"
         }
     ];
 
@@ -835,7 +835,7 @@ function HowItWorksSection() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
                     {/* Connecting lines for desktop */}
-                    <div className="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-[1px] bg-gradient-to-r from-transparent via-zinc-200 dark:via-zinc-800 to-transparent -translate-y-12 z-0" />
+                    <div className="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-[1px] bg-transparent -translate-y-12 z-0" />
 
                     {steps.map((item, index) => (
                         <motion.div
@@ -848,7 +848,7 @@ function HowItWorksSection() {
                         >
                             {/* Step Badge Circle */}
                             <div className={cn(
-                                "w-16 h-16 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-black text-xl shadow-xl transition-transform duration-300 group-hover:scale-110",
+                                "w-16 h-16 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-black text-xl shadow-none transition-transform duration-300",
                                 item.color
                             )}>
                                 {item.step}

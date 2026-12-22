@@ -18,13 +18,13 @@ export function ActivationStatus({ knowledgeCount }: ActivationStatusProps) {
             transition={{ delay: 0.5 }}
         >
             {knowledgeCount === 0 ? (
-                <div className="relative overflow-hidden rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-black p-10 md:p-14 shadow-2xl shadow-zinc-900/20 dark:shadow-white/5">
+                <div className="relative overflow-hidden rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-black p-10 md:p-14 shadow-none dark:shadow-white/5">
                     {/* Abstract background shapes */}
-                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-br from-blue-500 to-purple-600 rounded-full blur-[120px] opacity-40 -translate-y-1/2 translate-x-1/4 pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-transparent rounded-full blur-[120px] opacity-40 -translate-y-1/2 translate-x-1/4 pointer-events-none" />
 
                     <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                         <div className="max-w-lg">
-                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-white/10 dark:bg-black/5 backdrop-blur-md border border-white/10 dark:border-black/5 text-xs font-bold uppercase tracking-wider mb-6">
+                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-white/10 dark:bg-black/5  border border-white/10 dark:border-black/5 text-xs font-bold uppercase tracking-wider mb-6">
                                 <Sparkles className="w-3.5 h-3.5 text-yellow-300 dark:text-yellow-600" />
                                 <span>{t("dashboard.activationMode")}</span>
                             </div>
@@ -36,14 +36,14 @@ export function ActivationStatus({ knowledgeCount }: ActivationStatusProps) {
                             </p>
                         </div>
                         <Link href="/dashboard/knowledge">
-                            <Button size="lg" className="h-16 rounded-xl px-10 bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800 font-bold text-lg shadow-xl hover:scale-105 transition-transform">
+                            <Button size="lg" className="h-16 rounded-xl px-10 bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800 font-bold text-lg shadow-none transition-transform">
                                 {t("knowledge.addBlock")} <ArrowUpRight className="ml-2 w-6 h-6" />
                             </Button>
                         </Link>
                     </div>
                 </div>
             ) : (
-                <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/30 dark:to-teal-950/20 border border-emerald-100 dark:border-emerald-900/50 p-10 flex flex-col sm:flex-row items-center justify-between gap-8">
+                <div className="rounded-xl bg-transparent border border-emerald-100 dark:border-emerald-900/50 p-10 flex flex-col sm:flex-row items-center justify-between gap-8">
                     <div className="flex items-center gap-6">
                         <div className="h-24 w-24 rounded-xl bg-white dark:bg-emerald-950 border border-emerald-100 dark:border-emerald-800 flex items-center justify-center shadow-lg relative">
                             <span className="absolute top-0 right-0 -mt-2 -mr-2 flex h-4 w-4">

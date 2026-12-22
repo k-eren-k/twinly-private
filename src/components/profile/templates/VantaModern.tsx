@@ -92,7 +92,7 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                                 <div className="absolute -inset-4 bg-white/5 rounded-full scale-0 group-hover:scale-100 transition-transform duration-500 blur-xl" />
                                 <Avatar className="w-32 h-32 md:w-48 md:h-48 border border-white/10 p-1 relative z-10 transition-transform duration-700 group-hover:scale-[1.02]">
                                     <AvatarImage src={profile.avatarUrl || ""} className="object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-700" />
-                                    <AvatarFallback className="bg-zinc-900 text-3xl font-black">
+                                    <AvatarFallback className="bg-o-zinc-900 text-3xl font-black">
                                         {profile.name ? profile.name.slice(0, 2).toUpperCase() : "??"}
                                     </AvatarFallback>
                                 </Avatar>
@@ -107,7 +107,7 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                                 >
                                     {profile.name}
                                 </motion.h1>
-                                <p className="text-xl md:text-2xl font-light text-zinc-400 tracking-wide uppercase italic">
+                                <p className="text-xl md:text-2xl font-light text-o-zinc-400 tracking-wide uppercase italic">
                                     {profile.headline}
                                 </p>
                             </div>
@@ -121,7 +121,7 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                         >
                             <Button
                                 onClick={() => setShowBooking(true)}
-                                className="bg-white text-black hover:bg-zinc-200 rounded-none px-10 h-14 font-black text-sm uppercase tracking-widest transition-all flex items-center gap-2 group"
+                                className="bg-white text-black hover:bg-o-zinc-200 rounded-none px-10 h-14 font-black text-sm uppercase tracking-widest transition-all flex items-center gap-2 group"
                             >
                                 Get Access
                                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -140,16 +140,16 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                     {/* BIO */}
                     <section className="mb-24 grid md:grid-cols-2 gap-12 items-start">
                         <div className="space-y-6">
-                            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500">Overview / 01</h2>
-                            <p className="text-2xl md:text-3xl font-medium leading-tight text-zinc-200">
+                            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-o-zinc-500">Overview / 01</h2>
+                            <p className="text-2xl md:text-3xl font-medium leading-tight text-o-zinc-200">
                                 {profile.bio}
                             </p>
                         </div>
                         <div className="space-y-6">
-                            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500">Stack / 02</h2>
+                            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-o-zinc-500">Stack / 02</h2>
                             <div className="flex flex-wrap gap-x-6 gap-y-3">
                                 {profile.skills?.map((skill, i) => (
-                                    <span key={i} className="text-lg font-bold hover:text-zinc-500 cursor-default transition-colors">
+                                    <span key={i} className="text-lg font-bold hover:text-o-zinc-500 cursor-default transition-colors">
                                         {skill}
                                     </span>
                                 ))}
@@ -166,14 +166,14 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                                     href={link.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group relative p-8 bg-black hover:bg-zinc-900/50 transition-all duration-500 flex flex-col justify-between min-h-[160px]"
+                                    className="group relative p-8 bg-black hover:bg-o-zinc-900/50 transition-all duration-500 flex flex-col justify-between min-h-[160px]"
                                 >
                                     <div className="flex justify-between items-start">
-                                        <Globe className="w-5 h-5 text-zinc-600 group-hover:text-white transition-colors" />
+                                        <Globe className="w-5 h-5 text-o-zinc-600 group-hover:text-white transition-colors" />
                                         <ExternalLink className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                                     </div>
                                     <div>
-                                        <div className="text-zinc-500 text-[10px] font-black uppercase tracking-widest mb-2 group-hover:text-white/50 transition-colors">
+                                        <div className="text-o-zinc-500 text-[10px] font-black uppercase tracking-widest mb-2 group-hover:text-white/50 transition-colors">
                                             Link {String(i + 1).padStart(2, '0')}
                                         </div>
                                         <span className="text-xl font-black uppercase tracking-tight group-hover:translate-x-2 transition-transform inline-block">
@@ -188,7 +188,7 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                     {/* WIDGETS */}
                     {profile.parsedWidgetSettings && (
                         <div className="space-y-12 mb-24">
-                            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500">Showcase / 03</h2>
+                            <h2 className="text-xs font-black uppercase tracking-[0.3em] text-o-zinc-500">Showcase / 03</h2>
                             <WidgetRenderer
                                 settings={profile.parsedWidgetSettings}
                                 products={profile.products || []}
@@ -205,19 +205,19 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                             <h3 className="text-2xl font-black tracking-tighter uppercase leading-none">
                                 {profile.name}
                             </h3>
-                            <div className="h-4 w-[1px] bg-zinc-800" />
-                            <p className="text-xs font-bold text-zinc-500 tracking-widest uppercase">
+                            <div className="h-4 w-[1px] bg-o-zinc-800" />
+                            <p className="text-xs font-bold text-o-zinc-500 tracking-widest uppercase">
                                 © {new Date().getFullYear()}
                             </p>
                         </div>
                         <div className="flex items-center gap-6">
                             <button
                                 onClick={() => navigator.share?.({ title: profile.name, url: window.location.href }).catch(() => {})}
-                                className="text-zinc-500 hover:text-white transition-colors"
+                                className="text-o-zinc-500 hover:text-white transition-colors"
                             >
                                 <Share2 className="w-5 h-5" />
                             </button>
-                            <div className="h-4 w-[1px] bg-zinc-800" />
+                            <div className="h-4 w-[1px] bg-o-zinc-800" />
                             <Branding />
                         </div>
                     </footer>
@@ -253,7 +253,7 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                         shadow-[0_0_80px_rgba(0,0,0,0.8)]
                     ">
                         {/* Header — flex-shrink-0 */}
-                        <div className="flex-shrink-0 px-6 py-5 border-b border-white/5 bg-zinc-950 flex items-center justify-between">
+                        <div className="flex-shrink-0 px-6 py-5 border-b border-white/5 bg-o-zinc-950 flex items-center justify-between">
                             <div className="flex items-center gap-4">
                                 <div className="relative flex h-2 w-2">
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-50" />
@@ -263,7 +263,7 @@ export function VantaModern({ profile }: { profile: ProfileData }) {
                             </div>
                             <button
                                 onClick={() => setIsChatOpen(false)}
-                                className="w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-white hover:bg-white/5 rounded-full transition-all"
+                                className="w-8 h-8 flex items-center justify-center text-o-zinc-500 hover:text-white hover:bg-white/5 rounded-full transition-all"
                             >
                                 <X className="w-4 h-4" />
                             </button>

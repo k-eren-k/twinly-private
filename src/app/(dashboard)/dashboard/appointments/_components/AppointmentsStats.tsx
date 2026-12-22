@@ -15,9 +15,9 @@ const StatCard = ({ title, value, icon: Icon, colorClass, borderClass, delay }: 
         <div className="flex flex-row items-center justify-between relative z-10">
             <div>
                 <p className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 mb-2 uppercase tracking-wider">{title}</p>
-                <h3 className="text-4xl font-black tracking-tight text-zinc-900 dark:text-white group-hover:scale-105 transition-transform origin-left">{value}</h3>
+                <h3 className="text-4xl font-black tracking-tight text-zinc-900 dark:text-white transition-transform origin-left">{value}</h3>
             </div>
-            <div className={cn("flex h-14 w-14 items-center justify-center rounded-[24px] shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:rotate-3", colorClass)}>
+            <div className={cn("flex h-14 w-14 items-center justify-center rounded-[24px] shadow-sm transition-all duration-500 group-hover:rotate-3", colorClass)}>
                 <Icon className="h-7 w-7" />
             </div>
         </div>

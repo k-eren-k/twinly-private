@@ -228,7 +228,7 @@ function ThemeBuilderContent() {
                                     className="group relative aspect-square rounded-xl border border-zinc-800 overflow-hidden hover:ring-2 ring-indigo-500 transition-all"
                                     title={preset.name}
                                 >
-                                    <div className="absolute inset-0 bg-gradient-to-br from-transparent to-black/50 z-10" />
+                                    <div className="absolute inset-0 bg-transparent z-10" />
                                     <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${preset.primaryColor}, ${preset.secondaryColor})` }} />
                                     {theme.name === preset.name && (
                                         <div className="absolute inset-0 z-20 flex items-center justify-center">
@@ -241,7 +241,7 @@ function ThemeBuilderContent() {
                             ))}
                         </div>
 
-                        <div className="flex p-1 bg-zinc-900/50 rounded-xl border border-zinc-800 backdrop-blur-sm">
+                        <div className="flex p-1 bg-zinc-900/50 rounded-xl border border-zinc-800 ">
                             {(["colors", "typography", "interface"] as const).map((tab) => (
                                 <button
                                     key={tab}
@@ -374,15 +374,15 @@ function ThemeBuilderContent() {
                             </div>
                         </div>
 
-                        <div className="flex-1 flex items-center justify-center p-8 rounded-[3rem] bg-zinc-900/50 border border-zinc-800/50 overflow-hidden relative">
+                        <div className="flex-1 flex items-center justify-center p-8 rounded-xl bg-zinc-900/50 border border-zinc-800/50 overflow-hidden relative">
                             <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]" />
 
                             <motion.div
                                 layout
                                 className={cn(
-                                    "relative bg-black transition-all duration-500 overflow-hidden shadow-2xl",
+                                    "relative bg-black transition-all duration-500 overflow-hidden shadow-none",
                                     previewMode === "mobile"
-                                        ? "w-[375px] h-[720px] rounded-[3rem] border-[8px] border-zinc-800"
+                                        ? "w-[375px] h-[720px] rounded-xl border-[8px] border-zinc-800"
                                         : "w-full h-full rounded-xl border border-zinc-800"
                                 )}
                                 style={{
@@ -409,7 +409,7 @@ function ThemeBuilderContent() {
                                                 </div>
                                             </div>
                                             <button
-                                                className="w-10 h-10 rounded-full flex items-center justify-center transition-transform active:scale-95"
+                                                className="w-10 h-10 rounded-full flex items-center justify-center transition-transform"
                                                 style={{ backgroundColor: theme.cardBackground }}
                                             >
                                                 <Share2 className="w-4 h-4" />
@@ -417,7 +417,7 @@ function ThemeBuilderContent() {
                                         </div>
 
                                         <div
-                                            className="p-6 rounded-2xl relative overflow-hidden"
+                                            className="p-6 rounded-xl relative overflow-hidden"
                                             style={{
                                                 borderRadius: theme.borderRadius,
                                                 background: `linear-gradient(135deg, ${theme.primaryColor}, ${theme.secondaryColor})`,
@@ -425,11 +425,11 @@ function ThemeBuilderContent() {
                                             }}
                                         >
                                             <div className="relative z-10">
-                                                <span className="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-bold uppercase mb-4">{t("public.themeBuilder.preview.status") || "Available for work"}</span>
+                                                <span className="inline-block px-3 py-1 rounded-full bg-white/20  text-[10px] font-bold uppercase mb-4">{t("public.themeBuilder.preview.status") || "Available for work"}</span>
                                                 <h2 className="text-2xl font-bold mb-2">{t("public.themeBuilder.preview.headline") || "Building digital experiences"}</h2>
                                                 <p className="opacity-80 text-sm mb-6">{t("public.themeBuilder.preview.bio") || "Specialized in UI/UX and React development."}</p>
                                                 <button
-                                                    className="px-6 py-3 rounded-xl bg-white text-black font-bold text-sm shadow-xl active:scale-95 transition-transform"
+                                                    className="px-6 py-3 rounded-xl bg-white text-black font-bold text-sm shadow-none transition-transform"
                                                     style={{ borderRadius: theme.borderRadius }}
                                                 >
                                                     {t("public.themeBuilder.preview.cta") || "Contact Me"}
@@ -446,7 +446,7 @@ function ThemeBuilderContent() {
                                             ].map((stat) => (
                                                 <div
                                                     key={stat.label}
-                                                    className="flex-1 p-4 rounded-2xl text-center border transition-all hover:-translate-y-1"
+                                                    className="flex-1 p-4 rounded-xl text-center border transition-all hover:-translate-y-1"
                                                     style={{
                                                         backgroundColor: theme.glassmorphism ? `${theme.cardBackground}80` : theme.cardBackground,
                                                         borderColor: `${theme.mutedColor}20`,
@@ -465,7 +465,7 @@ function ThemeBuilderContent() {
                                             {[1, 2, 3].map((i) => (
                                                 <div
                                                     key={i}
-                                                    className="flex items-center gap-4 p-4 rounded-2xl border transition-all hover:bg-white/5 cursor-pointer group"
+                                                    className="flex items-center gap-4 p-4 rounded-xl border transition-all hover:bg-white/5 cursor-pointer group"
                                                     style={{
                                                         backgroundColor: theme.cardBackground,
                                                         borderColor: `${theme.mutedColor}10`,

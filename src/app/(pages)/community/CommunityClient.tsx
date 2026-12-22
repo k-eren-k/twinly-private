@@ -68,7 +68,7 @@ function ScrollProgress() {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1.5 bg-transparent z-50 origin-left"
             style={{ scaleX }}
         />
     );
@@ -79,7 +79,7 @@ function AvatarStack() {
         <div className="flex items-center -space-x-3">
             {[1, 2, 3, 4, 5].map((i) => (
                 <div key={i} className="w-10 h-10 rounded-full border-2 border-white dark:border-zinc-900 bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-xs font-bold relative overflow-hidden">
-                    <div className={`absolute inset-0 bg-gradient-to-br ${i % 2 === 0 ? 'from-blue-400 to-indigo-500' : 'from-purple-400 to-pink-500'} opacity-80`} />
+                    <div className={`absolute inset-0 bg-transparent ${i % 2 === 0 ? 'from-blue-400' : 'from-purple-400'} opacity-80`} />
                 </div>
             ))}
             <div className="w-10 h-10 rounded-full border-2 border-white dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-xs font-bold z-10 text-zinc-500">
@@ -115,7 +115,7 @@ function CommunityContent() {
 
                     <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
                         {t("public.community.heroTitleLine1") || "Build better,"} <br className="hidden md:block" />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+                        <span className="text-lime-400">
                             {t("public.community.heroTitleHighlight") || "together."}
                         </span>
                     </motion.h1>
@@ -128,7 +128,7 @@ function CommunityContent() {
                         <AvatarStack />
                     </motion.div>
 
-                    <motion.div variants={itemVariants} className="grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-y border-zinc-100 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm rounded-2xl">
+                    <motion.div variants={itemVariants} className="grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-y border-zinc-100 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50  rounded-xl">
                         {stats.map((stat) => (
                             <div key={stat.labelKey}>
                                 <div className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white">{stat.value}</div>
@@ -147,7 +147,7 @@ function CommunityContent() {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="md:col-span-8 p-8 md:p-12 rounded-[2.5rem] bg-[#5865F2] text-white relative overflow-hidden group hover:shadow-2xl hover:shadow-[#5865F2]/30 transition-all duration-500"
+                            className="md:col-span-8 p-8 md:p-12 rounded-xl bg-[#5865F2] text-white relative overflow-hidden group hover:shadow-none hover:shadow-[#5865F2]/30 transition-all duration-500"
                         >
                             <div className="relative z-10 flex flex-col h-full justify-between">
                                 <div>
@@ -184,7 +184,7 @@ function CommunityContent() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.1 }}
-                                className="flex-1 p-8 rounded-[2.5rem] bg-zinc-900 dark:bg-zinc-800 text-white relative overflow-hidden group hover:bg-zinc-800 dark:hover:bg-zinc-700 transition-colors"
+                                className="flex-1 p-8 rounded-xl bg-zinc-900 dark:bg-zinc-800 text-white relative overflow-hidden group hover:bg-zinc-800 dark:hover:bg-zinc-700 transition-colors"
                             >
                                 <div className="relative z-10">
                                     <Github className="w-8 h-8 mb-4" />
@@ -203,7 +203,7 @@ function CommunityContent() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: 0.2 }}
-                                className="flex-1 p-8 rounded-[2.5rem] bg-black text-white relative overflow-hidden group border border-zinc-800 hover:border-zinc-700 transition-colors"
+                                className="flex-1 p-8 rounded-xl bg-black text-white relative overflow-hidden group border border-zinc-800 hover:border-zinc-700 transition-colors"
                             >
                                 <div className="relative z-10">
                                     <Twitter className="w-8 h-8 mb-4" />
@@ -227,7 +227,7 @@ function CommunityContent() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
                         {/* Forum */}
-                        <Link href="/forum" className="md:col-span-2 p-8 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/50 transition-all group flex flex-col md:flex-row items-center gap-8">
+                        <Link href="/forum" className="md:col-span-2 p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/50 transition-all group flex flex-col md:flex-row items-center gap-8">
                             <div className="flex-1 text-center md:text-left">
                                 <h3 className="text-2xl font-bold mb-2">{t("public.community.forum.title")}</h3>
                                 <p className="text-zinc-500 mb-6">
@@ -251,7 +251,7 @@ function CommunityContent() {
                         </Link>
 
                         {/* Showcase */}
-                        <Link href="/showcase" className="p-8 rounded-[2rem] bg-gradient-to-br from-purple-500/5 to-pink-500/5 border border-purple-500/10 hover:border-purple-500/30 transition-all group">
+                        <Link href="/showcase" className="p-8 rounded-xl bg-transparent border border-purple-500/10 hover:border-purple-500/30 transition-all group">
                             <Trophy className="w-10 h-10 text-purple-600 mb-4" />
                             <h3 className="text-xl font-bold mb-2">{t("public.community.showcase.title")}</h3>
                             <p className="text-zinc-500 mb-6 text-sm">
@@ -263,7 +263,7 @@ function CommunityContent() {
                         </Link>
 
                         {/* Changelog */}
-                        <Link href="/changelog" className="p-8 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/50 transition-all group">
+                        <Link href="/changelog" className="p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/50 transition-all group">
                             <Calendar className="w-10 h-10 text-zinc-400 group-hover:text-indigo-500 transition-colors mb-4" />
                             <h3 className="text-xl font-bold mb-2">{t("public.community.changelog.title")}</h3>
                             <p className="text-zinc-500 text-sm">
@@ -272,7 +272,7 @@ function CommunityContent() {
                         </Link>
 
                         {/* Templates */}
-                        <Link href="/templates" className="md:col-span-2 p-8 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/50 transition-all group flex flex-col md:flex-row-reverse items-center gap-8">
+                        <Link href="/templates" className="md:col-span-2 p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/50 transition-all group flex flex-col md:flex-row-reverse items-center gap-8">
                             <div className="flex-1 text-center md:text-left">
                                 <h3 className="text-2xl font-bold mb-2">{t("public.community.templates.title")}</h3>
                                 <p className="text-zinc-500 mb-6">
@@ -280,7 +280,7 @@ function CommunityContent() {
                                 </p>
                                 <Button variant="outline" className="rounded-full">{t("public.community.templates.browse")}</Button>
                             </div>
-                            <div className="w-full md:w-1/2 h-40 bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 shadow-inner flex items-center justify-center -rotate-2 group-hover:rotate-0 transition-transform">
+                            <div className="w-full md:w-1/2 h-40 bg-card rounded-xl border border-zinc-200 dark:border-zinc-700 shadow-inner flex items-center justify-center -rotate-2 group-hover:rotate-0 transition-transform">
                                 <Code2 className="w-12 h-12 text-zinc-300 dark:text-zinc-600" />
                             </div>
                         </Link>
@@ -303,10 +303,10 @@ function CommunityContent() {
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="flex flex-col md:flex-row items-center gap-6 p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:shadow-lg transition-all group"
+                                    className="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:shadow-lg transition-all group"
                                 >
                                     {/* Date Badge */}
-                                    <div className="shrink-0 w-full md:w-24 h-24 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex flex-col items-center justify-center text-center border border-zinc-200 dark:border-zinc-700 group-hover:border-indigo-500/50 transition-colors">
+                                    <div className="shrink-0 w-full md:w-24 h-24 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex flex-col items-center justify-center text-center border border-zinc-200 dark:border-zinc-700 group-hover:border-indigo-500/50 transition-colors">
                                         <span className="text-xs font-bold uppercase text-red-500">{event.date.split(',')[0]}</span>
                                         <span className="text-2xl font-bold text-zinc-900 dark:text-white">{event.date.split(' ')[1].replace(/[^0-9]/g, '')}</span>
                                     </div>

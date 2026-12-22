@@ -56,9 +56,9 @@ function SpotlightCard({ children, className = "", noHover = false }: { children
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
             className={cn(
-                "relative overflow-hidden rounded-[2rem] border transition-all duration-300 bg-white dark:bg-zinc-900",
+                "relative overflow-hidden rounded-xl border transition-all duration-300 bg-white dark:bg-zinc-900",
                 "border-zinc-200 dark:border-zinc-800",
-                !noHover && "hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1",
+                !noHover && "hover:shadow-none hover:-translate-y-1",
                 className
             )}
         >
@@ -161,7 +161,7 @@ function CareersContent() {
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/50 mb-8 shadow-sm backdrop-blur-md"
+                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800/50 mb-8 shadow-sm "
                     >
                         <span className="relative flex h-2 w-2">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
@@ -179,7 +179,7 @@ function CareersContent() {
                         className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-8 leading-[0.9]"
                     >
                         {t("public.careers.heroTitleLine1") || "Do the best work"} <br className="hidden md:block" />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 dark:from-indigo-400 dark:via-purple-400 dark:to-indigo-400 animate-gradient-x drop-shadow-sm">
+                        <span className="text-lime-400 drop-shadow-sm">
                             {t("public.careers.heroTitleHighlight") || "of your life."}
                         </span>
                     </motion.h1>
@@ -198,7 +198,7 @@ function CareersContent() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
-                        className="inline-flex flex-wrap justify-center gap-8 md:gap-16 px-10 py-6 bg-white/60 dark:bg-zinc-900/60 backdrop-blur-xl border border-zinc-200/50 dark:border-white/10 rounded-[2rem] shadow-xl shadow-indigo-500/5"
+                        className="inline-flex flex-wrap justify-center gap-8 md:gap-16 px-10 py-6 bg-white/60 dark:bg-zinc-900/60  border border-zinc-200/50 dark:border-white/10 rounded-xl shadow-none"
                     >
                         {stats.map((stat) => (
                             <div key={stat.labelKey} className="text-center">
@@ -241,16 +241,16 @@ function CareersContent() {
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ scale: 1.02, rotate: 0, y: -5 }}
                 // DIŞ KUTU: Beyaz Arkaplan + Padding 5 (p-5)
-                className={`relative rounded-[2.5rem] overflow-hidden group 
-                    bg-white shadow-xl shadow-zinc-200/50 
+                className={`relative rounded-xl overflow-hidden group 
+                    bg-white shadow-none 
                     p-2 
                     ${item.rotate} ${item.span} transition-all duration-300`}
             >
                 {/* İÇ KUTU: Border burada (Kenarlardan içeride duruyor) */}
-                <div className="w-full h-full rounded-[2rem] border-2 border-dashed border-zinc-300 flex flex-col items-center justify-center p-6 transition-colors duration-300 group-hover:border-zinc-400 group-hover:bg-zinc-50/50">
+                <div className="w-full h-full rounded-xl border-2 border-dashed border-zinc-300 flex flex-col items-center justify-center p-6 transition-colors duration-300 group-hover:border-zinc-400 group-hover:bg-zinc-50/50">
                     
                     {/* ÖZEL İKON ALANI */}
-                    <div className={`w-20 h-20 rounded-2xl flex items-center justify-center mb-6 shadow-sm border ${item.iconBg} group-hover:scale-110 transition-transform duration-300`}>
+                    <div className={`w-20 h-20 rounded-xl flex items-center justify-center mb-6 shadow-sm border ${item.iconBg} transition-transform duration-300`}>
                         {item.icon}
                     </div>
                     
@@ -285,7 +285,7 @@ function CareersContent() {
                             <div key={i} className={`${b.colSpan} h-full`}>
                                 <SpotlightCard className="h-full p-8 flex flex-col justify-between group">
                                     <div>
-                                        <div className={`w-12 h-12 rounded-2xl ${b.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                                        <div className={`w-12 h-12 rounded-xl ${b.bg} flex items-center justify-center mb-6 transition-transform duration-300`}>
                                             <b.icon className={`w-6 h-6 ${b.text}`} />
                                         </div>
                                         <h3 className="text-xl font-bold mb-3 text-zinc-900 dark:text-white">{t(`public.careers.benefits.${b.key}.title`)}</h3>
@@ -305,7 +305,7 @@ function CareersContent() {
 
                         {/* Sticky Filter Bar */}
                         <div className="sticky top-24 z-30 mb-12">
-                            <div className="p-2 rounded-[2rem] bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/50 dark:border-white/10 shadow-xl shadow-zinc-200/20 dark:shadow-black/20 flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div className="p-2 rounded-xl bg-white/80 dark:bg-zinc-900/80  border border-zinc-200/50 dark:border-white/10 shadow-none dark:shadow-black/20 flex flex-col md:flex-row items-center justify-between gap-4">
                                 <div className="px-4 py-2 font-bold text-zinc-900 dark:text-white">
                                     {t("public.careers.openRoles")}
                                 </div>
@@ -314,7 +314,7 @@ function CareersContent() {
                                         <button
                                             key={dept}
                                             onClick={() => setFilter(dept)}
-                                            className={`px-5 py-2.5 rounded-[1.5rem] text-sm font-bold transition-all whitespace-nowrap ${filter === dept
+                                            className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap ${filter === dept
                                                     ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-md"
                                                     : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:text-zinc-400"
                                                 }`}
@@ -333,7 +333,7 @@ function CareersContent() {
                                     <p className="text-zinc-500 font-medium">{t("public.careers.fetching")}</p>
                                 </div>
                             ) : filteredPositions.length === 0 ? (
-                                <div className="text-center py-24 bg-zinc-50 dark:bg-zinc-900/30 rounded-[2.5rem] border border-zinc-200 dark:border-zinc-800 border-dashed">
+                                <div className="text-center py-24 bg-zinc-50 dark:bg-zinc-900/30 rounded-xl border border-zinc-200 dark:border-zinc-800 border-dashed">
                                     <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-4">
                                         <Search className="w-8 h-8 text-zinc-400" />
                                     </div>
@@ -394,7 +394,7 @@ function CareersContent() {
                                     <p className="text-lg opacity-80 mb-8 max-w-xl mx-auto">
                                         {t("public.careers.exceptionalPeople")}
                                     </p>
-                                    <a href="mailto:careers@twinly.me" className="inline-flex items-center justify-center h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold text-lg hover:scale-105 transition-transform shadow-xl ring-1 ring-zinc-100 dark:ring-zinc-800">
+                                    <a href="mailto:careers@twinly.me" className="inline-flex items-center justify-center h-14 px-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold text-lg transition-transform shadow-none ring-1 ring-zinc-100 dark:ring-zinc-800">
                                         {t("public.careers.emailResume")}
                                     </a>
                                 </div>

@@ -10,7 +10,7 @@ interface StatsGridProps {
 const StatCard = ({ title, value, sub, icon: Icon, trend, colorClass, delay }: any) => (
     <BentoCard delay={delay} className="flex flex-col justify-between h-full min-h-[140px] hover:-translate-y-1">
         <div className="flex items-start justify-between mb-4">
-            <div className={cn("flex h-12 w-12 items-center justify-center rounded-[18px] shadow-sm transition-transform hover:scale-110", colorClass)}>
+            <div className={cn("flex h-12 w-12 items-center justify-center rounded-[18px] shadow-sm transition-transform", colorClass)}>
                 <Icon className="h-6 w-6" />
             </div>
             {trend !== 0 && (

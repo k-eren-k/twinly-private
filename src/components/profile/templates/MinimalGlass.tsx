@@ -74,13 +74,13 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
             `}} />
 
             {/* WRAPPER: min-h-screen ve pt-24 pb-12 ile tüm sayfanın kaymasını sağlıyoruz */}
-            <div suppressHydrationWarning className="relative min-h-screen w-full bg-[#FAFAFA] dark:bg-[#050505] font-sans text-zinc-900 dark:text-zinc-100 transition-colors duration-700 flex justify-center pt-24 pb-12">
+            <div suppressHydrationWarning className="relative min-h-screen w-full bg-[#FAFAFA] dark:bg-[#050505] font-sans text-o-zinc-900 dark:text-o-zinc-100 transition-colors duration-700 flex justify-center pt-24 pb-12">
 
                 {/* BACKGROUND */}
                 <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
                     <div className="absolute inset-0 bg-grid-subtle z-0" />
                     <div className="absolute top-[-10%] left-[20%] w-[35vw] h-[35vw] bg-blue-500/20 dark:bg-blue-600/10 rounded-full blur-[80px] animate-pulse" />
-                    <div className="absolute bottom-[-10%] right-[20%] w-[30vw] h-[30vw] bg-purple-500/20 dark:bg-purple-600/10 rounded-full blur-[80px] animate-pulse delay-1000" />
+                    <div className="absolute bottom-[-10%] right-[20%] w-[30vw] h-[30vw] bg-o-purple-500/20 dark:bg-o-purple-600/10 rounded-full blur-[80px] animate-pulse delay-1000" />
                 </div>
 
                 {/* NAVBAR: Fixed ve top-4 */}
@@ -88,14 +88,14 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
                     <div className="glass-panel px-4 py-2 rounded-full shadow-xl shadow-black/5 flex items-center gap-3 scale-90 origin-top">
                         <div className="flex items-center gap-2">
                             <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-o-emerald-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-o-emerald-500"></span>
                             </span>
-                            <span className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
+                            <span className="text-[10px] font-bold tracking-widest uppercase text-o-zinc-500 dark:text-o-zinc-400">
                                 Online
                             </span>
                         </div>
-                        <div className="h-3 w-[1px] bg-zinc-200 dark:bg-zinc-800" />
+                        <div className="h-3 w-[1px] bg-o-zinc-200 dark:bg-o-zinc-800" />
                         <ThemeToggle />
                     </div>
                 </div>
@@ -108,26 +108,26 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
 
                         {/* 1. PROFILE CARD */}
                         <div className="glass-panel rounded-3xl p-6 flex flex-col items-center text-center relative overflow-hidden group shrink-0">
-                            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-o-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                             <div className="relative mb-4">
-                                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-o-purple-500 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
                                 <Avatar className="w-20 h-20 border border-white/20 dark:border-white/10 shadow-lg">
                                     <AvatarImage src={profile.avatarUrl || ""} alt={profile.name} className="object-cover" />
-                                    <AvatarFallback className="text-2xl bg-zinc-100 dark:bg-zinc-900">{profile.name.charAt(0)}</AvatarFallback>
+                                    <AvatarFallback className="text-2xl bg-o-zinc-100 dark:bg-o-zinc-900">{profile.name.charAt(0)}</AvatarFallback>
                                 </Avatar>
                             </div>
 
                             <h1 className="text-2xl font-bold tracking-tight mb-1">{profile.name}</h1>
                             <div className="flex items-center gap-2 mb-3">
-                                <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">@{profile.username}</span>
+                                <span className="text-xs text-o-zinc-500 dark:text-o-zinc-400 font-medium">@{profile.username}</span>
                                 <span className="px-1.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[9px] font-bold uppercase tracking-wide border border-blue-500/20">
                                     Pro
                                 </span>
                             </div>
 
                             {profile.headline && (
-                                <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-[95%] font-medium">
+                                <p className="text-xs text-o-zinc-600 dark:text-o-zinc-300 leading-relaxed max-w-[95%] font-medium">
                                     {profile.headline}
                                 </p>
                             )}
@@ -139,10 +139,10 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
                                 {/* Bio */}
                                 {profile.bio && (
                                     <div className="space-y-1.5">
-                                        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                                        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-o-zinc-400">
                                             <Sparkles className="w-3 h-3" /> Bio
                                         </div>
-                                        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">
+                                        <p className="text-xs text-o-zinc-600 dark:text-o-zinc-400 leading-relaxed font-light">
                                             {profile.bio}
                                         </p>
                                     </div>
@@ -150,7 +150,7 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
 
                                 {/* Links */}
                                 <div className="space-y-1.5">
-                                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-o-zinc-400">
                                         <Globe className="w-3 h-3" /> Connect
                                     </div>
                                     <div className="grid grid-cols-1 gap-1.5">
@@ -160,15 +160,15 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
                                                 href={link.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="group flex items-center justify-between p-2 rounded-lg bg-white/50 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5 hover:bg-white dark:hover:bg-white/10 transition-all duration-200 hover:shadow-sm"
+                                                className="group flex items-center justify-between p-2 rounded-lg bg-white/50 dark:bg-white/5 border border-o-zinc-200/50 dark:border-white/5 hover:bg-white dark:hover:bg-white/10 transition-all duration-200 hover:shadow-sm"
                                             >
                                                 <div className="flex items-center gap-2.5">
-                                                    <div className="p-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-md text-zinc-600 dark:text-zinc-300 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                                                    <div className="p-1.5 bg-o-zinc-100 dark:bg-o-zinc-800 rounded-md text-o-zinc-600 dark:text-o-zinc-300 group-hover:bg-blue-500 group-hover:text-white transition-colors">
                                                         {getLinkIcon(link.title)}
                                                     </div>
                                                     <span className="text-xs font-semibold">{link.title}</span>
                                                 </div>
-                                                <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors" />
+                                                <ArrowUpRight className="w-3 h-3 text-o-zinc-400 group-hover:text-o-zinc-900 dark:group-hover:text-white transition-colors" />
                                             </a>
                                         ))}
                                     </div>
@@ -176,12 +176,12 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
 
                                 {/* Tech Stack */}
                                 <div className="space-y-1.5 pb-4">
-                                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-o-zinc-400">
                                         <Terminal className="w-3 h-3" /> Stack
                                     </div>
                                     <div className="flex flex-wrap gap-1">
                                         {profile.skills.map((skill, i) => (
-                                            <span key={i} className="px-2 py-0.5 bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-md text-[10px] font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/10 cursor-default transition-colors">
+                                            <span key={i} className="px-2 py-0.5 bg-o-zinc-100 dark:bg-white/5 border border-o-zinc-200 dark:border-white/10 rounded-md text-[10px] font-medium text-o-zinc-600 dark:text-o-zinc-300 hover:bg-o-zinc-200 dark:hover:bg-white/10 cursor-default transition-colors">
                                                 {skill}
                                             </span>
                                         ))}
@@ -203,9 +203,9 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
                             </div>
 
                             {/* Sticky Button */}
-                            <div className="pt-4 mt-2 border-t border-zinc-200/50 dark:border-white/10">
+                            <div className="pt-4 mt-2 border-t border-o-zinc-200/50 dark:border-white/10">
                                 <Button
-                                    className="w-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 rounded-xl h-10 text-xs font-bold shadow-lg transition-transform hover:scale-[1.01]"
+                                    className="w-full bg-o-zinc-900 dark:bg-white text-white dark:text-black hover:bg-o-zinc-800 dark:hover:bg-o-zinc-200 rounded-xl h-10 text-xs font-bold shadow-lg transition-transform hover:scale-[1.01]"
                                     onClick={() => setShowBooking(true)}
                                 >
                                     <Calendar className="w-3.5 h-3.5 mr-2" />
@@ -218,28 +218,28 @@ export function MinimalGlass({ profile }: { profile: ProfileData }) {
                     {/* RIGHT COLUMN: CHAT (Sticky ve Ekran Yüksekliğinde) */}
                     <div className="lg:col-span-8 h-[calc(100vh-8rem)] sticky top-24 glass-panel rounded-3xl flex flex-col relative overflow-hidden shadow-2xl shadow-black/5">
                         {/* Header */}
-                        <div className="h-14 px-5 border-b border-zinc-200/50 dark:border-white/5 flex items-center justify-between bg-white/30 dark:bg-white/5 backdrop-blur-md">
+                        <div className="h-14 px-5 border-b border-o-zinc-200/50 dark:border-white/5 flex items-center justify-between bg-white/30 dark:bg-white/5 backdrop-blur-md">
                             <div className="flex items-center gap-3">
                                 <div className="relative">
-                                    <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
+                                    <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-o-indigo-600 flex items-center justify-center text-white shadow-md">
                                         <MessageCircle className="w-3.5 h-3.5" />
                                     </div>
                                     <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-black dark:bg-[#050505] rounded-full flex items-center justify-center">
-                                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                                        <span className="w-1.5 h-1.5 bg-o-emerald-500 rounded-full animate-pulse"></span>
                                     </span>
                                 </div>
                                 <div>
-                                    <h2 className="text-xs font-bold text-zinc-900 dark:text-white leading-none mb-0.5">AI Concierge</h2>
-                                    <p className="text-[9px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">
+                                    <h2 className="text-xs font-bold text-o-zinc-900 dark:text-white leading-none mb-0.5">AI Concierge</h2>
+                                    <p className="text-[9px] font-medium text-o-zinc-500 dark:text-o-zinc-400 uppercase tracking-wide">
                                         Powered by Bioas
                                     </p>
                                 </div>
                             </div>
 
                             <div className="flex items-center gap-2">
-                                <div className="hidden md:flex items-center gap-1.5 px-2 py-1 bg-zinc-100/50 dark:bg-white/5 border border-zinc-200 dark:border-white/5 rounded-md">
-                                    <Command className="w-2.5 h-2.5 text-zinc-400" />
-                                    <span className="text-[9px] font-medium text-zinc-500">Ask anything</span>
+                                <div className="hidden md:flex items-center gap-1.5 px-2 py-1 bg-o-zinc-100/50 dark:bg-white/5 border border-o-zinc-200 dark:border-white/5 rounded-md">
+                                    <Command className="w-2.5 h-2.5 text-o-zinc-400" />
+                                    <span className="text-[9px] font-medium text-o-zinc-500">Ask anything</span>
                                 </div>
                             </div>
                         </div>

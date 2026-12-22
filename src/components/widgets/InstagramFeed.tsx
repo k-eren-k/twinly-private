@@ -256,7 +256,7 @@ export function InstagramFeed({ username, className = "", rapidApiKey }: Instagr
                   />
 
                   {/* Overlay */}
-                  <div className="absolute inset-0 opacity-0 group-hover/item:opacity-100 transition-all duration-300 flex items-center justify-center gap-3 bg-black/50 backdrop-blur-[1px]">
+                  <div className="absolute inset-0 opacity-0 group-hover/item:opacity-100 transition-all duration-300 flex items-center justify-center gap-3 bg-black/50 ">
                     <div className="flex items-center gap-1 text-white scale-90 group-hover/item:scale-100 transition-transform">
                       <Heart className="w-3.5 h-3.5 fill-white" />
                       <span className="text-[10px] font-bold">{post.likes}</span>

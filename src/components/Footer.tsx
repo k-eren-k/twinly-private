@@ -77,7 +77,7 @@ export function Footer() {
                     {/* Brand Section - WIDER (4 columns) */}
                     <div className="md:col-span-4 flex flex-col items-start gap-6">
                         <Link href="/" className="flex items-center gap-2.5 group">
-                            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl group-hover:scale-105 transition-transform overflow-hidden">
+                            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl transition-transform overflow-hidden">
                                 <img 
                                     src={logoUrl || "/logo.png"} 
                                     alt="Twinly Logo" 

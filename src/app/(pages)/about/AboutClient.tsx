@@ -55,9 +55,9 @@ function SpotlightCard({ children, className = "", noPadding = false }: { childr
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
             className={cn(
-                "relative overflow-hidden rounded-[2.5rem] transition-all duration-300 group border",
+                "relative overflow-hidden rounded-xl transition-all duration-300 group border",
                 // Light mode styles: Daha aydınlık cam efekti
-                "bg-white/70 border-white/40 shadow-sm hover:shadow-md backdrop-blur-xl",
+                "bg-white/70 border-white/40 shadow-sm hover:shadow-md ",
                 // Dark mode styles: Daha koyu, sofistike cam
                 "dark:bg-zinc-900/40 dark:border-white/10 dark:shadow-none hover:dark:border-white/20",
                 !noPadding && "p-8 md:p-10",
@@ -152,10 +152,10 @@ function AboutContent() {
                             initial={{ opacity: 0, y: 20, scale: 0.95 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             transition={{ duration: 0.5, type: "spring" }}
-                            className="inline-flex items-center pl-2 pr-4 py-1.5 rounded-full bg-white/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/10 text-sm font-medium text-zinc-600 dark:text-zinc-300 backdrop-blur-md shadow-sm group cursor-default hover:border-indigo-500/30 transition-colors"
+                            className="inline-flex items-center pl-2 pr-4 py-1.5 rounded-full bg-white/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/10 text-sm font-medium text-zinc-600 dark:text-zinc-300  shadow-sm group cursor-default hover:border-indigo-500/30 transition-colors"
                         >
                             {/* Modern Rounded Icon Container */}
-                            <div className="w-8 h-8 rounded-full bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center mr-2 group-hover:scale-105 transition-transform">
+                            <div className="w-8 h-8 rounded-full bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center mr-2 transition-transform">
                                 <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400 fill-indigo-500/10" />
                             </div>
                             <span>{t("public.aboutPage.hero.badge") || "Introducing Twinly Intelligence v2.0"}</span>
@@ -168,7 +168,7 @@ function AboutContent() {
                             className="text-6xl md:text-8xl font-bold tracking-tight leading-[1.05]"
                         >
                             {t("public.aboutPage.hero.titleLine1") || "Refining the"}<br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 animate-gradient-x">
+                            <span className="text-lime-400">
                                 {t("public.aboutPage.hero.titleHighlight") || "Digital Self."}
                             </span>
                         </motion.h1>
@@ -189,14 +189,14 @@ function AboutContent() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
 
                         {/* Main Mission Card (SOL BÜYÜK KART) */}
-                        <SpotlightCard className="lg:col-span-2 min-h-[450px] flex flex-col justify-between relative overflow-hidden bg-gradient-to-br from-indigo-50/80 to-purple-50/80 dark:from-zinc-900/60 dark:to-zinc-900/60 border-indigo-100/50 dark:border-indigo-900/20">
+                        <SpotlightCard className="lg:col-span-2 min-h-[450px] flex flex-col justify-between relative overflow-hidden bg-transparent border-indigo-100/50 dark:border-indigo-900/20">
                             {/* Dekoratif Arka Plan Işığı */}
                             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] mix-blend-multiply dark:mix-blend-soft-light pointer-events-none -mr-32 -mt-32 animate-pulse-slow" />
 
                             <div className="relative z-10">
                                 {/* Modern Rounded Icon Container */}
-                                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-white to-zinc-100 dark:from-white/10 dark:to-white/5 shadow-[0_4px_20px_-12px_rgba(99,102,241,0.3)] flex items-center justify-center mb-8 border border-white/50 dark:border-white/10 backdrop-blur-xl group-hover:scale-110 transition-transform duration-500 relative overflow-hidden">
-                                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                <div className="w-16 h-16 rounded-full bg-transparent shadow-none flex items-center justify-center mb-8 border border-white/50 dark:border-white/10  transition-transform duration-500 relative overflow-hidden">
+                                    <div className="absolute inset-0 bg-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                                     <Activity className="w-8 h-8 text-indigo-600 dark:text-indigo-400 relative z-10" />
                                 </div>
                                 <h3 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-zinc-900 dark:text-white">
@@ -209,7 +209,7 @@ function AboutContent() {
 
                             {/* Trusted Users Section */}
                             <div className="mt-12 relative z-10">
-                                <div className="pl-2 pr-5 py-2 rounded-full bg-white/40 dark:bg-white/5 border border-white/50 dark:border-white/10 backdrop-blur-md flex flex-wrap items-center gap-3 w-fit shadow-sm">
+                                <div className="pl-2 pr-5 py-2 rounded-full bg-white/40 dark:bg-white/5 border border-white/50 dark:border-white/10  flex flex-wrap items-center gap-3 w-fit shadow-sm">
                                     <div className="flex -space-x-2 rtl:space-x-reverse">
                                         {[
                                             { color: "bg-gradient-to-br from-blue-400 to-blue-600", label: "JD" },
@@ -240,7 +240,7 @@ function AboutContent() {
                                 >
                                     {/* Üst Kısım: Modern Rounded İkon */}
                                     <div className="flex justify-start relative z-10">
-                                        <div className="w-14 h-14 rounded-[1.2rem] bg-gradient-to-br from-zinc-100 to-zinc-50 dark:from-white/10 dark:to-white/5 border border-zinc-200/50 dark:border-white/10 flex items-center justify-center group-hover:from-indigo-500/10 group-hover:to-purple-500/10 transition-all duration-500 shadow-sm relative overflow-hidden">
+                                        <div className="w-14 h-14 rounded-xl bg-transparent border border-zinc-200/50 dark:border-white/10 flex items-center justify-center transition-all duration-500 shadow-sm relative overflow-hidden">
                                             <stat.icon className="w-7 h-7 text-zinc-500 dark:text-zinc-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors duration-500" />
                                         </div>
                                     </div>
@@ -276,9 +276,9 @@ function AboutContent() {
                             {values.map((item, i) => (
                                 <SpotlightCard key={i} className="group hover:-translate-y-2 transition-all duration-300 bg-white/60 dark:bg-zinc-900/40 relative overflow-visible">
                                     {/* Modern Rounded Icon Container - Tam Daire */}
-                                    <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${item.gradient} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 border border-white/40 dark:border-white/5 shadow-sm relative`}>
+                                    <div className={`w-16 h-16 rounded-full bg-card ${item.gradient} flex items-center justify-center mb-8 transition-transform duration-500 border border-white/40 dark:border-white/5 shadow-sm relative`}>
                                         {/* Arkasındaki hafif parlama */}
-                                        <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${item.gradient} blur-xl opacity-40 group-hover:opacity-70 transition-opacity`} />
+                                        <div className={`absolute inset-0 rounded-full bg-transparent ${item.gradient} blur-xl opacity-40 group-hover:opacity-70 transition-opacity`} />
                                         <item.icon className={`w-7 h-7 ${item.iconColor} relative z-10`} />
                                     </div>
                                     <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-3">{t(item.titleKey) || item.titleFallback}</h3>
@@ -308,7 +308,7 @@ function AboutContent() {
                             {/* Hareketli Scroll Çizgisi */}
                             <motion.div
                                 style={{ height: scrollYProgress, transformOrigin: "top" }}
-                                className="absolute left-1/2 top-0 w-[2px] bg-gradient-to-bottom from-indigo-500 to-purple-600 -translate-x-1/2 rounded-full hidden md:block z-20 shadow-[0_0_15px_rgba(99,102,241,0.5)]"
+                                className="absolute left-1/2 top-0 w-[2px] bg-transparent -translate-x-1/2 rounded-full hidden md:block z-20 shadow-none"
                             />
 
                             <div className="space-y-12 md:space-y-0 relative">
@@ -341,9 +341,9 @@ function AboutContent() {
                                             transition={{ duration: 0.7, delay: i * 0.2, type: "spring" }}
                                             className="w-full md:w-[45%] pl-16 md:pl-0 mt-2 md:mt-0"
                                         >
-                                            <div className="group relative p-8 md:p-10 rounded-[3rem] bg-white/60 dark:bg-zinc-900/40 border border-zinc-200/50 dark:border-white/10 backdrop-blur-xl shadow-sm hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-500 hover:-translate-y-2">
+                                            <div className="group relative p-8 md:p-10 rounded-xl bg-white/60 dark:bg-zinc-900/40 border border-zinc-200/50 dark:border-white/10  shadow-sm hover:shadow-none transition-all duration-500 hover:-translate-y-2">
                                                 {/* Decorative background glow */}
-                                                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 rounded-[3rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                                <div className="absolute inset-0 bg-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                                                 <div className="relative z-10">
                                                     <div className="inline-flex items-center gap-2 mb-4">
@@ -390,9 +390,9 @@ function AboutContent() {
                         {/* Arkaplan Glow Efekti */}
 
                         {/* CTA Card */}
-                        <div className="relative rounded-[3rem] bg-white/80 dark:bg-[#0A0A0A]/90 border border-white/60 dark:border-white/10 p-12 md:p-24 text-center overflow-hidden shadow-2xl dark:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl z-10">
+                        <div className="relative rounded-xl bg-white/80 dark:bg-[#0A0A0A]/90 border border-white/60 dark:border-white/10 p-12 md:p-24 text-center overflow-hidden shadow-none dark:shadow-none  z-10">
                             {/* İnce üst ışık çizgisi */}
-                            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-indigo-500/30 dark:via-white/30 to-transparent" />
+                            <div className="absolute top-0 inset-x-0 h-px bg-transparent" />
 
                             <h2 className="text-3xl md:text-7xl font-bold tracking-tight text-zinc-900 dark:text-white mb-8 leading-tight relative">
                                 {t("public.aboutPage.cta.title") || "Ready to scale yourself?"}
@@ -402,7 +402,7 @@ function AboutContent() {
                             </p>
 
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                                <Button size="lg" className="h-16 px-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-bold text-xl shadow-xl hover:shadow-indigo-500/30 hover:scale-105 transition-all duration-300">
+                                <Button size="lg" className="h-16 px-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-bold text-xl shadow-none transition-all duration-300">
                                     {t("public.aboutPage.cta.button") || "Get Started Now"}
                                     <MoveRight className="w-6 h-6 ml-3" />
                                 </Button>

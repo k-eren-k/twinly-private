@@ -120,7 +120,7 @@ export function NoirEditorial({ profile }: { profile: ProfileData }) {
                                 </h1>
                             </div>
 
-                            <p className="max-w-md text-lg text-zinc-400 font-light leading-relaxed border-l-2 border-white/20 pl-6">
+                            <p className="max-w-md text-lg text-o-zinc-400 font-light leading-relaxed border-l-2 border-white/20 pl-6">
                                 {profile.headline || "Creating digital experiences that exist on the edge of possibility."}
                             </p>
 
@@ -140,7 +140,7 @@ export function NoirEditorial({ profile }: { profile: ProfileData }) {
                         <section className="pt-10 lg:pt-32">
                             <span className="text-xs font-bold uppercase tracking-[0.3em] text-white/30 mb-8 block">01 — Manifesto</span>
                             {profile.bio && (
-                                <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-normal text-zinc-300 pb-12">
+                                <p className="text-2xl md:text-3xl lg:text-4xl font-light leading-normal text-o-zinc-300 pb-12">
                                     {profile.bio}
                                 </p>
                             )}
@@ -194,7 +194,7 @@ export function NoirEditorial({ profile }: { profile: ProfileData }) {
                             <span className="text-xs font-bold uppercase tracking-[0.3em] text-white/30 mb-8 block">03 — Arsenal</span>
                             <div className="flex flex-wrap gap-x-4 gap-y-2">
                                 {profile.skills.map((skill, i) => (
-                                    <span key={i} className="text-xl md:text-2xl text-zinc-500 hover:text-white transition-colors cursor-default">
+                                    <span key={i} className="text-xl md:text-2xl text-o-zinc-500 hover:text-white transition-colors cursor-default">
                                         {skill} <span className="text-white/10 mx-2">/</span>
                                     </span>
                                 ))}
@@ -268,7 +268,7 @@ export function NoirEditorial({ profile }: { profile: ProfileData }) {
             <div className="shrink-0 p-5 bg-[#0F0F0F] border-t border-white/5">
                 <Button
                     onClick={() => { setShowBooking(true); setIsChatOpen(false); }}
-                    className="w-full bg-white text-black hover:bg-zinc-200 font-bold tracking-[0.2em] uppercase py-7 rounded-2xl font-artistic text-sm shadow-xl transition-all duration-500 hover:-translate-y-1 active:scale-95"
+                    className="w-full bg-white text-black hover:bg-o-zinc-200 font-bold tracking-[0.2em] uppercase py-7 rounded-2xl font-artistic text-sm shadow-xl transition-all duration-500 hover:-translate-y-1 active:scale-95"
                 >
                     <Sparkles className="w-4 h-4 mr-3" />
                     Book Private Session

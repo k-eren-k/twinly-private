@@ -72,8 +72,8 @@ function ErrorContent({ error, reset }: { error: Error & { digest?: string }; re
                     {/* Icon & Heading */}
                     <motion.div variants={itemVariants} className="mb-8">
                         <div className="relative w-20 h-20 mx-auto mb-6">
-                            <div className="absolute inset-0 bg-red-500/20 rounded-3xl blur-xl animate-pulse" />
-                            <div className="relative w-full h-full bg-gradient-to-br from-red-500 to-rose-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-red-500/20">
+                            <div className="absolute inset-0 bg-red-500/20 rounded-xl blur-xl animate-pulse" />
+                            <div className="relative w-full h-full bg-red-500 rounded-xl flex items-center justify-center shadow-none">
                                 <ShieldAlert className="w-10 h-10 text-white" />
                             </div>
                         </div>
@@ -88,7 +88,7 @@ function ErrorContent({ error, reset }: { error: Error & { digest?: string }; re
 
                     {/* Error Terminal Box */}
                     <motion.div variants={itemVariants} className="mb-10 text-left">
-                        <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 shadow-sm">
+                        <div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 shadow-sm">
                             {/* Terminal Header */}
                             <div className="flex items-center justify-between px-4 py-3 bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
                                 <div className="flex items-center gap-2">
@@ -131,7 +131,7 @@ function ErrorContent({ error, reset }: { error: Error & { digest?: string }; re
                     <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <Button
                             onClick={reset}
-                            className="w-full sm:w-auto h-12 px-8 rounded-xl font-bold bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-500/20 active:scale-95 transition-all"
+                            className="w-full sm:w-auto h-12 px-8 rounded-xl font-bold bg-red-600 hover:bg-red-700 text-white shadow-lg transition-all"
                         >
                             <RefreshCcw className="w-4 h-4 mr-2" />
                             {t("public.error.tryAgain")}
@@ -140,7 +140,7 @@ function ErrorContent({ error, reset }: { error: Error & { digest?: string }; re
                         <Button
                             onClick={() => window.location.href = '/'}
                             variant="outline"
-                            className="w-full sm:w-auto h-12 px-8 rounded-xl font-bold border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 bg-transparent active:scale-95 transition-all"
+                            className="w-full sm:w-auto h-12 px-8 rounded-xl font-bold border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 bg-transparent transition-all"
                         >
                             <Home className="w-4 h-4 mr-2" />
                             {t("public.error.returnHome")}

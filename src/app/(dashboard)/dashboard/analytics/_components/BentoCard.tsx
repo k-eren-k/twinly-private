@@ -8,7 +8,7 @@ export const BentoCard = ({ children, className, delay = 0 }: { children: React.
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay, ease: "easeOut" }}
         className={cn(
-            "relative overflow-hidden rounded-[32px] border border-zinc-200/60 bg-white/60 p-6 dark:border-zinc-800/60 dark:bg-zinc-900/60 backdrop-blur-xl transition-all hover:shadow-2xl hover:shadow-zinc-200/50 dark:hover:shadow-black/50",
+            "relative overflow-hidden rounded-[32px] border border-zinc-200/60 bg-white/60 p-6 dark:border-zinc-800/60 dark:bg-zinc-900/60  transition-all hover:shadow-none dark:hover:shadow-black/50",
             className
         )}
     >

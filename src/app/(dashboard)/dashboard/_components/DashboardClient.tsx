@@ -114,7 +114,7 @@ export function DashboardClient({ stats, session, profile }: DashboardClientProp
                         }}
                         className={`absolute ${agent.pos} ${agent.size} pointer-events-auto`}
                     >
-                        <div className="relative w-full h-full rounded-full p-0.5 bg-gradient-to-tr from-white/80 via-white/50 to-white/30 dark:from-white/15 dark:via-white/8 dark:to-white/3 shadow-lg border border-white/20 dark:border-white/10">
+                        <div className="relative w-full h-full rounded-full p-0.5 bg-transparent shadow-lg border border-white/20 dark:border-white/10">
                             <div className="relative w-full h-full rounded-full overflow-hidden">
                                 <img
                                     src={agent.src}
@@ -159,7 +159,7 @@ export function DashboardClient({ stats, session, profile }: DashboardClientProp
 
             {/* Premium 14-Day Free Gift Modal */}
             <Dialog open={showGiftModal} onOpenChange={setShowGiftModal}>
-                <DialogContent className="max-w-md rounded-2xl p-8 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden relative" onClick={(e) => e.stopPropagation()}>
+                <DialogContent className="max-w-md rounded-xl p-8 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-none overflow-hidden relative" onClick={(e) => e.stopPropagation()}>
                     <div className="absolute -top-10 -right-10 w-40 h-40 bg-violet-500/10 rounded-full blur-3xl pointer-events-none" />
                     <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
                     
@@ -168,7 +168,7 @@ export function DashboardClient({ stats, session, profile }: DashboardClientProp
                             <Gift className="w-8 h-8 animate-bounce" />
                             <Sparkles className="w-4 h-4 text-emerald-500 absolute -top-1 -right-1 animate-pulse" />
                         </div>
-                        <DialogTitle className="text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600 dark:from-violet-400 dark:to-indigo-400">
+                        <DialogTitle className="text-3xl font-black tracking-tight text-lime-400">
                             {language === "tr" ? "14 Günlük Hediye Kazandın!" : "14-Day Gift Unlocked!"}
                         </DialogTitle>
                         <DialogDescription className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed max-w-sm">
@@ -181,7 +181,7 @@ export function DashboardClient({ stats, session, profile }: DashboardClientProp
                     <DialogFooter className="mt-8 flex justify-center w-full">
                         <Button 
                             onClick={() => setShowGiftModal(false)}
-                            className="w-full h-12 rounded-xl bg-violet-600 hover:bg-violet-700 text-[#0B0B0C] font-bold transition-all shadow-lg shadow-violet-500/20"
+                            className="w-full h-12 rounded-xl bg-violet-600 hover:bg-violet-700 text-[#0B0B0C] font-bold transition-all shadow-lg"
                         >
                             {language === "tr" ? "Harika, Başlayalım!" : "Awesome, Let's Start!"}
                         </Button>

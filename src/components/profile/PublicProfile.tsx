@@ -139,20 +139,20 @@ const JoinTwinlyModal = ({ onClose }: { onClose: () => void }) => {
         {/* Ambient Glows */}
         <div className={cn(
           "absolute -inset-16 opacity-30 blur-[80px] transition-colors duration-700 pointer-events-none -z-10",
-          status.available === true ? "bg-emerald-500/40" :
+          status.available === true ? "bg-o-emerald-500/40" :
             status.available === false ? "bg-red-500/40" :
-              "bg-indigo-500/20"
+              "bg-o-indigo-500/20"
         )} />
 
-        <div className="relative overflow-hidden rounded-[32px] border border-white/20 dark:border-white/10 bg-white/80 dark:bg-zinc-950/90 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.3)] backdrop-blur-2xl ring-1 ring-black/5 dark:ring-white/5">
+        <div className="relative overflow-hidden rounded-[32px] border border-white/20 dark:border-white/10 bg-white/80 dark:bg-o-zinc-950/90 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.3)] backdrop-blur-2xl ring-1 ring-black/5 dark:ring-white/5">
           {/* Noise Texture Removed */}
 
           {/* Top Decorative Graphic */}
-          <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-indigo-500/10 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-o-indigo-500/10 via-transparent to-transparent pointer-events-none" />
 
           <button 
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); onClose(); }} 
-            className="absolute top-3 right-3 p-3 text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all hover:rotate-90 z-50 rounded-full"
+            className="absolute top-3 right-3 p-3 text-o-zinc-400 hover:text-o-zinc-900 dark:hover:text-white transition-all hover:rotate-90 z-50 rounded-full"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -165,49 +165,49 @@ const JoinTwinlyModal = ({ onClose }: { onClose: () => void }) => {
               transition={{ repeat: Infinity, duration: 2 }}
               className={cn(
                 "mb-4 h-14 w-14 rounded-2xl flex items-center justify-center shadow-2xl transition-all duration-500 relative group",
-                status.available === true ? "bg-emerald-500 dark:bg-emerald-400 text-white dark:text-black" :
+                status.available === true ? "bg-o-emerald-500 dark:bg-o-emerald-400 text-white dark:text-black" :
                   status.available === false ? "bg-red-500 text-white" :
-                    "bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-400 dark:text-zinc-500"
+                    "bg-o-zinc-100 dark:bg-o-zinc-900 border border-o-zinc-200 dark:border-white/10 text-o-zinc-400 dark:text-o-zinc-500"
               )}
             >
               <Fingerprint className="w-7 h-7" />
               {status.available === true && (
-                <div className="absolute -inset-1 bg-emerald-500/20 rounded-[18px] blur-md animate-pulse" />
+                <div className="absolute -inset-1 bg-o-emerald-500/20 rounded-[18px] blur-md animate-pulse" />
               )}
             </motion.div>
 
-            <h2 className="text-xl font-black text-zinc-900 dark:text-white tracking-tight mb-2">Kimliğini Ayırt</h2>
-            <p className="text-zinc-500 dark:text-zinc-400 text-[13px] mb-6 leading-relaxed font-medium">
-              Sana özel <span className="text-zinc-900 dark:text-zinc-200 decoration-1 underline underline-offset-4 decoration-indigo-500/30">twinly.me</span> bağlantısını rezerve et.
+            <h2 className="text-xl font-black text-o-zinc-900 dark:text-white tracking-tight mb-2">Kimliğini Ayırt</h2>
+            <p className="text-o-zinc-500 dark:text-o-zinc-400 text-[13px] mb-6 leading-relaxed font-medium">
+              Sana özel <span className="text-o-zinc-900 dark:text-o-zinc-200 decoration-1 underline underline-offset-4 decoration-o-indigo-500/30">twinly.me</span> bağlantısını rezerve et.
             </p>
 
             <div className="w-full space-y-2">
               <div className={cn(
                 "group flex items-center rounded-2xl border-2 transition-all duration-500 relative",
-                status.available === true ? "border-emerald-500/50 bg-emerald-500/5 shadow-[0_0_20px_rgba(16,185,129,0.12)]" :
+                status.available === true ? "border-o-emerald-500/50 bg-o-emerald-500/5 shadow-[0_0_20px_rgba(16,185,129,0.12)]" :
                   status.available === false ? "border-red-500/50 bg-red-500/5 shadow-[0_0_20px_rgba(239,68,68,0.08)]" :
-                    "border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-black/40 focus-within:border-indigo-500/50 focus-within:ring-2 focus-within:ring-indigo-500/5"
+                    "border-o-zinc-200 dark:border-white/10 bg-o-zinc-50 dark:bg-black/40 focus-within:border-o-indigo-500/50 focus-within:ring-2 focus-within:ring-o-indigo-500/5"
               )}>
-                <div className="pl-4 pr-2 text-zinc-400 dark:text-zinc-500 select-none">
-                  <AtSign className="w-4 h-4 group-focus-within:text-indigo-500 transition-colors" />
+                <div className="pl-4 pr-2 text-o-zinc-400 dark:text-o-zinc-500 select-none">
+                  <AtSign className="w-4 h-4 group-focus-within:text-o-indigo-500 transition-colors" />
                 </div>
                 <input
                   type="text"
                   value={username}
                   onChange={handleInput}
                   placeholder="kullanıcıadı"
-                  className="w-full bg-transparent border-none focus:ring-0 text-zinc-900 dark:text-white font-bold text-base py-3 pr-4 placeholder:text-zinc-300 dark:placeholder:text-zinc-700 outline-none"
+                  className="w-full bg-transparent border-none focus:ring-0 text-o-zinc-900 dark:text-white font-bold text-base py-3 pr-4 placeholder:text-o-zinc-300 dark:placeholder:text-o-zinc-700 outline-none"
                   autoFocus
                 />
                 <div className="pr-4">
                   <AnimatePresence mode="wait">
                     {status.checking ? (
                       <motion.div key="check" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }}>
-                        <Loader2 className="w-4 h-4 text-indigo-500 animate-spin" />
+                        <Loader2 className="w-4 h-4 text-o-indigo-500 animate-spin" />
                       </motion.div>
                     ) : status.available === true ? (
                       <motion.div key="ok" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }}>
-                        <Check className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
+                        <Check className="w-4 h-4 text-o-emerald-500 dark:text-o-emerald-400" />
                       </motion.div>
                     ) : status.available === false ? (
                       <motion.div key="fail" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }}>
@@ -225,11 +225,11 @@ const JoinTwinlyModal = ({ onClose }: { onClose: () => void }) => {
                       × Bu isim zaten alınmış.
                     </motion.span>
                   ) : status.available === true ? (
-                    <motion.span key="a" initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} className="text-emerald-600 dark:text-emerald-400 block tracking-wide">
+                    <motion.span key="a" initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} className="text-o-emerald-600 dark:text-o-emerald-400 block tracking-wide">
                       ✓ Harika! Bu isim müsait.
                     </motion.span>
                   ) : (
-                    <motion.span key="i" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-zinc-400 dark:text-zinc-600 block font-medium">
+                    <motion.span key="i" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-o-zinc-400 dark:text-o-zinc-600 block font-medium">
                       Harf, rakam ve nokta.
                     </motion.span>
                   )}
@@ -243,8 +243,8 @@ const JoinTwinlyModal = ({ onClose }: { onClose: () => void }) => {
               className={cn(
                 "w-full mt-4 py-3.5 rounded-2xl font-black text-sm flex items-center justify-center gap-2.5 transition-all duration-300 relative overflow-hidden group/btn",
                 status.available === true
-                  ? "bg-zinc-950 dark:bg-white text-white dark:text-black hover:scale-[1.02] shadow-lg active:scale-95"
-                  : "bg-zinc-100 dark:bg-zinc-900/50 text-zinc-400 dark:text-zinc-600 cursor-not-allowed"
+                  ? "bg-o-zinc-950 dark:bg-white text-white dark:text-black hover:scale-[1.02] shadow-lg active:scale-95"
+                  : "bg-o-zinc-100 dark:bg-o-zinc-900/50 text-o-zinc-400 dark:text-o-zinc-600 cursor-not-allowed"
               )}
             >
               {status.available === true && (
@@ -254,10 +254,10 @@ const JoinTwinlyModal = ({ onClose }: { onClose: () => void }) => {
               <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
             </Link>
 
-            <div className="mt-6 flex items-center justify-center gap-2 px-3 py-1.5 bg-zinc-100/50 dark:bg-zinc-900/50 rounded-full text-[10px] text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.1em] font-black">
+            <div className="mt-6 flex items-center justify-center gap-2 px-3 py-1.5 bg-o-zinc-100/50 dark:bg-o-zinc-900/50 rounded-full text-[10px] text-o-zinc-500 dark:text-o-zinc-400 uppercase tracking-[0.1em] font-black">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                <span className="animate-ping absolute h-full w-full rounded-full bg-o-emerald-500 opacity-75"></span>
+                <span className="relative h-1.5 w-1.5 rounded-full bg-o-emerald-500"></span>
               </span>
               <span>{visitorCount} Kişi İnceliyor</span>
             </div>

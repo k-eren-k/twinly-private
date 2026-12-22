@@ -25,7 +25,7 @@ export function BillingSettings({ user }: BillingSettingsProps) {
                 </p>
             </div>
 
-            <div className={`p-6 sm:p-8 rounded-2xl border ${user.isPremium ? 'border-primary/20 bg-primary/5 dark:bg-primary/10' : 'border-zinc-100 bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-900/30'}`}>
+            <div className={`p-6 sm:p-8 rounded-xl border ${user.isPremium ? 'border-primary/20 bg-primary/5 dark:bg-primary/10' : 'border-zinc-100 bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-900/30'}`}>
                 <div className="flex items-start justify-between">
                     <div>
                         <div className="flex items-center gap-2">

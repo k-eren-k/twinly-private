@@ -122,7 +122,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1 }}
-                        className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm"
+                        className="p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm"
                     >
                         <div className={cn(
                             "w-10 h-10 rounded-xl flex items-center justify-center text-white bg-gradient-to-br mb-3",
@@ -144,7 +144,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.3 }}
-                    className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm"
+                    className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm"
                 >
                     <h3 className="font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2">
                         <TrendingUp className="w-4 h-4 text-emerald-500" /> {t("knowledge.analytics.trend") || "Soru Trendi"}
@@ -202,7 +202,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.4 }}
-                    className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+                    className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
                 >
                     <h3 className="font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                         <Brain className="w-4 h-4" /> {t("knowledge.analytics.sources")}
@@ -221,7 +221,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
                                 <div className="flex items-center gap-2">
                                     <div className="w-24 h-2 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
                                         <div
-                                            className="h-full bg-gradient-to-r from-emerald-500 to-teal-500"
+                                            className="h-full bg-emerald-500"
                                             style={{ width: `${analytics.totalQuestions > 0 ? (source.count / analytics.totalQuestions) * 100 : 0}%` }}
                                         />
                                     </div>
@@ -237,7 +237,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.5 }}
-                    className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+                    className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
                 >
                     <h3 className="font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                         <TrendingUp className="w-4 h-4" /> {t("knowledge.analytics.popularQuestions")}
@@ -265,7 +265,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
-                className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+                className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
             >
                 <h3 className="font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                     <Clock className="w-4 h-4" /> {t("knowledge.analytics.recentQuestions")}

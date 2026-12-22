@@ -143,7 +143,7 @@ function NotFoundContent() {
             className="relative z-10 max-w-2xl w-full"
         >
             <motion.div variants={itemVariants} className="relative">
-                <h1 className="text-[120px] md:text-[180px] font-black leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-zinc-200 to-transparent dark:from-zinc-800 dark:to-transparent select-none">
+                <h1 className="text-[120px] md:text-[180px] font-black leading-none tracking-tighter text-lime-400 select-none">
                     404
                 </h1>
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -151,7 +151,7 @@ function NotFoundContent() {
                         initial={{ scale: 0.8, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ delay: 0.5, type: "spring" }}
-                        className="px-6 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 backdrop-blur-md"
+                        className="px-6 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 "
                     >
                         <span className="text-sm font-bold text-violet-600 dark:text-violet-400 uppercase tracking-widest flex items-center gap-2">
                             <Ghost className="w-4 h-4" /> {t('public.notfound.pageNotFound')}
@@ -162,13 +162,13 @@ function NotFoundContent() {
 
             <motion.div variants={itemVariants} className="space-y-6 mt-[-30px]">
                 {isAvailable ? (
-                    <div className="bg-white/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-violet-500/30 rounded-[2.5rem] p-7 backdrop-blur-xl shadow-xl dark:shadow-[0_0_50px_-10px_rgba(139,92,246,0.15)] max-w-sm mx-auto transform transition-all hover:scale-105">
+                    <div className="bg-white/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-violet-500/30 rounded-xl p-7  shadow-none dark:shadow-none max-w-sm mx-auto transform transition-all">
                         <div className="mb-4 flex justify-center">
-                            <div className="bg-emerald-500/10 p-3 rounded-full border border-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.3)] dark:shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                            <div className="bg-emerald-500/10 p-3 rounded-full border border-emerald-500/20 shadow-none dark:shadow-none">
                                 <Activity className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
                             </div>
                         </div>
-                        <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 to-zinc-500 dark:from-white dark:to-zinc-400">
+                        <h2 className="text-2xl font-bold text-lime-400">
                             {t('public.notfound.userNotFound')}
                         </h2>
                         <p className="text-zinc-600 dark:text-zinc-400 mt-2 mb-6 text-sm">
@@ -179,7 +179,7 @@ function NotFoundContent() {
 
                         <Link
                             href={`/signup?username=${claimedUsername}`}
-                            className="group relative w-full flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-[#0B0B0C] font-bold py-3.5 px-6 rounded-full transition-all shadow-lg hover:shadow-violet-500/25 overflow-hidden"
+                            className="group relative w-full flex items-center justify-center gap-2 bg-lime-400 text-[#0B0B0C] font-bold py-3.5 px-6 rounded-full transition-all shadow-lg overflow-hidden"
                         >
                             <span className="relative z-10 text-sm">{t('public.notfound.signupAs', { claimedUsername })}</span>
                             <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
@@ -194,8 +194,8 @@ function NotFoundContent() {
                         </p>
 
                         <div className="max-w-md mx-auto relative group mt-8">
-                            <div className="absolute inset-0 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition-opacity" />
-                            <div className="relative flex items-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-2 shadow-xl">
+                            <div className="absolute inset-0 bg-transparent rounded-xl blur opacity-20 group-hover:opacity-30 transition-opacity" />
+                            <div className="relative flex items-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2 shadow-none">
                                 <Search className="w-5 h-5 text-zinc-400 ml-3" />
                                 <input
                                     type="text"
@@ -213,7 +213,7 @@ function NotFoundContent() {
                         <motion.div variants={itemVariants} className="mt-12 flex flex-wrap items-center justify-center gap-4">
                             <Link
                                 href="/"
-                                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-black font-bold hover:scale-105 transition-transform shadow-lg shadow-zinc-500/20"
+                                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-black font-bold transition-transform shadow-lg"
                             >
                                 <Home className="w-4 h-4" />
                                 {t('public.notfound.backHome')}

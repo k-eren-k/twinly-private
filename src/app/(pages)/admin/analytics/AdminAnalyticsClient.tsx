@@ -54,7 +54,7 @@ export function AdminAnalyticsClient() {
                     { title: "Growth Rate", value: "+12.5%", icon: ArrowUpRight, color: "emerald" },
                     { title: "Active Countries", value: data.countryData.length, icon: Globe, color: "orange" },
                 ].map((stat, i) => (
-                    <div key={i} className="bg-white dark:bg-zinc-900/50 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
+                    <div key={i} className="bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-md transition-all group overflow-hidden relative">
                         <div className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 bg-${stat.color}-500/10 rounded-full blur-2xl group-hover:bg-${stat.color}-500/20 transition-all`} />
                         <div className="flex items-start justify-between">
                             <div>
@@ -72,7 +72,7 @@ export function AdminAnalyticsClient() {
             {/* Main Charts Row */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Traffic Trend */}
-                <div className="bg-white dark:bg-zinc-900/50 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                <div className="bg-white dark:bg-zinc-900/50 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6">Traffic Trend (30 Days)</h3>
                     <div className="h-[350px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
@@ -99,7 +99,7 @@ export function AdminAnalyticsClient() {
                 {/* Distribution Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {/* Device Distribution */}
-                    <div className="bg-white dark:bg-zinc-900/50 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                    <div className="bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
                         <h3 className="text-sm font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                             <Smartphone className="w-4 h-4" /> Device Distribution
                         </h3>
@@ -125,7 +125,7 @@ export function AdminAnalyticsClient() {
                     </div>
 
                     {/* Browser Distribution */}
-                    <div className="bg-white dark:bg-zinc-900/50 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                    <div className="bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
                         <h3 className="text-sm font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
                             <Chrome className="w-4 h-4" /> Browser Distribution
                         </h3>
@@ -153,7 +153,7 @@ export function AdminAnalyticsClient() {
             </div>
 
             {/* Live Movement Feed */}
-            <div className="bg-white dark:bg-zinc-900/50 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm overflow-hidden">
+            <div className="bg-white dark:bg-zinc-900/50 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm overflow-hidden">
                 <div className="p-8 border-b border-zinc-200 dark:border-zinc-800 flex justify-between items-center">
                     <div>
                         <h3 className="text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
@@ -224,7 +224,7 @@ export function AdminAnalyticsClient() {
             {/* Geographic & Referrer Row */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Top Countries */}
-                <div className="bg-white dark:bg-zinc-900/50 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                <div className="bg-white dark:bg-zinc-900/50 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2">
                         <MapIcon className="w-5 h-5 text-emerald-500" /> Top User Origins
                     </h3>
@@ -234,7 +234,7 @@ export function AdminAnalyticsClient() {
                                 <div className="w-12 text-xs font-bold text-zinc-400 uppercase tracking-wider">{country.country || 'Unknown'}</div>
                                 <div className="flex-1 h-3 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
                                     <div 
-                                        className="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full" 
+                                        className="h-full bg-emerald-400 rounded-full" 
                                         style={{ width: `${(country._count._all / data.stats.totalEvents) * 100}%` }} 
                                     />
                                 </div>
@@ -245,7 +245,7 @@ export function AdminAnalyticsClient() {
                 </div>
 
                 {/* Top Referrers */}
-                <div className="bg-white dark:bg-zinc-900/50 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                <div className="bg-white dark:bg-zinc-900/50 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2">
                         <ExternalLink className="w-5 h-5 text-blue-500" /> Referral Traffic
                     </h3>
@@ -268,13 +268,13 @@ export function AdminAnalyticsClient() {
             </div>
 
             {/* Interaction Analytics */}
-            <div className="bg-white dark:bg-zinc-900/50 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+            <div className="bg-white dark:bg-zinc-900/50 p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
                 <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2">
                     <Layers className="w-5 h-5 text-purple-500" /> Interaction Breakdown
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {data.eventTypes.map((event: any, i: number) => (
-                        <div key={i} className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/30 border border-zinc-100 dark:border-zinc-800 shadow-sm">
+                        <div key={i} className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-800/30 border border-zinc-100 dark:border-zinc-800 shadow-sm">
                             <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">{event.type.replace(/_/g, ' ')}</p>
                             <h4 className="text-xl font-extrabold text-zinc-900 dark:text-white mt-2">{event._count._all}</h4>
                             <div className="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full mt-4 overflow-hidden">

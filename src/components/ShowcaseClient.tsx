@@ -64,7 +64,7 @@ function ScrollProgress() {
                 <motion.button
                     initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white dark:bg-zinc-900 rounded-full shadow-2xl border border-zinc-200 dark:border-zinc-800 hover:scale-110 transition-transform group"
+                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white dark:bg-zinc-900 rounded-full shadow-none border border-zinc-200 dark:border-zinc-800 transition-transform group"
                 >
                     <svg className="absolute w-full h-full -rotate-90 p-1" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="45" pathLength="1" className="stroke-zinc-200 dark:stroke-zinc-800 fill-none stroke-[3px]" />
@@ -111,7 +111,7 @@ export default function ShowcaseClient({ profiles, templates }: ShowcaseClientPr
                         </motion.div>
 
                         <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
-                            Showcase <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600">Gallery</span>
+                            Showcase <span className="text-lime-400">Gallery</span>
                         </motion.h1>
 
                         <motion.p variants={itemVariants} className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -128,7 +128,7 @@ export default function ShowcaseClient({ profiles, templates }: ShowcaseClientPr
                         viewport={{ once: true }}
                         className="mb-10 flex items-center gap-3"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/20">
+                        <div className="w-10 h-10 rounded-xl bg-lime-400 flex items-center justify-center shadow-lg">
                             <Layout className="w-5 h-5 text-white" />
                         </div>
                         <h2 className="text-2xl font-bold">Design Templates</h2>
@@ -146,11 +146,11 @@ export default function ShowcaseClient({ profiles, templates }: ShowcaseClientPr
                                 key={template.id}
                                 variants={itemVariants}
                                 whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                                className="group relative bg-white dark:bg-zinc-900 rounded-[2rem] border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-violet-500/10 hover:border-violet-500/50 transition-all duration-300"
+                                className="group relative bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm hover:shadow-none hover:border-violet-500/50 transition-all duration-300"
                             >
-                                <div className={`aspect-video bg-gradient-to-br ${template.color} flex items-center justify-center relative overflow-hidden`}>
+                                <div className={`aspect-video bg-card ${template.color} flex items-center justify-center relative overflow-hidden`}>
                                     <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-all duration-500" />
-                                    <Palette className="w-16 h-16 text-white/60 group-hover:scale-125 group-hover:rotate-12 transition-all duration-500" />
+                                    <Palette className="w-16 h-16 text-white/60 group-hover:rotate-12 transition-all duration-500" />
                                 </div>
 
                                 <div className="p-8">
@@ -176,7 +176,7 @@ export default function ShowcaseClient({ profiles, templates }: ShowcaseClientPr
                         viewport={{ once: true }}
                         className="mb-10 flex items-center gap-3"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/20">
+                        <div className="w-10 h-10 rounded-xl bg-lime-400 flex items-center justify-center shadow-lg">
                             <Globe className="w-5 h-5 text-white" />
                         </div>
                         <h2 className="text-2xl font-bold">Community Profiles</h2>
@@ -186,7 +186,7 @@ export default function ShowcaseClient({ profiles, templates }: ShowcaseClientPr
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
-                            className="text-center py-20 bg-zinc-50/50 dark:bg-zinc-900/50 rounded-[2rem] border-2 border-dashed border-zinc-200 dark:border-zinc-800"
+                            className="text-center py-20 bg-zinc-50/50 dark:bg-zinc-900/50 rounded-xl border-2 border-dashed border-zinc-200 dark:border-zinc-800"
                         >
                             <div className="w-16 h-16 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-4">
                                 <Users className="w-8 h-8 text-zinc-400" />
@@ -206,9 +206,9 @@ export default function ShowcaseClient({ profiles, templates }: ShowcaseClientPr
                                 <motion.div key={profile.id} variants={itemVariants}>
                                     <Link
                                         href={`/${profile.user.username}`}
-                                        className="group block p-8 rounded-[2rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 shadow-sm hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-300 text-center h-full flex flex-col"
+                                        className="group block p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 shadow-sm hover:shadow-none transition-all duration-300 text-center h-full flex flex-col"
                                     >
-                                        <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 mx-auto mb-6 flex items-center justify-center text-[#0B0B0C] text-2xl font-bold shadow-lg shadow-violet-500/25 group-hover:scale-110 transition-transform duration-500">
+                                        <div className="relative w-20 h-20 rounded-full bg-lime-400 mx-auto mb-6 flex items-center justify-center text-[#0B0B0C] text-2xl font-bold shadow-lg transition-transform duration-500">
                                             {profile.user.name ? profile.user.name.charAt(0).toUpperCase() : profile.user.username.charAt(0).toUpperCase()}
                                         </div>
 

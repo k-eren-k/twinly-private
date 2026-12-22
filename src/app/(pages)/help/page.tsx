@@ -90,10 +90,10 @@ function SpotlightCard({
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
             className={cn(
-                "relative overflow-hidden rounded-[2rem] border transition-all duration-300 cursor-pointer group",
+                "relative overflow-hidden rounded-xl border transition-all duration-300 cursor-pointer group",
                 isActive
-                    ? "bg-violet-50 dark:bg-violet-900/20 border-violet-500 shadow-lg shadow-violet-500/10 scale-[1.02]"
-                    : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-violet-300 dark:hover:border-violet-700 hover:shadow-xl",
+                    ? "bg-violet-50 dark:bg-violet-900/20 border-violet-500 shadow-lg scale-[1.02]"
+                    : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-violet-300 dark:hover:border-violet-700 hover:shadow-none",
                 className
             )}
         >
@@ -115,7 +115,7 @@ function ScrollProgress() {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-indigo-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1 bg-transparent z-50 origin-left"
             style={{ scaleX } as any}
         />
     );
@@ -221,7 +221,7 @@ function HelpContent() {
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-900/20 border border-violet-100 dark:border-violet-800/50 mb-6 backdrop-blur-sm mx-auto"
+                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-900/20 border border-violet-100 dark:border-violet-800/50 mb-6  mx-auto"
                     >
                         <HelpCircle className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                         <span className="text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wide">
@@ -236,7 +236,7 @@ function HelpContent() {
                         className="text-4xl md:text-6xl font-bold mb-8 tracking-tight"
                     >
                         {t("public.help.title") || "How can we"}{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-600">
+                        <span className="text-lime-400">
                             {t("public.help.titleHighlight") || "help you?"}
                         </span>
                     </motion.h1>
@@ -253,7 +253,7 @@ function HelpContent() {
                             placeholder={t("public.help.searchPlaceholder") || "Search for articles, guides, and more..."}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-16 pr-6 py-5 rounded-[1.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl shadow-zinc-200/20 dark:shadow-black/20 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-lg placeholder:text-zinc-400"
+                            className="w-full pl-16 pr-6 py-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-none dark:shadow-black/20 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-lg placeholder:text-zinc-400"
                         />
                     </motion.div>
                 </motion.section>
@@ -280,7 +280,7 @@ function HelpContent() {
                                         onClick={() => setActiveCategory(activeCategory === cat.category ? null : cat.category)}
                                         isActive={activeCategory === cat.category}
                                     >
-                                        <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${cat.color} flex items-center justify-center text-white shadow-lg shadow-black/5 transform transition-transform group-hover:scale-110 group-hover:rotate-3`}>
+                                        <div className={`w-14 h-14 rounded-xl bg-card ${cat.color} flex items-center justify-center text-white shadow-lg shadow-black/5 transform transition-transform group-hover:rotate-3`}>
                                             <Icon className="w-7 h-7" />
                                         </div>
                                         <div>
@@ -325,7 +325,7 @@ function HelpContent() {
                                 <motion.div
                                     initial={{ opacity: 0, scale: 0.95 }}
                                     animate={{ opacity: 1, scale: 1 }}
-                                    className="p-16 text-center text-zinc-400 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-[2rem]"
+                                    className="p-16 text-center text-zinc-400 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl"
                                 >
                                     <Search className="w-12 h-12 mx-auto mb-4 opacity-20" />
                                     <p className="font-medium">No articles found matching your criteria.</p>
@@ -345,7 +345,7 @@ function HelpContent() {
                                         initial="hidden"
                                         animate="visible"
                                         exit={{ opacity: 0, scale: 0.95 }}
-                                        className="group rounded-[1.5rem] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
+                                        className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:border-violet-300 dark:hover:border-violet-700 transition-colors"
                                     >
                                         <button
                                             onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
@@ -408,12 +408,12 @@ function HelpContent() {
                     className="container mx-auto px-4 max-w-4xl"
                 >
                     <SpotlightCard className="p-0 border-0 bg-transparent shadow-none hover:shadow-none">
-                        <div className="relative rounded-[2.5rem] bg-gradient-to-br from-zinc-900 via-zinc-800 to-black p-12 md:p-16 text-center overflow-hidden shadow-2xl">
+                        <div className="relative rounded-xl bg-card p-12 md:p-16 text-center overflow-hidden shadow-none">
                             <div className="absolute top-0 right-0 w-64 h-64 bg-violet-500/30 rounded-full blur-[80px]" />
                             <div className="absolute bottom-0 left-0 w-64 h-64 bg-fuchsia-500/20 rounded-full blur-[80px]" />
 
                             <div className="relative z-10">
-                                <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center mx-auto mb-6 shadow-inner border border-white/20">
+                                <div className="w-16 h-16 rounded-xl bg-white/10  flex items-center justify-center mx-auto mb-6 shadow-inner border border-white/20">
                                     <Ticket className="w-8 h-8 text-white" />
                                 </div>
                                 <h3 className="text-3xl font-bold text-white mb-4">{t("public.help.stillNeedHelp") || "Still need help?"}</h3>

@@ -176,7 +176,7 @@ export function NeonFlux({ profile }: { profile: ProfileData }) {
                         <div className="mb-6">
                             <Branding className="justify-center opacity-50 hover:opacity-100 transition-opacity" />
                         </div>
-                        <p className="text-zinc-600 text-xs font-mono">
+                        <p className="text-o-zinc-600 text-xs font-mono">
                             SYSTEM ONLINE // {new Date().getFullYear()}
                         </p>
                     </footer>

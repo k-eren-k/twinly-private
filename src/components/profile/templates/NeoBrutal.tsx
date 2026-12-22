@@ -147,12 +147,12 @@ export function NeoBrutal({ profile }: { profile: ProfileData }) {
                                         <h1 className="text-5xl font-black uppercase tracking-tighter leading-[0.9] mb-1 dark:text-white">
                                             {profile.name}
                                         </h1>
-                                        <p className="text-zinc-500 font-mono font-bold text-sm mb-6 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300 inline-block px-2 py-1 rounded border border-black dark:border-zinc-600">
+                                        <p className="text-o-zinc-500 font-mono font-bold text-sm mb-6 bg-o-zinc-100 dark:bg-o-zinc-800 dark:text-o-zinc-300 inline-block px-2 py-1 rounded border border-black dark:border-o-zinc-600">
                                             @{profile.username}
                                         </p>
 
-                                        <div className="p-4 bg-zinc-50 dark:bg-zinc-900 border-2 border-dashed border-black dark:border-zinc-700">
-                                            <p className="font-bold text-base leading-relaxed dark:text-zinc-300">
+                                        <div className="p-4 bg-o-zinc-50 dark:bg-o-zinc-900 border-2 border-dashed border-black dark:border-o-zinc-700">
+                                            <p className="font-bold text-base leading-relaxed dark:text-o-zinc-300">
                                                 {profile.headline}
                                             </p>
                                         </div>
@@ -239,12 +239,12 @@ export function NeoBrutal({ profile }: { profile: ProfileData }) {
                         <div className="lg:col-span-8 sticky top-4 h-[calc(100vh-2rem)] flex flex-col pb-2 lg:pb-0 min-h-0">
                             <div className="flex-1 bg-white dark:bg-[#0c0c0c] border-4 border-black dark:border-white shadow-hard flex flex-col overflow-hidden relative min-h-0">
                                 
-                                <div className="bg-[#e0e0e0] dark:bg-zinc-900 border-b-4 border-black dark:border-white p-3 flex items-center justify-between select-none shrink-0">
+                                <div className="bg-[#e0e0e0] dark:bg-o-zinc-900 border-b-4 border-black dark:border-white p-3 flex items-center justify-between select-none shrink-0">
                                     <div className="flex items-center gap-2">
                                         <div className="flex flex-col gap-[2px] px-2">
-                                            <div className="w-4 h-[2px] bg-black dark:bg-zinc-500"></div>
-                                            <div className="w-4 h-[2px] bg-black dark:bg-zinc-500"></div>
-                                            <div className="w-4 h-[2px] bg-black dark:bg-zinc-500"></div>
+                                            <div className="w-4 h-[2px] bg-black dark:bg-o-zinc-500"></div>
+                                            <div className="w-4 h-[2px] bg-black dark:bg-o-zinc-500"></div>
+                                            <div className="w-4 h-[2px] bg-black dark:bg-o-zinc-500"></div>
                                         </div>
                                         <div className="px-3 py-1 bg-white border-2 border-black font-mono font-bold text-xs uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                                             AI_TERMINAL.exe

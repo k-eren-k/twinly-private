@@ -84,7 +84,7 @@ export function DangerZone() {
                 </p>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-2xl border border-zinc-200/60 bg-white/50 dark:border-zinc-800/60 dark:bg-zinc-900/20">
+            <div className="p-6 sm:p-8 rounded-xl border border-zinc-200/60 bg-white/50 dark:border-zinc-800/60 dark:bg-zinc-900/20">
                 <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
                     <div>
                         <h4 className="font-medium text-gray-900 dark:text-zinc-100">
@@ -107,7 +107,7 @@ export function DangerZone() {
                 </div>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-2xl border border-red-200/60 bg-red-50/50 dark:border-red-900/30 dark:bg-red-950/20">
+            <div className="p-6 sm:p-8 rounded-xl border border-red-200/60 bg-red-50/50 dark:border-red-900/30 dark:bg-red-950/20">
                 <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
                     <div>
                         <h4 className="font-medium text-gray-900 dark:text-zinc-100">

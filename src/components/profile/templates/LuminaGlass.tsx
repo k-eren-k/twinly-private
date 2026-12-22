@@ -101,7 +101,7 @@ export function LuminaGlass({ profile }: { profile: ProfileData }) {
             <div className="min-h-[100dvh] w-full relative flex items-center justify-center bg-[#f8f9fb] dark:bg-[#020202] transition-colors duration-700 overflow-hidden">
 
                 {/* Arka plan blobları */}
-                <div className="fixed top-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-200/40 dark:bg-indigo-900/10 rounded-full blur-[140px] animate-pulse" />
+                <div className="fixed top-[-10%] left-[-10%] w-[600px] h-[600px] bg-o-indigo-200/40 dark:bg-o-indigo-900/10 rounded-full blur-[140px] animate-pulse" />
                 <div className="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-rose-200/30 dark:bg-rose-900/10 rounded-full blur-[140px]" />
 
                 {/* ANA KONTEYNER */}
@@ -113,15 +113,15 @@ export function LuminaGlass({ profile }: { profile: ProfileData }) {
                         <div className="p-6 md:p-8 flex flex-row md:flex-col items-center justify-between md:justify-start">
                             <div className="flex items-center gap-4 md:flex-col md:text-center md:w-full">
                                 <div className="relative group">
-                                    <div className="absolute -inset-1.5 bg-gradient-to-tr from-cyan-400 to-indigo-500 rounded-[35%] blur-lg opacity-30 animate-pulse" />
-                                    <Avatar className="w-14 h-14 md:w-32 md:h-32 border-2 border-white dark:border-zinc-800 rounded-[22px] md:rounded-[40px] shadow-lg">
+                                    <div className="absolute -inset-1.5 bg-gradient-to-tr from-cyan-400 to-o-indigo-500 rounded-[35%] blur-lg opacity-30 animate-pulse" />
+                                    <Avatar className="w-14 h-14 md:w-32 md:h-32 border-2 border-white dark:border-o-zinc-800 rounded-[22px] md:rounded-[40px] shadow-lg">
                                         <AvatarImage src={profile.avatarUrl || ""} className="object-cover" />
                                         <AvatarFallback>{profile.name[0]}</AvatarFallback>
                                     </Avatar>
                                 </div>
                                 <div className="flex flex-col md:mt-6">
-                                    <h2 className="text-lg md:text-2xl font-black text-zinc-900 dark:text-white tracking-tight">{profile.name}</h2>
-                                    <p className="text-xs md:text-sm font-bold text-indigo-500 tracking-wider">@{profile.username}</p>
+                                    <h2 className="text-lg md:text-2xl font-black text-o-zinc-900 dark:text-white tracking-tight">{profile.name}</h2>
+                                    <p className="text-xs md:text-sm font-bold text-o-indigo-500 tracking-wider">@{profile.username}</p>
                                 </div>
                             </div>
                             <div className="md:absolute md:top-8 md:right-8">
@@ -132,14 +132,14 @@ export function LuminaGlass({ profile }: { profile: ProfileData }) {
                         <nav className="hidden md:flex flex-col gap-3 px-8 mt-4">
                             {[
                                 { id: 'bio', label: 'Overview', icon: User, color: 'bg-blue-500/10 text-blue-600' },
-                                { id: 'chat', label: 'Concierge AI', icon: MessageSquare, color: 'bg-purple-500/10 text-purple-600' },
+                                { id: 'chat', label: 'Concierge AI', icon: MessageSquare, color: 'bg-o-purple-500/10 text-o-purple-600' },
                                 { id: 'content', label: 'Media Vault', icon: LayoutGrid, color: 'bg-orange-500/10 text-orange-600' }
                             ].map((item) => (
                                 <button
                                     key={item.id}
                                     onClick={() => setActiveTab(item.id as any)}
                                     className={`flex items-center gap-4 px-6 py-4 rounded-[26px] transition-all duration-300 font-bold text-sm ${activeTab === item.id
-                                            ? 'bg-white dark:bg-zinc-800 shadow-sm translate-x-2'
+                                            ? 'bg-white dark:bg-o-zinc-800 shadow-sm translate-x-2'
                                             : 'hover:bg-white/40 dark:hover:bg-white/5 opacity-50 hover:opacity-100'
                                         }`}
                                 >
@@ -152,12 +152,12 @@ export function LuminaGlass({ profile }: { profile: ProfileData }) {
                         <div className="hidden md:flex flex-col gap-6 p-8 mt-auto">
                             <div className="flex gap-2">
                                 {profile.links.map((link: any, i: number) => (
-                                    <a key={i} href={link.url} target="_blank" className="p-3 rounded-2xl bg-white/50 dark:bg-zinc-900 hover:scale-110 transition-transform text-zinc-600 dark:text-zinc-400">
+                                    <a key={i} href={link.url} target="_blank" className="p-3 rounded-2xl bg-white/50 dark:bg-o-zinc-900 hover:scale-110 transition-transform text-o-zinc-600 dark:text-o-zinc-400">
                                         {getLinkIcon(link.title)}
                                     </a>
                                 ))}
                             </div>
-                            <Button onClick={() => setShowBooking(true)} className="w-full h-14 rounded-3xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-black tracking-wide shadow-xl">
+                            <Button onClick={() => setShowBooking(true)} className="w-full h-14 rounded-3xl bg-o-zinc-900 dark:bg-white text-white dark:text-o-zinc-900 font-black tracking-wide shadow-xl">
                                 <Calendar className="w-4 h-4 mr-2" /> Book Now
                             </Button>
                         </div>
@@ -174,11 +174,11 @@ export function LuminaGlass({ profile }: { profile: ProfileData }) {
                             <div className="absolute inset-0 overflow-y-auto hide-scrollbar pb-24 md:pb-0">
                                 <div className="p-8 md:p-16">
                                     <div className="max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-700">
-                                        <span className="inline-block px-4 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[10px] font-black uppercase tracking-[0.2em] mb-8">About Me</span>
-                                        <h1 className="text-4xl md:text-6xl font-black text-zinc-900 dark:text-white mb-8 leading-[1.05] tracking-tighter">
+                                        <span className="inline-block px-4 py-1 rounded-full bg-o-zinc-100 dark:bg-o-zinc-800 text-[10px] font-black uppercase tracking-[0.2em] mb-8">About Me</span>
+                                        <h1 className="text-4xl md:text-6xl font-black text-o-zinc-900 dark:text-white mb-8 leading-[1.05] tracking-tighter">
                                             {profile.headline || "Architect of Digital Aesthetics"}
                                         </h1>
-                                        <p className="text-lg md:text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-12 font-medium">
+                                        <p className="text-lg md:text-xl text-o-zinc-500 dark:text-o-zinc-400 leading-relaxed mb-12 font-medium">
                                             {profile.bio}
                                         </p>
                                         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -198,15 +198,15 @@ export function LuminaGlass({ profile }: { profile: ProfileData }) {
                             flex flex-col   → header (sabit) + chat area (esnek)
                         */}
                         {activeTab === 'chat' && (
-                            <div className="absolute inset-0 flex flex-col bg-white/40 dark:bg-zinc-900/40">
+                            <div className="absolute inset-0 flex flex-col bg-white/40 dark:bg-o-zinc-900/40">
 
                                 {/* Başlık - flex-shrink-0, küçülmez */}
                                 <div className="flex-shrink-0 px-8 py-5 border-b border-black/5 dark:border-white/5 flex items-center justify-between">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+                                        <div className="w-2.5 h-2.5 rounded-full bg-o-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
                                         <span className="text-xs font-black uppercase tracking-widest opacity-60">Neural Assistant</span>
                                     </div>
-                                    <Sparkles className="w-4 h-4 text-indigo-500" />
+                                    <Sparkles className="w-4 h-4 text-o-indigo-500" />
                                 </div>
 
                                 {/* ChatInterface alanı
@@ -242,7 +242,7 @@ export function LuminaGlass({ profile }: { profile: ProfileData }) {
                                             <h2 className="text-4xl md:text-5xl font-black italic tracking-tighter">Vault</h2>
                                             <div className="text-right">
                                                 <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-40">Digital Assets</p>
-                                                <div className="h-1 w-12 bg-indigo-500 ml-auto mt-1 rounded-full" />
+                                                <div className="h-1 w-12 bg-o-indigo-500 ml-auto mt-1 rounded-full" />
                                             </div>
                                         </div>
                                         {profile.parsedWidgetSettings && (
@@ -272,15 +272,15 @@ export function LuminaGlass({ profile }: { profile: ProfileData }) {
                                 key={item.id}
                                 onClick={() => setActiveTab(item.id as any)}
                                 className={`p-4 rounded-2xl transition-all duration-300 ${activeTab === item.id
-                                        ? 'bg-indigo-500 text-white scale-110 shadow-lg'
-                                        : 'text-zinc-400'
+                                        ? 'bg-o-indigo-500 text-white scale-110 shadow-lg'
+                                        : 'text-o-zinc-400'
                                     }`}
                             >
                                 <item.icon className="w-6 h-6" />
                             </button>
                         ))}
-                        <div className="w-[1px] h-8 bg-zinc-200 dark:bg-zinc-800 mx-2" />
-                        <button onClick={() => setShowBooking(true)} className="p-4 rounded-2xl text-zinc-900 dark:text-white">
+                        <div className="w-[1px] h-8 bg-o-zinc-200 dark:bg-o-zinc-800 mx-2" />
+                        <button onClick={() => setShowBooking(true)} className="p-4 rounded-2xl text-o-zinc-900 dark:text-white">
                             <Calendar className="w-6 h-6" />
                         </button>
                     </nav>

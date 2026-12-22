@@ -86,7 +86,7 @@ export function DesignTab({ tier }: { tier: string }) {
                                         </div>
 
                                         {isSelected && (
-                                            <div className="absolute inset-0 bg-blue-500/20 backdrop-blur-[1px] flex items-center justify-center">
+                                            <div className="absolute inset-0 bg-blue-500/20  flex items-center justify-center">
                                                 <div className="w-8 h-8 rounded-full bg-white dark:bg-blue-600 flex items-center justify-center shadow-lg animate-in zoom-in-50">
                                                     <Check className="w-5 h-5 text-blue-600 dark:text-white" />
                                                 </div>
@@ -108,7 +108,7 @@ export function DesignTab({ tier }: { tier: string }) {
                                     </div>
 
                                     {isDisabled && (
-                                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center backdrop-blur-sm">
+                                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center ">
                                             <span className="text-[10px] font-black uppercase tracking-widest text-white transform -rotate-12 px-2 py-1 border border-white">Unavailable</span>
                                         </div>
                                     )}

@@ -72,9 +72,9 @@ export function AdminSidebar({ onItemClick }: AdminSidebarProps = {}) {
   <aside className="w-72 md:w-64 h-screen bg-background border-r border-zinc-800/60 flex flex-col top-0 z-50 md:sticky">
 
       {/* Brand Header */}
-      <div className="h-16 flex items-center px-6 border-b border-zinc-800/60 bg-zinc-950/50 backdrop-blur-md">
+      <div className="h-16 flex items-center px-6 border-b border-zinc-800/60 bg-zinc-950/50 ">
         <Link href="/admin" className="flex items-center gap-3 group">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-900/20 group-hover:shadow-blue-900/40 transition-all duration-300">
+          <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg transition-all duration-300">
             <ShieldCheck className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -113,7 +113,7 @@ export function AdminSidebar({ onItemClick }: AdminSidebarProps = {}) {
                   >
                     {/* Active Indicator Line */}
                     {isActive && (
-                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-blue-500 rounded-r-full shadow-[0_0_12px_rgba(59,130,246,0.5)]" />
+                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-blue-500 rounded-r-full shadow-none" />
                     )}
 
                     <Icon className={`w-4 h-4 transition-colors ${isActive ? "text-blue-400" : "text-zinc-500 group-hover:text-zinc-300"}`} />

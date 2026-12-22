@@ -19,7 +19,7 @@ export default async function AIHealthPage() {
         <div className="min-h-screen bg-background text-zinc-100 flex font-sans">
             <AdminSidebar />
             <main className="flex-1 min-h-screen flex flex-col relative overflow-hidden">
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-10">
+                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50  flex items-center justify-between px-8 sticky top-0 z-10">
                     <div>
                         <h1 className="text-lg font-semibold tracking-tight">AI Health Monitor</h1>
                         <p className="text-xs text-zinc-500">Monitor and test your AI API keys</p>

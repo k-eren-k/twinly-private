@@ -48,7 +48,7 @@ export function SpotifyWidget({ isConnected }: { isConnected: boolean }) {
                     <Signal className="h-3 w-3" /> {t("integrations.online")}
                 </span>
             </div>
-            <div className="relative overflow-hidden rounded-2xl bg-zinc-900 p-4 text-white shadow-xl ring-1 ring-white/10">
+            <div className="relative overflow-hidden rounded-xl bg-zinc-900 p-4 text-white shadow-none ring-1 ring-white/10">
                 <div
                     className="absolute inset-0 z-0 opacity-30 blur-xl"
                     style={{ backgroundImage: `url(${mockSong.albumArt})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
@@ -77,7 +77,7 @@ export function SpotifyWidget({ isConnected }: { isConnected: boolean }) {
 
                     <button
                         onClick={() => setIsPlaying(!isPlaying)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1DB954] text-black shadow-lg shadow-[#1DB954]/20 transition-transform hover:scale-105 active:scale-95"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1DB954] text-black shadow-lg shadow-[#1DB954]/20 transition-transform"
                     >
                         {isPlaying ? <Pause className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 fill-current pl-1" />}
                     </button>

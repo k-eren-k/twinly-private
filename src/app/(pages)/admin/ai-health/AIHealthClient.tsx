@@ -135,10 +135,10 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
 
     return (
         <div className="space-y-8">
-            <div className="rounded-[2.5rem] border border-zinc-800/60 bg-zinc-950/60 p-6 shadow-lg shadow-black/40">
+            <div className="rounded-xl border border-zinc-800/60 bg-zinc-950/60 p-6 shadow-lg shadow-black/40">
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div className="flex items-center gap-4">
-                        <div className="rounded-2xl bg-gradient-to-br from-indigo-500/30 to-cyan-500/30 p-3 text-white">
+                        <div className="rounded-xl bg-transparent p-3 text-white">
                             <Zap className="w-5 h-5" />
                         </div>
                         <div>
@@ -161,7 +161,7 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
                 </div>
                 <p className="mt-4 text-xs text-zinc-500">Server timestamp: {formatTimestamp(data.health.timestamp)}</p>
                 {refreshError && (
-                    <p className="mt-3 rounded-2xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-400">
+                    <p className="mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-400">
                         {refreshError}
                     </p>
                 )}
@@ -171,9 +171,9 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
                 {metricCards.map((card) => {
                     const Icon = card.icon;
                     return (
-                        <div key={card.label} className="rounded-[2rem] border border-zinc-800/60 bg-zinc-900/70 p-6">
+                        <div key={card.label} className="rounded-xl border border-zinc-800/60 bg-zinc-900/70 p-6">
                             <div className="flex items-center gap-4">
-                                <div className={`rounded-2xl bg-white/10 p-3 ${card.accent}`}>
+                                <div className={`rounded-xl bg-white/10 p-3 ${card.accent}`}>
                                     <Icon className="w-5 h-5" />
                                 </div>
                                 <div>
@@ -186,7 +186,7 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
                 })}
             </div>
 
-            <div className="space-y-4 rounded-[2rem] border border-zinc-800/60 bg-zinc-950/60 p-6">
+            <div className="space-y-4 rounded-xl border border-zinc-800/60 bg-zinc-950/60 p-6">
                 <div className="flex items-center justify-between">
                     <div>
                         <h3 className="text-lg font-semibold text-white">Monitored services</h3>
@@ -199,12 +199,12 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
                     {data.services.length === 0 ? (
-                        <div className="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 p-6 text-sm text-zinc-500">
+                        <div className="rounded-xl border border-zinc-800/60 bg-zinc-900/40 p-6 text-sm text-zinc-500">
                             No service data has been reported yet. The backend health monitor will populate this list automatically.
                         </div>
                     ) : (
                         data.services.map((service) => (
-                            <div key={service.name} className="rounded-2xl border border-zinc-700/60 bg-black/40 p-5">
+                            <div key={service.name} className="rounded-xl border border-zinc-700/60 bg-black/40 p-5">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <div className={`rounded-full p-2 text-xs font-semibold uppercase tracking-widest ${getServiceBadge(service.status)}`}>
@@ -229,7 +229,7 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
                 </div>
             </div>
 
-            <div className="overflow-hidden rounded-[2rem] border border-zinc-800/60 bg-zinc-950/50 shadow-sm">
+            <div className="overflow-hidden rounded-xl border border-zinc-800/60 bg-zinc-950/50 shadow-sm">
                 <div className="flex flex-col gap-1 px-6 py-4 border-b border-zinc-800/60">
                     <h3 className="text-lg font-semibold text-white">Top endpoints</h3>
                     <p className="text-xs text-zinc-400">Requests by endpoint and average response time.</p>
@@ -253,7 +253,7 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
                 </div>
             </div>
 
-            <div className="space-y-4 rounded-[2rem] border border-zinc-800/60 bg-zinc-950/60 p-6">
+            <div className="space-y-4 rounded-xl border border-zinc-800/60 bg-zinc-950/60 p-6">
                 <div className="flex items-center justify-between">
                     <div>
                         <h3 className="text-lg font-semibold text-white">AI key rotation & Multi-Agent pool</h3>
@@ -263,12 +263,12 @@ export function AIHealthClient({ initialData }: { initialData: APIHealthPayload 
                 </div>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {data.aiKeys.length === 0 ? (
-                        <div className="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 p-6 text-sm text-zinc-500">
+                        <div className="rounded-xl border border-zinc-800/60 bg-zinc-900/40 p-6 text-sm text-zinc-500">
                             AI key pool is empty. Configure your Google API keys to monitor usage.
                         </div>
                     ) : (
                         data.aiKeys.map((key: any) => (
-                            <div key={key.index} className="rounded-2xl border border-zinc-800/60 bg-black/40 p-5 flex flex-col justify-between">
+                            <div key={key.index} className="rounded-xl border border-zinc-800/60 bg-black/40 p-5 flex flex-col justify-between">
                                 <div>
                                     <div className="flex items-start justify-between gap-3">
                                         <div>

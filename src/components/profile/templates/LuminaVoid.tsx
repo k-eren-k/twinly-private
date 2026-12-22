@@ -86,14 +86,14 @@ export function LuminaVoid({ profile }: { profile: ProfileData }) {
             `}} />
 
             {/* MAIN WRAPPER: 100dvh prevents mobile browser bar issues */}
-            <div suppressHydrationWarning className="h-[100dvh] w-full bg-void text-white font-sans overflow-hidden relative selection:bg-violet-500/30">
+            <div suppressHydrationWarning className="h-[100dvh] w-full bg-void text-white font-sans overflow-hidden relative selection:bg-o-violet-500/30">
 
                 {/* --- 1. BACKGROUND ENVIRONMENT --- */}
                 <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
                     {/* Aurora Blobs */}
-                    <div className="aurora-blob w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] bg-violet-600/30 rounded-full top-[-10%] left-[-10%]" />
-                    <div className="aurora-blob w-[50vw] h-[50vw] md:w-[30vw] md:h-[30vw] bg-fuchsia-600/20 rounded-full bottom-[-10%] right-[-10%]" style={{ animationDirection: 'reverse', animationDuration: '25s' }} />
-                    <div className="aurora-blob w-[40vw] h-[40vw] md:w-[20vw] md:h-[20vw] bg-indigo-600/30 rounded-full top-[40%] left-[40%]" style={{ animationDuration: '15s' }} />
+                    <div className="aurora-blob w-[60vw] h-[60vw] md:w-[40vw] md:h-[40vw] bg-o-violet-600/30 rounded-full top-[-10%] left-[-10%]" />
+                    <div className="aurora-blob w-[50vw] h-[50vw] md:w-[30vw] md:h-[30vw] bg-o-fuchsia-600/20 rounded-full bottom-[-10%] right-[-10%]" style={{ animationDirection: 'reverse', animationDuration: '25s' }} />
+                    <div className="aurora-blob w-[40vw] h-[40vw] md:w-[20vw] md:h-[20vw] bg-o-indigo-600/30 rounded-full top-[40%] left-[40%]" style={{ animationDuration: '15s' }} />
 
                     {/* Noise & Vignette */}
                     <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.15] mix-blend-overlay" />
@@ -108,13 +108,13 @@ export function LuminaVoid({ profile }: { profile: ProfileData }) {
                     <div className="flex flex-col items-center text-center max-w-3xl mx-auto w-full -mt-20">
                         {/* Avatar Eclipse */}
                         <div className="relative mb-10">
-                            <div className="absolute inset-0 rounded-full bg-violet-500 blur-2xl opacity-40 animate-[pulse-ring_4s_cubic-bezier(0.4,0,0.6,1)_infinite]" />
+                            <div className="absolute inset-0 rounded-full bg-o-violet-500 blur-2xl opacity-40 animate-[pulse-ring_4s_cubic-bezier(0.4,0,0.6,1)_infinite]" />
                             <Avatar className="w-32 h-32 md:w-44 md:h-44 border border-white/20 shadow-2xl relative z-10 bg-[#05050A]">
                                 <AvatarImage src={profile.avatarUrl || ""} alt={profile.name} className="object-cover" />
                                 <AvatarFallback className="bg-transparent text-white text-5xl font-extralight">{profile.name.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <div className="absolute bottom-2 right-2 md:bottom-4 md:right-4 bg-black/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full flex items-center gap-2 z-20">
-                                <span className="w-2 h-2 rounded-full bg-violet-500 shadow-[0_0_10px_#8b5cf6] animate-pulse" />
+                                <span className="w-2 h-2 rounded-full bg-o-violet-500 shadow-[0_0_10px_#8b5cf6] animate-pulse" />
                                 <span className="text-[9px] font-bold tracking-widest text-white/80 uppercase">System Active</span>
                             </div>
                         </div>
@@ -146,7 +146,7 @@ export function LuminaVoid({ profile }: { profile: ProfileData }) {
                         {/* Header */}
                         <div className="shrink-0 h-20 border-b border-white/5 flex items-center justify-between px-8 bg-black/20">
                             <div className="flex items-center gap-3">
-                                <Fingerprint className="w-5 h-5 text-violet-400" />
+                                <Fingerprint className="w-5 h-5 text-o-violet-400" />
                                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">Identity Matrix</span>
                             </div>
                             <button onClick={() => setView('home')} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
@@ -158,7 +158,7 @@ export function LuminaVoid({ profile }: { profile: ProfileData }) {
                         <div className="flex-1 overflow-y-auto void-scroll p-8 md:p-12">
                             {profile.bio && (
                                 <div className="mb-12">
-                                    <h2 className="text-[10px] font-bold uppercase tracking-widest text-violet-400/60 mb-4">Core Directive</h2>
+                                    <h2 className="text-[10px] font-bold uppercase tracking-widest text-o-violet-400/60 mb-4">Core Directive</h2>
                                     <p className="text-xl md:text-2xl font-light leading-relaxed text-white/90">
                                         {profile.bio}
                                     </p>
@@ -166,10 +166,10 @@ export function LuminaVoid({ profile }: { profile: ProfileData }) {
                             )}
 
                             <div className="mb-12">
-                                <h3 className="text-[10px] font-bold uppercase tracking-widest text-violet-400/60 mb-4">Capabilities</h3>
+                                <h3 className="text-[10px] font-bold uppercase tracking-widest text-o-violet-400/60 mb-4">Capabilities</h3>
                                 <div className="flex flex-wrap gap-2">
                                     {profile.skills.map((skill, i) => (
-                                        <div key={i} className="px-4 py-2 rounded-full bg-white/[0.03] border border-white/5 text-xs text-white/70 hover:bg-violet-500/10 hover:border-violet-500/30 transition-colors cursor-default">
+                                        <div key={i} className="px-4 py-2 rounded-full bg-white/[0.03] border border-white/5 text-xs text-white/70 hover:bg-o-violet-500/10 hover:border-o-violet-500/30 transition-colors cursor-default">
                                             {skill}
                                         </div>
                                     ))}
@@ -179,7 +179,7 @@ export function LuminaVoid({ profile }: { profile: ProfileData }) {
                             {/* DYNAMIC WIDGETS */}
                             {profile.parsedWidgetSettings && (
                                 <div className="pt-8 border-t border-white/5">
-                                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-violet-400/60 mb-6">Modules</h3>
+                                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-o-violet-400/60 mb-6">Modules</h3>
                                     <WidgetRenderer
                                         settings={profile.parsedWidgetSettings}
                                         products={profile.products || []}
@@ -204,7 +204,7 @@ export function LuminaVoid({ profile }: { profile: ProfileData }) {
                     {/* Chat Header */}
                     <div className="shrink-0 h-16 border-b border-white/5 flex items-center justify-between px-6 bg-black/40 backdrop-blur-md">
                         <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center">
+                            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-o-violet-600 to-o-fuchsia-600 flex items-center justify-center">
                                 <Activity className="w-4 h-4 text-white" />
                             </div>
                             <div>
@@ -270,11 +270,11 @@ export function LuminaVoid({ profile }: { profile: ProfileData }) {
                             <button
                                 onClick={() => setView(view === 'chat' ? 'home' : 'chat')}
                                 className={`w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full transition-all duration-300 relative
-                                ${view === 'chat' ? 'bg-violet-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]' : 'hover:bg-white/10 text-white/50 hover:text-white'}`}
+                                ${view === 'chat' ? 'bg-o-violet-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]' : 'hover:bg-white/10 text-white/50 hover:text-white'}`}
                             >
                                 {view === 'chat' ? <X className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
                                 {view !== 'chat' && (
-                                    <span className="absolute top-2 right-2 w-2 h-2 bg-violet-500 rounded-full animate-pulse border border-black" />
+                                    <span className="absolute top-2 right-2 w-2 h-2 bg-o-violet-500 rounded-full animate-pulse border border-black" />
                                 )}
                             </button>
                         </div>

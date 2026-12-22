@@ -183,7 +183,7 @@ function ForumContent() {
                                 </span>
                             </div>
 
-                            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-zinc-900 to-zinc-500 dark:from-white dark:to-zinc-500">
+                            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight text-lime-400">
                                 {t("forum.title")}
                             </h1>
                             <p className="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl mx-auto mb-12">
@@ -201,7 +201,7 @@ function ForumContent() {
                                         placeholder={t("forum.searchPlaceholder")}
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full pl-14 pr-6 py-5 rounded-[2rem] bg-white dark:bg-zinc-900 border-2 border-zinc-100 dark:border-zinc-800 shadow-2xl shadow-indigo-500/5 focus:outline-none focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/5 transition-all text-base font-medium"
+                                        className="w-full pl-14 pr-6 py-5 rounded-xl bg-white dark:bg-zinc-900 border-2 border-zinc-100 dark:border-zinc-800 shadow-none focus:outline-none focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/5 transition-all text-base font-medium"
                                     />
                                     <div className="absolute right-4 inset-y-0 flex items-center">
                                         <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
@@ -211,7 +211,7 @@ function ForumContent() {
                                 </div>
                                 <Link
                                     href="/forum/new"
-                                    className="w-full md:w-auto h-16 px-10 rounded-[2rem] bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-black flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/20 hover:scale-105 active:scale-95 transition-all whitespace-nowrap"
+                                    className="w-full md:w-auto h-16 px-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-black flex items-center justify-center gap-3 shadow-none transition-all whitespace-nowrap"
                                 >
                                     <Sparkles className="w-5 h-5" />
                                     {t("forum.newTopic")}
@@ -235,11 +235,11 @@ function ForumContent() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className="relative group p-6 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-500/20 transition-all shadow-sm overflow-hidden"
+                                className="relative group p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-500/20 transition-all shadow-sm overflow-hidden"
                             >
                                 <div className={cn("absolute top-0 right-0 w-24 h-24 blur-[60px] opacity-20 transition-opacity group-hover:opacity-40", stat.bg)} />
                                 <div className="relative z-10 flex items-center gap-6">
-                                    <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-inner", stat.bg)}>
+                                    <div className={cn("w-14 h-14 rounded-xl flex items-center justify-center shrink-0 shadow-inner", stat.bg)}>
                                         <stat.icon className={cn("w-6 h-6", stat.color)} />
                                     </div>
                                     <div>
@@ -271,7 +271,7 @@ function ForumContent() {
                             <div className="grid gap-6">
                                 {loading ? (
                                     [1, 2, 3].map(i => (
-                                        <div key={i} className="h-40 bg-white dark:bg-zinc-900 rounded-[2.5rem] border border-zinc-100 dark:border-zinc-800 animate-pulse" />
+                                        <div key={i} className="h-40 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-100 dark:border-zinc-800 animate-pulse" />
                                     ))
                                 ) : (
                                     <AnimatePresence mode="popLayout">
@@ -284,12 +284,12 @@ function ForumContent() {
                                             >
                                                 <Link
                                                     href={`/forum/${category.slug}`}
-                                                    className="group relative block p-8 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/5 transition-all ring-offset-4 ring-offset-transparent active:scale-[0.98]"
+                                                    className="group relative block p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-500/30 hover:shadow-none transition-all ring-offset-4 ring-offset-transparent"
                                                 >
                                                     <div className="flex flex-col md:flex-row gap-8 items-start">
                                                         {/* Icon Box */}
                                                         <div className={cn(
-                                                            "w-20 h-20 rounded-[1.8rem] flex items-center justify-center text-white shadow-2xl shrink-0 transition-all duration-500 group-hover:rotate-[10deg] group-hover:scale-110",
+                                                            "w-20 h-20 rounded-xl flex items-center justify-center text-white shadow-none shrink-0 transition-all duration-500 group-hover:rotate-[10deg]",
                                                             category.color || "bg-zinc-900"
                                                         )}>
                                                             <CategoryIcon category={category} className="w-9 h-9" />
@@ -316,7 +316,7 @@ function ForumContent() {
 
                                                             {/* Latest Post Miniature */}
                                                             {category.topics[0] && (
-                                                                <div className="flex items-center gap-4 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-700/50 mb-6 group-hover:bg-white dark:group-hover:bg-zinc-800 transition-colors">
+                                                                <div className="flex items-center gap-4 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-700/50 mb-6 group-hover:bg-white dark:group-hover:bg-zinc-800 transition-colors">
                                                                     <Avatar name={category.topics[0].author.name || category.topics[0].author.username} className="w-6 h-6" />
                                                                     <div className="text-xs font-bold text-zinc-600 dark:text-zinc-300 truncate flex-1">
                                                                         {category.topics[0].title}
@@ -362,11 +362,11 @@ function ForumContent() {
                         <aside className="lg:col-span-4 space-y-10">
 
                             {/* Trending Topics Card */}
-                            <div className="relative group rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-[#0B0B0C] shadow-[0_20px_50px_rgba(79,70,229,0.3)] overflow-hidden">
+                            <div className="relative group rounded-xl bg-lime-400 p-8 text-[#0B0B0C] shadow-none overflow-hidden">
                                 <div className="absolute top-0 right-0 w-40 h-40 bg-white/20 rounded-full blur-[60px] -mr-16 -mt-16 animate-pulse" />
                                 <div className="relative z-10">
                                     <div className="flex items-center gap-3 mb-6">
-                                        <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center">
+                                        <div className="w-10 h-10 rounded-xl bg-white/10  flex items-center justify-center">
                                             <Flame className="w-6 h-6 text-lime-400" fill="currentColor" />
                                         </div>
                                         <h3 className="text-xl font-black tracking-tight">{t("forum.trendingNow")}</h3>
@@ -389,7 +389,7 @@ function ForumContent() {
 
                                     <Link
                                         href="/forum/trending"
-                                        className="w-full py-4 bg-white hover:bg-indigo-50 text-indigo-600 rounded-2xl text-xs font-black uppercase tracking-[0.2em] shadow-lg transition-all flex items-center justify-center gap-2"
+                                        className="w-full py-4 bg-white hover:bg-indigo-50 text-indigo-600 rounded-xl text-xs font-black uppercase tracking-[0.2em] shadow-lg transition-all flex items-center justify-center gap-2"
                                     >
                                         {t("forum.exploreTrending")}
                                         <ArrowUpRight className="w-4 h-4" />
@@ -398,7 +398,7 @@ function ForumContent() {
                             </div>
 
                             {/* Top Contributors */}
-                            <div className="rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 p-8">
+                            <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 p-8">
                                 <h3 className="text-lg font-black mb-8 flex items-center gap-3">
                                     <Crown className="w-5 h-5 text-amber-500" />
                                     {t("forum.topContributors")}
@@ -432,9 +432,9 @@ function ForumContent() {
                             </div>
 
                             {/* Live Discord Activity */}
-                            <div className="rounded-[2.5rem] bg-indigo-50/50 dark:bg-indigo-500/5 border border-indigo-100 dark:border-indigo-900/30 p-8 relative overflow-hidden">
+                            <div className="rounded-xl bg-indigo-50/50 dark:bg-indigo-500/5 border border-indigo-100 dark:border-indigo-900/30 p-8 relative overflow-hidden">
                                 <div className="absolute top-4 right-4 animate-pulse">
-                                    <div className="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)]" />
+                                    <div className="w-3 h-3 rounded-full bg-emerald-500 shadow-none" />
                                 </div>
                                 <h3 className="text-sm font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
                                     <Globe className="w-4 h-4" />
@@ -461,7 +461,7 @@ function ForumContent() {
                             { icon: Heart, title: t("forum.humanCentric") || "Human Centric", desc: t("forum.humanCentricDesc") || "Built by developers for developers. We value empathy and constructive feedback." }
                         ].map((item, i) => (
                             <div key={i} className="group">
-                                <div className="w-16 h-16 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 flex items-center justify-center mx-auto mb-8 shadow-sm group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-[#0B0B0C] transition-all duration-300">
+                                <div className="w-16 h-16 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 flex items-center justify-center mx-auto mb-8 shadow-sm group-hover:bg-indigo-600 group-hover:text-[#0B0B0C] transition-all duration-300">
                                     <item.icon className="w-8 h-8" />
                                 </div>
                                 <h4 className="text-xl font-black mb-4 tracking-tight">{item.title}</h4>

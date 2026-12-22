@@ -418,7 +418,7 @@ export default function AdminControlPage() {
             <main className="flex-1 min-h-screen flex flex-col relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-96 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none" />
 
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-10">
+                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50  flex items-center justify-between px-8 sticky top-0 z-10">
                     <div>
                         <h1 className="text-lg font-semibold tracking-tight">System Control</h1>
                         <p className="text-xs text-zinc-500">Manage platform-wide settings and availability</p>
@@ -438,7 +438,7 @@ export default function AdminControlPage() {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id as any)}
-                                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id ? "bg-blue-600 text-white shadow-lg shadow-blue-900/20" : "text-zinc-400 hover:text-zinc-200"}`}
+                                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id ? "bg-blue-600 text-white shadow-lg" : "text-zinc-400 hover:text-zinc-200"}`}
                             >
                                 <tab.icon className="w-4 h-4" />
                                 {tab.label}
@@ -459,7 +459,7 @@ export default function AdminControlPage() {
                                         const status = getStatusForPath(page.path);
                                         const isSaving = saving === page.path;
                                         return (
-                                            <div key={page.path} className="group bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-5 backdrop-blur-sm flex items-center justify-between hover:bg-zinc-900/60 transition-all">
+                                            <div key={page.path} className="group bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-5  flex items-center justify-between hover:bg-zinc-900/60 transition-all">
                                                 <div className="flex items-center gap-4">
                                                     <div className={`p-2.5 rounded-lg ${status.isEnabled ? "bg-blue-500/10 text-blue-400" : "bg-zinc-800 text-zinc-500"}`}>
                                                         <Layout className="w-5 h-5" />
@@ -494,10 +494,10 @@ export default function AdminControlPage() {
                                         const usageCount = themeUsage[theme.id] || 0;
 
                                         return (
-                                            <div key={theme.id} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-6 backdrop-blur-sm hover:bg-zinc-900/60 transition-all space-y-6">
+                                            <div key={theme.id} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-6  hover:bg-zinc-900/60 transition-all space-y-6">
                                                 <div className="flex items-center justify-between">
                                                     <div className="flex items-center gap-4">
-                                                        <div className="w-12 h-12 rounded-xl overflow-hidden border border-zinc-800 shadow-xl" style={{ background: theme.colors[0] }}>
+                                                        <div className="w-12 h-12 rounded-xl overflow-hidden border border-zinc-800 shadow-none" style={{ background: theme.colors[0] }}>
                                                             <div className="w-full h-4" style={{ background: theme.colors[1] }} />
                                                             <div className="w-full h-4" style={{ background: theme.colors[2] }} />
                                                         </div>
@@ -625,7 +625,7 @@ export default function AdminControlPage() {
 
                             {activeTab === "limits" && (
                                 <div className="max-w-4xl">
-                                    <form onSubmit={handleUpdateLimits} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-8">
+                                    <form onSubmit={handleUpdateLimits} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8  space-y-8">
                                         <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
                                             <div className="p-3 bg-blue-500/10 rounded-xl">
                                                 <Zap className="w-6 h-6 text-blue-400" />
@@ -741,7 +741,7 @@ export default function AdminControlPage() {
                                         </div>
 
                                         <div className="pt-6 border-t border-zinc-800/50 flex justify-end">
-                                            <Button type="submit" disabled={saving === "limits"} className="bg-blue-600 hover:bg-blue-500 text-white font-bold h-11 px-8 rounded-xl shadow-lg shadow-blue-900/20">
+                                            <Button type="submit" disabled={saving === "limits"} className="bg-blue-600 hover:bg-blue-500 text-white font-bold h-11 px-8 rounded-xl shadow-lg">
                                                 {saving === "limits" ? (
                                                     <RefreshCw className="w-4 h-4 animate-spin mr-2" />
                                                 ) : (
@@ -767,7 +767,7 @@ export default function AdminControlPage() {
 
                             {activeTab === "branding" && (
                                 <div className="space-y-8">
-                                    <form onSubmit={handleUpdateBranding} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-8">
+                                    <form onSubmit={handleUpdateBranding} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8  space-y-8">
                                         <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
                                             <div className="p-3 bg-purple-500/10 rounded-xl">
                                                 <ImageIcon className="w-6 h-6 text-purple-400" />
@@ -865,7 +865,7 @@ export default function AdminControlPage() {
                                         </div>
 
                                         <div className="pt-6 border-t border-zinc-800/50 flex justify-end">
-                                            <Button type="submit" disabled={saving === "branding"} className="bg-purple-600 hover:bg-purple-500 text-[#0B0B0C] font-bold h-11 px-8 rounded-xl shadow-lg shadow-purple-900/20">
+                                            <Button type="submit" disabled={saving === "branding"} className="bg-purple-600 hover:bg-purple-500 text-[#0B0B0C] font-bold h-11 px-8 rounded-xl shadow-lg">
                                                 {saving === "branding" ? (
                                                     <RefreshCw className="w-4 h-4 animate-spin mr-2" />
                                                 ) : (
@@ -877,7 +877,7 @@ export default function AdminControlPage() {
                                     </form>
 
                                     {/* Geo Branding Section */}
-                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-6">
+                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8  space-y-6">
                                         <div className="flex items-center justify-between pb-6 border-b border-zinc-800/50">
                                             <div className="flex items-center gap-3">
                                                 <div className="p-3 bg-emerald-500/10 rounded-xl">
@@ -947,7 +947,7 @@ export default function AdminControlPage() {
                                         </div>
                                     </div>
 
-                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-6">
+                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8  space-y-6">
                                         <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
                                             <div className="p-3 bg-blue-500/10 rounded-xl">
                                                 <Monitor className="w-6 h-6 text-blue-400" />
@@ -1012,7 +1012,7 @@ export default function AdminControlPage() {
                                         </form>
                                     </div>
 
-                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-6">
+                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8  space-y-6">
                                         <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
                                             <div className="p-3 bg-zinc-800 rounded-xl">
                                                 <Globe className="w-6 h-6 text-zinc-400" />
@@ -1096,7 +1096,7 @@ export default function AdminControlPage() {
 
                             {activeTab === "languages" && (
                                 <div className="max-w-4xl space-y-6">
-                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-8">
+                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8  space-y-8">
                                         <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
                                             <div className="p-3 bg-blue-500/10 rounded-xl">
                                                 <Globe className="w-6 h-6 text-blue-400" />

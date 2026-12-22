@@ -31,7 +31,7 @@ import type { ProfileData } from "../PublicProfile";
 
 const BackgroundEffects = React.memo(() => (
   <div className="fixed inset-0 z-0 pointer-events-none select-none">
-    <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-900/10 rounded-full blur-[100px] opacity-30" />
+    <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-o-purple-900/10 rounded-full blur-[100px] opacity-30" />
     <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.03]" />
   </div>
 ));
@@ -48,12 +48,12 @@ const ProfileHeader: React.FC<HeaderProps> = ({ profile, onBookClick, onChatClic
   return (
     <div className="relative mb-8 overflow-hidden transition-all duration-1000 border group rounded-3xl p-8 md:p-12 bg-white/[0.03] backdrop-blur-md border-white/5">
       {/* Header Decorations */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-blue-500 opacity-50" />
-      <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-3xl blur opacity-0 group-hover:opacity-100 transition duration-1000" />
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-o-purple-500 to-blue-500 opacity-50" />
+      <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-o-purple-500/20 rounded-3xl blur opacity-0 group-hover:opacity-100 transition duration-1000" />
 
       <div className="relative flex flex-col items-center gap-8 md:flex-row md:items-start">
         <div className="relative shrink-0">
-          <div className="absolute -inset-0.5 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full opacity-70 blur-sm" />
+          <div className="absolute -inset-0.5 bg-gradient-to-br from-blue-500 to-o-purple-500 rounded-full opacity-70 blur-sm" />
           <Avatar className="relative w-32 h-32 border-2 md:w-40 md:h-40 border-white/10">
             <AvatarImage
               src={profile.avatarUrl || ""}
@@ -64,7 +64,7 @@ const ProfileHeader: React.FC<HeaderProps> = ({ profile, onBookClick, onChatClic
               {profile.name.slice(0, 2).toUpperCase()}
             </AvatarFallback>
           </Avatar>
-          <div className="absolute bottom-1 right-1 bg-emerald-500 w-4 h-4 rounded-full border-2 border-black shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+          <div className="absolute bottom-1 right-1 bg-o-emerald-500 w-4 h-4 rounded-full border-2 border-black shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
         </div>
 
         <div className="flex-1 space-y-4 text-center md:text-left">
@@ -78,7 +78,7 @@ const ProfileHeader: React.FC<HeaderProps> = ({ profile, onBookClick, onChatClic
             </p>
           </div>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-zinc-400 md:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-o-zinc-400 md:text-base">
             {profile.bio}
           </p>
 
@@ -204,11 +204,11 @@ export function AeroVision({ profile }: { profile: ProfileData }) {
                   <div className="flex items-center justify-center w-10 h-10 transition-colors rounded-lg bg-black/40 text-blue-400 group-hover:text-white">
                     <Globe className="w-5 h-5" />
                   </div>
-                  <span className="font-medium transition-colors text-zinc-200 group-hover:text-white">
+                  <span className="font-medium transition-colors text-o-zinc-200 group-hover:text-white">
                     {link.title}
                   </span>
                 </div>
-                <ExternalLink className="relative z-10 w-4 h-4 transition-colors text-zinc-600 group-hover:text-blue-400" />
+                <ExternalLink className="relative z-10 w-4 h-4 transition-colors text-o-zinc-600 group-hover:text-blue-400" />
               </a>
             ))}
           </div>
@@ -227,7 +227,7 @@ export function AeroVision({ profile }: { profile: ProfileData }) {
           </div>
 
           <footer className="flex flex-col items-center gap-4 py-8 mt-24 text-center border-t border-white/5">
-            <div className="text-sm font-medium text-zinc-500">
+            <div className="text-sm font-medium text-o-zinc-500">
               © {new Date().getFullYear()} {profile.name}
             </div>
             <Branding />

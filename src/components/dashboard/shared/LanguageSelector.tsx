@@ -44,7 +44,7 @@ export function LanguageSelector() {
                     )}
                 >
                     {/* Eğer bir dil seçiliyse bayrağı göster, yoksa Globe ikonunu */}
-                    <span className="text-lg leading-none transform transition-transform duration-300 hover:scale-110">
+                    <span className="text-lg leading-none transform transition-transform duration-300">
                         {currentLang ? currentLang.flag : <Globe className="w-5 h-5" />}
                     </span>
                     
@@ -58,7 +58,7 @@ export function LanguageSelector() {
             <DropdownMenuContent
                 align="end"
                 sideOffset={8}
-                className="w-56 p-2 rounded-[1.5rem] border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl shadow-2xl"
+                className="w-56 p-2 rounded-xl border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-950/90  shadow-none"
             >
                 {/* Header */}
                 <div className="flex items-center gap-2 px-3 py-2 mb-1">

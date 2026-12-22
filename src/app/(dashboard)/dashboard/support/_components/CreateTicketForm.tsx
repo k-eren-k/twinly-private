@@ -83,7 +83,7 @@ export function CreateTicketForm({ setShowForm, onTicketCreated }: CreateTicketF
                             type="button"
                             onClick={() => setFormData({ ...formData, category: cat.value })}
                             className={cn(
-                                "flex flex-col items-center gap-3 rounded-2xl border p-4 transition-all hover:scale-105",
+                                "flex flex-col items-center gap-3 rounded-xl border p-4 transition-all",
                                 formData.category === cat.value
                                     ? `border-transparent ring-2 ring-offset-2 ring-offset-white dark:ring-offset-black ${cat.bg} bg-opacity-10 ring-${cat.bg.split('-')[1]}-500`
                                     : "border-zinc-200 bg-transparent hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800"
@@ -104,7 +104,7 @@ export function CreateTicketForm({ setShowForm, onTicketCreated }: CreateTicketF
                             required
                             value={formData.subject}
                             onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                            className="peer w-full rounded-2xl border border-zinc-200 bg-zinc-50/50 px-5 py-4 text-lg font-medium outline-none transition-all placeholder:text-zinc-400 focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-500/10 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-black"
+                            className="peer w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-5 py-4 text-lg font-medium outline-none transition-all placeholder:text-zinc-400 focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-500/10 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-black"
                             placeholder=" "
                         />
                         <label className="pointer-events-none absolute left-5 top-4 text-zinc-400 transition-all peer-focus:-top-2.5 peer-focus:bg-white peer-focus:px-2 peer-focus:text-xs peer-focus:font-bold peer-focus:text-violet-500 peer-[:not(:placeholder-shown)]:-top-2.5 peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:font-bold dark:peer-focus:bg-zinc-950 dark:peer-[:not(:placeholder-shown)]:bg-zinc-950">
@@ -118,7 +118,7 @@ export function CreateTicketForm({ setShowForm, onTicketCreated }: CreateTicketF
                             required
                             value={formData.message}
                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            className="peer w-full resize-none rounded-2xl border border-zinc-200 bg-zinc-50/50 px-5 py-4 outline-none transition-all placeholder:text-zinc-400 focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-500/10 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-black"
+                            className="peer w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50/50 px-5 py-4 outline-none transition-all placeholder:text-zinc-400 focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-500/10 dark:border-zinc-800 dark:bg-zinc-900/50 dark:focus:bg-black"
                             placeholder=" "
                         />
                         <label className="pointer-events-none absolute left-5 top-4 text-zinc-400 transition-all peer-focus:-top-2.5 peer-focus:bg-white peer-focus:px-2 peer-focus:text-xs peer-focus:font-bold peer-focus:text-violet-500 peer-[:not(:placeholder-shown)]:-top-2.5 peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:font-bold dark:peer-focus:bg-zinc-950 dark:peer-[:not(:placeholder-shown)]:bg-zinc-950">
@@ -127,7 +127,7 @@ export function CreateTicketForm({ setShowForm, onTicketCreated }: CreateTicketF
                     </div>
                 </div>
 
-                <Button type="submit" disabled={loading} className="h-14 w-full rounded-2xl bg-zinc-900 text-lg font-bold text-white shadow-xl hover:bg-zinc-800 hover:shadow-2xl hover:shadow-zinc-900/20 disabled:opacity-50 dark:bg-white dark:text-black">
+                <Button type="submit" disabled={loading} className="h-14 w-full rounded-xl bg-zinc-900 text-lg font-bold text-white shadow-none hover:bg-zinc-800 hover:shadow-none disabled:opacity-50 dark:bg-white dark:text-black">
                     {loading ? <Loader2 className="mr-2 animate-spin" /> : <Send className="mr-2 h-5 w-5" />}
                     {t("public.support.submitTicket")}
                 </Button>

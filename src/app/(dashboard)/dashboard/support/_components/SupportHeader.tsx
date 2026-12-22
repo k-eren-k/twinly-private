@@ -39,7 +39,7 @@ export function SupportHeader({ showForm, setShowForm }: SupportHeaderProps) {
                 >
                     <Plus className="h-5 w-5" />
                     <span>{t("public.support.newTicket") || "New Ticket"}</span>
-                    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-violet-600 to-indigo-600 opacity-0 transition-opacity group-hover:opacity-10" />
+                    <div className="absolute inset-0 -z-10 bg-transparent opacity-0 transition-opacity group-hover:opacity-10" />
                 </motion.button>
             )}
         </div>

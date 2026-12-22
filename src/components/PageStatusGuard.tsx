@@ -46,7 +46,7 @@ export function PageStatusGuard({ children }: { children: React.ReactNode }) {
             <div className="min-h-[80vh] flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-700">
                 <div className="relative mb-8">
                     <div className="absolute inset-0 bg-amber-500/20 blur-3xl rounded-full" />
-                    <div className="relative w-24 h-24 rounded-3xl bg-zinc-900 border border-amber-500/30 flex items-center justify-center shadow-2xl">
+                    <div className="relative w-24 h-24 rounded-xl bg-zinc-900 border border-amber-500/30 flex items-center justify-center shadow-none">
                         <AlertTriangle className="w-12 h-12 text-amber-500" />
                     </div>
                 </div>
@@ -55,7 +55,7 @@ export function PageStatusGuard({ children }: { children: React.ReactNode }) {
                     Bakım Modu
                 </h1>
 
-                <div className="max-w-md bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 backdrop-blur-xl mb-8">
+                <div className="max-w-md bg-zinc-900/50 border border-zinc-800 rounded-xl p-6  mb-8">
                     <p className="text-zinc-400 leading-relaxed">
                         {status.message || "Bu sayfa şu anda bakım çalışmaları nedeniyle geçici olarak kapalıdır. Lütfen daha sonra tekrar deneyiniz."}
                     </p>

@@ -25,7 +25,7 @@ export function LinkCard({ index, onRemove }: LinkCardProps) {
             exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
             className="group relative"
         >
-            <div className="relative flex items-center gap-2 p-3 rounded-[24px] bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 dark:hover:shadow-black/50 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300">
+            <div className="relative flex items-center gap-2 p-3 rounded-[24px] bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 shadow-sm hover:shadow-none dark:hover:shadow-black/50 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300">
 
                 {/* Drag Handle */}
                 <div className="pl-2 cursor-grab active:cursor-grabbing text-zinc-300 dark:text-zinc-600 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">

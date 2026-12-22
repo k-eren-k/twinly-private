@@ -189,7 +189,7 @@ export function MidnightVelvet({ profile }: { profile: ProfileData }) {
                             </h2>
 
                             {profile.headline && (
-                                <p className="text-xl text-zinc-300 italic font-light leading-relaxed mb-8">
+                                <p className="text-xl text-o-zinc-300 italic font-light leading-relaxed mb-8">
                                     "{profile.headline}"
                                 </p>
                             )}
@@ -215,7 +215,7 @@ export function MidnightVelvet({ profile }: { profile: ProfileData }) {
                             {profile.bio && (
                                 <div className="velvet-card p-10 relative">
                                     <Diamond className="absolute top-4 right-4 w-4 h-4 text-[#b38728]/30" />
-                                    <p className="text-lg leading-loose text-zinc-300 font-light">
+                                    <p className="text-lg leading-loose text-o-zinc-300 font-light">
                                         <span className="text-[#b38728] text-4xl float-left mr-2 mt-[-10px] font-royal">"</span>
                                         {profile.bio}
                                     </p>

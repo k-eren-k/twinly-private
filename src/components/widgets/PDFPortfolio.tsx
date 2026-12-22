@@ -143,7 +143,7 @@ export function PDFPortfolio({ files, className = "" }: PDFPortfolioProps) {
                   style={{ background: `${theme.text.accent}30` }}
                 />
                 <div
-                  className="relative w-32 h-44 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.3)] flex items-center justify-center group-hover:rotate-2 transition-transform duration-500"
+                  className="relative w-32 h-44 shadow-none flex items-center justify-center group-hover:rotate-2 transition-transform duration-500"
                   style={{
                     background: theme.button.secondary.background,
                     borderRadius: theme.button.primary.borderRadius,
@@ -184,7 +184,7 @@ export function PDFPortfolio({ files, className = "" }: PDFPortfolioProps) {
           <div className="flex gap-3 mt-8">
             <Button
               onClick={() => window.open(currentFile.url, "_blank")}
-              className="h-11 px-6 hover:scale-105 transition-all gap-2 font-bold text-xs"
+              className="h-11 px-6 transition-all gap-2 font-bold text-xs"
               style={{
                 background: theme.button.primary.background,
                 color: theme.button.primary.color,

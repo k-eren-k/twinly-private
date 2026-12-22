@@ -33,7 +33,7 @@ export function CodeBlock({ content, language = "javascript", title }: CodeBlock
     const langColor = languageColors[language.toLowerCase()] || languageColors.default;
 
     return (
-        <div className="rounded-2xl bg-zinc-900 dark:bg-background overflow-hidden border border-zinc-800">
+        <div className="rounded-xl bg-zinc-900 dark:bg-background overflow-hidden border border-zinc-800">
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-2 bg-zinc-800/50 border-b border-zinc-700/50">
                 <div className="flex items-center gap-2">

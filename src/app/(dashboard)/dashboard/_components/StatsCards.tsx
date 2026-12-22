@@ -54,7 +54,7 @@ export function StatsCards({ stats }: StatsCardsProps) {
             {kpiCards.map((card, i) => (
                 <BentoCard key={i} delay={card.delay} className="flex flex-col justify-between group h-full min-h-[160px]">
                     <div className="flex justify-between items-start mb-4">
-                        <div className={cn("p-4 rounded-[20px] transition-transform group-hover:scale-110", card.bg, card.color)}>
+                        <div className={cn("p-4 rounded-[20px] transition-transform", card.bg, card.color)}>
                             <card.icon className="w-6 h-6" strokeWidth={2} />
                         </div>
                         <Badge variant="secondary" className={cn(

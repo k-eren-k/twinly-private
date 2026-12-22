@@ -49,12 +49,12 @@ function FeatureCard({ feature }: { feature: FeatureItem }) {
         <motion.div
             variants={cardVariants}
             whileHover="hover"
-            className={`group relative overflow-hidden rounded-[2.5rem] border border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md p-8 transition-shadow hover:shadow-2xl hover:shadow-violet-500/10 flex flex-col justify-between ${feature.size}`}
+            className={`group relative overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-zinc-900/50  p-8 transition-shadow hover:shadow-none flex flex-col justify-between ${feature.size}`}
         >
-            <div className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${feature.color} opacity-10 blur-3xl transition-opacity group-hover:opacity-25`} />
+            <div className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-transparent ${feature.color} opacity-10 blur-3xl transition-opacity group-hover:opacity-25`} />
 
             <div>
-                <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.color} text-white shadow-lg`}>
+                <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-card ${feature.color} text-white shadow-lg`}>
                     <feature.icon className="h-7 w-7" />
                 </div>
 
@@ -180,16 +180,16 @@ function FeaturesContent() {
 
                     <motion.h1 variants={cardVariants} className="mb-8 text-6xl font-black tracking-tight lg:text-8xl leading-[1.1] text-zinc-900 dark:text-white">
                         {t("public.features.title") || "The Future of"} <br />
-                        <span className="bg-gradient-to-r from-violet-600 via-indigo-500 to-blue-600 bg-clip-text text-transparent">{t("public.features.titleHighlight") || "Personal Presence"}</span>
+                        <span className="text-lime-400">{t("public.features.titleHighlight") || "Personal Presence"}</span>
                     </motion.h1>
 
                     <motion.p variants={cardVariants} className="mx-auto max-w-2xl text-xl text-zinc-500 dark:text-zinc-400 mb-8">
                         {t("public.features.subtitle") || "Stop being a static link. Start being an autonomous force. Twinly gives you the tools to be everywhere at once."}
                     </motion.p>
 
-                    <motion.div variants={cardVariants} className="mx-auto max-w-3xl opacity-90 rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 shadow-2xl bg-zinc-900 aspect-[21/9] relative flex items-center justify-center group">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80" alt="Platform Preview" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/80 via-transparent to-transparent pointer-events-none" />
+                    <motion.div variants={cardVariants} className="mx-auto max-w-3xl opacity-90 rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10 shadow-none bg-zinc-900 aspect-[21/9] relative flex items-center justify-center group">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80" alt="Platform Preview" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700" />
+                        <div className="absolute inset-0 bg-transparent pointer-events-none" />
                     </motion.div>
 
                 </motion.section>
@@ -211,9 +211,9 @@ function FeaturesContent() {
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={fadeInScale}
-                    className="group mt-32 rounded-[3rem] p-1 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black shadow-2xl dark:border dark:border-white/5"
+                    className="group mt-32 rounded-xl p-1 bg-card shadow-none dark:border dark:border-white/5"
                 >
-                    <div className="rounded-[2.8rem] bg-[#0A0A0A] p-8 md:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-hidden relative">
+                    <div className="rounded-xl bg-[#0A0A0A] p-8 md:p-16 flex flex-col lg:flex-row items-center gap-16 overflow-hidden relative">
                         {/* Glow Effect */}
                         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[120px] pointer-events-none" />
 
@@ -227,7 +227,7 @@ function FeaturesContent() {
 
                             <div>
                                 <h2 className="text-4xl font-extrabold text-white md:text-6xl tracking-tight leading-tight mb-4">
-                                    {t("public.features.apiEconomyTitle") || "Built for the"} <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-400">{t("public.features.apiEconomyHighlight") || "API Economy"}</span>
+                                    {t("public.features.apiEconomyTitle") || "Built for the"} <br /> <span className="text-lime-400">{t("public.features.apiEconomyHighlight") || "API Economy"}</span>
                                 </h2>
                                 <p className="text-zinc-400 text-xl leading-relaxed mb-6">
                                     {t("public.features.apiEconomyDesc") || "Every Twinly profile is a programmable node. We expose a robust REST API and Webhooks to sync data in real-time."}
@@ -257,7 +257,7 @@ function FeaturesContent() {
                             variants={slideIn}
                             className="w-full flex-1 lg:max-w-lg relative z-10"
                         >
-                            <div className="rounded-2xl border border-white/10 bg-black/80 backdrop-blur-xl p-7 shadow-2xl">
+                            <div className="rounded-xl border border-white/10 bg-black/80  p-7 shadow-none">
                                 <div className="mb-6 flex items-center justify-between">
                                     <div className="flex gap-2">
                                         <div className="h-3 w-3 rounded-full bg-red-500/40" />

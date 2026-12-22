@@ -95,7 +95,7 @@ export function ApiTestClient({ initialKey }: { initialKey: string | null }) {
         <div className="space-y-8 animate-in fade-in duration-700">
             {/* Header */}
             <div>
-                <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-2 bg-clip-text text-transparent bg-gradient-to-br from-zinc-900 to-zinc-500 dark:from-white dark:to-zinc-500">
+                <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-2 text-lime-400">
                     {t("dashboard.apiTest") || "API Test Debugger"}
                 </h1>
                 <p className="text-zinc-500 dark:text-zinc-400 max-w-xl text-lg">
@@ -106,7 +106,7 @@ export function ApiTestClient({ initialKey }: { initialKey: string | null }) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Request Panel */}
                 <div className="space-y-6">
-                    <Card className="bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden backdrop-blur-xl">
+                    <Card className="bg-white dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 shadow-none overflow-hidden ">
                         <CardHeader>
                             <CardTitle className="text-xl font-bold flex items-center gap-2">
                                 <Zap className="w-5 h-5 text-yellow-400 fill-yellow-400" />
@@ -158,7 +158,7 @@ export function ApiTestClient({ initialKey }: { initialKey: string | null }) {
                                 <Button
                                     onClick={handleTest}
                                     disabled={isLoading || !apiKey || !question}
-                                    className="w-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-white/90 font-medium transition-all active:scale-[0.98]"
+                                    className="w-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-white/90 font-medium transition-all"
                                 >
                                     {isLoading ? (
                                         <>
@@ -189,7 +189,7 @@ export function ApiTestClient({ initialKey }: { initialKey: string | null }) {
                 </div>
 
                 {/* Response Panel */}
-                <Card className="bg-zinc-950 border-zinc-800 shadow-2xl relative overflow-hidden group flex flex-col h-[500px]">
+                <Card className="bg-zinc-950 border-zinc-800 shadow-none relative overflow-hidden group flex flex-col h-[500px]">
                     <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 py-4">
                         <div className="space-y-1">
                             <CardTitle className="text-sm font-medium flex items-center gap-2 text-zinc-100">

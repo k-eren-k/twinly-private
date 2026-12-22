@@ -43,10 +43,10 @@ export function BulkEmailForm() {
     };
 
     return (
-        <Card className="w-full max-w-4xl mx-auto border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden rounded-[1.25rem]">
+        <Card className="w-full max-w-4xl mx-auto border-zinc-200 dark:border-zinc-800 shadow-none overflow-hidden rounded-xl">
             <CardHeader className="bg-zinc-900 text-white p-4 sm:p-6">
                 <div className="flex items-center gap-4 mb-2">
-                    <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-md">
+                    <div className="p-3 bg-white/10 rounded-xl ">
                         <Mail className="w-6 h-6 text-indigo-400" />
                     </div>
                     <div>
@@ -58,7 +58,7 @@ export function BulkEmailForm() {
                 </div>
             </CardHeader>
             <CardContent className="p-4 sm:p-6 space-y-6">
-                <div className="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 p-4 rounded-2xl flex items-start gap-3">
+                <div className="bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 p-4 rounded-xl flex items-start gap-3">
                     <Info className="w-5 h-5 text-indigo-600 dark:text-indigo-400 mt-0.5" />
                     <p className="text-sm text-indigo-700 dark:text-indigo-300">
                         This email will be sent to all users who have <strong>Marketing Emails</strong> enabled in their preferences. 
@@ -96,7 +96,7 @@ export function BulkEmailForm() {
                 <Button 
                     onClick={handleSend} 
                     disabled={loading || !subject || !content}
-                    className="h-12 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-bold transition-all transform hover:scale-105 w-full sm:w-auto"
+                    className="h-12 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-bold transition-all transform w-full sm:w-auto"
                 >
                     {loading ? (
                         <Loader2 className="w-5 h-5 animate-spin mr-2" />

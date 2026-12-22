@@ -62,7 +62,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-gradient-to-br from-zinc-900 via-zinc-950 to-black flex items-center justify-center">
+            <div className="min-h-screen bg-card flex items-center justify-center">
                 <div className="text-center">
                     <div className="relative w-16 h-16 mx-auto mb-4">
                         <div className="absolute inset-0 rounded-full border-4 border-indigo-500/20"></div>

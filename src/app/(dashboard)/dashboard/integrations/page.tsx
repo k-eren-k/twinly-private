@@ -204,7 +204,7 @@ export default function IntegrationsPage() {
                 {/* --- CONTENT GRID --- */}
                 <div className="relative">
                     {/* Coming Soon Overlay */}
-                    <div className="absolute inset-0 z-50 flex flex-col items-center justify-center rounded-[32px] bg-white/40 backdrop-blur-md dark:bg-black/40 border border-zinc-200 dark:border-white/10 shadow-2xl p-8 text-center animate-in fade-in zoom-in duration-500">
+                    <div className="absolute inset-0 z-50 flex flex-col items-center justify-center rounded-[32px] bg-white/40  dark:bg-black/40 border border-zinc-200 dark:border-white/10 shadow-none p-8 text-center animate-in fade-in zoom-in duration-500">
                         <div className="w-16 h-16 rounded-full bg-violet-500/10 flex items-center justify-center mb-6">
                             <Loader2 className="w-8 h-8 text-violet-500 animate-spin" />
                         </div>

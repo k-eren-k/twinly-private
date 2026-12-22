@@ -90,7 +90,7 @@ function SpotlightCard({ children, className = "" }: { children: React.ReactNode
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
             className={cn(
-                "relative overflow-hidden rounded-[2rem] border transition-all duration-300 bg-white dark:bg-zinc-900",
+                "relative overflow-hidden rounded-xl border transition-all duration-300 bg-white dark:bg-zinc-900",
                 "border-zinc-200 dark:border-zinc-800",
                 className
             )}
@@ -113,7 +113,7 @@ function ScrollProgress() {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1 bg-transparent z-50 origin-left"
             style={{ scaleX }}
         />
     );
@@ -240,14 +240,14 @@ export default function ChangelogPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.4 }}
-                            className="p-1.5 rounded-[1.5rem] bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/50 dark:border-white/10 shadow-xl shadow-zinc-200/10 dark:shadow-black/20 inline-flex flex-wrap gap-1"
+                            className="p-1.5 rounded-xl bg-white/80 dark:bg-zinc-900/80  border border-zinc-200/50 dark:border-white/10 shadow-none dark:shadow-black/20 inline-flex flex-wrap gap-1"
                         >
                             {filters.map(f => (
                                 <button
                                     key={f.id}
                                     onClick={() => setFilter(f.id)}
                                     className={cn(
-                                        "px-5 py-2.5 rounded-[1.2rem] text-sm font-bold transition-all duration-300",
+                                        "px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300",
                                         filter === f.id
                                             ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-md transform scale-105"
                                             : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
@@ -269,13 +269,13 @@ export default function ChangelogPage() {
                                             <div className="h-4 w-24 bg-zinc-200 dark:bg-zinc-800 rounded" />
                                         </div>
                                         <div className="flex-1">
-                                            <div className="h-64 w-full bg-zinc-200 dark:bg-zinc-800 rounded-[2rem]" />
+                                            <div className="h-64 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl" />
                                         </div>
                                     </div>
                                 ))}
                             </div>
                         ) : filteredLogs.length === 0 ? (
-                            <div className="text-center py-32 bg-zinc-50 dark:bg-zinc-900/30 rounded-[3rem] border border-zinc-200 dark:border-zinc-800 border-dashed">
+                            <div className="text-center py-32 bg-zinc-50 dark:bg-zinc-900/30 rounded-xl border border-zinc-200 dark:border-zinc-800 border-dashed">
                                 <div className="w-20 h-20 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-6">
                                     <Filter className="w-10 h-10 text-zinc-400" />
                                 </div>
@@ -285,7 +285,7 @@ export default function ChangelogPage() {
                         ) : (
                             <div className="space-y-16 relative">
                                 {/* Vertical Timeline Line */}
-                                <div className="hidden md:block absolute left-[190px] top-4 bottom-10 w-px bg-gradient-to-b from-zinc-200 via-zinc-200 to-transparent dark:from-zinc-800 dark:via-zinc-800 dark:to-transparent" />
+                                <div className="hidden md:block absolute left-[190px] top-4 bottom-10 w-px bg-transparent" />
 
                                 <AnimatePresence mode="popLayout">
                                     {filteredLogs.map((entry, index) => {
@@ -305,7 +305,7 @@ export default function ChangelogPage() {
                                                 {/* Left Column: Date */}
                                                 <div className="md:w-48 md:shrink-0 flex md:flex-col items-center md:items-end md:text-right gap-3 md:pt-2 md:sticky md:top-40 self-start z-10">
                                                     {/* Timeline Dot */}
-                                                    <div className="hidden md:flex items-center justify-center w-4 h-4 rounded-full bg-white dark:bg-background border-[3px] border-zinc-200 dark:border-zinc-800 absolute right-[-38.5px] top-2 group-hover:border-emerald-500 group-hover:scale-125 transition-all duration-300 shadow-[0_0_0_4px_white] dark:shadow-[0_0_0_4px_#020202]" />
+                                                    <div className="hidden md:flex items-center justify-center w-4 h-4 rounded-full bg-white dark:bg-background border-[3px] border-zinc-200 dark:border-zinc-800 absolute right-[-38.5px] top-2 group-hover:border-emerald-500 transition-all duration-300 shadow-none dark:shadow-none" />
 
                                                     <span className="text-sm font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest font-mono">
                                                         {formatDate(entry.publishedAt)}
@@ -317,7 +317,7 @@ export default function ChangelogPage() {
 
                                                 {/* Right Column: Content Card */}
                                                 <div className="flex-1">
-                                                    <SpotlightCard className="p-8 md:p-10 hover:shadow-2xl hover:shadow-emerald-500/10 transition-shadow">
+                                                    <SpotlightCard className="p-8 md:p-10 hover:shadow-none transition-shadow">
                                                         <div className="flex flex-col gap-6">
                                                             {/* Header */}
                                                             <div className="flex items-center justify-between">
@@ -358,13 +358,13 @@ export default function ChangelogPage() {
                     {/* NEWSLETTER CTA */}
                     <div className="container mx-auto px-4 max-w-3xl mt-32">
                         <SpotlightCard className="p-0 border-0 bg-transparent shadow-none hover:shadow-none">
-                            <div className="relative rounded-[3rem] bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 p-12 md:p-16 text-center overflow-hidden">
+                            <div className="relative rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 p-12 md:p-16 text-center overflow-hidden">
                                 {/* Decorative Blurs */}
                                 <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/30 rounded-full blur-[80px]" />
                                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/30 rounded-full blur-[80px]" />
 
                                 <div className="relative z-10">
-                                    <div className="w-16 h-16 rounded-2xl bg-white/10 dark:bg-zinc-900/10 backdrop-blur-md flex items-center justify-center mx-auto mb-6">
+                                    <div className="w-16 h-16 rounded-xl bg-white/10 dark:bg-zinc-900/10  flex items-center justify-center mx-auto mb-6">
                                         <Rss className="w-8 h-8" />
                                     </div>
                                     <h3 className="text-3xl font-bold mb-4">{t("public.changelog.newsletter.title") || "Don't miss an update"}</h3>
@@ -376,7 +376,7 @@ export default function ChangelogPage() {
                                         <input
                                             type="email"
                                             placeholder={t("public.changelog.newsletter.emailPlaceholder") || "Enter your email"}
-                                            className="flex-1 px-6 py-4 rounded-full bg-white/10 dark:bg-zinc-900/10 border border-white/20 dark:border-zinc-900/20 placeholder:text-white/50 dark:placeholder:text-zinc-900/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 backdrop-blur-sm transition-all"
+                                            className="flex-1 px-6 py-4 rounded-full bg-white/10 dark:bg-zinc-900/10 border border-white/20 dark:border-zinc-900/20 placeholder:text-white/50 dark:placeholder:text-zinc-900/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/50  transition-all"
                                         />
                                         <Button className="rounded-full px-8 py-6 h-auto bg-white text-zinc-900 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800 font-bold text-lg">
                                             {t("public.changelog.newsletter.subscribe") || "Subscribe"}

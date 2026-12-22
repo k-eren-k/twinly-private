@@ -133,7 +133,7 @@ export function LiveViewerCount({ username, className }: { username: string; cla
         <motion.div
           animate={{ x: ['-100%', '200%'] }}
           transition={{ repeat: Infinity, duration: 3, ease: "linear", repeatDelay: 5 }}
-          className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12"
+          className="absolute inset-0 w-1/2 bg-transparent -skew-x-12"
         />
       </div>
     </motion.div>

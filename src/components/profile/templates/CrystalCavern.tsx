@@ -148,7 +148,7 @@ export function CrystalCavern({ profile }: { profile: ProfileData }) {
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
-        className="min-h-screen w-full text-slate-300 font-sans selection:bg-cyan-500/30 relative overflow-hidden flex flex-col bg-[#050914]"
+        className="min-h-screen w-full text-o-slate-300 font-sans selection:bg-cyan-500/30 relative overflow-hidden flex flex-col bg-[#050914]"
         style={{
           backgroundImage: `
             radial-gradient(circle 800px at var(--cursor-x, 50vw) var(--cursor-y, 50vh), rgba(0,229,255,0.08), transparent 40%),
@@ -173,8 +173,8 @@ export function CrystalCavern({ profile }: { profile: ProfileData }) {
             </div>
           </div>
           <div className="flex items-center gap-6">
-            <div className="hidden sm:flex items-center gap-2 text-emerald-400">
-              <div className="w-2 h-2 bg-emerald-400 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+            <div className="hidden sm:flex items-center gap-2 text-o-emerald-400">
+              <div className="w-2 h-2 bg-o-emerald-400 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
               SECURE
             </div>
             <LiveClock />
@@ -194,7 +194,7 @@ export function CrystalCavern({ profile }: { profile: ProfileData }) {
                   <circle cx="50" cy="50" r="48" fill="none" stroke="#22d3ee" strokeWidth="0.5" strokeDasharray="4 8" />
                   <path d="M50 2 L50 6 M50 94 L50 98 M2 50 L6 50 M94 50 L98 50" stroke="#22d3ee" strokeWidth="1" />
                 </svg>
-                <div className="relative aspect-square p-2 bg-slate-950/80 backdrop-blur-md rounded-full border border-cyan-900/50 shadow-[0_0_30px_rgba(6,182,212,0.1)] group-hover:shadow-[0_0_40px_rgba(6,182,212,0.2)] transition-shadow duration-500 flex items-center justify-center z-10">
+                <div className="relative aspect-square p-2 bg-o-slate-950/80 backdrop-blur-md rounded-full border border-cyan-900/50 shadow-[0_0_30px_rgba(6,182,212,0.1)] group-hover:shadow-[0_0_40px_rgba(6,182,212,0.2)] transition-shadow duration-500 flex items-center justify-center z-10">
                   <Avatar className="w-full h-full rounded-full ring-1 ring-cyan-800/50 bg-[#050914]">
                     <AvatarImage src={profile.avatarUrl || ""} alt={profile.name}
                       className="object-cover opacity-90 saturate-50 group-hover:saturate-100 transition-all duration-700 mix-blend-screen" />
@@ -250,9 +250,9 @@ export function CrystalCavern({ profile }: { profile: ProfileData }) {
                     <span className="font-mono text-xs font-semibold text-cyan-100 tracking-[0.15em] uppercase">Memory_Bank</span>
                     <div className="flex-1 h-[1px] bg-gradient-to-r from-cyan-900/50 to-transparent" />
                   </div>
-                  <div className="bg-slate-900/40 backdrop-blur-md border border-cyan-900/30 p-8 pl-10 rounded-sm hover:border-cyan-800/60 transition-colors relative overflow-hidden">
+                  <div className="bg-o-slate-900/40 backdrop-blur-md border border-cyan-900/30 p-8 pl-10 rounded-sm hover:border-cyan-800/60 transition-colors relative overflow-hidden">
                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-500/50 to-transparent" />
-                    <p className="font-mono text-sm leading-relaxed text-slate-300">
+                    <p className="font-mono text-sm leading-relaxed text-o-slate-300">
                       <span className="text-cyan-600/80 block mb-4 select-none">&gt; cat user_profile.bin</span>
                       {profile.bio}
                       <span className="inline-block w-2 h-4 bg-cyan-400 align-middle ml-2 animate-pulse" />
@@ -272,12 +272,12 @@ export function CrystalCavern({ profile }: { profile: ProfileData }) {
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                     {profile.skills.map((skill, i) => (
                       <div key={i}
-                        className="bg-slate-900/30 border border-cyan-900/20 p-4 flex flex-col items-center justify-center text-center gap-1 group cursor-crosshair hover:bg-cyan-950/30 hover:border-cyan-800/50 transition-all rounded-sm">
+                        className="bg-o-slate-900/30 border border-cyan-900/20 p-4 flex flex-col items-center justify-center text-center gap-1 group cursor-crosshair hover:bg-cyan-950/30 hover:border-cyan-800/50 transition-all rounded-sm">
                         {/* HATA: Math.random() → SSR uyumsuzluğu — sabit index-based hex */}
                         <span className="text-[9px] font-mono text-cyan-700 group-hover:text-cyan-400 transition-colors">
                           0x{skillHex(i)}
                         </span>
-                        <span className="text-xs text-slate-300 group-hover:text-cyan-50 tracking-wider transition-colors">
+                        <span className="text-xs text-o-slate-300 group-hover:text-cyan-50 tracking-wider transition-colors">
                           {skill}
                         </span>
                       </div>
@@ -297,15 +297,15 @@ export function CrystalCavern({ profile }: { profile: ProfileData }) {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {profile.links.map((link, i) => (
                       <a key={i} href={link.url} target="_blank" rel="noopener noreferrer"
-                        className="bg-slate-900/40 border border-cyan-900/30 p-5 group flex items-center gap-5 hover:bg-cyan-950/40 hover:border-cyan-700/50 transition-all rounded-sm">
+                        className="bg-o-slate-900/40 border border-cyan-900/30 p-5 group flex items-center gap-5 hover:bg-cyan-950/40 hover:border-cyan-700/50 transition-all rounded-sm">
                         <div className="shrink-0 w-10 h-10 flex items-center justify-center bg-[#050914] border border-cyan-900/50 group-hover:border-cyan-500 transition-colors rounded-sm">
                           <ExternalLink className="w-4 h-4 text-cyan-600 group-hover:text-cyan-400 transition-colors" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <span className="font-medium text-slate-200 group-hover:text-cyan-300 text-sm tracking-wide block truncate transition-colors">
+                          <span className="font-medium text-o-slate-200 group-hover:text-cyan-300 text-sm tracking-wide block truncate transition-colors">
                             {link.title}
                           </span>
-                          <p className="font-mono text-[10px] text-slate-500 truncate mt-1 group-hover:text-cyan-600 transition-colors">
+                          <p className="font-mono text-[10px] text-o-slate-500 truncate mt-1 group-hover:text-cyan-600 transition-colors">
                             {link.url.replace(/(^\w+:|^)\/\//, "")}
                           </p>
                         </div>
@@ -323,7 +323,7 @@ export function CrystalCavern({ profile }: { profile: ProfileData }) {
                     <span className="font-mono text-xs font-semibold text-cyan-100 tracking-[0.15em] uppercase">Subsystems</span>
                     <div className="flex-1 h-[1px] bg-gradient-to-r from-cyan-900/50 to-transparent" />
                   </div>
-                  <div className="bg-slate-900/30 border border-cyan-900/30 p-6 md:p-8 rounded-sm">
+                  <div className="bg-o-slate-900/30 border border-cyan-900/30 p-6 md:p-8 rounded-sm">
                     <WidgetRenderer
                       settings={profile.parsedWidgetSettings}
                       products={profile.products || []}
@@ -375,7 +375,7 @@ export function CrystalCavern({ profile }: { profile: ProfileData }) {
               animate-in slide-in-from-bottom-8 fade-in duration-300
               bottom-0 left-0 right-0 h-[80vh] rounded-t-none
               md:bottom-28 md:right-[100px] md:left-auto md:w-[420px] md:h-[650px] md:rounded-sm
-              bg-slate-950/90 backdrop-blur-xl
+              bg-o-slate-950/90 backdrop-blur-xl
               border border-cyan-800/40
               shadow-[0_10px_40px_rgba(0,0,0,0.5)]
             ">

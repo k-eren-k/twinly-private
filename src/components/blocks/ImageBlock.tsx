@@ -16,7 +16,7 @@ export function ImageBlock({ imageUrl, title, caption }: ImageBlockProps) {
 
     return (
         <>
-            <div className="rounded-2xl bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 overflow-hidden group">
+            <div className="rounded-xl bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 overflow-hidden group">
                 {/* Image Container */}
                 <div className="relative aspect-video bg-zinc-100 dark:bg-zinc-900">
                     {isLoading && (

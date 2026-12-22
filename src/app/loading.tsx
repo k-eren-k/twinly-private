@@ -12,11 +12,11 @@ export default function Loading() {
 
                 {/* Content Skeleton */}
                 <div className="space-y-4">
-                    <Skeleton className="h-64 w-full rounded-3xl" />
+                    <Skeleton className="h-64 w-full rounded-xl" />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <Skeleton className="h-40 w-full rounded-2xl" />
-                        <Skeleton className="h-40 w-full rounded-2xl" />
-                        <Skeleton className="h-40 w-full rounded-2xl" />
+                        <Skeleton className="h-40 w-full rounded-xl" />
+                        <Skeleton className="h-40 w-full rounded-xl" />
+                        <Skeleton className="h-40 w-full rounded-xl" />
                     </div>
                 </div>
             </div>

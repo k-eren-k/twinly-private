@@ -200,7 +200,7 @@ function TopicContent() {
                                 </div>
 
                                 {/* Content Area */}
-                                <div className="flex-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[2rem] p-6 md:p-8 shadow-sm">
+                                <div className="flex-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 md:p-8 shadow-sm">
                                     <div className="flex items-center justify-between mb-6">
                                         <div className="flex items-center gap-3 md:hidden">
                                             <Avatar name={topic.author.username} className="w-8 h-8" />
@@ -232,8 +232,8 @@ function TopicContent() {
                         {/* 2. Accepted Solution */}
                         {acceptedReply && (
                             <section className="relative group">
-                                <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-[2.2rem] blur opacity-10 group-hover:opacity-20 transition duration-1000"></div>
-                                <div className="relative bg-white dark:bg-zinc-900 border-2 border-emerald-500/30 rounded-[2rem] overflow-hidden shadow-xl">
+                                <div className="absolute -inset-1 bg-transparent rounded-xl blur opacity-10 group-hover:opacity-20 transition duration-1000"></div>
+                                <div className="relative bg-white dark:bg-zinc-900 border-2 border-emerald-500/30 rounded-xl overflow-hidden shadow-none">
                                     <div className="bg-emerald-500 text-white px-6 py-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider">
                                         <CheckCircle className="w-4 h-4" /> {t("forum.bestAnswer")}
                                     </div>
@@ -260,7 +260,7 @@ function TopicContent() {
                             </h3>
 
                             {otherReplies.map((reply) => (
-                                <div key={reply.id} className="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-[1.5rem] p-6 transition-all hover:bg-white dark:hover:bg-zinc-900">
+                                <div key={reply.id} className="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 transition-all hover:bg-white dark:hover:bg-zinc-900">
                                     <div className="flex items-center justify-between mb-4">
                                         <div className="flex items-center gap-3">
                                             <Avatar name={reply.author.username} className="w-8 h-8" />
@@ -295,7 +295,7 @@ function TopicContent() {
 
                         {/* 4. Reply Form */}
                         {!topic.isLocked && (
-                            <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[2rem] overflow-hidden shadow-lg">
+                            <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-lg">
                                 <div className="p-6 border-b border-zinc-100 dark:border-zinc-800 font-bold flex items-center gap-2">
                                     <ReplyIcon className="w-5 h-5 text-indigo-500" /> {t("forum.postReply")}
                                 </div>
@@ -313,14 +313,14 @@ function TopicContent() {
                                         onChange={(e) => setReplyContent(e.target.value)}
                                         placeholder={t("forum.writePlaceholder")}
                                         rows={6}
-                                        className="w-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-2xl p-4 text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+                                        className="w-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl p-4 text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
                                     />
                                     <div className="mt-4 flex items-center justify-between">
                                         <div className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">{t("forum.supportsMarkdown")}</div>
                                         <button
                                             onClick={handleSubmitReply}
                                             disabled={submitting || !replyContent.trim()}
-                                            className="px-8 py-2.5 rounded-xl bg-indigo-600 text-[#0B0B0C] font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 transition-all disabled:opacity-50 flex items-center gap-2"
+                                            className="px-8 py-2.5 rounded-xl bg-indigo-600 text-[#0B0B0C] font-bold hover:bg-indigo-700 shadow-lg transition-all disabled:opacity-50 flex items-center gap-2"
                                         >
                                             {submitting ? t("forum.posting") : t("forum.replyButton")}
                                             <Send className="w-4 h-4" />
@@ -336,7 +336,7 @@ function TopicContent() {
                     <aside className="lg:col-span-3 space-y-6">
 
                         {/* Topic Stats Card */}
-                        <div className="p-6 rounded-3xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                        <div className="p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                             <h4 className="font-bold text-xs uppercase tracking-widest text-zinc-400 mb-6 flex items-center justify-between">
                                 {t("forum.aboutTopic")} <Info className="w-3 h-3" />
                             </h4>
@@ -364,7 +364,7 @@ function TopicContent() {
                         </div>
 
                         {/* Author Role Badge Card */}
-                        <div className="p-6 rounded-3xl bg-gradient-to-br from-indigo-600/10 to-purple-600/10 border border-indigo-100 dark:border-indigo-900/30">
+                        <div className="p-6 rounded-xl bg-transparent border border-indigo-100 dark:border-indigo-900/30">
                             <h4 className="font-bold text-xs text-indigo-600 dark:text-indigo-400 uppercase tracking-widest mb-4">{t("forum.topicSecurity")}</h4>
                             <div className="space-y-3">
                                 <div className="flex items-center gap-2 text-sm font-medium">

@@ -97,7 +97,7 @@ export default function TourPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
-                className={`absolute inset-0 bg-gradient-to-br ${currentData.gradient} opacity-40`}
+                className={`absolute inset-0 bg-transparent ${currentData.gradient} opacity-40`}
             />
 
             {/* Floating Glow Shape */}
@@ -133,7 +133,7 @@ export default function TourPage() {
             <div className="relative z-10 flex justify-end p-6">
                 <button 
                     onClick={handleSkip}
-                    className="text-sm font-semibold text-zinc-400 hover:text-white transition-colors px-4 py-2 bg-white/5 border border-white/10 rounded-full backdrop-blur-md hover:bg-white/10"
+                    className="text-sm font-semibold text-zinc-400 hover:text-white transition-colors px-4 py-2 bg-white/5 border border-white/10 rounded-full  hover:bg-white/10"
                 >
                     Atla
                 </button>
@@ -151,12 +151,12 @@ export default function TourPage() {
                         className="flex flex-col items-center w-full max-w-sm"
                     >
                         {/* Premium Glow Icon Frame */}
-                        <div className="w-40 h-40 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center mb-10 shadow-2xl backdrop-blur-md relative group">
+                        <div className="w-40 h-40 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center mb-10 shadow-none  relative group">
                             {/* Animated outer border */}
                             <motion.div
                                 animate={{ rotate: 360 }}
                                 transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-                                className={`absolute -inset-0.5 rounded-full bg-gradient-to-r ${currentData.bgGradient} opacity-40 blur-[2px]`}
+                                className={`absolute -inset-0.5 rounded-full bg-transparent ${currentData.bgGradient} opacity-40 blur-[2px]`}
                             />
                             {/* Inner background shield */}
                             <div className="absolute inset-1.5 rounded-full bg-background border border-white/5" />
@@ -164,12 +164,12 @@ export default function TourPage() {
                             {/* Radial Glow */}
                             <div className={`absolute inset-0 rounded-full ${currentData.glowColor} opacity-15 blur-2xl`} />
 
-                            <div className="relative z-10 flex items-center justify-center transform group-hover:scale-105 transition-transform duration-300">
+                            <div className="relative z-10 flex items-center justify-center transform transition-transform duration-300">
                                 {currentData.icon}
                             </div>
                         </div>
 
-                        <h1 className="text-3xl font-bold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70">
+                        <h1 className="text-3xl font-bold tracking-tight mb-4 text-lime-400">
                             {currentData.title}
                         </h1>
                         <p className="text-base text-zinc-400 leading-relaxed font-medium px-2">
@@ -195,7 +195,7 @@ export default function TourPage() {
                 {/* Next/Finish Button */}
                 <button
                     onClick={handleNext}
-                    className={`w-full max-w-sm h-14 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-98 shadow-lg ${currentData.shadowColor} bg-gradient-to-r ${currentData.bgGradient}`}
+                    className={`w-full max-w-sm h-14 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 transition-all shadow-lg ${currentData.shadowColor} bg-card ${currentData.bgGradient}`}
                 >
                     {currentSlide === slides.length - 1 ? "Hemen Başla" : "Devam Et"}
                     {currentSlide < slides.length - 1 && <ChevronRight className="w-5 h-5" />}

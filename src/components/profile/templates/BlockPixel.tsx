@@ -46,8 +46,8 @@ interface BlockPixelProps {
 // --- CONSTANTS ---
 const THEMES: Record<string, { accent: string; glow: string }> = {
   blue: { accent: "text-blue-400", glow: "shadow-blue-500/20" },
-  purple: { accent: "text-purple-400", glow: "shadow-purple-500/20" },
-  green: { accent: "text-emerald-400", glow: "shadow-emerald-500/20" },
+  purple: { accent: "text-o-purple-400", glow: "shadow-o-purple-500/20" },
+  green: { accent: "text-o-emerald-400", glow: "shadow-o-emerald-500/20" },
   orange: { accent: "text-orange-400", glow: "shadow-orange-500/20" },
   zinc: { accent: "text-white", glow: "shadow-white/10" },
 };
@@ -128,7 +128,7 @@ export const BlockPixel: React.FC<BlockPixelProps> = ({ profile }) => {
       <div
         suppressHydrationWarning
         /* h-screen yerine h-[100dvh] kullanarak dinamik görünüm bozulmalarını engelledik */
-        className="relative h-[100dvh] w-full overflow-hidden bg-[#050505] font-sans text-zinc-300 flex flex-col selection:bg-blue-500/30 color-scheme-dark"
+        className="relative h-[100dvh] w-full overflow-hidden bg-[#050505] font-sans text-o-zinc-300 flex flex-col selection:bg-blue-500/30 color-scheme-dark"
       >
         {/* BACKGROUND LAYERS */}
         <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
@@ -164,13 +164,13 @@ export const BlockPixel: React.FC<BlockPixelProps> = ({ profile }) => {
                     <div className="relative shrink-0">
                       <Avatar className={`w-20 h-20 rounded-xl border-2 border-white/10 ${theme.glow}`}>
                         <AvatarImage src={profile.avatarUrl || ""} alt={`${profile.name} profile picture`} className="object-cover" />
-                        <AvatarFallback className="rounded-xl bg-zinc-900 text-white text-2xl font-mono">
+                        <AvatarFallback className="rounded-xl bg-o-zinc-900 text-white text-2xl font-mono">
                           {profile.name.charAt(0)}
                         </AvatarFallback>
                       </Avatar>
                       <div className="absolute -bottom-1.5 -right-1.5 px-1.5 py-0.5 bg-black border border-white/10 rounded flex items-center gap-1">
-                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                        <span className="text-[9px] font-mono text-emerald-500">ON</span>
+                        <div className="w-1.5 h-1.5 bg-o-emerald-500 rounded-full animate-pulse" />
+                        <span className="text-[9px] font-mono text-o-emerald-500">ON</span>
                       </div>
                     </div>
 
@@ -178,7 +178,7 @@ export const BlockPixel: React.FC<BlockPixelProps> = ({ profile }) => {
                       <h1 className="text-xl font-bold text-white tracking-tight truncate">{profile.name}</h1>
                       <p className="text-xs font-mono text-white/50 truncate mb-1">UID: {profile.username}</p>
                       {profile.headline && (
-                        <div className="px-2 py-1 bg-black/50 border border-white/5 rounded text-[10px] text-zinc-300 leading-tight line-clamp-2">
+                        <div className="px-2 py-1 bg-black/50 border border-white/5 rounded text-[10px] text-o-zinc-300 leading-tight line-clamp-2">
                           <span className={`${theme.accent} mr-1`}>&gt;</span>
                           {profile.headline}
                         </div>
@@ -207,7 +207,7 @@ export const BlockPixel: React.FC<BlockPixelProps> = ({ profile }) => {
                       <div className="flex items-center gap-2 text-[10px] font-mono uppercase text-white/40 mb-2">
                         <Code2 className="w-3.5 h-3.5" aria-hidden="true" /> bio.md
                       </div>
-                      <p className="text-xs text-zinc-400 font-mono leading-relaxed">
+                      <p className="text-xs text-o-zinc-400 font-mono leading-relaxed">
                         {profile.bio}
                       </p>
                     </div>
@@ -229,10 +229,10 @@ export const BlockPixel: React.FC<BlockPixelProps> = ({ profile }) => {
                         aria-label={`Visit ${link.title}`}
                         className="group flex flex-col items-center justify-center p-2.5 bg-black/40 border border-white/5 hover:border-white/20 hover:bg-white/10 rounded-lg transition-all h-20"
                       >
-                        <div className={`p-1.5 rounded-md bg-white/5 text-zinc-400 group-hover:text-white group-hover:${theme.accent} transition-colors mb-2`}>
+                        <div className={`p-1.5 rounded-md bg-white/5 text-o-zinc-400 group-hover:text-white group-hover:${theme.accent} transition-colors mb-2`}>
                           {getLinkIcon(link.title)}
                         </div>
-                        <span className="text-[10px] font-mono font-bold uppercase text-zinc-500 group-hover:text-white transition-colors text-center w-full truncate px-1">
+                        <span className="text-[10px] font-mono font-bold uppercase text-o-zinc-500 group-hover:text-white transition-colors text-center w-full truncate px-1">
                           {link.title}
                         </span>
                       </a>
@@ -262,7 +262,7 @@ export const BlockPixel: React.FC<BlockPixelProps> = ({ profile }) => {
                     <div className="flex items-center gap-2 text-[10px] font-mono uppercase text-white/30 mb-4 px-1 shrink-0">
                       <Activity className="w-3.5 h-3.5" aria-hidden="true" /> Widget_Cluster
                     </div>
-                    <div className="w-full dark pb-10 text-zinc-300">
+                    <div className="w-full dark pb-10 text-o-zinc-300">
                       <WidgetRenderer
                         settings={profile.parsedWidgetSettings}
                         products={profile.products || []}

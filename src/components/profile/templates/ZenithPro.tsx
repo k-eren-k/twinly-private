@@ -119,18 +119,18 @@ const LinkItem = memo(function LinkItem({ link, index }: LinkItemProps) {
         >
             <div className="flex items-center gap-5">
                 <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/5 group-hover:bg-white/10 group-hover:scale-110 transition-all duration-500">
-                    <Globe className="w-5 h-5 text-zinc-500 group-hover:text-white transition-colors duration-300" />
+                    <Globe className="w-5 h-5 text-o-zinc-500 group-hover:text-white transition-colors duration-300" />
                 </div>
-                <span className="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors tracking-wide">
+                <span className="text-sm font-medium text-o-zinc-300 group-hover:text-white transition-colors tracking-wide">
                     {link.title}
                 </span>
             </div>
             <div className="flex items-center gap-3">
-                <span className="text-[9px] font-bold text-zinc-600 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0">
+                <span className="text-[9px] font-bold text-o-zinc-600 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0">
                     Explore
                 </span>
                 <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-all duration-300">
-                    <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-all duration-300 group-hover:rotate-45" />
+                    <ArrowUpRight className="w-4 h-4 text-o-zinc-600 group-hover:text-white transition-all duration-300 group-hover:rotate-45" />
                 </div>
             </div>
         </a>
@@ -145,10 +145,10 @@ const ProfileHeader = memo(function ProfileHeader({ profile }: ProfileHeaderProp
     return (
         <section className="w-full text-center space-y-8 mb-20 animate-in fade-in zoom-in-95 duration-1000">
             <div className="relative inline-block group">
-                <div className="absolute -inset-6 bg-gradient-to-tr from-violet-500/20 via-purple-500/10 to-emerald-500/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                <div className="absolute -inset-6 bg-gradient-to-tr from-o-violet-500/20 via-o-purple-500/10 to-o-emerald-500/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                 <Avatar className="w-36 h-36 md:w-48 md:h-48 border-[0.5px] border-white/20 shadow-2xl relative z-10 transition-all duration-700 group-hover:scale-[1.02] rounded-[2.5rem]">
                     <AvatarImage src={profile.avatarUrl || ""} className="object-cover" />
-                    <AvatarFallback className="bg-zinc-900 text-4xl font-serif-display italic rounded-[2.5rem]">
+                    <AvatarFallback className="bg-o-zinc-900 text-4xl font-serif-display italic rounded-[2.5rem]">
                         {profile.name.charAt(0)}
                     </AvatarFallback>
                 </Avatar>
@@ -160,7 +160,7 @@ const ProfileHeader = memo(function ProfileHeader({ profile }: ProfileHeaderProp
                 </h1>
                 <div className="flex items-center justify-center gap-4">
                     <div className="h-[1px] w-8 bg-gradient-to-r from-transparent to-white/30" />
-                    <p className="text-zinc-500 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase">
+                    <p className="text-o-zinc-500 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase">
                         {profile.headline || "Digital Curator & Architect"}
                     </p>
                     <div className="h-[1px] w-8 bg-gradient-to-l from-transparent to-white/30" />
@@ -170,7 +170,7 @@ const ProfileHeader = memo(function ProfileHeader({ profile }: ProfileHeaderProp
             {profile.bio && (
                 <div className="max-w-md mx-auto relative group px-6">
                     <div className="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                    <p className="relative text-zinc-400 text-sm md:text-base font-light leading-relaxed tracking-wide italic opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                    <p className="relative text-o-zinc-400 text-sm md:text-base font-light leading-relaxed tracking-wide italic opacity-80 group-hover:opacity-100 transition-opacity duration-500">
                         "{profile.bio}"
                     </p>
                 </div>
@@ -189,7 +189,7 @@ const ActionButtons = memo(function ActionButtons({ onBooking, onWidgets }: Acti
         <div className="flex flex-col sm:flex-row gap-5 w-full max-w-lg mb-20 animate-in slide-in-from-bottom-8 duration-1000 delay-200">
             <Button
                 onClick={onBooking}
-                className="flex-1 bg-white text-black hover:bg-zinc-100 h-16 rounded-2xl text-[11px] font-black uppercase tracking-[0.25em] transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_20px_60px_rgba(255,255,255,0.2)] shadow-[0_10px_40px_rgba(255,255,255,0.1)]"
+                className="flex-1 bg-white text-black hover:bg-o-zinc-100 h-16 rounded-2xl text-[11px] font-black uppercase tracking-[0.25em] transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_20px_60px_rgba(255,255,255,0.2)] shadow-[0_10px_40px_rgba(255,255,255,0.1)]"
             >
                 <Calendar className="w-4 h-4 mr-3" />
                 Book Experience
@@ -198,7 +198,7 @@ const ActionButtons = memo(function ActionButtons({ onBooking, onWidgets }: Acti
                 onClick={onWidgets}
                 className="flex-1 bg-white/5 border border-white/10 text-white hover:bg-white/10 h-16 rounded-2xl text-[11px] font-black uppercase tracking-[0.25em] gap-3 hover:border-white/40 transition-all duration-500 hover:scale-[1.03] backdrop-blur-xl group"
             >
-                <LayoutGrid className="w-4 h-4 text-violet-400 group-hover:rotate-90 transition-transform duration-500" />
+                <LayoutGrid className="w-4 h-4 text-o-violet-400 group-hover:rotate-90 transition-transform duration-500" />
                 Media Vault
             </Button>
         </div>
@@ -241,7 +241,7 @@ const WidgetsDrawer = memo(function WidgetsDrawer({
                         <h2 className="font-serif-display text-3xl md:text-4xl italic text-white leading-none">
                             Media Vault
                         </h2>
-                        <p className="text-[10px] text-zinc-500 uppercase tracking-[0.3em] font-bold">
+                        <p className="text-[10px] text-o-zinc-500 uppercase tracking-[0.3em] font-bold">
                             The Creative Archive
                         </p>
                     </div>
@@ -249,7 +249,7 @@ const WidgetsDrawer = memo(function WidgetsDrawer({
                         variant="ghost"
                         size="sm"
                         onClick={onClose}
-                        className="text-zinc-500 hover:text-white group h-12 w-12 rounded-full hover:bg-white/5"
+                        className="text-o-zinc-500 hover:text-white group h-12 w-12 rounded-full hover:bg-white/5"
                         aria-label="Close drawer"
                     >
                         <span className="sr-only">Dismiss</span>
@@ -299,18 +299,18 @@ const ChatDrawer = memo(function ChatDrawer({
                 aria-label="Chat interface"
             >
                 {/* Header - COMPACT */}
-                <div className="p-5 border-b border-white/5 bg-zinc-900/40 backdrop-blur-3xl flex justify-between items-center shrink-0">
+                <div className="p-5 border-b border-white/5 bg-o-zinc-900/40 backdrop-blur-3xl flex justify-between items-center shrink-0">
                     <div className="flex items-center gap-3">
                         <div className="relative">
                             <Avatar className="w-10 h-10 border border-white/20 rounded-xl">
                                 <AvatarImage src={profile.avatarUrl || ""} />
                                 <AvatarFallback className="rounded-xl">{profile.name.charAt(0)}</AvatarFallback>
                             </Avatar>
-                            <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full border-2 border-[#050505] animate-pulse" />
+                            <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-o-emerald-500 rounded-full border-2 border-[#050505] animate-pulse" />
                         </div>
                         <div className="flex flex-col">
                             <span className="text-xs font-bold text-white tracking-wide uppercase">Concierge AI</span>
-                            <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">Active Intelligence</span>
+                            <span className="text-[9px] text-o-zinc-500 font-bold uppercase tracking-widest">Active Intelligence</span>
                         </div>
                     </div>
                     <Button
@@ -320,7 +320,7 @@ const ChatDrawer = memo(function ChatDrawer({
                         className="h-10 w-10 rounded-full hover:bg-white/5"
                         aria-label="Close chat"
                     >
-                        <X className="w-5 h-5 text-zinc-500" />
+                        <X className="w-5 h-5 text-o-zinc-500" />
                     </Button>
                 </div>
 
@@ -389,12 +389,12 @@ export function ZenithPro({ profile }: ZenithProProps) {
 
             <div
                 suppressHydrationWarning
-                className="min-h-screen w-full bg-[#030303] text-zinc-100 font-sans-clean selection:bg-white/20 selection:text-white overflow-x-clip"
+                className="min-h-screen w-full bg-[#030303] text-o-zinc-100 font-sans-clean selection:bg-white/20 selection:text-white overflow-x-clip"
             >
                 {/* Background Effects */}
                 <div className="fixed inset-0 bg-grain pointer-events-none z-0 mix-blend-overlay opacity-40" />
-                <div className="fixed top-[-10%] left-[-5%] w-[1200px] h-[1200px] bg-indigo-900/10 rounded-full blur-[200px] pointer-events-none animate-pulse" />
-                <div className="fixed bottom-[-10%] right-[-5%] w-[1000px] h-[1000px] bg-emerald-900/5 rounded-full blur-[180px] pointer-events-none" />
+                <div className="fixed top-[-10%] left-[-5%] w-[1200px] h-[1200px] bg-o-indigo-900/10 rounded-full blur-[200px] pointer-events-none animate-pulse" />
+                <div className="fixed bottom-[-10%] right-[-5%] w-[1000px] h-[1000px] bg-o-emerald-900/5 rounded-full blur-[180px] pointer-events-none" />
 
                 {/* Navigation */}
                 <nav className="fixed top-0 w-full z-40 px-6 md:px-8 py-6 md:py-8 flex justify-between items-center bg-gradient-to-b from-[#030303] via-[#030303]/80 to-transparent backdrop-blur-sm">
@@ -403,15 +403,15 @@ export function ZenithPro({ profile }: ZenithProProps) {
                             <div className="absolute inset-0 bg-white rounded-full blur-md opacity-20 group-hover:opacity-50 transition-all duration-700" />
                             <div className="w-2.5 h-2.5 bg-white rounded-full relative z-10 animate-float" />
                         </div>
-                        <span className="text-[11px] font-black tracking-[0.5em] uppercase text-zinc-200 group-hover:text-white transition-colors">
+                        <span className="text-[11px] font-black tracking-[0.5em] uppercase text-o-zinc-200 group-hover:text-white transition-colors">
                             ZENITH PRO
                         </span>
                     </div>
                     <div className="flex items-center gap-4 md:gap-6">
                         {isLiveEnabled && (
                             <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full border border-white/5 bg-white/5 backdrop-blur-sm">
-                                <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                                <span className="text-[9px] font-bold tracking-widest text-zinc-400 uppercase">Live Now</span>
+                                <span className="w-2 h-2 bg-o-emerald-500 rounded-full animate-pulse" />
+                                <span className="text-[9px] font-bold tracking-widest text-o-zinc-400 uppercase">Live Now</span>
                             </div>
                         )}
                         <ThemeToggle />
@@ -435,7 +435,7 @@ export function ZenithPro({ profile }: ZenithProProps) {
 
                     {/* Footer */}
                     <footer className="mt-32 text-center space-y-4">
-                        <div className="flex items-center justify-center gap-4 text-zinc-600">
+                        <div className="flex items-center justify-center gap-4 text-o-zinc-600">
                             <Sparkles className="w-3 h-3" />
                             <span className="text-[10px] uppercase tracking-[0.4em] font-medium">
                                 Est. {new Date().getFullYear()}

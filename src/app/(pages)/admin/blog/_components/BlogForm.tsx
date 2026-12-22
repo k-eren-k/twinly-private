@@ -131,7 +131,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {/* Main Content */}
                 <div className="md:col-span-2 space-y-6">
-                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6">
+                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                                 Title
@@ -163,7 +163,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                         </div>
                     </div>
 
-                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6">
+                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                                 Excerpt
@@ -182,7 +182,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
 
                 {/* Sidebar Settings */}
                 <div className="space-y-6">
-                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6">
+                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-6">
                         <h3 className="font-semibold text-zinc-900 dark:text-white">Publishing</h3>
 
                         <div className="flex items-center justify-between">
@@ -224,7 +224,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                         </div>
                     </div>
 
-                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6">
+                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-6">
                         <h3 className="font-semibold text-zinc-900 dark:text-white">Details</h3>
 
                         <div>

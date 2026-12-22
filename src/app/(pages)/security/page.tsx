@@ -82,7 +82,7 @@ function BackgroundPattern() {
     return (
         <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1f2937_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full bg-gradient-to-b from-emerald-500/[0.03] to-transparent blur-3xl" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full bg-transparent blur-3xl" />
         </div>
     );
 }
@@ -101,9 +101,9 @@ function SecurityContent() {
 
     const getColorClasses = (color: string) => {
         switch (color) {
-            case "emerald": return "bg-emerald-500 text-white shadow-emerald-500/30";
-            case "blue": return "bg-blue-500 text-white shadow-blue-500/30";
-            case "violet": return "bg-violet-500 text-white shadow-violet-500/30";
+            case "emerald": return "bg-emerald-500 text-white";
+            case "blue": return "bg-blue-500 text-white";
+            case "violet": return "bg-violet-500 text-white";
             default: return "bg-zinc-500 text-white";
         }
     };
@@ -136,7 +136,7 @@ function SecurityContent() {
                             </div>
 
                             <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-[0.9]">
-                                {t("public.security.heroTitleLine1")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">{t("public.security.heroTitleHighlight")}</span>
+                                {t("public.security.heroTitleLine1")} <span className="text-lime-400">{t("public.security.heroTitleHighlight")}</span>
                             </h1>
 
                             <p className="text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-xl">
@@ -145,7 +145,7 @@ function SecurityContent() {
 
                             <div className="flex items-center gap-4">
                                 <Link href="/signup">
-                                    <button className="px-8 py-4 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-all shadow-xl shadow-emerald-600/20">
+                                    <button className="px-8 py-4 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-all shadow-none">
                                         {t("public.security.readWhitepaper")}
                                     </button>
                                 </Link>
@@ -157,7 +157,7 @@ function SecurityContent() {
 
                         {/* Live Status Card */}
                         <div className="w-full md:w-80 shrink-0">
-                            <div className="p-6 rounded-[2rem] bg-zinc-50/80 dark:bg-zinc-900/80 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 shadow-xl">
+                            <div className="p-6 rounded-xl bg-zinc-50/80 dark:bg-zinc-900/80  border border-zinc-200 dark:border-zinc-800 shadow-none">
                                 <div className="flex items-center justify-between mb-6">
                                     <span className="text-xs font-bold uppercase text-zinc-400">System Status</span>
                                     <div className="flex items-center gap-2">
@@ -200,9 +200,9 @@ function SecurityContent() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: idx * 0.1 }}
-                                    className="group p-6 rounded-[2rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-500/5 transition-all text-center"
+                                    className="group p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 hover:shadow-none transition-all text-center"
                                 >
-                                    <div className="w-12 h-12 mx-auto rounded-2xl bg-zinc-50 dark:bg-zinc-800 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform text-zinc-400 group-hover:text-emerald-600 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20">
+                                    <div className="w-12 h-12 mx-auto rounded-xl bg-zinc-50 dark:bg-zinc-800 flex items-center justify-center mb-4 transition-transform text-zinc-400 group-hover:text-emerald-600 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20">
                                         <Icon className="w-6 h-6" />
                                     </div>
                                     <h3 className="font-bold text-lg mb-1">{t(`public.security.certifications.${cert.key}.name`)}</h3>
@@ -226,7 +226,7 @@ function SecurityContent() {
                                 className="scroll-mt-32"
                             >
                                 <div className="flex items-center gap-4 mb-8">
-                                    <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg", getColorClasses(section.color))}>
+                                    <div className={cn("w-14 h-14 rounded-xl flex items-center justify-center shadow-lg", getColorClasses(section.color))}>
                                         <Icon className="w-7 h-7" />
                                     </div>
                                     <div>
@@ -238,7 +238,7 @@ function SecurityContent() {
                                 <div className="grid lg:grid-cols-2 gap-12">
                                     <div className="space-y-6">
                                         {section.details.map((detail, i) => (
-                                            <div key={i} className="p-8 rounded-[2rem] bg-zinc-50/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-900 transition-colors">
+                                            <div key={i} className="p-8 rounded-xl bg-zinc-50/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-900 transition-colors">
                                                 <h3 className="text-lg font-bold mb-3">{t(detail.labelKey)}</h3>
                                                 <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">{t(detail.contentKey)}</p>
                                             </div>
@@ -246,7 +246,7 @@ function SecurityContent() {
                                     </div>
 
                                     {/* Contextual Diagram / Illustration Area */}
-                                    <div className="relative rounded-[2.5rem] bg-zinc-100 dark:bg-zinc-900 overflow-hidden border border-zinc-200 dark:border-zinc-800 flex items-center justify-center min-h-[300px]">
+                                    <div className="relative rounded-xl bg-zinc-100 dark:bg-zinc-900 overflow-hidden border border-zinc-200 dark:border-zinc-800 flex items-center justify-center min-h-[300px]">
                                         {section.diagramQuery ? (
                                             <div className="w-full h-full p-8 flex flex-col items-center justify-center text-center">
                                                 {/* In a real app, this would be the actual image component */}
@@ -270,7 +270,7 @@ function SecurityContent() {
                 {/* --- BUG BOUNTY TERMINAL --- */}
                 <section id="bugbounty" className="mt-32 pt-20 border-t border-zinc-100 dark:border-zinc-900">
                     <div className="container mx-auto px-4 max-w-5xl">
-                        <div className="relative p-10 md:p-16 rounded-[3rem] bg-[#0c0c0c] text-white overflow-hidden shadow-2xl border border-zinc-800">
+                        <div className="relative p-10 md:p-16 rounded-xl bg-[#0c0c0c] text-white overflow-hidden shadow-none border border-zinc-800">
                             {/* Matrix-like subtle glow */}
                             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/4" />
 
@@ -295,7 +295,7 @@ function SecurityContent() {
                                     </div>
                                 </div>
 
-                                <div className="bg-black/50 border border-white/10 p-8 rounded-2xl backdrop-blur-sm font-mono text-xs md:text-sm shadow-inner">
+                                <div className="bg-black/50 border border-white/10 p-8 rounded-xl  font-mono text-xs md:text-sm shadow-inner">
                                     <div className="flex gap-1.5 mb-4">
                                         <div className="w-3 h-3 rounded-full bg-red-500/50" />
                                         <div className="w-3 h-3 rounded-full bg-amber-500/50" />
@@ -326,7 +326,7 @@ function SecurityContent() {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.5 }}
                         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="fixed bottom-10 right-10 z-50 w-14 h-14 bg-white dark:bg-zinc-900 rounded-full shadow-2xl border border-zinc-200 dark:border-zinc-800 flex items-center justify-center group hover:scale-110 transition-transform"
+                        className="fixed bottom-10 right-10 z-50 w-14 h-14 bg-white dark:bg-zinc-900 rounded-full shadow-none border border-zinc-200 dark:border-zinc-800 flex items-center justify-center group transition-transform"
                     >
                         <svg className="absolute w-full h-full -rotate-90 p-1" viewBox="0 0 100 100">
                             <circle cx="50" cy="50" r="45" pathLength="1" className="stroke-zinc-100 dark:stroke-zinc-800 fill-none stroke-[4px]" />

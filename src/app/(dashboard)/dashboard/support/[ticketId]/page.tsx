@@ -20,8 +20,8 @@ const BentoCard = ({ children, className, delay = 0, noHover = false }: { childr
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay, ease: "easeOut" }}
         className={cn(
-            "relative overflow-hidden rounded-[32px] border border-zinc-200/60 bg-white/60 p-6 dark:border-zinc-800/60 dark:bg-zinc-900/60 backdrop-blur-xl",
-            !noHover && "transition-all duration-300 hover:shadow-2xl hover:shadow-zinc-200/50 dark:hover:shadow-black/50",
+            "relative overflow-hidden rounded-[32px] border border-zinc-200/60 bg-white/60 p-6 dark:border-zinc-800/60 dark:bg-zinc-900/60 ",
+            !noHover && "transition-all duration-300 hover:shadow-none dark:hover:shadow-black/50",
             className
         )}
     >
@@ -145,7 +145,7 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
                         {t("public.support.backToSupport") || "Back to Support"}
                     </Link>
 
-                    <div className={cn("flex items-center gap-2 rounded-full border px-4 py-1.5 shadow-sm backdrop-blur-md", statusStyle.border, "bg-white/50 dark:bg-zinc-900/50")}>
+                    <div className={cn("flex items-center gap-2 rounded-full border px-4 py-1.5 shadow-sm ", statusStyle.border, "bg-white/50 dark:bg-zinc-900/50")}>
                         <span className={cn("relative flex h-2.5 w-2.5")}>
                             {ticket.status === "OPEN" && <span className={cn("absolute inline-flex h-full w-full animate-ping rounded-full opacity-75", statusStyle.bg)} />}
                             <span className={cn("relative inline-flex h-2.5 w-2.5 rounded-full", statusStyle.bg)} />
@@ -166,7 +166,7 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
 
                             <div className="space-y-6">
                                 {/* Category */}
-                                <div className="group rounded-2xl bg-zinc-50 p-4 transition-colors hover:bg-zinc-100 dark:bg-zinc-900/50 dark:hover:bg-zinc-800/50">
+                                <div className="group rounded-xl bg-zinc-50 p-4 transition-colors hover:bg-zinc-100 dark:bg-zinc-900/50 dark:hover:bg-zinc-800/50">
                                     <p className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
                                         <Tag className="h-3 w-3" /> {t("public.support.category")}
                                     </p>
@@ -175,7 +175,7 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
 
                                 {/* Priority & ID */}
                                 <div className="grid grid-cols-2 gap-4">
-                                    <div className="rounded-2xl bg-zinc-50 p-4 dark:bg-zinc-900/50">
+                                    <div className="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900/50">
                                         <p className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
                                             <Zap className="h-3 w-3" /> Priority
                                         </p>
@@ -183,7 +183,7 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
                                             {[1, 2, 3].map(i => <div key={i} className={`h-1.5 w-4 rounded-full ${i <= 2 ? 'bg-violet-500' : 'bg-zinc-200 dark:bg-zinc-700'}`} />)}
                                         </div>
                                     </div>
-                                    <div className="rounded-2xl bg-zinc-50 p-4 dark:bg-zinc-900/50">
+                                    <div className="rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900/50">
                                         <p className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
                                             <Hash className="h-3 w-3" /> Ticket ID
                                         </p>
@@ -218,8 +218,8 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
                         </BentoCard>
 
                         {/* Support Promo Card */}
-                        <BentoCard delay={0.2} className="border-0 bg-gradient-to-br from-violet-600 to-indigo-700 text-[#0B0B0C] shadow-xl shadow-violet-500/20" noHover>
-                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
+                        <BentoCard delay={0.2} className="border-0 bg-lime-400 text-[#0B0B0C] shadow-none" noHover>
+                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 ">
                                 <ShieldCheck className="h-6 w-6 text-white" />
                             </div>
                             <h3 className="mb-2 font-bold">{t("public.support.supportTeam")}</h3>
@@ -266,7 +266,7 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
                                             <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                                                 {/* Avatar */}
                                                 <div className={cn(
-                                                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm",
+                                                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm",
                                                     isAgent ? "bg-violet-600 text-white" : "bg-white text-zinc-500 dark:bg-zinc-800"
                                                 )}>
                                                     {isAgent ? <ShieldCheck className="h-6 w-6" /> : <User className="h-6 w-6" />}
@@ -306,9 +306,9 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
                                 transition={{ delay: 0.4 }}
                                 className="sticky bottom-6 z-20"
                             >
-                                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-zinc-50 via-zinc-50 to-transparent dark:from-[#09090b] dark:via-[#09090b] h-[150%] bottom-0" />
+                                <div className="absolute inset-0 -z-10 bg-transparent h-[150%] bottom-0" />
                                 
-                                <BentoCard className="border-zinc-300 shadow-2xl shadow-violet-900/10 dark:border-zinc-700 dark:shadow-black/50" noHover>
+                                <BentoCard className="border-zinc-300 shadow-none dark:border-zinc-700 dark:shadow-black/50" noHover>
                                     <div className="mb-4 flex items-center gap-2 text-zinc-500">
                                         <MessageSquarePlus className="h-4 w-4 text-violet-500" />
                                         <span className="text-xs font-bold uppercase tracking-wider">{t("public.support.writeResponse")}</span>
@@ -330,7 +330,7 @@ export default function TicketDetailPage({ params }: { params: Promise<{ ticketI
                                         <Button
                                             onClick={sendReply}
                                             disabled={sending || !reply.trim()}
-                                            className="h-10 rounded-xl bg-zinc-900 px-6 font-bold text-white shadow-lg shadow-zinc-900/20 hover:bg-zinc-800 hover:scale-105 disabled:opacity-50 dark:bg-white dark:text-black"
+                                            className="h-10 rounded-xl bg-zinc-900 px-6 font-bold text-white shadow-lg hover:bg-zinc-800 disabled:opacity-50 dark:bg-white dark:text-black"
                                         >
                                             {sending ? (
                                                 <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t("public.support.posting")}</>

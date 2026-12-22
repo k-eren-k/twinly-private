@@ -65,12 +65,12 @@ export function SwissPlatinum({ profile }: { profile: ProfileData }) {
             <div className="min-h-screen w-full bg-[#f4f4f5] flex justify-center sp-sans px-0 md:px-12 lg:px-24">
 
                 {/* MAIN CARD */}
-                <div className="w-full max-w-[1800px] min-h-screen bg-white border-x border-zinc-200 shadow-[0_0_60px_-15px_rgba(0,0,0,0.1)] flex flex-col">
+                <div className="w-full max-w-[1800px] min-h-screen bg-white border-x border-o-zinc-200 shadow-[0_0_60px_-15px_rgba(0,0,0,0.1)] flex flex-col">
 
                     {/* TOP NAV */}
-                    <header className="flex-shrink-0 h-16 w-full z-30 bg-white/90 backdrop-blur-md border-b border-zinc-100 flex items-center justify-between px-8 sticky top-0">
-                        <span className="text-xs font-semibold tracking-widest uppercase text-zinc-400">Platinum Ed.</span>
-                        <div className="text-sm font-medium tracking-tight text-zinc-900">{profile.name}</div>
+                    <header className="flex-shrink-0 h-16 w-full z-30 bg-white/90 backdrop-blur-md border-b border-o-zinc-100 flex items-center justify-between px-8 sticky top-0">
+                        <span className="text-xs font-semibold tracking-widest uppercase text-o-zinc-400">Platinum Ed.</span>
+                        <div className="text-sm font-medium tracking-tight text-o-zinc-900">{profile.name}</div>
                     </header>
 
                     {/* SPLIT LAYOUT */}
@@ -79,7 +79,7 @@ export function SwissPlatinum({ profile }: { profile: ProfileData }) {
                         {/* ── LEFT — Profile (scrollable on mobile, sticky on desktop) ── */}
                         <aside className="
                             w-full lg:w-[45%] xl:w-[40%]
-                            bg-white border-b lg:border-b-0 lg:border-r border-zinc-100
+                            bg-white border-b lg:border-b-0 lg:border-r border-o-zinc-100
                             p-8 md:p-14
                             flex flex-col gap-10
                             overflow-y-auto
@@ -87,43 +87,43 @@ export function SwissPlatinum({ profile }: { profile: ProfileData }) {
                         ">
                             {/* Avatar + Name */}
                             <div className={`space-y-6 ${mounted ? 'sp-animate' : 'opacity-0'}`} style={{ animationDelay: '0.05s' }}>
-                                <Avatar className="w-20 h-20 ring-1 ring-zinc-200 p-0.5 bg-white">
+                                <Avatar className="w-20 h-20 ring-1 ring-o-zinc-200 p-0.5 bg-white">
                                     <AvatarImage src={profile.avatarUrl || ""} className="object-cover rounded-full" />
-                                    <AvatarFallback className="bg-zinc-100 text-zinc-500 font-medium">
+                                    <AvatarFallback className="bg-o-zinc-100 text-o-zinc-500 font-medium">
                                         {profile.name ? profile.name.slice(0, 2).toUpperCase() : "SP"}
                                     </AvatarFallback>
                                 </Avatar>
                                 <div>
-                                    <h1 className="text-4xl md:text-5xl font-light tracking-tight text-zinc-900 leading-tight">
+                                    <h1 className="text-4xl md:text-5xl font-light tracking-tight text-o-zinc-900 leading-tight">
                                         Hello, I'm <br />
                                         <span className="font-semibold">{profile.name?.split(' ')[0]}.</span>
                                     </h1>
                                     {profile.headline && (
-                                        <p className="mt-3 text-lg text-zinc-500 sp-serif">{profile.headline}</p>
+                                        <p className="mt-3 text-lg text-o-zinc-500 sp-serif">{profile.headline}</p>
                                     )}
                                 </div>
                             </div>
 
                             {/* Bio */}
                             {profile.bio && (
-                                <div className={`border-l-2 border-zinc-200 pl-5 ${mounted ? 'sp-animate' : 'opacity-0'}`} style={{ animationDelay: '0.15s' }}>
-                                    <p className="text-base leading-relaxed text-zinc-500 font-light max-w-md">{profile.bio}</p>
+                                <div className={`border-l-2 border-o-zinc-200 pl-5 ${mounted ? 'sp-animate' : 'opacity-0'}`} style={{ animationDelay: '0.15s' }}>
+                                    <p className="text-base leading-relaxed text-o-zinc-500 font-light max-w-md">{profile.bio}</p>
                                 </div>
                             )}
 
                             {/* Links */}
                             {profile.links?.length > 0 && (
                                 <div className={`${mounted ? 'sp-animate' : 'opacity-0'}`} style={{ animationDelay: '0.25s' }}>
-                                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-4">Selected Links</h3>
+                                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-o-zinc-400 mb-4">Selected Links</h3>
                                     <div className="space-y-1">
                                         {profile.links.map((link, i) => (
                                             <a key={i} href={link.url} target="_blank" rel="noreferrer"
-                                                className="group flex items-center justify-between py-3.5 border-b border-zinc-100 hover:pl-3 transition-all duration-300">
+                                                className="group flex items-center justify-between py-3.5 border-b border-o-zinc-100 hover:pl-3 transition-all duration-300">
                                                 <div className="flex items-center gap-4">
-                                                    <span className="text-zinc-300 text-[10px] font-mono tabular-nums">{String(i+1).padStart(2,'0')}</span>
-                                                    <span className="text-sm font-medium text-zinc-700 group-hover:text-black transition-colors">{link.title}</span>
+                                                    <span className="text-o-zinc-300 text-[10px] font-mono tabular-nums">{String(i+1).padStart(2,'0')}</span>
+                                                    <span className="text-sm font-medium text-o-zinc-700 group-hover:text-black transition-colors">{link.title}</span>
                                                 </div>
-                                                <ArrowUpRight className="w-4 h-4 text-zinc-300 group-hover:text-zinc-800 transition-colors" />
+                                                <ArrowUpRight className="w-4 h-4 text-o-zinc-300 group-hover:text-o-zinc-800 transition-colors" />
                                             </a>
                                         ))}
                                     </div>
@@ -146,10 +146,10 @@ export function SwissPlatinum({ profile }: { profile: ProfileData }) {
                             {/* Skills */}
                             {profile.skills?.length > 0 && (
                                 <div className={`${mounted ? 'sp-animate' : 'opacity-0'}`} style={{ animationDelay: '0.35s' }}>
-                                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-4">Capabilities</h3>
+                                    <h3 className="text-[10px] font-bold uppercase tracking-widest text-o-zinc-400 mb-4">Capabilities</h3>
                                     <div className="flex flex-wrap gap-2">
                                         {profile.skills.map((skill, i) => (
-                                            <span key={i} className="px-3 py-1.5 bg-zinc-50 border border-zinc-100 text-zinc-500 text-[10px] font-medium uppercase tracking-wide rounded-full">
+                                            <span key={i} className="px-3 py-1.5 bg-o-zinc-50 border border-o-zinc-100 text-o-zinc-500 text-[10px] font-medium uppercase tracking-wide rounded-full">
                                                 {skill}
                                             </span>
                                         ))}
@@ -161,24 +161,24 @@ export function SwissPlatinum({ profile }: { profile: ProfileData }) {
                             <div className={`${mounted ? 'sp-animate' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
                                 <Button
                                     onClick={() => setShowBooking(true)}
-                                    className="rounded-full bg-zinc-900 text-white hover:bg-zinc-700 px-8 h-12 text-sm font-medium tracking-wide w-full transition-all active:scale-95"
+                                    className="rounded-full bg-o-zinc-900 text-white hover:bg-o-zinc-700 px-8 h-12 text-sm font-medium tracking-wide w-full transition-all active:scale-95"
                                 >
                                     Initiate Collaboration <ArrowRight className="w-4 h-4 ml-2" />
                                 </Button>
                             </div>
 
                             {/* Branding */}
-                            <div className="mt-auto pt-6 border-t border-zinc-100">
+                            <div className="mt-auto pt-6 border-t border-o-zinc-100">
                                 <Branding className="opacity-50 hover:opacity-100 transition-opacity grayscale" />
                             </div>
                         </aside>
 
                         {/* ── RIGHT — Chat (full height, sticky) ── */}
-                        <div className="flex-1 bg-zinc-50 relative flex flex-col min-h-[500px] lg:min-h-0 lg:h-[calc(100vh-4rem)] lg:sticky lg:top-16 overflow-hidden">
+                        <div className="flex-1 bg-o-zinc-50 relative flex flex-col min-h-[500px] lg:min-h-0 lg:h-[calc(100vh-4rem)] lg:sticky lg:top-16 overflow-hidden">
 
                             {/* Decorative glow */}
-                            <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-gradient-to-br from-zinc-200 to-transparent rounded-full blur-[100px] opacity-30 pointer-events-none" />
-                            <div className="absolute inset-0 bg-gradient-to-br from-zinc-100/50 to-zinc-200/50 pointer-events-none" />
+                            <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-gradient-to-br from-o-zinc-200 to-transparent rounded-full blur-[100px] opacity-30 pointer-events-none" />
+                            <div className="absolute inset-0 bg-gradient-to-br from-o-zinc-100/50 to-o-zinc-200/50 pointer-events-none" />
 
                             {/* Chat glass panel */}
                             <div className="relative z-10 flex-1 min-h-0 flex flex-col p-6 lg:p-10">

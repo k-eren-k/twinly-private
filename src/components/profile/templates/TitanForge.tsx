@@ -57,13 +57,13 @@ const ChatPanel: React.FC<ChatPanelProps> = ({ profile, onClose, onBookingIntent
             
             <div className="fixed top-0 left-0 w-full h-[100dvh] sm:top-auto sm:left-auto sm:bottom-24 sm:right-6 z-50 sm:w-[400px] sm:h-[650px] sm:max-h-[85vh] metal-surface sm:border sm:border-[#2a2a2a] flex flex-col shadow-[0_0_40px_rgba(0,0,0,0.8)] sm:rounded-none">
                 
-                <div className="shrink-0 p-4 border-b border-zinc-800 flex items-center justify-between bg-[#0f0f0f]">
+                <div className="shrink-0 p-4 border-b border-o-zinc-800 flex items-center justify-between bg-[#0f0f0f]">
                     <div className="flex items-center gap-3">
                         <Terminal className="w-4 h-4 text-[#ff6b00]" />
                         {/* HATA BURADAYDI: > karakteri süslü parantez içine alındı */}
                         <span className="text-sm font-mono text-[#ff6b00]">{" >_ "} COMM_INTERFACE</span>
                     </div>
-                    <button onClick={onClose} className="p-1 text-zinc-400 hover:text-white transition-colors">
+                    <button onClick={onClose} className="p-1 text-o-zinc-400 hover:text-white transition-colors">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -227,7 +227,7 @@ export function TitanForge({ profile }: { profile: ProfileData }) {
                                             {profile.name.toUpperCase()}
                                         </h1>
                                         {profile.headline && (
-                                            <p className="text-zinc-400 text-xs sm:text-sm max-w-md mx-auto md:mx-0">
+                                            <p className="text-o-zinc-400 text-xs sm:text-sm max-w-md mx-auto md:mx-0">
                                                 {profile.headline}
                                             </p>
                                         )}
@@ -240,7 +240,7 @@ export function TitanForge({ profile }: { profile: ProfileData }) {
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 mb-8">
                                     {profile.skills.slice(0, 4).map((skill, i) => (
                                         <div key={i} className="metal-surface border border-[#2a2a2a] p-3 sm:p-4 text-center hover:border-[#ff6b00]/50 transition-colors">
-                                            <div className="text-[10px] sm:text-xs text-zinc-500 mb-1">SKILL_{String(i + 1).padStart(2, '0')}</div>
+                                            <div className="text-[10px] sm:text-xs text-o-zinc-500 mb-1">SKILL_{String(i + 1).padStart(2, '0')}</div>
                                             <div className="text-xs sm:text-sm text-[#ff6b00] font-semibold truncate" title={skill}>{skill.toUpperCase()}</div>
                                         </div>
                                     ))}
@@ -250,11 +250,11 @@ export function TitanForge({ profile }: { profile: ProfileData }) {
                             {/* Bio */}
                             {profile.bio && (
                                 <div className="metal-surface border border-[#2a2a2a] p-5 sm:p-6 mb-8">
-                                    <div className="flex items-center gap-2 mb-4 border-b border-zinc-800 pb-2">
+                                    <div className="flex items-center gap-2 mb-4 border-b border-o-zinc-800 pb-2">
                                         <div className="w-2 h-2 bg-[#ff6b00] animate-pulse" />
-                                        <span className="text-[10px] sm:text-xs text-zinc-400 tracking-widest">MISSION_BRIEF</span>
+                                        <span className="text-[10px] sm:text-xs text-o-zinc-400 tracking-widest">MISSION_BRIEF</span>
                                     </div>
-                                    <p className="text-zinc-300 leading-relaxed text-sm sm:text-base">
+                                    <p className="text-o-zinc-300 leading-relaxed text-sm sm:text-base">
                                         {profile.bio}
                                     </p>
                                 </div>
@@ -265,7 +265,7 @@ export function TitanForge({ profile }: { profile: ProfileData }) {
                                 <div className="mb-8">
                                     <div className="flex items-center gap-2 mb-4">
                                         <Zap className="w-4 h-4 text-[#ff6b00]" />
-                                        <span className="text-[10px] sm:text-xs text-zinc-500 tracking-widest">ACCESS_POINTS</span>
+                                        <span className="text-[10px] sm:text-xs text-o-zinc-500 tracking-widest">ACCESS_POINTS</span>
                                     </div>
                                     <div className="space-y-2 sm:space-y-3">
                                         {profile.links.map((link, index) => (
@@ -274,17 +274,17 @@ export function TitanForge({ profile }: { profile: ProfileData }) {
                                                 href={link.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="link-industrial block p-4 group border border-transparent hover:border-zinc-800 focus:outline-none focus:ring-1 focus:ring-[#ff6b00]"
+                                                className="link-industrial block p-4 group border border-transparent hover:border-o-zinc-800 focus:outline-none focus:ring-1 focus:ring-[#ff6b00]"
                                                 aria-label={`${link.title} linkine git`}
                                             >
                                                 <div className="flex items-center justify-between">
                                                     <div className="flex items-center gap-3 sm:gap-4">
-                                                        <span className="text-[10px] sm:text-xs text-zinc-600 font-mono">[{String(index + 1).padStart(2, '0')}]</span>
-                                                        <span className="text-sm sm:text-lg text-zinc-200 group-hover:text-[#ff6b00] transition-colors font-semibold">
+                                                        <span className="text-[10px] sm:text-xs text-o-zinc-600 font-mono">[{String(index + 1).padStart(2, '0')}]</span>
+                                                        <span className="text-sm sm:text-lg text-o-zinc-200 group-hover:text-[#ff6b00] transition-colors font-semibold">
                                                             {link.title}
                                                         </span>
                                                     </div>
-                                                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-zinc-600 group-hover:text-[#ff6b00] group-hover:translate-x-1 transition-transform" />
+                                                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-o-zinc-600 group-hover:text-[#ff6b00] group-hover:translate-x-1 transition-transform" />
                                                 </div>
                                             </a>
                                         ))}
@@ -324,7 +324,7 @@ export function TitanForge({ profile }: { profile: ProfileData }) {
                             aria-expanded={isChatOpen}
                             aria-label="Comm Interface Aç/Kapat"
                             className={`w-14 h-14 rounded-none shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-all duration-300 ${isChatOpen
-                                ? 'bg-[#1a1a1a] border border-[#ff6b00] text-[#ff6b00] hover:bg-zinc-800'
+                                ? 'bg-[#1a1a1a] border border-[#ff6b00] text-[#ff6b00] hover:bg-o-zinc-800'
                                 : 'bg-[#ff6b00] text-black hover:bg-[#ff8533] hover:scale-105 hover:shadow-[0_0_20px_rgba(255,107,0,0.4)]'
                                 }`}
                         >

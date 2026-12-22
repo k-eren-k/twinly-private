@@ -161,7 +161,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                     <div className="grid grid-cols-3 gap-6">
                         {/* Main Content - Messages */}
                         <div className="col-span-2 space-y-6">
-                            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+                            <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
                                 <div className="p-5 border-b border-zinc-200 dark:border-zinc-800">
                                     <h1 className="text-xl font-bold">{ticket.subject}</h1>
                                     <p className="text-sm text-zinc-500">
@@ -176,7 +176,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                                             key={message.id}
                                             className={`flex ${message.isAdmin ? "justify-end" : "justify-start"}`}
                                         >
-                                            <div className={`max-w-[80%] p-4 rounded-2xl ${message.isAdmin
+                                            <div className={`max-w-[80%] p-4 rounded-xl ${message.isAdmin
                                                 ? "bg-indigo-600 text-white"
                                                 : "bg-zinc-100 dark:bg-zinc-800"
                                                 }`}>
@@ -218,7 +218,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                         {/* Sidebar - Details */}
                         <div className="space-y-4">
                             {/* Status Card */}
-                            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
+                            <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
                                 <h3 className="font-semibold mb-4">Ticket Details</h3>
 
                                 <div className="space-y-3">
@@ -244,7 +244,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                             </div>
 
                             {/* Actions */}
-                            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
+                            <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
                                 <h3 className="font-semibold mb-4">Actions</h3>
 
                                 <div className="space-y-2">
@@ -272,7 +272,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                                         <button
                                             onClick={shareToFaq}
                                             disabled={sharing}
-                                            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 text-[#0B0B0C] font-medium hover:opacity-90 disabled:opacity-50 transition-all"
+                                            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-lime-400 text-[#0B0B0C] font-medium hover:opacity-90 disabled:opacity-50 transition-all"
                                         >
                                             <Sparkles className="w-4 h-4" />
                                             {sharing ? "Creating FAQ..." : "Share to FAQ"}

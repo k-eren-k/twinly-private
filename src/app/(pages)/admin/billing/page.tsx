@@ -74,7 +74,7 @@ export default function AdminBillingPage() {
             <AdminSidebar />
 
             <main className="flex-1 overflow-y-auto">
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-10">
+                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50  flex items-center justify-between px-8 sticky top-0 z-10">
                     <div>
                         <h1 className="text-lg font-semibold tracking-tight">Billing & Invoices</h1>
                         <p className="text-xs text-zinc-500">Manage subscriptions and payments</p>
@@ -96,7 +96,7 @@ export default function AdminBillingPage() {
                             { label: "Active Subscriptions", value: stats.activeSubscriptions.toString(), change: "", icon: CreditCard, color: "text-blue-400" },
                             { label: "MRR", value: formatCurrency(stats.mrr, "USD"), change: "", icon: TrendingUp, color: "text-violet-400" },
                         ].map((stat, i) => (
-                            <div key={i} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-6 backdrop-blur-sm">
+                            <div key={i} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-6 ">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className={`p-2.5 rounded-lg bg-zinc-800/50 ${stat.color} bg-opacity-10`}>
                                         <stat.icon className={`w-5 h-5 ${stat.color}`} />
@@ -115,7 +115,7 @@ export default function AdminBillingPage() {
                     </div>
 
                     {/* Invoices Table */}
-                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl overflow-hidden backdrop-blur-sm">
+                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl overflow-hidden ">
                         <div className="p-4 border-b border-zinc-800/50 flex items-center justify-between">
                             <h2 className="text-base font-semibold text-white">Recent Invoices</h2>
                             <div className="flex items-center gap-2">

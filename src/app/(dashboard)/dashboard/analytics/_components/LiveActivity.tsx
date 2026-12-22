@@ -25,7 +25,7 @@ export function LiveActivity({ data }: { data: any }) {
             </div>
 
             <div className="relative space-y-6 pl-2 overflow-y-auto flex-1 pr-2 custom-scrollbar">
-                <div className="absolute left-[15px] top-2 bottom-4 w-[2px] bg-gradient-to-b from-zinc-200 via-zinc-200 to-transparent dark:from-zinc-800 dark:via-zinc-800" />
+                <div className="absolute left-[15px] top-2 bottom-4 w-[2px] bg-transparent" />
 
                 {data.recentVisitors.map((visitor: any, i: number) => (
                     <motion.div
@@ -35,7 +35,7 @@ export function LiveActivity({ data }: { data: any }) {
                         transition={{ delay: i * 0.1 }}
                         className="relative flex items-center justify-between pl-8 group"
                     >
-                        <div className="absolute left-[11px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-zinc-300 dark:border-zinc-900 dark:bg-zinc-600 group-first:bg-emerald-500 group-first:shadow-[0_0_10px_rgba(16,185,129,0.5)] transition-colors" />
+                        <div className="absolute left-[11px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-zinc-300 dark:border-zinc-900 dark:bg-zinc-600 group-first:bg-emerald-500 group-first:shadow-none transition-colors" />
 
                         <div className="flex flex-col">
                             <span className="text-sm font-bold text-zinc-800 dark:text-zinc-200">{visitor.location}</span>

@@ -17,7 +17,7 @@ export function TopCountries({ data }: { data: any }) {
                 {data.countries.slice(0, 5).map((country: any, i: number) => {
                     const flagCode = country.flag ? country.flag.toLowerCase() : 'un';
                     return (
-                        <div key={i} className="group flex items-center justify-between rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                        <div key={i} className="group flex items-center justify-between rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
                             <div className="flex items-center gap-4">
                                 <img
                                     src={`https://flagcdn.com/w40/${flagCode}.png`}

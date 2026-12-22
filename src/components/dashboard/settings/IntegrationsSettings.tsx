@@ -183,7 +183,7 @@ export function IntegrationsSettings() {
                 {integrations.map((integration) => (
                     <div
                         key={integration.id}
-                        className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between p-5 rounded-2xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-900/30 transition-all hover:border-zinc-200 dark:hover:border-zinc-700/60"
+                        className="flex flex-col sm:flex-row gap-4 sm:items-center justify-between p-5 rounded-xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-900/30 transition-all hover:border-zinc-200 dark:hover:border-zinc-700/60"
                     >
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-12 flex items-center justify-center bg-white dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700/50 rounded-xl overflow-hidden shrink-0 shadow-sm">

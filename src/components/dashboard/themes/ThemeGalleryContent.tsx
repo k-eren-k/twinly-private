@@ -87,9 +87,9 @@ const TemplateCard = React.memo(({
             <button
                 onClick={() => onSelect(template.id)}
                 className={cn(
-                    "group relative flex w-full flex-col overflow-hidden rounded-2xl border text-left transition-all duration-300",
+                    "group relative flex w-full flex-col overflow-hidden rounded-xl border text-left transition-all duration-300",
                     isPreviewing
-                        ? "border-indigo-500 ring-4 ring-indigo-500/10 shadow-xl scale-[1.02] z-10"
+                        ? "border-indigo-500 ring-4 ring-indigo-500/10 shadow-none scale-[1.02] z-10"
                         : isSelected
                             ? "border-emerald-500 ring-1 ring-emerald-500/20"
                             : "border-zinc-200/60 bg-white hover:border-zinc-300 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
@@ -97,14 +97,14 @@ const TemplateCard = React.memo(({
             >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950">
                     <div
-                        className="absolute inset-0 transition-transform duration-700 group-hover:scale-110"
+                        className="absolute inset-0 transition-transform duration-700"
                         style={{
                             background: `linear-gradient(135deg, ${template.colors[0]} 0%, ${template.colors[1] || template.colors[0]} 100%)`,
                         }}
                     />
                     <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-20 mix-blend-overlay" />
 
-                    <div className="absolute inset-x-3 top-3 bottom-0 flex flex-col overflow-hidden rounded-t-lg bg-white/90 shadow-2xl backdrop-blur-md dark:bg-zinc-950/90 transition-transform duration-300 group-hover:translate-y-1">
+                    <div className="absolute inset-x-3 top-3 bottom-0 flex flex-col overflow-hidden rounded-t-lg bg-white/90 shadow-none  dark:bg-zinc-950/90 transition-transform duration-300 group-hover:translate-y-1">
                         <div className="flex h-5 shrink-0 items-center gap-1.5 border-b border-zinc-100 px-2.5 dark:border-zinc-800">
                             <div className="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700 group-hover:bg-red-400 transition-colors" />
                             <div className="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700 group-hover:bg-amber-400 transition-colors" />
@@ -137,7 +137,7 @@ const TemplateCard = React.memo(({
                             </div>
                         )}
                         {isLocked && (
-                            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-black/60 backdrop-blur-md dark:bg-white/20">
+                            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-black/60  dark:bg-white/20">
                                 <Lock className="h-3 w-3 text-white" />
                             </div>
                         )}
@@ -297,7 +297,7 @@ export function ThemeGalleryContent({
             <NoiseTexture />
 
             {/* --- HEADER --- */}
-            <div className="z-10 flex flex-col gap-4 border-b border-zinc-200/50 bg-white/80 px-6 pt-6 pb-4 backdrop-blur-xl dark:border-zinc-800/50 dark:bg-zinc-900/80 sticky top-0">
+            <div className="z-10 flex flex-col gap-4 border-b border-zinc-200/50 bg-white/80 px-6 pt-6 pb-4  dark:border-zinc-800/50 dark:bg-zinc-900/80 sticky top-0">
                 <div className="flex items-center justify-between">
                     <div>
                         <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
@@ -401,9 +401,9 @@ export function ThemeGalleryContent({
                             animate={{ y: 0, opacity: 1, scale: 1 }}
                             exit={{ y: 100, opacity: 0, scale: 0.9 }}
                             transition={{ type: "spring", damping: 20, stiffness: 300 }}
-                            className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-[2rem] border border-white/20 bg-zinc-900/90 p-2 pr-2.5 shadow-2xl backdrop-blur-xl dark:border-zinc-700/50 dark:bg-white/90 transform-gpu"
+                            className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border border-white/20 bg-zinc-900/90 p-2 pr-2.5 shadow-none  dark:border-zinc-700/50 dark:bg-white/90 transform-gpu"
                         >
-                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[1.2rem] bg-zinc-800 ring-2 ring-white/10">
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-zinc-800 ring-2 ring-white/10">
                                 <div
                                     className="absolute inset-0 opacity-80"
                                     style={{ background: `linear-gradient(135deg, ${selectedTemplateInfo.colors[0]} 0%, ${selectedTemplateInfo.colors[1] || selectedTemplateInfo.colors[0]} 100%)` }}
@@ -439,7 +439,7 @@ export function ThemeGalleryContent({
                                     onClick={handleApply}
                                     disabled={isLoading || previewTemplate === selected || ((selectedTemplateInfo.isPremium || selectedTemplateInfo.category === 'premium') && !isPremium)}
                                     className={cn(
-                                        "h-10 rounded-full px-5 text-xs font-bold transition-all hover:scale-105 active:scale-95",
+                                        "h-10 rounded-full px-5 text-xs font-bold transition-all",
                                         (selectedTemplateInfo.isPremium || selectedTemplateInfo.category === 'premium') && !isPremium
                                             ? "bg-amber-500 text-white hover:bg-amber-600"
                                             : "bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800"

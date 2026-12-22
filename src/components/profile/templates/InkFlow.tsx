@@ -157,13 +157,13 @@ export function InkFlow({ profile }: { profile: ProfileData }) {
                         <h1 className="font-ink text-6xl md:text-7xl font-bold leading-[0.9] tracking-tight mb-4 text-ink">
                             {profile.name}
                         </h1>
-                        <p className="text-lg text-stone-600 font-light italic mb-8 border-l-2 border-rose-300 pl-4">
+                        <p className="text-lg text-o-stone-600 font-light italic mb-8 border-l-2 border-rose-300 pl-4">
                             {profile.headline}
                         </p>
 
                         <div className="flex flex-wrap gap-2 mb-10">
                             {profile.skills.map((skill, i) => (
-                                <span key={i} className="px-3 py-1 bg-white/50 border border-stone-200 rounded-full text-xs text-stone-600 font-medium">
+                                <span key={i} className="px-3 py-1 bg-white/50 border border-o-stone-200 rounded-full text-xs text-o-stone-600 font-medium">
                                     {skill}
                                 </span>
                             ))}
@@ -171,7 +171,7 @@ export function InkFlow({ profile }: { profile: ProfileData }) {
 
                         <Button
                             onClick={() => setShowBooking(true)}
-                            className="self-start rounded-full bg-[#1a1a1a] text-white px-8 py-6 hover:bg-stone-800 transition-colors shadow-lg shadow-stone-900/20"
+                            className="self-start rounded-full bg-[#1a1a1a] text-white px-8 py-6 hover:bg-o-stone-800 transition-colors shadow-lg shadow-o-stone-900/20"
                         >
                             <PenTool className="w-4 h-4 mr-2" />
                             Commission Work
@@ -187,7 +187,7 @@ export function InkFlow({ profile }: { profile: ProfileData }) {
                                     <Feather className="w-6 h-6 text-rose-400" />
                                     <h2 className="font-ink text-3xl font-bold italic">The Narrative</h2>
                                 </div>
-                                <p className="text-xl md:text-2xl leading-loose font-ink text-stone-800 bg-white/40 p-8 rounded-tr-[3rem] rounded-bl-[3rem] shadow-sm">
+                                <p className="text-xl md:text-2xl leading-loose font-ink text-o-stone-800 bg-white/40 p-8 rounded-tr-[3rem] rounded-bl-[3rem] shadow-sm">
                                     "{profile.bio}"
                                 </p>
                             </section>
@@ -209,18 +209,18 @@ export function InkFlow({ profile }: { profile: ProfileData }) {
                                         className="ink-card rounded-2xl p-6 flex items-center justify-between group"
                                     >
                                         <div className="flex items-center gap-6">
-                                            <span className="font-ink text-4xl text-stone-300 group-hover:text-stone-800 transition-colors">
+                                            <span className="font-ink text-4xl text-o-stone-300 group-hover:text-o-stone-800 transition-colors">
                                                 {(i + 1).toString().padStart(2, '0')}
                                             </span>
-                                            <div className="h-10 w-px bg-stone-200" />
+                                            <div className="h-10 w-px bg-o-stone-200" />
                                             <div>
-                                                <h3 className="font-bold text-lg text-stone-800 group-hover:translate-x-1 transition-transform">
+                                                <h3 className="font-bold text-lg text-o-stone-800 group-hover:translate-x-1 transition-transform">
                                                     {link.title}
                                                 </h3>
-                                                <p className="text-xs text-stone-500 font-medium tracking-wide">EXPLORE</p>
+                                                <p className="text-xs text-o-stone-500 font-medium tracking-wide">EXPLORE</p>
                                             </div>
                                         </div>
-                                        <div className="w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center bg-white group-hover:bg-[#1a1a1a] group-hover:text-white transition-all">
+                                        <div className="w-10 h-10 rounded-full border border-o-stone-200 flex items-center justify-center bg-white group-hover:bg-[#1a1a1a] group-hover:text-white transition-all">
                                             <ArrowUpRight className="w-4 h-4" />
                                         </div>
                                     </a>
@@ -240,7 +240,7 @@ export function InkFlow({ profile }: { profile: ProfileData }) {
                             )}
                         </section>
 
-                        <footer className="mt-auto pt-10 border-t border-black/5 text-center md:text-left text-xs text-stone-400 uppercase tracking-widest">
+                        <footer className="mt-auto pt-10 border-t border-black/5 text-center md:text-left text-xs text-o-stone-400 uppercase tracking-widest">
                             © {new Date().getFullYear()} {profile.name} — Crafted with InkFlow
                         </footer>
                     </main>
@@ -267,7 +267,7 @@ export function InkFlow({ profile }: { profile: ProfileData }) {
                         onClick={() => setIsChatOpen(!isChatOpen)}
                         className={`w-14 h-14 rounded-full shadow-xl transition-all duration-300 md:w-16 md:h-16 ${
                             isChatOpen
-                                ? 'bg-white text-stone-900 rotate-90 shadow-stone-200/80 border border-stone-100'
+                                ? 'bg-white text-o-stone-900 rotate-90 shadow-o-stone-200/80 border border-o-stone-100'
                                 : 'bg-[#1a1a1a] text-white hover:scale-110'
                         }`}
                     >
@@ -279,7 +279,7 @@ export function InkFlow({ profile }: { profile: ProfileData }) {
                     <>
                         {/* Backdrop */}
                         <div
-                            className="fixed inset-0 bg-stone-300/30 backdrop-blur-[2px] z-40"
+                            className="fixed inset-0 bg-o-stone-300/30 backdrop-blur-[2px] z-40"
                             onClick={() => setIsChatOpen(false)}
                         />
 
@@ -295,25 +295,25 @@ export function InkFlow({ profile }: { profile: ProfileData }) {
                         `}>
 
                             {/* ── Panel Header ── flex-shrink-0, asla küçülmez */}
-                            <div className="flex-shrink-0 flex items-center justify-between px-5 py-4 border-b border-stone-100 bg-white/60 backdrop-blur-sm">
+                            <div className="flex-shrink-0 flex items-center justify-between px-5 py-4 border-b border-o-stone-100 bg-white/60 backdrop-blur-sm">
                                 <div className="flex items-center gap-3">
                                     {/* Canlı göstergesi */}
                                     <div className="relative flex items-center justify-center">
-                                        <div className="w-2 h-2 rounded-full bg-emerald-400 z-10" />
-                                        <div className="absolute w-4 h-4 rounded-full bg-emerald-400/30 animate-ping" />
+                                        <div className="w-2 h-2 rounded-full bg-o-emerald-400 z-10" />
+                                        <div className="absolute w-4 h-4 rounded-full bg-o-emerald-400/30 animate-ping" />
                                     </div>
                                     <div>
-                                        <p className="text-sm font-semibold text-stone-800 leading-none font-clean">
+                                        <p className="text-sm font-semibold text-o-stone-800 leading-none font-clean">
                                             {profile.name.split(' ')[0]}'s Assistant
                                         </p>
-                                        <p className="text-[10px] text-emerald-500 font-medium mt-0.5 tracking-wide uppercase">
+                                        <p className="text-[10px] text-o-emerald-500 font-medium mt-0.5 tracking-wide uppercase">
                                             Online now
                                         </p>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setIsChatOpen(false)}
-                                    className="w-8 h-8 rounded-full flex items-center justify-center bg-stone-100 hover:bg-stone-200 transition-colors text-stone-500 hover:text-stone-800"
+                                    className="w-8 h-8 rounded-full flex items-center justify-center bg-o-stone-100 hover:bg-o-stone-200 transition-colors text-o-stone-500 hover:text-o-stone-800"
                                 >
                                     <X className="w-3.5 h-3.5" />
                                 </button>

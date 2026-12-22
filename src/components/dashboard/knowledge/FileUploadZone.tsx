@@ -212,7 +212,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
             >
                 {/* Background Glow Effect */}
                 <div className={cn(
-                    "absolute -inset-0.5 rounded-[2rem] bg-gradient-to-r from-amber-500/20 to-lime-500/20 dark:from-amber-500/10 dark:to-lime-500/10 blur opacity-0 transition duration-500",
+                    "absolute -inset-0.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-lime-500/20 dark:from-amber-500/10 dark:to-lime-500/10 blur opacity-0 transition duration-500",
                     isDragOver && "opacity-100"
                 )} />
 
@@ -222,7 +222,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                     onDrop={handleDrop}
                     onClick={!isAnalyzing ? handleClick : undefined}
                     className={cn(
-                        "relative flex flex-col items-center justify-center w-full min-h-[280px] rounded-[1.8rem] border-2 border-dashed transition-all duration-300 ease-out overflow-hidden bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm",
+                        "relative flex flex-col items-center justify-center w-full min-h-[280px] rounded-xl border-2 border-dashed transition-all duration-300 ease-out overflow-hidden bg-white/50 dark:bg-zinc-900/50 ",
                         isDragOver
                             ? "border-amber-500 bg-amber-50/50 dark:bg-amber-950/20 scale-[0.99]"
                             : "border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50/50 dark:hover:bg-zinc-900",
@@ -240,14 +240,14 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                             >
                                 {/* Scanning Animation */}
                                 <div className="relative w-24 h-24 mb-6">
-                                    <div className="absolute inset-0 bg-amber-100 dark:bg-amber-900/30 rounded-3xl flex items-center justify-center">
+                                    <div className="absolute inset-0 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center">
                                         <FileText className="w-10 h-10 text-amber-600 dark:text-amber-400 opacity-50" />
                                     </div>
                                     <motion.div
-                                        className="absolute inset-0 border-2 border-amber-500/50 rounded-3xl z-10 overflow-hidden"
+                                        className="absolute inset-0 border-2 border-amber-500/50 rounded-xl z-10 overflow-hidden"
                                     >
                                         <motion.div
-                                            className="w-full h-1 bg-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.8)]"
+                                            className="w-full h-1 bg-amber-500 shadow-none"
                                             animate={{ top: ["0%", "100%", "0%"] }}
                                             transition={{ duration: 2.5, ease: "linear", repeat: Infinity }}
                                         />
@@ -259,7 +259,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                 </div>
 
                                 <div className="space-y-2 w-full">
-                                    <h3 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400">
+                                    <h3 className="text-xl font-bold text-lime-400">
                                         {t(LOADING_MESSAGES[loadingMessageIndex]) || "Analyzing..."}
                                     </h3>
                                     <p className="text-sm font-mono text-zinc-500 truncate max-w-[200px] mx-auto bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-md">
@@ -270,7 +270,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                 {/* Modern Progress Bar */}
                                 <div className="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full mt-6 overflow-hidden">
                                     <motion.div
-                                        className="h-full bg-gradient-to-r from-amber-500 via-lime-500 to-yellow-500"
+                                        className="h-full bg-amber-500"
                                         initial={{ width: 0 }}
                                         animate={{ width: `${progress}%` }}
                                         transition={{ duration: 0.5, ease: "circOut" }}
@@ -287,10 +287,10 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                 className="flex flex-col items-center text-center p-6"
                             >
                                 <div className={cn(
-                                    "w-20 h-20 rounded-[2rem] flex items-center justify-center mb-6 transition-all duration-300 shadow-xl shadow-zinc-200/50 dark:shadow-black/20",
+                                    "w-20 h-20 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 shadow-none dark:shadow-black/20",
                                     isDragOver
                                         ? "bg-amber-500 text-white scale-110 rotate-3"
-                                        : "bg-white dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 group-hover:scale-105 group-hover:-rotate-2 group-hover:text-amber-500 dark:group-hover:text-amber-400"
+                                        : "bg-white dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 group-hover:-rotate-2 group-hover:text-amber-500 dark:group-hover:text-amber-400"
                                 )}>
                                     {isDragOver ? <ScanLine className="w-10 h-10 animate-pulse" /> : <Upload className="w-10 h-10" />}
                                 </div>
@@ -328,11 +328,11 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden"
                     >
-                        <div className="bg-white dark:bg-zinc-900 rounded-[2rem] border border-zinc-200 dark:border-zinc-800 shadow-lg shadow-zinc-200/20 dark:shadow-none overflow-hidden">
+                        <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-lg dark:shadow-none overflow-hidden">
                             {/* Header */}
                             <div className="p-5 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between bg-zinc-50/50 dark:bg-zinc-900/50">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
+                                    <div className="w-10 h-10 rounded-xl bg-emerald-400 flex items-center justify-center text-white shadow-lg">
                                         <Brain className="w-5 h-5" />
                                     </div>
                                     <div>
@@ -391,9 +391,9 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                                 transition={{ delay: index * 0.05 }}
                                                 onClick={() => toggleBlockSelection(index)}
                                                 className={cn(
-                                                    "group relative p-4 rounded-2xl border cursor-pointer transition-all duration-200 select-none",
+                                                    "group relative p-4 rounded-xl border cursor-pointer transition-all duration-200 select-none",
                                                     block.selected
-                                                        ? "bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800 shadow-[0_0_0_1px_rgba(245,158,11,0.3)] dark:shadow-[0_0_0_1px_rgba(245,158,11,0.1)]"
+                                                        ? "bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800 shadow-none dark:shadow-none"
                                                         : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-md hover:-translate-y-0.5"
                                                 )}
                                             >
@@ -428,7 +428,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                         <Button
                                             onClick={addSelectedBlocks}
                                             disabled={selectedCount === 0}
-                                            className="w-full h-12 rounded-xl bg-gradient-to-r from-zinc-900 to-zinc-800 dark:from-white dark:to-zinc-200 text-white dark:text-black font-bold shadow-lg shadow-zinc-500/20 hover:shadow-xl hover:scale-[1.01] transition-all disabled:opacity-50 disabled:hover:scale-100"
+                                            className="w-full h-12 rounded-xl bg-card text-white dark:text-black font-bold shadow-lg hover:shadow-none transition-all disabled:opacity-50"
                                         >
                                             <Plus className="w-4 h-4 mr-2" />
                                             {t("knowledge.fileUpload.addBlocks").replace("{count}", selectedCount.toString())}

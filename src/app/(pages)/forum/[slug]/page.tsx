@@ -62,7 +62,7 @@ const ShimmerButton = ({ href, children, className }: { href: string; children: 
         <Link
             href={href}
             className={cn(
-                "group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-[1.5rem] bg-zinc-900 dark:bg-white px-8 font-black text-white dark:text-zinc-900 shadow-xl transition-all hover:scale-105 active:scale-95",
+                "group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-xl bg-zinc-900 dark:bg-white px-8 font-black text-white dark:text-zinc-900 shadow-none transition-all",
                 className
             )}
         >
@@ -76,7 +76,7 @@ function BackgroundPattern() {
     return (
         <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden text-zinc-100 dark:text-zinc-900">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#80808012_1.5px,transparent_1.5px)] bg-[size:40px_40px]" />
-            <div className="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-indigo-500/5 to-transparent" />
+            <div className="absolute top-0 left-0 w-full h-96 bg-transparent" />
         </div>
     );
 }
@@ -169,7 +169,7 @@ function CategoryContent() {
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
                         <div className="flex items-start gap-8">
                             <div className={cn(
-                                "w-24 h-24 rounded-[2.2rem] flex items-center justify-center text-white shadow-2xl shrink-0 rotate-6 hover:rotate-0 transition-transform duration-500",
+                                "w-24 h-24 rounded-xl flex items-center justify-center text-white shadow-none shrink-0 rotate-6 hover:rotate-0 transition-transform duration-500",
                                 category.color || "bg-zinc-900"
                             )}>
                                 <Hash className="w-12 h-12" />
@@ -193,11 +193,11 @@ function CategoryContent() {
 
                 {/* --- Filter & Tools Bar --- */}
                 <div className="sticky top-24 z-40 mb-12">
-                    <div className="p-3 rounded-[2rem] bg-white/70 dark:bg-zinc-900/70 backdrop-blur-2xl border border-zinc-200/50 dark:border-zinc-800/50 shadow-2xl shadow-indigo-500/5 transition-all">
+                    <div className="p-3 rounded-xl bg-white/70 dark:bg-zinc-900/70  border border-zinc-200/50 dark:border-zinc-800/50 shadow-none transition-all">
                         <div className="flex flex-col lg:flex-row gap-6 justify-between items-center">
 
                             {/* Filter Tabs */}
-                            <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800/50 rounded-2xl overflow-x-auto scrollbar-hide w-full lg:w-auto">
+                            <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800/50 rounded-xl overflow-x-auto scrollbar-hide w-full lg:w-auto">
                                 {[
                                     { key: "all", label: t("forum.allTopics"), icon: Inbox },
                                     { key: "unsolved", label: t("forum.unsolved"), icon: MessageSquare },
@@ -210,7 +210,7 @@ function CategoryContent() {
                                         className={cn(
                                             "flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap",
                                             filter === f.key
-                                                ? "bg-white dark:bg-zinc-700 text-indigo-600 dark:text-white shadow-xl"
+                                                ? "bg-white dark:bg-zinc-700 text-indigo-600 dark:text-white shadow-none"
                                                 : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
                                         )}
                                     >
@@ -228,7 +228,7 @@ function CategoryContent() {
                                         placeholder={t("forum.filterTopics")}
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
-                                        className="w-full pl-11 pr-5 py-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800/50 border-2 border-transparent focus:border-indigo-500/30 text-sm font-medium focus:ring-4 focus:ring-indigo-500/5 transition-all outline-none"
+                                        className="w-full pl-11 pr-5 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 border-2 border-transparent focus:border-indigo-500/30 text-sm font-medium focus:ring-4 focus:ring-indigo-500/5 transition-all outline-none"
                                     />
                                 </div>
                                 <div className="relative group">
@@ -236,7 +236,7 @@ function CategoryContent() {
                                     <select
                                         value={sort}
                                         onChange={(e) => setSort(e.target.value as SortType)}
-                                        className="appearance-none pl-11 pr-10 py-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800/50 border-none outline-none text-xs font-black uppercase tracking-widest focus:ring-4 focus:ring-indigo-500/5"
+                                        className="appearance-none pl-11 pr-10 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 border-none outline-none text-xs font-black uppercase tracking-widest focus:ring-4 focus:ring-indigo-500/5"
                                     >
                                         <option value="latest">{t("forum.latest")}</option>
                                         <option value="popular">{t("forum.mostViewed")}</option>
@@ -264,15 +264,15 @@ function CategoryContent() {
                                 <Link
                                     href={`/forum/topic/${topic.slug}`}
                                     className={cn(
-                                        "group relative flex flex-col md:flex-row md:items-center gap-8 p-6 rounded-[2.5rem] border transition-all duration-300",
+                                        "group relative flex flex-col md:flex-row md:items-center gap-8 p-6 rounded-xl border transition-all duration-300",
                                         "bg-white dark:bg-zinc-900 border-zinc-100 dark:border-zinc-800/50",
-                                        "hover:border-indigo-500/20 hover:shadow-2xl hover:shadow-indigo-500/5 hover:-translate-y-1",
+                                        "hover:border-indigo-500/20 hover:shadow-none hover:-translate-y-1",
                                         topic.isPinned && "border-indigo-200/50 dark:border-indigo-500/20 bg-indigo-50/10 dark:bg-indigo-500/5"
                                     )}
                                 >
                                     {/* Author & Status Column */}
                                     <div className="flex items-center gap-6 md:w-48 shrink-0">
-                                        <Avatar name={topic.author.username} className="w-14 h-14 text-sm shadow-xl ring-4 ring-white dark:ring-zinc-900" />
+                                        <Avatar name={topic.author.username} className="w-14 h-14 text-sm shadow-none ring-4 ring-white dark:ring-zinc-900" />
                                         <div className="min-w-0">
                                             <div className="text-sm font-black truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{topic.author.username}</div>
                                             <div className="text-[10px] font-black text-zinc-400 uppercase tracking-widest leading-none mt-1">{formatDate(topic.createdAt)}</div>
@@ -283,12 +283,12 @@ function CategoryContent() {
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-center gap-3 mb-2">
                                             {topic.isPinned && (
-                                                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-600 text-[#0B0B0C] text-[9px] font-black uppercase tracking-widest shadow-lg shadow-indigo-600/20">
+                                                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-600 text-[#0B0B0C] text-[9px] font-black uppercase tracking-widest shadow-lg">
                                                     <Pin className="w-3 h-3" /> {t("forum.pinned")}
                                                 </span>
                                             )}
                                             {topic.isSolved && (
-                                                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500 text-white text-[9px] font-black uppercase tracking-widest shadow-lg shadow-emerald-500/20">
+                                                <span className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500 text-white text-[9px] font-black uppercase tracking-widest shadow-lg">
                                                     <CheckCircle className="w-3 h-3" /> {t("forum.solved")}
                                                 </span>
                                             )}
@@ -305,7 +305,7 @@ function CategoryContent() {
 
                                     {/* Stats & Action Column */}
                                     <div className="flex items-center gap-8 md:gap-12 shrink-0 border-t md:border-t-0 md:border-l border-zinc-100 dark:border-zinc-800 pt-6 md:pt-0 md:pl-12">
-                                        <div className="text-center group-hover:scale-110 transition-transform">
+                                        <div className="text-center transition-transform">
                                             <div className="text-2xl font-black tracking-tighter">{topic._count.replies}</div>
                                             <div className="text-[9px] font-black text-zinc-400 uppercase tracking-widest">{t("forum.repliesCount")}</div>
                                         </div>
@@ -323,7 +323,7 @@ function CategoryContent() {
                             <motion.div
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="py-32 text-center rounded-[3rem] border-2 border-dashed border-zinc-200 dark:border-zinc-800"
+                                className="py-32 text-center rounded-xl border-2 border-dashed border-zinc-200 dark:border-zinc-800"
                             >
                                 <div className="w-24 h-24 bg-white dark:bg-zinc-900 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner">
                                     <Inbox className="w-10 h-10 text-zinc-300" />
@@ -340,15 +340,15 @@ function CategoryContent() {
 
                 {/* --- Pagination Placeholder --- */}
                 <div className="mt-20 flex justify-center items-center gap-4">
-                    <button className="px-6 py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-black uppercase tracking-widest opacity-50 cursor-not-allowed">Previous</button>
+                    <button className="px-6 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-black uppercase tracking-widest opacity-50 cursor-not-allowed">Previous</button>
                     <div className="flex gap-2">
                         {[1, 2, 3].map(p => (
-                            <div key={p} className={cn("w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold", p === 1 ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20" : "text-zinc-500")}>
+                            <div key={p} className={cn("w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold", p === 1 ? "bg-indigo-600 text-white shadow-lg" : "text-zinc-500")}>
                                 {p}
                             </div>
                         ))}
                     </div>
-                    <button className="px-6 py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-black uppercase tracking-widest hover:border-indigo-500 transition-colors">Next</button>
+                    <button className="px-6 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-black uppercase tracking-widest hover:border-indigo-500 transition-colors">Next</button>
                 </div>
 
             </main>

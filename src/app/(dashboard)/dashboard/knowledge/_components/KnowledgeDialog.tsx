@@ -78,7 +78,7 @@ export function KnowledgeDialog({ open, onOpenChange, editingBlock, onSuccess }:
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden bg-white dark:bg-[#121212] border-zinc-200 dark:border-zinc-800 sm:rounded-[32px] shadow-2xl">
+            <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden bg-white dark:bg-[#121212] border-zinc-200 dark:border-zinc-800 sm:rounded-[32px] shadow-none">
                 <DialogHeader className="px-8 pt-8 pb-0">
                     <DialogTitle className="text-2xl font-bold flex items-center gap-3">
                         <div className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl">

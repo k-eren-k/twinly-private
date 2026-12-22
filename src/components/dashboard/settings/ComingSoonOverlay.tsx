@@ -21,14 +21,14 @@ export function ComingSoonOverlay({
         <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="absolute inset-0 z-[100] flex items-center justify-center rounded-[2rem] overflow-hidden"
+            className="absolute inset-0 z-[100] flex items-center justify-center rounded-xl overflow-hidden"
         >
             {/* Glossy Backdrop */}
-            <div className="absolute inset-0 bg-white/40 dark:bg-black/60 backdrop-blur-[8px] z-0" />
+            <div className="absolute inset-0 bg-white/40 dark:bg-black/60  z-0" />
             
             {/* Animated Gradient Background */}
             <div className="absolute inset-0 opacity-20 dark:opacity-30 z-0">
-                <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 animate-pulse" />
+                <div className="absolute inset-0 bg-transparent animate-pulse" />
             </div>
 
             <motion.div 
@@ -40,7 +40,7 @@ export function ComingSoonOverlay({
                 {showIcon && (
                     <div className="mb-6 relative">
                         <div className="absolute inset-0 bg-indigo-500/20 blur-2xl rounded-full" />
-                        <div className="relative p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+                        <div className="relative p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-none">
                             <Clock className="w-8 h-8 text-indigo-500" />
                         </div>
                         <motion.div 

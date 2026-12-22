@@ -121,7 +121,7 @@ export function QRCodeGenerator({
             }}
           />
 
-          <div className="relative z-0 transition-transform duration-500 group-hover:scale-105 w-full h-full flex items-center justify-center p-4">
+          <div className="relative z-0 transition-transform duration-500 w-full h-full flex items-center justify-center p-4">
             {/* p-4 ile QR kodun etrafına padding eklendi */}
             <canvas ref={canvasRef} className="w-[80%] h-[80%] object-contain" />
           </div>
@@ -187,7 +187,7 @@ export function QRCodeGenerator({
             <Button
               onClick={handleDownload}
               variant="outline"
-              className="h-10 gap-2 text-xs font-bold transition-all active:scale-95"
+              className="h-10 gap-2 text-xs font-bold transition-all"
               style={{
                 background: theme.button.secondary.background,
                 color: theme.button.secondary.color,
@@ -202,7 +202,7 @@ export function QRCodeGenerator({
             <Button
               onClick={handleCopy}
               variant="outline"
-              className="h-10 gap-2 text-xs font-bold transition-all active:scale-95"
+              className="h-10 gap-2 text-xs font-bold transition-all"
               style={{
                 background: theme.button.secondary.background,
                 color: theme.button.secondary.color,

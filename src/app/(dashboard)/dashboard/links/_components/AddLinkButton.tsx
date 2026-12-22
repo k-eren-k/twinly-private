@@ -28,7 +28,7 @@ export function AddLinkButton({ onAdd, isLimitReached }: AddLinkButtonProps) {
             )}
         >
             <div className={cn(
-                "w-10 h-10 rounded-full flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm",
+                "w-10 h-10 rounded-full flex items-center justify-center transition-transform shadow-sm",
                 isLimitReached ? "bg-amber-100 dark:bg-amber-900/30" : "bg-white dark:bg-zinc-800"
             )}>
                 {isLimitReached ? <Lock className="w-5 h-5 text-amber-600 dark:text-amber-400" /> : <Plus className="w-5 h-5" />}

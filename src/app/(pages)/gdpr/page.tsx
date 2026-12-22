@@ -17,7 +17,7 @@ function BackgroundPattern() {
     return (
         <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1f2937_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full bg-gradient-to-b from-blue-500/[0.03] to-transparent blur-3xl" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full bg-transparent blur-3xl" />
         </div>
     );
 }
@@ -116,7 +116,7 @@ function GDPRContent() {
                         <Lock className="w-3.5 h-3.5" /> {t("public.gdpr.badge")}
                     </div>
                     <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-[0.9]">
-                        {t("public.gdpr.title")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">{t("public.gdpr.titleHighlight")}</span>
+                        {t("public.gdpr.title")} <span className="text-lime-400">{t("public.gdpr.titleHighlight")}</span>
                     </h1>
                     <p className="text-xl text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
                         {t("public.gdpr.subtitle")}
@@ -129,8 +129,8 @@ function GDPRContent() {
                 </motion.section>
 
                 <div className="grid md:grid-cols-2 gap-6 mb-32">
-                    <div className="p-8 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm flex items-center gap-6 group hover:border-blue-500/50 transition-all">
-                        <div className="w-16 h-16 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xl shadow-blue-500/20 group-hover:scale-110 transition-transform">
+                    <div className="p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm flex items-center gap-6 group hover:border-blue-500/50 transition-all">
+                        <div className="w-16 h-16 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-none transition-transform">
                             <Building2 className="w-8 h-8" />
                         </div>
                         <div>
@@ -138,8 +138,8 @@ function GDPRContent() {
                             <div className="text-xl font-bold">Twinly Digital Inc.</div>
                         </div>
                     </div>
-                    <div className="p-8 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm flex items-center gap-6 group hover:border-indigo-500/50 transition-all">
-                        <div className="w-16 h-16 rounded-2xl bg-indigo-600 text-[#0B0B0C] flex items-center justify-center shadow-xl shadow-indigo-500/20 group-hover:scale-110 transition-transform">
+                    <div className="p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm flex items-center gap-6 group hover:border-indigo-500/50 transition-all">
+                        <div className="w-16 h-16 rounded-xl bg-indigo-600 text-[#0B0B0C] flex items-center justify-center shadow-none transition-transform">
                             <Mail className="w-8 h-8" />
                         </div>
                         <div>
@@ -170,7 +170,7 @@ function GDPRContent() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: idx * 0.1 }}
-                                    className="group p-8 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:shadow-2xl hover:shadow-blue-500/5 transition-all"
+                                    className="group p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:shadow-none transition-all"
                                 >
                                     <div className="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all">
                                         <Icon className="w-6 h-6" />
@@ -189,7 +189,7 @@ function GDPRContent() {
                 </section>
 
                 {/* --- LEGAL BASIS SECTION --- */}
-                <section className="mb-32 p-12 md:p-20 rounded-[4rem] bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 relative overflow-hidden">
+                <section className="mb-32 p-12 md:p-20 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-12 opacity-5">
                         <Shield className="w-64 h-64" />
                     </div>
@@ -198,7 +198,7 @@ function GDPRContent() {
                         <h2 className="text-4xl font-bold mb-16 text-center">{t("public.gdpr.principles") || "Processing Principles"}</h2>
                         <div className="space-y-8">
                             {legalBases.map((basis) => (
-                                <div key={basis.basis} className="p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 shadow-sm">
+                                <div key={basis.basis} className="p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 shadow-sm">
                                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                                         <h3 className="text-xl font-bold">{basis.basis}</h3>
                                         <span className="px-3 py-1 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 text-[10px] font-black uppercase tracking-wider border border-blue-100 dark:border-blue-900">{basis.article}</span>
@@ -221,9 +221,9 @@ function GDPRContent() {
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
-                    className="p-10 rounded-[2.5rem] bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30 flex flex-col md:flex-row items-center gap-8"
+                    className="p-10 rounded-xl bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30 flex flex-col md:flex-row items-center gap-8"
                 >
-                    <div className="w-16 h-16 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                    <div className="w-16 h-16 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
                         <AlertTriangle className="w-8 h-8" />
                     </div>
                     <div>
@@ -244,7 +244,7 @@ function GDPRContent() {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.5 }}
                         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        className="fixed bottom-10 right-10 z-50 w-14 h-14 bg-white dark:bg-zinc-900 rounded-full shadow-2xl border border-zinc-200 dark:border-zinc-800 flex items-center justify-center group transition-transform hover:scale-110 active:scale-95"
+                        className="fixed bottom-10 right-10 z-50 w-14 h-14 bg-white dark:bg-zinc-900 rounded-full shadow-none border border-zinc-200 dark:border-zinc-800 flex items-center justify-center group transition-transform"
                     >
                         <svg className="absolute w-full h-full -rotate-90 p-1" viewBox="0 0 100 100">
                             <circle cx="50" cy="50" r="45" pathLength="1" className="stroke-zinc-100 dark:stroke-zinc-800 fill-none stroke-[4px]" />

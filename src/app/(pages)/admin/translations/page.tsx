@@ -137,7 +137,7 @@ export default function TranslationsAdmin() {
             <main className="flex-1 min-h-screen flex flex-col relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-96 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none" />
 
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-10">
+                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50  flex items-center justify-between px-8 sticky top-0 z-10">
                     <div>
                         <h1 className="text-lg font-semibold tracking-tight">Translation Management</h1>
                         <p className="text-xs text-zinc-500">Manage multi-language keys from JSON files</p>
@@ -155,7 +155,7 @@ export default function TranslationsAdmin() {
 
                 <div className="p-8 max-w-7xl mx-auto w-full space-y-6 relative z-0">
                     {/* Controls */}
-                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-4 flex flex-wrap items-center gap-4 backdrop-blur-sm">
+                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-4 flex flex-wrap items-center gap-4 ">
                         <div className="relative flex-1 min-w-[300px]">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                             <input 
@@ -185,7 +185,7 @@ export default function TranslationsAdmin() {
                     </div>
 
                     {/* Table */}
-                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl backdrop-blur-sm overflow-hidden">
+                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl  overflow-hidden">
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm border-collapse">
                                 <thead>
@@ -264,7 +264,7 @@ export default function TranslationsAdmin() {
                                                             savingKey === key 
                                                             ? "bg-zinc-800 text-zinc-500 cursor-wait" 
                                                             : editingValues[key]
-                                                            ? "bg-blue-500 text-white hover:bg-blue-600 shadow-lg shadow-blue-500/20"
+                                                            ? "bg-blue-500 text-white hover:bg-blue-600 shadow-lg"
                                                             : "text-zinc-600 hover:text-zinc-400 hover:bg-zinc-800/50"
                                                         }`}
                                                     >
