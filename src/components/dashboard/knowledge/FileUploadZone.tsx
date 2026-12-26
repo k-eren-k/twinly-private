@@ -183,7 +183,10 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
             return;
         }
         setIsSaving(true);
-        const saved = await onBlocksGenerated(selected.map(({ selected, ...block }) => block)).catch(() => false);
+        const saved = await onBlocksGenerated(selected.map(({ selected, ...block }) => block)).catch(() => {
+            toast.error(t("knowledge.error"));
+            return false;
+        });
         setIsSaving(false);
         if (!saved) return; // bloklar ekranda kalır, tekrar denenebilir
         setGeneratedBlocks([]);

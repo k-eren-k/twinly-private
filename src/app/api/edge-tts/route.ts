@@ -12,7 +12,11 @@ export async function POST(req: NextRequest) {
         }
 
         const tts = new EdgeTTS();
-        await tts.synthesize(text.slice(0, MAX_CHARS), voice);
+        // Kütüphanenin kendi sınırı 30 sn; istemci yedek sese daha erken geçebilmeli.
+        await Promise.race([
+            tts.synthesize(text.slice(0, MAX_CHARS), voice),
+            new Promise((_, reject) => setTimeout(() => reject(new Error("Edge TTS timeout")), 12_000)),
+        ]);
         const audio = tts.toBuffer();
 
         return new Response(new Uint8Array(audio), {
