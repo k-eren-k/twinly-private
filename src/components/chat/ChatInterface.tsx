@@ -43,6 +43,7 @@ import "highlight.js/styles/github-dark.css";
 // Utils & Theme
 import { cn } from "@/lib/utils";
 import { useWidgetTheme } from "../widgets/ThemeProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 
@@ -66,19 +67,21 @@ interface ChatInterfaceProps {
 
 // ─── CODE BLOCK ───────────────────────────────────────────────────────────────
 
-const CodeBlock = memo(({ inline, className, children, ...props }: any) => {
+const CodeBlock = memo(({ node, className, children, ...props }: any) => {
   const match = /language-(\w+)/.exec(className || "");
+  const codeRef = useRef<HTMLElement>(null);
   const [isCopied, setIsCopied] = useState(false);
   const theme = useWidgetTheme();
 
   const handleCopy = useCallback(() => {
-    if (!children) return;
-    navigator.clipboard.writeText(String(children).replace(/\n$/, ""));
+    // Renklendirme children'ı öğelere böldüğü için metin DOM'dan okunur.
+    navigator.clipboard.writeText((codeRef.current?.textContent ?? "").replace(/\n$/, ""));
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
-  }, [children]);
+  }, []);
 
-  if (!inline && match) {
+  // react-markdown satır içi bilgisini vermez: çok satırlı ya da dili belirtilmiş kod bloktur.
+  if (match || node?.position?.start.line !== node?.position?.end.line) {
     return (
       <div
         className="relative my-3 overflow-hidden"
@@ -90,7 +93,7 @@ const CodeBlock = memo(({ inline, className, children, ...props }: any) => {
       >
         <div className="flex items-center justify-between px-3 py-1.5 bg-black/30 border-b border-white/10">
           <span className="text-xs text-white/50 font-mono tracking-wider uppercase">
-            {match[1]}
+            {match?.[1] ?? "text"}
           </span>
           <button
             onClick={handleCopy}
@@ -104,7 +107,7 @@ const CodeBlock = memo(({ inline, className, children, ...props }: any) => {
           </button>
         </div>
         <div className="overflow-x-auto">
-          <code className={className} {...props}>
+          <code ref={codeRef} className={cn("block p-3 text-sm text-white/90 font-mono", className)} {...props}>
             {children}
           </code>
         </div>
@@ -151,7 +154,7 @@ const MessageBubble = memo(
     onSpeak,
     onCopy,
     copiedId,
-    isLast,
+    t,
   }: {
     message: Message;
     theme: any;
@@ -161,7 +164,7 @@ const MessageBubble = memo(
     onSpeak: (text: string, id: string) => void;
     onCopy: (text: string, id: string) => void;
     copiedId: string | null;
-    isLast: boolean;
+    t: (key: string, data?: Record<string, string | number>) => string;
   }) => {
     const isUser = message.role === "user";
     const isSpeaking = speakingMsgId === message.id;
@@ -248,7 +251,7 @@ const MessageBubble = memo(
                 onClick={() => onCopy(message.content, message.id)}
                 className="hover:scale-110 transition-transform"
                 style={{ color: theme.text.secondary }}
-                title="Kopyala"
+                title={t("chat.copy")}
               >
                 {copiedId === message.id ? (
                   <Check size={12} className="text-o-emerald-400" />
@@ -266,7 +269,7 @@ const MessageBubble = memo(
                     isSpeaking && "text-o-emerald-400 animate-pulse"
                   )}
                   style={{ color: theme.text.secondary }}
-                  title="Seslendir"
+                  title={t("chat.speak")}
                 >
                   {isSpeaking ? <VolumeX size={12} /> : <Volume2 size={12} />}
                 </button>
@@ -282,21 +285,19 @@ MessageBubble.displayName = "MessageBubble";
 
 // ─── QUICK SUGGESTIONS ────────────────────────────────────────────────────────
 
-const QUICK_SUGGESTIONS = [
-  "Neler yapabilirsin?",
-  "Bana projelerinden bahset",
-  "İletişime geçmek istiyorum",
-];
+const QUICK_SUGGESTIONS = ["chat.suggestion1", "chat.suggestion2", "chat.suggestion3"];
 
 const EmptyState = memo(
   ({
     userName,
     theme,
     onSend,
+    t,
   }: {
     userName: string;
     theme: any;
     onSend: (msg: string) => void;
+    t: (key: string, data?: Record<string, string | number>) => string;
   }) => (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -318,17 +319,17 @@ const EmptyState = memo(
         className="font-bold text-base mb-1.5"
         style={{ color: theme.text.primary, fontFamily: theme.text.fontFamily }}
       >
-        Merhaba! 👋
+        {t("chat.greeting")}
       </h3>
       <p
         className="text-xs mb-6 max-w-[220px] leading-relaxed"
         style={{ color: theme.text.secondary, fontFamily: theme.text.fontFamily }}
       >
-        Ben {userName}. Sorularını cevaplamak için buradayım.
+        {t("chat.intro", { name: userName })}
       </p>
 
       <div className="flex flex-col gap-2 w-full max-w-xs">
-        {QUICK_SUGGESTIONS.map((q) => (
+        {QUICK_SUGGESTIONS.map((key) => t(key)).map((q) => (
           <button
             key={q}
             onClick={() => onSend(q)}
@@ -382,6 +383,7 @@ export function ChatInterface({
   const loadingMsgIdRef = useRef<string>("");
 
   const theme = useWidgetTheme();
+  const { t } = useLanguage();
 
   // ── Voice Setup ─────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -517,7 +519,7 @@ export function ChatInterface({
 
   // ── Send Message ─────────────────────────────────────────────────────────────
   const sendMessage = useCallback(
-    async (text: string): Promise<string> => {
+    async (text: string, source: "web" | "voice" = "web"): Promise<string> => {
       const trimmed = text.trim();
       if (!trimmed || isLoading) return "";
       stopSpeaking();
@@ -535,7 +537,7 @@ export function ChatInterface({
       const loadingMsg: Message = {
         id: loadingId,
         role: "model",
-        content: "Cevap hazırlanıyor...",
+        content: "",
         isLoading: true,
         timestamp: Date.now(),
       };
@@ -544,6 +546,12 @@ export function ChatInterface({
       setInput("");
       setIsLoading(true);
 
+      let reply = "";
+      const show = (content: string, extra?: Partial<Message>) =>
+        setMessages((prev) =>
+          prev.map((m) => (m.id === loadingId ? { ...m, content, isLoading: false, ...extra } : m))
+        );
+
       try {
         const resp = await fetch("/api/chat", {
           method: "POST",
@@ -551,26 +559,21 @@ export function ChatInterface({
           body: JSON.stringify({
             username,
             message: trimmed,
-            history: messages.slice(-10).map((m) => ({ role: m.role as "user" | "model", content: m.content })),
-            source: "web",
+            history: messages.filter((m) => !m.isError && !m.isLoading).slice(-10).map((m) => ({ role: m.role as "user" | "model", content: m.content })),
+            source,
             stream: true,
           }),
         });
 
         if (!resp.ok) {
           const data = await resp.json().catch(() => null);
-          const err = data?.error || resp.statusText || "Yanıt alınamadı.";
-          throw new Error(err);
+          const key = `chat.errors.${data?.code}`;
+          throw new Error(t(key) === key ? t("chat.errors.DEFAULT") : t(key));
         }
 
         // Cevabı geldikçe ekrana yaz.
         const reader = resp.body?.getReader();
         const decoder = new TextDecoder();
-        let reply = "";
-        const show = (content: string) =>
-          setMessages((prev) =>
-            prev.map((m) => (m.id === loadingId ? { ...m, content, isLoading: false } : m))
-          );
         while (reader) {
           const { done, value } = await reader.read();
           if (done) break;
@@ -580,39 +583,28 @@ export function ChatInterface({
         reply += decoder.decode();
         if (reply) show(reply);
         if (!reply) {
-          reply = "Yanıt alınamadı.";
-          show(reply);
+          reply = t("chat.noReply");
+          show(reply, { isError: true });
         }
 
         if (resp.headers.get("x-booking-intent") === "1" && onBookingIntent) onBookingIntent();
         return reply;
       } catch (error: any) {
-        let errMsg = error?.message || "Bağlantı hatası. Lütfen tekrar deneyin.";
-        
-        // Server Action hataları daha temiz gelir
-        if (errMsg.includes("RATE_LIMITED") || errMsg.includes("hızlı")) {
-          errMsg = "Çok fazla istek gönderdiniz. Lütfen biraz bekleyin. 🚦";
-        } else if (errMsg.includes("BLOCKED")) {
-          errMsg = "Erişim geçici olarak engellendi. 🚫";
-        }
-
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === loadingId
-              ? { ...m, content: errMsg, isLoading: false, isError: true }
-              : m
-          )
-        );
-        return errMsg;
+        // Akış başladıktan sonra koptuysa gelen kısım silinmez, yarım kaldığı belirtilir.
+        const content = reply
+          ? `${reply}\n\n_⚠️ ${t("chat.interrupted")}_`
+          : error instanceof TypeError ? t("chat.errors.DEFAULT") : error?.message || t("chat.errors.DEFAULT");
+        show(content, { isError: true });
+        return reply || content;
       } finally {
         setIsLoading(false);
         setTimeout(() => inputRef.current?.focus(), 80);
       }
     },
-    [isLoading, messages, username, onBookingIntent, stopSpeaking]
+    [isLoading, messages, username, onBookingIntent, stopSpeaking, t]
   );
 
-  const handleSubmit = useCallback(() => sendMessage(input), [input, sendMessage]);
+  const handleSubmit = useCallback(() => { void sendMessage(input); }, [input, sendMessage]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -740,7 +732,8 @@ export function ChatInterface({
                 variant="ghost"
                 size="icon"
                 onClick={clearChat}
-                disabled={messages.length === 0}
+                aria-label={t("chat.clear")}
+                disabled={messages.length === 0 || isLoading}
                 className="h-8 w-8 opacity-60 hover:opacity-100 transition-opacity"
                 style={{ color: theme.text.secondary }}
               >
@@ -757,10 +750,10 @@ export function ChatInterface({
           onScroll={handleScroll}
         >
           {messages.length === 0 ? (
-            <EmptyState userName={userName} theme={theme} onSend={sendMessage} />
+            <EmptyState userName={userName} theme={theme} onSend={sendMessage} t={t} />
           ) : (
             <>
-              {messages.map((m, i) => (
+              {messages.map((m) => (
                 <MessageBubble
                   key={m.id}
                   message={m}
@@ -771,7 +764,7 @@ export function ChatInterface({
                   onSpeak={speak}
                   onCopy={handleCopy}
                   copiedId={copiedId}
-                  isLast={i === messages.length - 1}
+                  t={t}
                 />
               ))}
               <div className="h-px shrink-0" />
@@ -796,7 +789,7 @@ export function ChatInterface({
               }}
             >
               <ChevronDown size={13} />
-              Aşağı in
+              {t("chat.scrollDown")}
             </motion.button>
           )}
         </AnimatePresence>
@@ -820,6 +813,7 @@ export function ChatInterface({
               variant="ghost"
               size="icon"
               onClick={() => setIsVoiceOpen(true)}
+              aria-label={t("chat.voice")}
               className="h-8 w-8 flex-none opacity-60 hover:opacity-100 transition-opacity"
               style={{ borderRadius: theme.button.primary.borderRadius, color: theme.text.secondary }}
             >
@@ -832,7 +826,8 @@ export function ChatInterface({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Mesajınızı yazın..."
+              placeholder={t("chat.placeholder")}
+              maxLength={1000}
               className="chat-textarea min-h-[22px] max-h-[120px] py-2 px-0 border-none shadow-none focus-visible:ring-0 resize-none bg-transparent text-sm"
               style={{
                 color: theme.input?.textColor || theme.text.primary,
@@ -845,6 +840,7 @@ export function ChatInterface({
             {/* Send */}
             <Button
               onClick={handleSubmit}
+              aria-label={t("chat.send")}
               disabled={!input.trim() || isLoading}
               className={cn(
                 "h-8 w-8 flex-none flex items-center justify-center transition-all duration-150",
@@ -868,7 +864,7 @@ export function ChatInterface({
             className="text-[10px] text-center mt-1.5 select-none"
             style={{ color: theme.text.secondary, opacity: 0.5, fontFamily: theme.text.fontFamily }}
           >
-            AI yanıtları hatalı olabilir. Önemli bilgileri kontrol edin.
+            {t("chat.disclaimer")}
           </p>
         </div>
 
@@ -878,7 +874,7 @@ export function ChatInterface({
           onClose={() => setIsVoiceOpen(false)}
           username={username}
           profileName={userName}
-          onSendMessage={sendMessage}
+          onSendMessage={(text) => sendMessage(text, "voice")}
         />
       </motion.div>
     </div>

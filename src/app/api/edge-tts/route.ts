@@ -1,32 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
-// @ts-ignore
-import { EdgeTTS, Constants } from "@andresaya/edge-tts";
+import { EdgeTTS } from "@andresaya/edge-tts";
+
+const MAX_CHARS = 5000;
 
 export async function POST(req: NextRequest) {
     try {
         const { text, voice = "tr-TR-EmelNeural" } = await req.json();
 
-        if (!text) {
+        if (typeof text !== "string" || !text.trim()) {
             return NextResponse.json({ error: "Text is required" }, { status: 400 });
         }
 
         const tts = new EdgeTTS();
-        await tts.saveMetadata(voice);
+        await tts.synthesize(text.slice(0, MAX_CHARS), voice);
+        const audio = tts.toBuffer();
 
-        // @ts-ignore
-        const audioData = await tts.toBuffer(text);
-
-        return new Response(new Uint8Array(audioData), {
+        return new Response(new Uint8Array(audio), {
             headers: {
                 "Content-Type": "audio/mpeg",
-                "Content-Length": audioData.byteLength.toString(),
+                "Content-Length": audio.byteLength.toString(),
             },
         });
     } catch (error: any) {
         console.error("Edge TTS Error:", error);
-        return NextResponse.json(
-            { error: "Failed to generate speech", details: error.message },
-            { status: 500 }
-        );
+        return NextResponse.json({ error: "Failed to generate speech" }, { status: 500 });
     }
 }

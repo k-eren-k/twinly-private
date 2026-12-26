@@ -46,6 +46,15 @@ export function VoiceChatModal({
 
     // Track status in ref for event listeners (immediate access)
     const statusRef = useRef<VoiceStatus>(status);
+    // Ses tanıma dinleyicileri bir kez kurulur; güncel prop ve durum bu ref'lerden okunur.
+    const isOpenRef = useRef(isOpen);
+    const isMutedRef = useRef(isMuted);
+    const onSendMessageRef = useRef(onSendMessage);
+    useEffect(() => {
+        isOpenRef.current = isOpen;
+        isMutedRef.current = isMuted;
+        onSendMessageRef.current = onSendMessage;
+    });
 
     // --- CLEANUP UTILITIES ---
     const revokeAudioUrl = useCallback(() => {
@@ -292,10 +301,11 @@ export function VoiceChatModal({
         stopAudioVisualization();
 
         try {
-            const response = await onSendMessage(message);
+            const response = await onSendMessageRef.current(message);
+            if (!isOpenRef.current) return;
             setAiResponse(response);
 
-            if (!isMuted) {
+            if (response && !isMutedRef.current) {
                 await speak(response);
             } else {
                 finishInteraction();
@@ -322,6 +332,7 @@ export function VoiceChatModal({
             if (!response.ok) throw new Error("Edge TTS failed");
 
             const blob = await response.blob();
+            if (!isOpenRef.current || isMutedRef.current) return finishInteraction();
             revokeAudioUrl(); // Clean up previous before creating new
             const url = URL.createObjectURL(blob);
             audioUrlRef.current = url;
@@ -352,6 +363,7 @@ export function VoiceChatModal({
                 if (!response.ok) throw new Error();
 
                 const blob = await response.blob();
+                if (!isOpenRef.current || isMutedRef.current) return finishInteraction();
                 revokeAudioUrl();
                 const url = URL.createObjectURL(blob);
                 audioUrlRef.current = url;
@@ -371,7 +383,7 @@ export function VoiceChatModal({
             } catch (err2) {
                 console.warn("API TTS failed, falling back to local voice:", err2);
                 // Priority 3: Native Browser TTS (with Emel preference)
-                if (synthRef.current) {
+                if (synthRef.current && isOpenRef.current && !isMutedRef.current) {
                     const utterance = new SpeechSynthesisUtterance(text);
                     utterance.lang = "tr-TR";
 
@@ -396,8 +408,26 @@ export function VoiceChatModal({
         setTranscript("");
         // Brief delay before restart listening if modal still open
         setTimeout(() => {
-            if (statusRef.current === "idle") startListening();
+            if (isOpenRef.current && statusRef.current === "idle") startListening();
         }, 1000);
+    };
+
+    const stopPlayback = useCallback(() => {
+        if (audioRef.current) {
+            audioRef.current.onended = null;
+            audioRef.current.onerror = null;
+            audioRef.current.pause();
+        }
+        synthRef.current?.cancel();
+        revokeAudioUrl();
+    }, [revokeAudioUrl]);
+
+    const toggleMute = () => {
+        setIsMuted(!isMuted);
+        if (!isMuted && statusRef.current === "speaking") {
+            stopPlayback();
+            finishInteraction();
+        }
     };
 
     // --- LIFECYCLE ---
@@ -450,12 +480,13 @@ export function VoiceChatModal({
             const timer = setTimeout(startListening, 1000);
             return () => clearTimeout(timer);
         } else {
+            stopPlayback();
             stopListening();
             setTranscript("");
             setAiResponse("");
             setError(null);
         }
-    }, [isOpen, startListening, stopListening]);
+    }, [isOpen, startListening, stopListening, stopPlayback]);
 
     if (!isOpen) return null;
 
@@ -476,7 +507,8 @@ export function VoiceChatModal({
                 {/* Top Controls */}
                 <div className="absolute top-0 left-0 right-0 p-8 flex justify-between items-center z-50">
                     <button
-                        onClick={() => setIsMuted(!isMuted)}
+                        onClick={toggleMute}
+                        aria-label={isMuted ? "Sesi aç" : "Sesi kapat"}
                         className="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95"
                     >
                         {isMuted ? <VolumeX className="w-6 h-6 text-o-zinc-400" /> : <Volume2 className="w-6 h-6 text-white" />}
@@ -681,12 +713,7 @@ export function VoiceChatModal({
                     {status === "speaking" && (
                         <button
                             onClick={() => {
-                                if (audioRef.current) {
-                                    audioRef.current.pause();
-                                    audioRef.current.src = "";
-                                }
-                                if (synthRef.current) synthRef.current.cancel();
-                                revokeAudioUrl();
+                                stopPlayback();
                                 finishInteraction();
                             }}
                             className="px-8 py-3 bg-o-zinc-800 text-white rounded-xl font-medium border border-white/5 hover:bg-o-zinc-700 transition-all"
