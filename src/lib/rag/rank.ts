@@ -1,19 +1,31 @@
+import { foldText } from "@/lib/text-fold";
 import type { Chunk } from "./chunk";
 
 const STOP = new Set(("a an the and or is are was in on at to for of with do does you your i me my what how " +
-    "ve veya ile için bir bu şu o ama de da ki mi mu mü mı nasıl neden ne ben sen var yok gibi").split(" "));
+    "ve veya ile için bir bu şu o ama de da ki mi mu mü mı nasıl neden ne ben sen var yok gibi").split(" ").map(foldText));
 
-/** Unicode uyumlu; Türkçe harfler korunur ve sadeleştirilir. */
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+
+/** Unicode uyumlu; büyük/küçük harf ve aksan farkı gözetmez. */
 export function tokenize(text: string): string[] {
-    return text
-        .toLocaleLowerCase("tr-TR")
-        .normalize("NFD")
-        .replace(/\p{M}/gu, "")
-        .replace(/ı/g, "i")
-        .split(/[^\p{L}\p{N}+#]+/u)
+    return foldText(text)
+        .split(/[^\p{L}\p{M}\p{N}+#]+/u)
         .filter((t) => t.length > 1 && !STOP.has(t))
-        // Türkçe ekler için kaba kök: "fiyatın" ve "fiyatlar" -> "fiyat"
-        .map((t) => (t.length > 5 ? t.slice(0, 5) : t));
+        .flatMap((t) => {
+            // Boşluksuz yazılan dillerde kelime sınırı yok: ikili karakter parçaları kullanılır.
+            if (UNSPACED.test(t)) return Array.from({ length: t.length - 1 }, (_, i) => t.slice(i, i + 2));
+            // Türkçe ekler için kaba kök: "fiyatın" ve "fiyatlar" -> "fiyat"
+            return [t.length > 5 ? t.slice(0, 5) : t];
+        });
+}
+
+/** Anahtar kelimelerden herhangi birinin tamamı soruda geçiyor mu? */
+export function matchesKeyword(query: string, keywords: string[]): boolean {
+    const terms = new Set(tokenize(query));
+    return keywords.some((k) => {
+        const parts = tokenize(k);
+        return parts.length > 0 && parts.every((p) => terms.has(p));
+    });
 }
 
 export const chunkKey = (c: { blockId: string; idx: number }) => `${c.blockId}:${c.idx}`;
@@ -42,11 +54,11 @@ export function keywordRank(query: string, chunks: Chunk[], limit = 20): string[
         .map((r) => r.key);
 }
 
-/** Reciprocal Rank Fusion. */
-export function fuse(rankings: string[][], limit: number): string[] {
+/** Reciprocal Rank Fusion. `weight` ile bazı parçalar hafifçe öne alınabilir. */
+export function fuse(rankings: string[][], limit: number, weight: (key: string) => number = () => 1): string[] {
     const scores = new Map<string, number>();
     for (const ranking of rankings) {
-        ranking.forEach((key, i) => scores.set(key, (scores.get(key) || 0) + 1 / (60 + i + 1)));
+        ranking.forEach((key, i) => scores.set(key, (scores.get(key) || 0) + weight(key) / (60 + i + 1)));
     }
     return [...scores].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([k]) => k);
 }

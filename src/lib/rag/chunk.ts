@@ -4,6 +4,7 @@ export interface SourceBlock {
     content: string; // çözülmüş metin
     category: string | null;
     priority: number;
+    keywords: string[]; // kullanıcının "öne çıkar" kelimeleri
 }
 
 export interface Chunk {
