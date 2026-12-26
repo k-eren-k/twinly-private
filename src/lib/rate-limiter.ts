@@ -137,9 +137,9 @@ export async function checkRateLimit(
     ip: string,
     endpoint: string = "default"
 ): Promise<RateLimitResult> {
-    // ALWAYS bypass rate limiting for localhost IPs (local development)
+    // Yalnızca geliştirmede: canlıda "x-forwarded-for: 127.0.0.1" göndermek sınırı kaldırmamalı.
     const localhostIPs = ["127.0.0.1", "::1", "localhost", "::ffff:127.0.0.1"];
-    const isLocalhost = localhostIPs.includes(ip) || ip.startsWith("fp_");
+    const isLocalhost = process.env.NODE_ENV === "development" && (localhostIPs.includes(ip) || ip.startsWith("fp_"));
 
     if (isLocalhost) {
         return {

@@ -49,24 +49,17 @@ export async function trackEvent(
     }
 }
 
-// Save chat message for analytics
-export async function saveChatMessage(
-    username: string,
-    sessionId: string,
-    role: "user" | "assistant",
-    content: string,
-    source: string = "web"
-) {
+// Save one question/answer pair for analytics
+export async function saveChatExchange(username: string, question: string, response: string, source: string = "web") {
     try {
         await prisma.chatMessage.create({
             data: {
                 profileUsername: username,
-                question: role === "user" ? content.substring(0, 500) : "",
-                response: role === "assistant" ? content.substring(0, 2000) : "",
-                source: source,
+                question: question.substring(0, 1000),
+                response: response.substring(0, 5000),
+                source,
             }
         });
-
         return { success: true };
     } catch (error) {
         console.error("Save chat error:", error);

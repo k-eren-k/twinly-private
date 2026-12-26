@@ -7,7 +7,6 @@ import prisma from "@/lib/db";
 import { PublicProfile } from "@/components/profile/PublicProfile";
 import { PageTracker } from "@/components/analytics/PageTracker";
 import { auth } from "@/lib/auth";
-import { decrypt } from "@/lib/encryption";
 import { TEMPLATES } from "@/lib/themes";
 
 interface PageProps {
@@ -27,10 +26,6 @@ async function getPublicProfile(username: string) {
                             orderBy: { order: 'asc' }
                         }
                     }
-                },
-                knowledgeBlocks: {
-                    where: { isActive: true },
-                    orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }]
                 }
             },
         }),
@@ -99,10 +94,6 @@ async function getPublicProfile(username: string) {
             ...p,
             description: p.description ?? undefined,
             imageUrl: p.imageUrl ?? undefined
-        })) || [],
-        knowledgeBlocks: user.knowledgeBlocks.map((kb: any) => ({
-            ...kb,
-            content: decrypt(kb.content)
         })) || [],
         forcedMode,
         customCSS: themeConfigs[template]?.customCSS || null,

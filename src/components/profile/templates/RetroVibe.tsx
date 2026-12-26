@@ -20,8 +20,6 @@ export function RetroVibe({ profile }: { profile: ProfileData }) {
     const [showBooking, setShowBooking] = useState(false);
     const [isChatOpen, setIsChatOpen] = useState(false);
 
-    const knowledgeBlocks = profile.knowledgeBlocks || [];
-
     return (
         <SessionProvider>
             <div className="min-h-screen bg-[#2d1b69] text-white font-sans overflow-x-hidden selection:bg-[#ff00ff] selection:text-white">

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { GeminiProvider } from "@/lib/ai-providers";
 import { decrypt } from "@/lib/encryption";
+import { findChatProfile } from "@/lib/profile-access";
 
 const aiProvider = new GeminiProvider();
 
@@ -14,9 +15,14 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: "Username required" }, { status: 400 });
         }
 
+        const visible = await findChatProfile(username);
+        if (!visible) {
+            return NextResponse.json({ error: "User not found" }, { status: 404 });
+        }
+
         // Get user's knowledge blocks
         const user = await prisma.user.findUnique({
-            where: { username },
+            where: { id: visible.id },
             include: {
                 profile: true,
                 knowledgeBlocks: {
@@ -78,7 +84,9 @@ Respond ONLY with a JSON array of 4 question strings:
                 questions = JSON.parse(jsonMatch[0]);
             }
         } catch {
-            // Fallback questions
+            // Aşağıdaki yedek sorular kullanılır
+        }
+        if (!Array.isArray(questions) || questions.length === 0) {
             questions = [
                 `${user.name || username} hakkında bilgi alabilir miyim?`,
                 "Hangi projelerde çalışıyor?",
