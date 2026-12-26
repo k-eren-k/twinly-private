@@ -50,7 +50,7 @@ function ScrollProgress() {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1.5 bg-transparent z-50 origin-left"
             style={{ scaleX }}
         />
     );
@@ -71,10 +71,10 @@ function JobDetailSkeleton() {
                     {[1, 2, 3, 4, 5].map(i => (
                         <div key={i} className="h-4 w-full bg-zinc-200 dark:bg-zinc-800 rounded animate-pulse" />
                     ))}
-                    <div className="h-64 w-full bg-zinc-200 dark:bg-zinc-800 rounded-2xl animate-pulse mt-8" />
+                    <div className="h-64 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl animate-pulse mt-8" />
                 </div>
                 <div className="lg:col-span-1">
-                    <div className="h-96 w-full bg-zinc-200 dark:bg-zinc-800 rounded-2xl animate-pulse" />
+                    <div className="h-96 w-full bg-zinc-200 dark:bg-zinc-800 rounded-xl animate-pulse" />
                 </div>
             </div>
         </div>
@@ -108,14 +108,14 @@ function CareerDetailContent() {
     };
 
     if (loading) return (
-        <div className="min-h-screen bg-white dark:bg-[#020202]">
+        <div className="min-h-screen bg-white dark:bg-background">
             <PublicNavbar />
             <JobDetailSkeleton />
         </div>
     );
 
     if (!job) return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] flex flex-col items-center justify-center">
+        <div className="min-h-screen bg-white dark:bg-background flex flex-col items-center justify-center">
             <h1 className="text-2xl font-bold mb-4">{t("careersDetail.jobNotFound")}</h1>
             <Link href="/careers"><Button>{t("careersDetail.backToCareers")}</Button></Link>
         </div>
@@ -126,7 +126,7 @@ function CareerDetailContent() {
     const requirementsList = job.requirements ? job.requirements.split('\n') : [];
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 font-sans">
             <ScrollProgress />
             <BackgroundGlow />
             <PublicNavbar />
@@ -210,7 +210,7 @@ function CareerDetailContent() {
 
                             {/* Requirements */}
                             {requirementsList.length > 0 && (
-                                <section className="p-8 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                                <section className="p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                                     <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
                                         <div className="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
                                             <CheckCircle2 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
@@ -238,13 +238,13 @@ function CareerDetailContent() {
                                 className="sticky top-28 space-y-6"
                             >
                                 {/* Application Card */}
-                                <div className="p-8 rounded-[2rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/20 dark:shadow-black/20">
+                                <div className="p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-none dark:shadow-black/20">
                                     <h3 className="text-xl font-bold mb-2">{t("careersDetail.readyApply")}</h3>
                                     <p className="text-sm text-zinc-500 mb-6">
                                         {t("careersDetail.applySubtitle")}
                                     </p>
 
-                                    <Button className="w-full h-12 rounded-xl text-base font-semibold shadow-lg shadow-indigo-500/20 mb-4" asChild>
+                                    <Button className="w-full h-12 rounded-xl text-base font-semibold shadow-lg mb-4" asChild>
                                         <a href={`mailto:careers@twinly.inc?subject=Application for ${job.title}`}>
                                             {t("careersDetail.applyPosition")}
                                             <ChevronRight className="w-4 h-4 ml-2" />
@@ -257,8 +257,8 @@ function CareerDetailContent() {
                                 </div>
 
                                 {/* Hiring Manager Card */}
-                                <div className="p-6 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                                <div className="p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-full bg-lime-400 flex items-center justify-center text-[#0B0B0C] font-bold text-lg shadow-md">
                                         M
                                     </div>
                                     <div>

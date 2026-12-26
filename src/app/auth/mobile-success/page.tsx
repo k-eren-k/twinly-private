@@ -24,7 +24,7 @@ export default async function MobileSuccessPage() {
     const intentUrl = `intent://auth?token=${token}#Intent;scheme=twinly;package=app.blackbeark.twinly;end`;
 
     return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-[#050505] text-white p-6 text-center">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-background text-white p-6 text-center">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mb-6">
                 <svg className="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -36,7 +36,7 @@ export default async function MobileSuccessPage() {
             <div className="flex flex-col gap-4">
                 <a 
                     href={intentUrl}
-                    className="px-6 py-3 bg-white text-black font-bold rounded-full hover:bg-zinc-200 transition"
+                    className="px-6 py-3 bg-lime-400 text-[#0B0B0C] font-bold rounded-full hover:bg-lime-300 transition"
                 >
                     Uygulamaya Dön
                 </a>

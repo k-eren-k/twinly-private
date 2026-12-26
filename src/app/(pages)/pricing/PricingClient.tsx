@@ -191,7 +191,7 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                         <span className="text-zinc-600 dark:text-zinc-400">{t("public.pricing.transparentPricing") || "Transparent and Flexible Pricing"}</span>
                     </motion.div>
 
-                    <h1 className="text-6xl md:text-8xl font-bold tracking-tight mb-8 bg-gradient-to-b from-zinc-900 to-zinc-500 dark:from-white dark:to-zinc-500 bg-clip-text text-transparent">
+                    <h1 className="text-6xl md:text-8xl font-bold tracking-tight mb-8 text-lime-400">
                         {t("public.pricing.chooseYourPlan") || "Choose Your Plan"}
                     </h1>
 
@@ -227,12 +227,12 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: i * 0.1 }}
                             className={`group relative flex flex-col rounded-[50px] p-8 transition-all duration-300 ${plan.popular
-                                ? "bg-white dark:bg-zinc-900 shadow-[0_0_50px_-12px_rgba(139,92,246,0.3)] border-2 border-violet-500 ring-4 ring-violet-500/5 scale-105 z-10"
-                                : "bg-white/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 backdrop-blur-sm"
+                                ? "bg-white dark:bg-zinc-900 shadow-none border-2 border-violet-500 ring-4 ring-violet-500/5 scale-105 z-10"
+                                : "bg-white/50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 "
                                 }`}
                         >
                             {plan.popular && (
-                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-violet-600 text-white px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">
+                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-violet-600 text-[#0B0B0C] px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">
                                     {t("public.pricing.mostPopular") || "En Popüler"}
                                 </div>
                             )}
@@ -313,7 +313,7 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                                             className={`w-full h-12 rounded-xl font-semibold transition-all mb-10 ${isCurrent
                                                 ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 border border-zinc-200 dark:border-zinc-700 cursor-not-allowed"
                                                 : plan.popular
-                                                    ? "bg-violet-600 hover:bg-violet-700 text-white shadow-lg shadow-violet-500/20"
+                                                    ? "bg-violet-600 hover:bg-violet-700 text-white shadow-lg"
                                                     : "bg-zinc-900 dark:bg-white text-white dark:text-black hover:opacity-90"
                                                 }`}
                                         >
@@ -355,7 +355,7 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="mb-40 overflow-hidden rounded-[40px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 backdrop-blur-md shadow-xl"
+                    className="mb-40 overflow-hidden rounded-[40px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50  shadow-none"
                 >
                     <div className="p-8 md:p-12">
                         <h2 className="text-3xl font-bold mb-10 text-center">{t("public.pricing.detailedComparison") || "Detailed Comparison"}</h2>
@@ -402,9 +402,9 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
 
                 {/* --- BENTO TRUST SECTION --- */}
                 <div className="mt-40 grid grid-cols-1 md:grid-cols-12 gap-4">
-                    <div className="md:col-span-7 p-8 rounded-[2rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between overflow-hidden relative group">
+                    <div className="md:col-span-7 p-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between overflow-hidden relative group">
                         <div className="relative z-10">
-                            <div className="w-12 h-12 bg-violet-500/10 rounded-2xl flex items-center justify-center mb-6 border border-violet-500/20 text-violet-600">
+                            <div className="w-12 h-12 bg-violet-500/10 rounded-xl flex items-center justify-center mb-6 border border-violet-500/20 text-violet-600">
                                 <Lock className="w-6 h-6" />
                             </div>
                             <h4 className="text-3xl font-bold mb-4 tracking-tight">{t("public.pricing.securityTitle") || "AES-256 Data Protection"}</h4>
@@ -417,7 +417,7 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                         </div>
                     </div>
 
-                    <div className="md:col-span-5 p-8 rounded-[2rem] bg-violet-600 text-white flex flex-col items-center justify-center text-center relative overflow-hidden shadow-2xl shadow-violet-500/20">
+                    <div className="md:col-span-5 p-8 rounded-xl bg-violet-600 text-[#0B0B0C] flex flex-col items-center justify-center text-center relative overflow-hidden shadow-none">
                         <motion.div
                             animate={{ opacity: [0.5, 1, 0.5] }}
                             transition={{ duration: 4, repeat: Infinity }}
@@ -428,8 +428,8 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                         <div className="text-sm font-bold uppercase tracking-[0.2em] opacity-80 text-violet-100">{t("public.pricing.uptimeTitle") || "Uptime Guarantee"}</div>
                     </div>
 
-                    <div className="md:col-span-5 p-8 rounded-[2rem] bg-zinc-100 dark:bg-zinc-800/50 flex items-center gap-6 border border-zinc-200 dark:border-zinc-800">
-                        <div className="w-14 h-14 bg-white dark:bg-zinc-900 rounded-2xl shadow-sm flex items-center justify-center shrink-0">
+                    <div className="md:col-span-5 p-8 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 flex items-center gap-6 border border-zinc-200 dark:border-zinc-800">
+                        <div className="w-14 h-14 bg-white dark:bg-zinc-900 rounded-xl shadow-sm flex items-center justify-center shrink-0">
                             <Globe className="w-7 h-7 text-indigo-500" />
                         </div>
                         <div>
@@ -438,12 +438,12 @@ function PricingContent({ currentPlan = "free" }: { currentPlan?: string }) {
                         </div>
                     </div>
 
-                    <div className="md:col-span-7 p-8 rounded-[2rem] bg-zinc-900 dark:bg-zinc-100 text-white dark:text-black flex items-center justify-between group cursor-pointer overflow-hidden">
+                    <div className="md:col-span-7 p-8 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-black flex items-center justify-between group cursor-pointer overflow-hidden">
                         <div className="flex flex-col">
                             <span className="text-sm font-medium opacity-60">{t("public.pricing.moreInfo") || "Need more?"}</span>
                             <span className="text-2xl font-bold tracking-tight">{t("public.pricing.contactCorporate") || "Contact for Corporate Solutions"}</span>
                         </div>
-                        <div className="w-12 h-12 rounded-full bg-white dark:bg-black flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 rounded-full bg-white dark:bg-black flex items-center justify-center transition-transform">
                             <ArrowRight className="w-5 h-5 text-black dark:text-white" />
                         </div>
                     </div>

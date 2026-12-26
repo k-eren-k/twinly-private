@@ -29,7 +29,7 @@ export function AvailabilityHeader({ saving, onSave }: AvailabilityHeaderProps) 
             <Button
                 onClick={onSave}
                 disabled={saving}
-                className="rounded-full h-12 px-8 bg-zinc-900 dark:bg-white text-white dark:text-black font-bold hover:scale-105 transition-transform shadow-xl shadow-zinc-900/20 dark:shadow-white/10"
+                className="rounded-full h-12 px-8 bg-zinc-900 dark:bg-white text-white dark:text-black font-bold transition-transform shadow-none dark:shadow-white/10"
             >
                 {saving ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <Save className="w-5 h-5 mr-2" />}
                 {t("availability.saveChanges")}

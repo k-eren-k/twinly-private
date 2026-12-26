@@ -119,7 +119,7 @@ export function KnowledgeTemplates({ onTemplateApply, currentBlockCount, maxBloc
             name: t("knowledge.templates.freelancer.name"),
             description: t("knowledge.templates.freelancer.desc"),
             icon: <Briefcase className="w-5 h-5" />,
-            color: "from-amber-500 to-orange-500",
+            color: "from-amber-500 to-lime-500",
             blocks: [
                 {
                     title: t("knowledge.templates.freelancer.blocks.services"),
@@ -285,7 +285,7 @@ export function KnowledgeTemplates({ onTemplateApply, currentBlockCount, maxBloc
                         onClick={() => handleApply(template)}
                         disabled={isApplying}
                         className={cn(
-                            "relative p-4 rounded-2xl border text-left transition-all",
+                            "relative p-4 rounded-xl border text-left transition-all",
                             "border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700",
                             "bg-white dark:bg-zinc-900",
                             isApplying && selectedTemplate === template.id && "opacity-70"

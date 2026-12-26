@@ -102,7 +102,7 @@ export function VelvetShadow({ profile }: { profile: ProfileData }) {
                     <div className="absolute top-8 left-8 w-32 h-32 border-l border-t border-[#daa520]/20" />
                     <div className="absolute top-8 right-8 w-32 h-32 border-r border-t border-[#daa520]/20" />
                     <Diamond className="absolute top-1/4 left-1/4 w-4 h-4 text-[#daa520]/20 floating" style={{ animationDelay: '0s' }} />
-                    <div className="absolute top-1/4 right-1/3 w-64 h-64 rounded-full bg-gradient-to-br from-purple-900/20 to-transparent blur-3xl" />
+                    <div className="absolute top-1/4 right-1/3 w-64 h-64 rounded-full bg-gradient-to-br from-o-purple-900/20 to-transparent blur-3xl" />
                 </div>
 
                 {/* Header */}
@@ -137,13 +137,13 @@ export function VelvetShadow({ profile }: { profile: ProfileData }) {
                             </h1>
 
                             {profile.headline && (
-                                <p className="text-zinc-400 text-[11px] sm:text-xs tracking-[0.2em] uppercase mb-8 font-light">
+                                <p className="text-o-zinc-400 text-[11px] sm:text-xs tracking-[0.2em] uppercase mb-8 font-light">
                                     {profile.headline}
                                 </p>
                             )}
 
                             {profile.bio && (
-                                <p className="font-serif text-xl md:text-2xl text-zinc-300 italic leading-relaxed max-w-lg mx-auto mb-10">
+                                <p className="font-serif text-xl md:text-2xl text-o-zinc-300 italic leading-relaxed max-w-lg mx-auto mb-10">
                                     "{profile.bio}"
                                 </p>
                             )}
@@ -174,7 +174,7 @@ export function VelvetShadow({ profile }: { profile: ProfileData }) {
                                             {link.title.toUpperCase()}
                                         </span>
                                     </div>
-                                    <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-[#daa520] group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" />
+                                    <ArrowUpRight className="w-4 h-4 text-o-zinc-600 group-hover:text-[#daa520] group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" />
                                 </a>
                             ))}
                         </div>
@@ -199,7 +199,7 @@ export function VelvetShadow({ profile }: { profile: ProfileData }) {
                     <Button
                         onClick={toggleChat}
                         className={`w-16 h-16 rounded-full shadow-2xl transition-all duration-500 ${isChatOpen
-                            ? 'bg-zinc-900 border border-[#daa520] text-[#daa520] rotate-90'
+                            ? 'bg-o-zinc-900 border border-[#daa520] text-[#daa520] rotate-90'
                             : 'bg-gradient-to-r from-[#b8860b] to-[#daa520] text-[#0d0812] hover:scale-110 hover:shadow-[0_0_30px_rgba(218,165,32,0.5)]'
                             }`}
                     >
@@ -224,10 +224,10 @@ export function VelvetShadow({ profile }: { profile: ProfileData }) {
                                     </div>
                                     <div>
                                         <p className="text-xs font-bold text-[#daa520] tracking-widest uppercase">Concierge</p>
-                                        <p className="text-[10px] text-zinc-500 uppercase tracking-tighter font-medium">Secure Line Active</p>
+                                        <p className="text-[10px] text-o-zinc-500 uppercase tracking-tighter font-medium">Secure Line Active</p>
                                     </div>
                                 </div>
-                                <button onClick={toggleChat} className="sm:hidden p-2 text-zinc-400">
+                                <button onClick={toggleChat} className="sm:hidden p-2 text-o-zinc-400">
                                     <X className="w-6 h-6" />
                                 </button>
                             </div>

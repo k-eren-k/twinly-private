@@ -74,7 +74,7 @@ export function LanguageSelector({ variant = "default", className }: LanguageSel
                 sideOffset={8}
                 // MENÜ KISMI (Yeni Dar/Slim Yapı Korundu):
                 // w-[230px] (dar), rounded-[24px] (yumuşak), p-1.5 (kompakt)
-                className="w-[230px] p-1.5 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] rounded-[24px]"
+                className="w-[230px] p-1.5 bg-white/95 dark:bg-zinc-950/95  border border-black/5 dark:border-white/10 shadow-none rounded-[24px]"
             >
                 <div className="px-3 py-2 flex items-center justify-between opacity-50">
                     <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">

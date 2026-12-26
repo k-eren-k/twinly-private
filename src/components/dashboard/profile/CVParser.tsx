@@ -167,7 +167,7 @@ export function CVParser({ onProfileParsed }: CVParserProps) {
                     onDrop={handleDrop}
                     onClick={() => !isAnalyzing && fileInputRef.current?.click()}
                     className={cn(
-                        "relative overflow-hidden rounded-2xl border-2 border-dashed p-6 cursor-pointer transition-all",
+                        "relative overflow-hidden rounded-xl border-2 border-dashed p-6 cursor-pointer transition-all",
                         isDragOver
                             ? "border-purple-500 bg-purple-50/50 dark:bg-purple-900/10"
                             : "border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700",
@@ -214,7 +214,7 @@ export function CVParser({ onProfileParsed }: CVParserProps) {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
+                        className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
                     >
                         {/* Header */}
                         <div className="p-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
@@ -318,7 +318,7 @@ export function CVParser({ onProfileParsed }: CVParserProps) {
                             <Button
                                 onClick={applyToProfile}
                                 disabled={isApplying}
-                                className="w-full rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold"
+                                className="w-full rounded-xl bg-lime-400 text-[#0B0B0C] font-bold"
                             >
                                 {isApplying ? (
                                     <Loader2 className="w-4 h-4 animate-spin mr-2" />

@@ -173,7 +173,7 @@ export function AvatarUpload({ currentAvatarUrl, onUploadComplete, className }: 
                             <img
                                 src={previewUrl}
                                 alt="Preview"
-                                className="w-full h-full object-cover rounded-full border-4 border-white dark:border-zinc-800 shadow-xl"
+                                className="w-full h-full object-cover rounded-full border-4 border-white dark:border-zinc-800 shadow-none"
                             />
                             {isProcessing && (
                                 <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center">
@@ -233,7 +233,7 @@ export function AvatarUpload({ currentAvatarUrl, onUploadComplete, className }: 
                                 size="sm"
                                 onClick={handleUpload}
                                 disabled={isUploading || isProcessing || compressedSize > 10}
-                                className="rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600"
+                                className="rounded-full bg-emerald-500"
                             >
                                 {isUploading ? (
                                     <Loader2 className="w-4 h-4 mr-1 animate-spin" />

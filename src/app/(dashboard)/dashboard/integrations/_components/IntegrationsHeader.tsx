@@ -13,7 +13,7 @@ export function IntegrationsHeader({ connectedCount }: IntegrationsHeaderProps) 
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-900 text-white shadow-xl dark:bg-white dark:text-black">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-none dark:bg-white dark:text-black">
                         <Plug className="h-6 w-6" />
                     </div>
                     <h1 className="text-4xl font-black tracking-tight text-zinc-900 dark:text-white">{t("integrations.title")}</h1>

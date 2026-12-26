@@ -18,7 +18,7 @@ const cn = (...classes: (string | undefined | null | false)[]) => classes.filter
 
 function ModernBackground() {
     return (
-        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-[#050505] transition-colors duration-500">
+        <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden bg-zinc-50/50 dark:bg-background transition-colors duration-500">
             <div
                 className="absolute inset-0 opacity-[0.3] dark:opacity-[0.15]"
                 style={{
@@ -58,7 +58,7 @@ function SpotlightCard({ children, className = "", variant = "neutral" }: { chil
             onMouseEnter={() => setOpacity(1)}
             onMouseLeave={() => setOpacity(0)}
             className={cn(
-                "relative overflow-hidden rounded-[2rem] transition-all duration-300 border backdrop-blur-md",
+                "relative overflow-hidden rounded-xl transition-all duration-300 border ",
                 variant === "neutral" && "bg-white/60 dark:bg-zinc-900/40 border-zinc-200/50 dark:border-white/10",
                 variant === "success" && "bg-emerald-50/50 dark:bg-emerald-950/10 border-emerald-100/50 dark:border-emerald-900/30",
                 variant === "danger" && "bg-rose-50/50 dark:bg-rose-950/10 border-rose-100/50 dark:border-rose-900/30",
@@ -102,7 +102,7 @@ function AcceptableUseContent() {
         {
             category: t("public.acceptableUse.prohibited.harmful.category"),
             icon: AlertTriangle,
-            color: "text-orange-500",
+            color: "text-lime-500",
             items: (tObj("public.acceptableUse.prohibited.harmful.items") as string[] | undefined) ?? []
         },
         {
@@ -144,12 +144,12 @@ function AcceptableUseContent() {
                         </Link>
 
                         <div className="flex justify-center mb-6">
-                            <div className="p-3 rounded-2xl bg-indigo-100/50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800">
+                            <div className="p-3 rounded-xl bg-indigo-100/50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800">
                                 <Shield className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
                             </div>
                         </div>
 
-                        <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-zinc-900 to-zinc-500 dark:from-white dark:to-zinc-500">
+                        <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-lime-400">
                             {t("public.acceptableUse.title")}
                         </h1>
                         <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
@@ -163,7 +163,7 @@ function AcceptableUseContent() {
                     <motion.div
                         initial={{ y: -20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        className="p-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 shadow-lg flex items-center gap-1 overflow-x-auto max-w-full"
+                        className="p-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80  border border-zinc-200 dark:border-zinc-800 shadow-lg flex items-center gap-1 overflow-x-auto max-w-full"
                     >
                         {[
                             { id: "#acceptable", label: t("public.acceptableUse.nav.dos"), icon: CheckCircle2, color: "text-emerald-500" },
@@ -195,7 +195,7 @@ function AcceptableUseContent() {
                             {acceptableUse.map((use, idx) => (
                                 <SpotlightCard key={idx} variant="success" className="p-8 group">
                                     <div className="flex items-start gap-6">
-                                        <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                        <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center transition-transform duration-300">
                                             <use.icon className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
                                         </div>
                                         <div>

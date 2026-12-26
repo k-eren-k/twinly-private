@@ -52,7 +52,7 @@ export function PublicNavbar() {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme, forcedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const { t } = useLanguage();
   const { data: session, status: sessionStatus } = useSession();
@@ -101,9 +101,9 @@ export function PublicNavbar() {
           }}
           className={cn(
             "pointer-events-auto relative flex items-center justify-between transition-all duration-500 ease-out",
-            "backdrop-blur-xl",
+            "",
             isScrolled
-              ? "mx-2 sm:mx-4 bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-white/10 p-2 pr-3 shadow-2xl rounded-full max-w-[960px] w-[calc(100%-16px)] sm:w-full"
+              ? "mx-2 sm:mx-4 bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-white/10 p-2 pr-3 shadow-none rounded-full max-w-[960px] w-[calc(100%-16px)] sm:w-full"
               : "px-6 py-2 bg-transparent border-transparent max-w-[1400px] w-full"
           )}
         >
@@ -156,13 +156,17 @@ export function PublicNavbar() {
             )}>
               <LanguageSelector variant="minimal" />
 
-              <div className="w-[1px] h-4 mx-1 bg-zinc-300 dark:bg-zinc-700 transition-colors duration-300" />
+              {!forcedTheme && (
+                <>
+                  <div className="w-[1px] h-4 mx-1 bg-zinc-300 dark:bg-zinc-700 transition-colors duration-300" />
 
-              <SettingsButton
-                icon={!mounted ? Sun : (isDark ? Sun : Moon)}
-                onClick={() => setTheme(isDark ? "light" : "dark")}
-                isScrolled={isScrolled}
-              />
+                  <SettingsButton
+                    icon={!mounted ? Sun : (isDark ? Sun : Moon)}
+                    onClick={() => setTheme(isDark ? "light" : "dark")}
+                    isScrolled={isScrolled}
+                  />
+                </>
+              )}
             </div>
 
             {/* Auth Dependent Section (Desktop vs Mobile specific actions) */}
@@ -177,18 +181,13 @@ export function PublicNavbar() {
                   <MagneticButton>
                     <Link href="/start" className="relative group block">
                       <button className={cn(
-                        "relative rounded-full px-5 py-2.5 text-sm font-bold flex items-center gap-2 overflow-hidden transition-all duration-300",
-                        "text-white shadow-xl hover:shadow-2xl hover:scale-105"
+                        "relative rounded-[10px] px-5 py-2.5 text-sm font-semibold flex items-center gap-2 overflow-hidden transition-colors duration-200",
+                        "bg-lime-400 text-[#0B0B0C] hover:bg-lime-300"
                       )}>
-                        <div
-                          className="absolute inset-0 z-0 bg-cover bg-center"
-                          style={{ backgroundImage: 'url("/images/turkey_background.png")' }}
-                        />
-                        <div className="absolute inset-0 z-1 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
-                        <span className="relative z-10 drop-shadow-md">{t("public.nav.getStarted") || "Get Started"}</span>
-                        <ArrowRight className="w-3.5 h-3.5 relative z-10 transition-transform duration-300 group-hover:translate-x-1 drop-shadow-md" />
+                        <span className="relative z-10">{t("public.nav.getStarted") || "Get Started"}</span>
+                        <ArrowRight className="w-3.5 h-3.5 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
                         <motion.div
-                          className="absolute inset-0 z-2 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                          className="absolute inset-0 z-2 bg-transparent"
                           initial={{ x: "-100%" }}
                           whileHover={{ x: "100%" }}
                           transition={{ duration: 0.6, ease: "easeInOut" }}
@@ -204,7 +203,7 @@ export function PublicNavbar() {
                     {t("public.nav.login") || "Log in"}
                   </Link>
                   <Link href="/start">
-                    <button className="rounded-full px-4 py-1.5 text-xs font-black text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-500/20">
+                    <button className="rounded-full px-4 py-1.5 text-xs font-black text-[#0B0B0C] bg-indigo-600 hover:bg-indigo-700 transition-all shadow-md">
                       {t("public.nav.getStarted") || "Start"}
                     </button>
                   </Link>
@@ -217,7 +216,7 @@ export function PublicNavbar() {
                   {/* Panel Button: Hidden on xs/mobile, visible on sm and up */}
                   <Link href="/dashboard" className="hidden sm:block">
                     <button className={cn(
-                      "relative rounded-full px-5 py-2.5 text-sm font-semibold flex items-center gap-2 overflow-hidden bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95"
+                      "relative rounded-full px-5 py-2.5 text-sm font-semibold flex items-center gap-2 overflow-hidden bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 transition-all duration-300 shadow-none hover:shadow-none"
                     )}>
                       <LayoutDashboard className="w-4 h-4" />
                       <span className="relative z-10">{t("public.nav.dashboard") || "Dashboard"}</span>
@@ -226,7 +225,7 @@ export function PublicNavbar() {
 
                   {/* Panel Button for mobile view */}
                   <Link href="/dashboard" className="block sm:hidden">
-                    <button className="rounded-full px-3 py-1.5 text-xs font-black flex items-center gap-1.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 active:scale-95 transition-all shadow-md">
+                    <button className="rounded-full px-3 py-1.5 text-xs font-black flex items-center gap-1.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 transition-all shadow-md">
                       <LayoutDashboard className="w-3.5 h-3.5" />
                       <span>Panel</span>
                     </button>
@@ -235,10 +234,10 @@ export function PublicNavbar() {
                   {/* User Profile Avatar Link */}
                   <Link href="/dashboard/profile" className="relative group shrink-0">
                     <Avatar className={cn(
-                      "h-8 w-8 sm:h-9 sm:w-9 border-2 border-zinc-200 dark:border-zinc-800 transition-all duration-300 group-hover:scale-110 group-active:scale-95"
+                      "h-8 w-8 sm:h-9 sm:w-9 border-2 border-zinc-200 dark:border-zinc-800 transition-all duration-300 group-active:scale-95"
                     )}>
                       <AvatarImage src={session?.user?.image || ""} className="object-cover" />
-                      <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-bold">
+                      <AvatarFallback className="bg-lime-400 text-[#0B0B0C] text-xs font-bold">
                         {session?.user?.name?.charAt(0)?.toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -267,7 +266,6 @@ export function PublicNavbar() {
           <MobileMenu
             onClose={() => setMobileMenuOpen(false)}
             mounted={mounted}
-            theme={theme}
             setTheme={setTheme}
             session={session}
             isAuthenticated={isAuthenticated}
@@ -342,10 +340,10 @@ function NavPill({ label, href }: { label: string, href: string, isScrolled: boo
   );
 }
 
-function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticated }: any) {
+function MobileMenu({ onClose, mounted, setTheme, session, isAuthenticated }: any) {
   const { t, language } = useLanguage();
   const { logoUrl, siteTitle } = useBranding();
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme, forcedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
   const links = [
@@ -361,7 +359,7 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
       href: "/features", 
       icon: Zap,
       description: language === 'tr' ? 'Güçlü özelliklerimizi keşfedin' : 'Explore our powerful features',
-      gradient: 'from-amber-500/10 to-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20'
+      gradient: 'from-lime-500/10 to-lime-500/10 text-lime-600 dark:text-lime-400 border-lime-500/20'
     },
     { 
       label: t("public.nav.about") || "About", 
@@ -385,7 +383,7 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[110] h-[100dvh] w-full bg-zinc-950/40 backdrop-blur-xl flex justify-end"
+      className="fixed inset-0 z-[110] h-[100dvh] w-full bg-zinc-950/40  flex justify-end"
     >
       {/* Background Interactive Mesh overlay */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-40 dark:opacity-20 bg-[radial-gradient(circle_at_100%_0%,rgba(99,102,241,0.25),transparent_40%),radial-gradient(circle_at_0%_100%,rgba(168,85,247,0.15),transparent_50%)]" />
@@ -396,11 +394,11 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
         animate={{ x: 0, opacity: 1 }}
         exit={{ x: "100%", opacity: 0.9 }}
         transition={{ type: "spring", damping: 26, stiffness: 220 }}
-        className="w-full max-w-[440px] h-full bg-white/95 dark:bg-zinc-950/95 border-l border-zinc-200/50 dark:border-white/10 shadow-2xl flex flex-col justify-between relative z-10 overflow-y-auto"
+        className="w-full max-w-[440px] h-full bg-white/95 dark:bg-zinc-950/95 border-l border-zinc-200/50 dark:border-white/10 shadow-none flex flex-col justify-between relative z-10 overflow-y-auto"
       >
         <div>
           {/* Header */}
-          <div className="p-5 flex justify-between items-center border-b border-zinc-100 dark:border-white/5 bg-white/50 dark:bg-zinc-950/50 backdrop-blur-md sticky top-0 z-20">
+          <div className="p-5 flex justify-between items-center border-b border-zinc-100 dark:border-white/5 bg-white/50 dark:bg-zinc-950/50  sticky top-0 z-20">
             <Link href="/" onClick={onClose} className="flex items-center gap-2.5 font-black text-xl tracking-tight text-zinc-900 dark:text-white">
               <Image
                 src={logoUrl || "/logo.png"}
@@ -439,11 +437,11 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
                     <Link
                       href={item.href}
                       onClick={onClose}
-                      className="group flex items-center justify-between p-3.5 rounded-3xl bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900/40 dark:hover:bg-zinc-900/90 border border-zinc-200/30 dark:border-white/5 transition-all duration-300 hover:scale-[1.01]"
+                      className="group flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900/40 dark:hover:bg-zinc-900/90 border border-zinc-200/30 dark:border-white/5 transition-all duration-300"
                     >
                       <div className="flex items-center gap-3.5">
                         <div className={cn(
-                          "w-10 h-10 rounded-2xl flex items-center justify-center border bg-gradient-to-br shadow-inner transition-transform duration-300 group-hover:scale-110",
+                          "w-10 h-10 rounded-xl flex items-center justify-center border bg-gradient-to-br shadow-inner transition-transform duration-300",
                           item.gradient
                         )}>
                           <IconComponent className="w-5 h-5" />
@@ -471,49 +469,46 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.3 }}
-          className="p-5 border-t border-zinc-100 dark:border-white/5 bg-zinc-50/70 dark:bg-zinc-900/30 backdrop-blur-md"
+          className="p-5 border-t border-zinc-100 dark:border-white/5 bg-zinc-50/70 dark:bg-zinc-900/30 "
         >
           {/* Quick Controls: Theme & Language */}
-          <div className="grid grid-cols-2 gap-3 mb-6">
+          <div className={cn("grid gap-3 mb-6", forcedTheme ? "grid-cols-1" : "grid-cols-2")}>
             <div className="flex items-center justify-center bg-white dark:bg-zinc-900 rounded-full border border-zinc-200/50 dark:border-white/5 p-1 shadow-sm">
               <LanguageSelector variant="minimal" />
             </div>
 
-            <button
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className="flex items-center justify-center gap-2 h-[42px] bg-white dark:bg-zinc-900 rounded-full border border-zinc-200/50 dark:border-white/5 p-2 font-bold text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-sm active:scale-95"
-            >
-              {isDark ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-indigo-500" />}
-              <span>{isDark ? (language === 'tr' ? 'Açık' : 'Light') : (language === 'tr' ? 'Koyu' : 'Dark')}</span>
-            </button>
+            {!forcedTheme && (
+              <button
+                onClick={() => setTheme(isDark ? "light" : "dark")}
+                className="flex items-center justify-center gap-2 h-[42px] bg-white dark:bg-zinc-900 rounded-full border border-zinc-200/50 dark:border-white/5 p-2 font-bold text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-sm"
+              >
+                {isDark ? <Sun className="w-4 h-4 text-lime-500" /> : <Moon className="w-4 h-4 text-indigo-500" />}
+                <span>{isDark ? (language === 'tr' ? 'Açık' : 'Light') : (language === 'tr' ? 'Koyu' : 'Dark')}</span>
+              </button>
+            )}
           </div>
 
           {/* User Auth Dependent Section */}
           {!isAuthenticated ? (
             <div className="flex flex-col gap-3">
-              <Link href="/start" onClick={onClose} className="relative group overflow-hidden flex items-center justify-center h-13 rounded-full text-white font-extrabold shadow-lg shadow-indigo-500/25 text-sm transition-all duration-300 hover:scale-[1.02] active:scale-95">
-                <div
-                  className="absolute inset-0 z-0 bg-cover bg-center"
-                  style={{ backgroundImage: 'url("/images/turkey_background.png")' }}
-                />
-                <div className="absolute inset-0 z-1 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
+              <Link href="/start" onClick={onClose} className="relative group overflow-hidden flex items-center justify-center h-13 rounded-full text-white font-extrabold shadow-lg text-sm transition-all duration-300">
                 <span className="relative z-10 flex items-center gap-1.5">
                   {t("public.nav.getStarted") || "Get Started"}
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
               
-              <Link href="/auth/login" onClick={onClose} className="flex items-center justify-center h-13 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/10 font-bold text-zinc-900 dark:text-white hover:bg-zinc-50 dark:hover:bg-zinc-800/80 transition-all text-sm active:scale-95">
+              <Link href="/auth/login" onClick={onClose} className="flex items-center justify-center h-13 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200/60 dark:border-white/10 font-bold text-zinc-900 dark:text-white hover:bg-zinc-50 dark:hover:bg-zinc-800/80 transition-all text-sm">
                 {t("public.nav.login") || "Log in"}
               </Link>
             </div>
           ) : (
             <div className="flex flex-col gap-3.5">
               {/* User Identity Mini Card */}
-              <div className="flex items-center gap-3.5 p-3.5 bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/60 dark:border-white/10 shadow-sm">
+              <div className="flex items-center gap-3.5 p-3.5 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/60 dark:border-white/10 shadow-sm">
                 <Avatar className="h-11 w-11 border border-zinc-200/80 dark:border-zinc-800">
                   <AvatarImage src={session?.user?.image || ""} className="object-cover" />
-                  <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-bold text-sm">
+                  <AvatarFallback className="bg-lime-400 text-[#0B0B0C] font-bold text-sm">
                     {session?.user?.name?.charAt(0)?.toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
@@ -525,7 +520,7 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
 
               {/* Panel & Sign Out Controls */}
               <div className="grid grid-cols-5 gap-2.5">
-                <Link href="/dashboard" onClick={onClose} className="col-span-4 flex items-center justify-center gap-2 h-13 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-extrabold text-sm hover:opacity-90 active:scale-95 transition-all shadow-md">
+                <Link href="/dashboard" onClick={onClose} className="col-span-4 flex items-center justify-center gap-2 h-13 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-extrabold text-sm hover:opacity-90 transition-all shadow-md">
                   <LayoutDashboard className="w-4 h-4" />
                   <span>{t("public.nav.dashboard") || "Dashboard"}</span>
                 </Link>
@@ -535,7 +530,7 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
                     onClose();
                     signOut({ redirectTo: "/" });
                   }}
-                  className="col-span-1 flex items-center justify-center h-13 rounded-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-600 dark:text-red-400 active:scale-95 transition-all"
+                  className="col-span-1 flex items-center justify-center h-13 rounded-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-600 dark:text-red-400 transition-all"
                   title={language === 'tr' ? 'Çıkış Yap' : 'Sign out'}
                 >
                   <LogOut className="w-4 h-4" />

@@ -75,13 +75,13 @@ export function UpcomingSchedule({ appointments }: UpcomingScheduleProps) {
                                         hidden: { opacity: 0, x: -10 },
                                         visible: { opacity: 1, x: 0 }
                                     } as Variants}
-                                    className="group flex flex-col sm:flex-row sm:items-center gap-5 p-4 rounded-[24px] bg-white dark:bg-[#121212] border border-zinc-200/60 dark:border-zinc-800 hover:border-emerald-500/30 hover:shadow-lg dark:hover:shadow-emerald-900/10 transition-all duration-300"
+                                    className="group flex flex-col sm:flex-row sm:items-center gap-5 p-4 rounded-[24px] bg-white dark:bg-[#121212] border border-zinc-200/60 dark:border-zinc-800 hover:border-emerald-500/30 hover:shadow-lg transition-all duration-300"
                                 >
                                     {/* Date Box */}
                                     <div className={cn(
                                         "flex sm:flex-col items-center justify-center sm:w-20 h-16 sm:h-20 rounded-[20px] border transition-all gap-2 sm:gap-0 px-4 sm:px-0 shrink-0",
                                         isToday
-                                            ? "bg-emerald-500 text-white border-emerald-500 shadow-lg shadow-emerald-500/20"
+                                            ? "bg-emerald-500 text-white border-emerald-500 shadow-lg"
                                             : "bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20 group-hover:border-emerald-200 dark:group-hover:border-emerald-800"
                                     )}>
                                         <span className={cn(

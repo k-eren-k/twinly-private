@@ -142,29 +142,29 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
     };
 
     return (
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex">
+        <div className="w-full">
             {/* Sidebar */}
             <AdminSidebar />
 
             {/* Main Content */}
             <main className="flex-1 p-8">
-                <Link href="/admin/tickets" className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 mb-6 transition-colors">
+                <Link href="/admin/tickets" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-zinc-900 dark:hover:text-foreground mb-6 transition-colors">
                     <ArrowLeft className="w-4 h-4" />
                     Back to Tickets
                 </Link>
 
                 {loading ? (
-                    <div className="p-8 text-center text-zinc-500">Loading...</div>
+                    <div className="p-8 text-center text-muted-foreground">Loading...</div>
                 ) : !ticket ? (
-                    <div className="p-8 text-center text-zinc-500">Ticket not found</div>
+                    <div className="p-8 text-center text-muted-foreground">Ticket not found</div>
                 ) : (
                     <div className="grid grid-cols-3 gap-6">
                         {/* Main Content - Messages */}
                         <div className="col-span-2 space-y-6">
-                            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
-                                <div className="p-5 border-b border-zinc-200 dark:border-zinc-800">
+                            <div className="rounded-xl bg-white dark:bg-card border border-zinc-200 dark:border-border overflow-hidden">
+                                <div className="p-5 border-b border-zinc-200 dark:border-border">
                                     <h1 className="text-xl font-bold">{ticket.subject}</h1>
-                                    <p className="text-sm text-zinc-500">
+                                    <p className="text-sm text-muted-foreground">
                                         From: {ticket.user?.name || ticket.guestName} ({ticket.user?.email || ticket.guestEmail})
                                     </p>
                                 </div>
@@ -176,12 +176,12 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                                             key={message.id}
                                             className={`flex ${message.isAdmin ? "justify-end" : "justify-start"}`}
                                         >
-                                            <div className={`max-w-[80%] p-4 rounded-2xl ${message.isAdmin
+                                            <div className={`max-w-[80%] p-4 rounded-xl ${message.isAdmin
                                                 ? "bg-indigo-600 text-white"
                                                 : "bg-zinc-100 dark:bg-zinc-800"
                                                 }`}>
                                                 <p className="text-sm">{message.content}</p>
-                                                <p className={`text-xs mt-2 ${message.isAdmin ? "text-indigo-200" : "text-zinc-500"}`}>
+                                                <p className={`text-xs mt-2 ${message.isAdmin ? "text-indigo-200" : "text-muted-foreground"}`}>
                                                     {message.senderName} • {new Date(message.createdAt).toLocaleString()}
                                                 </p>
                                             </div>
@@ -191,20 +191,20 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
 
                                 {/* Reply Box */}
                                 {ticket.status !== "closed" && (
-                                    <div className="p-4 border-t border-zinc-200 dark:border-zinc-800">
+                                    <div className="p-4 border-t border-zinc-200 dark:border-border">
                                         <div className="flex gap-3">
                                             <input
                                                 type="text"
                                                 value={reply}
                                                 onChange={(e) => setReply(e.target.value)}
                                                 placeholder="Type your reply..."
-                                                className="flex-1 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                                className="flex-1 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-border bg-white dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                                                 onKeyDown={(e) => e.key === "Enter" && sendReply()}
                                             />
                                             <button
                                                 onClick={sendReply}
                                                 disabled={sending || !reply.trim()}
-                                                className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+                                                className="px-4 py-2.5 rounded-xl bg-indigo-600 text-[#0B0B0C] font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
                                             >
                                                 <Send className="w-4 h-4" />
                                                 {sending ? "Sending..." : "Send"}
@@ -218,33 +218,33 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                         {/* Sidebar - Details */}
                         <div className="space-y-4">
                             {/* Status Card */}
-                            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
+                            <div className="rounded-xl bg-white dark:bg-card border border-zinc-200 dark:border-border p-5">
                                 <h3 className="font-semibold mb-4">Ticket Details</h3>
 
                                 <div className="space-y-3">
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-zinc-500">Status</span>
+                                        <span className="text-sm text-muted-foreground">Status</span>
                                         <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${statusColors[ticket.status]}`}>
                                             {getStatusText(ticket.status)}
                                         </span>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-zinc-500">Category</span>
+                                        <span className="text-sm text-muted-foreground">Category</span>
                                         <span className="text-sm capitalize">{ticket.category}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-zinc-500">Priority</span>
+                                        <span className="text-sm text-muted-foreground">Priority</span>
                                         <span className="text-sm capitalize">{ticket.priority}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-sm text-zinc-500">Created</span>
+                                        <span className="text-sm text-muted-foreground">Created</span>
                                         <span className="text-sm">{new Date(ticket.createdAt).toLocaleDateString()}</span>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Actions */}
-                            <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
+                            <div className="rounded-xl bg-white dark:bg-card border border-zinc-200 dark:border-border p-5">
                                 <h3 className="font-semibold mb-4">Actions</h3>
 
                                 <div className="space-y-2">
@@ -272,7 +272,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                                         <button
                                             onClick={shareToFaq}
                                             disabled={sharing}
-                                            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-medium hover:opacity-90 disabled:opacity-50 transition-all"
+                                            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-lime-400 text-[#0B0B0C] font-medium hover:opacity-90 disabled:opacity-50 transition-all"
                                         >
                                             <Sparkles className="w-4 h-4" />
                                             {sharing ? "Creating FAQ..." : "Share to FAQ"}
@@ -280,7 +280,7 @@ export default function AdminTicketDetailPage({ params }: { params: Promise<{ ti
                                     )}
 
                                     {ticket.status === "closed" && (
-                                        <div className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500">
+                                        <div className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-muted-foreground">
                                             <AlertCircle className="w-4 h-4" />
                                             Ticket Closed
                                         </div>

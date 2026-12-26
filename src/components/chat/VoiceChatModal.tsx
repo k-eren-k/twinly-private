@@ -465,7 +465,7 @@ export function VoiceChatModal({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[100] bg-zinc-950/90 backdrop-blur-2xl flex flex-col items-center justify-center overflow-hidden"
+                className="fixed inset-0 z-[100] bg-o-zinc-950/90 backdrop-blur-2xl flex flex-col items-center justify-center overflow-hidden"
             >
                 {/* Background Decoration */}
                 <div className="absolute inset-0 pointer-events-none">
@@ -479,11 +479,11 @@ export function VoiceChatModal({
                         onClick={() => setIsMuted(!isMuted)}
                         className="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95"
                     >
-                        {isMuted ? <VolumeX className="w-6 h-6 text-zinc-400" /> : <Volume2 className="w-6 h-6 text-white" />}
+                        {isMuted ? <VolumeX className="w-6 h-6 text-o-zinc-400" /> : <Volume2 className="w-6 h-6 text-white" />}
                     </button>
 
                     <div className="text-center">
-                        <p className="text-zinc-500 text-xs font-medium uppercase tracking-widest mb-1">Bağlantıda</p>
+                        <p className="text-o-zinc-500 text-xs font-medium uppercase tracking-widest mb-1">Bağlantıda</p>
                         <h3 className="text-white font-semibold text-lg">{profileName}</h3>
                     </div>
 
@@ -543,9 +543,9 @@ export function VoiceChatModal({
                             "relative w-48 h-48 rounded-full flex items-center justify-center transition-all duration-700",
                             "shadow-[0_0_80px_rgba(0,0,0,0.5)] border border-white/10",
                             status === "listening" ? "bg-orange-500 shadow-orange-500/40" :
-                                status === "thinking" ? "bg-zinc-800" :
+                                status === "thinking" ? "bg-o-zinc-800" :
                                     status === "speaking" ? "bg-blue-600 shadow-blue-500/40" :
-                                        "bg-zinc-900"
+                                        "bg-o-zinc-900"
                         )}
                         animate={{
                             scale: status === "listening" ? [1, 1 + audioLevel * 0.1, 1] : 1,
@@ -617,7 +617,7 @@ export function VoiceChatModal({
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -10 }}
-                                className="text-left w-full bg-zinc-900/90 p-6 rounded-3xl border border-white/10 max-h-[350px] overflow-y-auto custom-scrollbar shadow-2xl"
+                                className="text-left w-full bg-o-zinc-900/90 p-6 rounded-3xl border border-white/10 max-h-[350px] overflow-y-auto custom-scrollbar shadow-2xl"
                             >
                                 <div className="flex items-center gap-2 mb-4 text-orange-400 font-bold text-xs uppercase tracking-[0.2em]">
                                     <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
@@ -636,7 +636,7 @@ export function VoiceChatModal({
                                 animate={{ opacity: 1 }}
                                 className="space-y-2"
                             >
-                                <p className="text-zinc-500 font-medium uppercase tracking-[0.2em] text-xs">
+                                <p className="text-o-zinc-500 font-medium uppercase tracking-[0.2em] text-xs">
                                     {status === "thinking" ? "Yapay zeka düşünüyor..." :
                                         status === "error" ? "Bağlantı hatası" :
                                             status === "idle" ? "Hazır bekliyor" :
@@ -671,7 +671,7 @@ export function VoiceChatModal({
                     {(status === "error" || status === "idle") && (
                         <button
                             onClick={startListening}
-                            className="w-full max-w-xs px-10 py-4 bg-white text-black rounded-2xl font-bold hover:bg-zinc-200 transition-all active:scale-95 shadow-xl shadow-white/10 flex items-center justify-center gap-3"
+                            className="w-full max-w-xs px-10 py-4 bg-white text-black rounded-2xl font-bold hover:bg-o-zinc-200 transition-all active:scale-95 shadow-xl shadow-white/10 flex items-center justify-center gap-3"
                         >
                             <Mic className="w-5 h-5" />
                             {status === "error" ? "Tekrar Dene" : "Mikrofonu Başlat"}
@@ -689,7 +689,7 @@ export function VoiceChatModal({
                                 revokeAudioUrl();
                                 finishInteraction();
                             }}
-                            className="px-8 py-3 bg-zinc-800 text-white rounded-xl font-medium border border-white/5 hover:bg-zinc-700 transition-all"
+                            className="px-8 py-3 bg-o-zinc-800 text-white rounded-xl font-medium border border-white/5 hover:bg-o-zinc-700 transition-all"
                         >
                             Yanıtı Kes
                         </button>

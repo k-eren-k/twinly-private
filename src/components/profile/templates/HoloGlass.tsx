@@ -73,7 +73,7 @@ const HoloBackground = memo(() => {
             
             {/* Holographic Nebulas */}
             <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-cyan-500/10 blur-[120px] mix-blend-screen animate-[float_20s_ease-in-out_infinite]" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-fuchsia-600/10 blur-[150px] mix-blend-screen animate-[float_25s_ease-in-out_infinite_reverse]" />
+            <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-o-fuchsia-600/10 blur-[150px] mix-blend-screen animate-[float_25s_ease-in-out_infinite_reverse]" />
 
             {/* Hardware Accelerated Mouse Spotlight */}
             <div className="absolute inset-0 opacity-40 transition-opacity duration-300 mix-blend-screen will-change-transform"
@@ -119,7 +119,7 @@ const HoloCard = ({ children, className = "" }: { children: React.ReactNode, cla
             className={`group relative transition-transform duration-200 ease-out will-change-transform ${className}`}
         >
             {/* Iridescent Border Aura */}
-            <div className="absolute -inset-[1px] rounded-[inherit] bg-gradient-to-r from-cyan-500 via-purple-500 to-fuchsia-500 opacity-0 group-hover:opacity-50 blur-sm transition-opacity duration-500" />
+            <div className="absolute -inset-[1px] rounded-[inherit] bg-gradient-to-r from-cyan-500 via-o-purple-500 to-o-fuchsia-500 opacity-0 group-hover:opacity-50 blur-sm transition-opacity duration-500" />
             
             {/* Internal Parallax Glare */}
             <div className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 group-hover:opacity-100 z-20 overflow-hidden mix-blend-overlay transition-opacity duration-500"
@@ -230,7 +230,7 @@ export function HoloGlass({ profile }: { profile: ProfileData }) {
                             
                             {/* Holographic Avatar */}
                             <div className="relative mb-10 group cursor-crosshair">
-                                <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-cyan-500 via-purple-500 to-fuchsia-500 blur-xl opacity-40 group-hover:opacity-70 group-hover:rotate-180 transition-all duration-1000" />
+                                <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-cyan-500 via-o-purple-500 to-o-fuchsia-500 blur-xl opacity-40 group-hover:opacity-70 group-hover:rotate-180 transition-all duration-1000" />
                                 <div className="absolute inset-0 rounded-full border border-cyan-400/50 animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite]" />
                                 <Avatar className="w-36 h-36 md:w-44 md:h-44 border-2 border-white/20 relative z-10 bg-[#05050a] p-1 transition-transform duration-500 group-hover:scale-105">
                                     <AvatarImage src={profile.avatarUrl || ""} className="object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500" />
@@ -272,8 +272,8 @@ export function HoloGlass({ profile }: { profile: ProfileData }) {
                                     <div className="glass-premium rounded-[2rem] p-8 md:p-10 h-full flex flex-col justify-center overflow-hidden">
                                         <div className="scan-line" />
                                         <div className="flex items-center gap-3 mb-6 opacity-60">
-                                            <Fingerprint className="w-5 h-5 text-fuchsia-400" />
-                                            <span className="text-xs font-cyber font-bold uppercase tracking-widest text-fuchsia-400">Identity Data</span>
+                                            <Fingerprint className="w-5 h-5 text-o-fuchsia-400" />
+                                            <span className="text-xs font-cyber font-bold uppercase tracking-widest text-o-fuchsia-400">Identity Data</span>
                                         </div>
                                         <p className="text-lg md:text-2xl leading-relaxed text-white/80 font-light">
                                             {profile.bio}
@@ -292,7 +292,7 @@ export function HoloGlass({ profile }: { profile: ProfileData }) {
                             </HoloCard>
                             <Button
                                 onClick={() => setShowBooking(true)}
-                                className="h-20 w-full rounded-[2rem] bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-black text-lg shadow-[0_10px_40px_rgba(0,240,255,0.4)] transition-all transform hover:scale-[1.02] uppercase tracking-widest font-cyber"
+                                className="h-20 w-full rounded-[2rem] bg-gradient-to-r from-cyan-500 via-blue-600 to-o-purple-600 hover:from-cyan-400 hover:to-o-purple-500 text-white font-black text-lg shadow-[0_10px_40px_rgba(0,240,255,0.4)] transition-all transform hover:scale-[1.02] uppercase tracking-widest font-cyber"
                             >
                                 Execute Protocol
                             </Button>
@@ -302,8 +302,8 @@ export function HoloGlass({ profile }: { profile: ProfileData }) {
                         {profile.links && profile.links.length > 0 && (
                             <div className="lg:col-span-12 mt-10 stagger-3">
                                 <div className="flex items-center gap-3 mb-8 px-2">
-                                    <Globe className="w-5 h-5 text-purple-400" />
-                                    <span className="text-xs font-cyber font-bold uppercase tracking-[0.3em] text-purple-400">Network Nodes</span>
+                                    <Globe className="w-5 h-5 text-o-purple-400" />
+                                    <span className="text-xs font-cyber font-bold uppercase tracking-[0.3em] text-o-purple-400">Network Nodes</span>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                     {profile.links.map((link, i) => (
@@ -321,7 +321,7 @@ export function HoloGlass({ profile }: { profile: ProfileData }) {
                                                     <ArrowUpRight className="w-6 h-6 text-white/20 group-hover:text-cyan-400 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110" />
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-bold text-xl md:text-2xl mb-2 text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-fuchsia-400 transition-all">
+                                                    <h3 className="font-bold text-xl md:text-2xl mb-2 text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-o-fuchsia-400 transition-all">
                                                         {link.title}
                                                     </h3>
                                                     <p className="text-xs text-white/40 font-cyber truncate">

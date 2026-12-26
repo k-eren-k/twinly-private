@@ -202,7 +202,7 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
 
                     // Horizontal rule
                     hr: () => (
-                        <hr className="my-8 border-none h-px bg-gradient-to-r from-transparent via-zinc-300 dark:via-zinc-600 to-transparent" />
+                        <hr className="my-8 border-none h-px bg-card" />
                     ),
 
                     // Strong/Bold

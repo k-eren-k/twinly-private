@@ -162,7 +162,7 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
   return (
     <Dialog open={isOpen}>
       <DialogContent
-        className="sm:max-w-[560px] p-0 overflow-hidden bg-white/90 dark:bg-[#050505]/95 backdrop-blur-3xl border border-white/20 dark:border-white/10 sm:rounded-[40px] shadow-[0_0_50px_rgba(0,0,0,0.05)] dark:shadow-[0_0_50px_rgba(0,0,0,0.5)]"
+        className="sm:max-w-[560px] p-0 overflow-hidden bg-white/90 dark:bg-background/95  border border-white/20 dark:border-white/10 sm:rounded-[40px] shadow-none dark:shadow-none"
         showCloseButton={false}
       >
         {/* Dynamic Background Glow based on active step */}
@@ -174,7 +174,7 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6 }}
-              className={`absolute top-0 right-0 w-[400px] h-[400px] bg-gradient-to-br ${feature.gradientFrom} to-transparent opacity-60 blur-[80px] -translate-y-1/2 translate-x-1/4`}
+              className={`absolute top-0 right-0 w-[400px] h-[400px] bg-transparent ${feature.gradientFrom} opacity-60 blur-[80px] -translate-y-1/2 translate-x-1/4`}
             />
           </AnimatePresence>
         </div>
@@ -221,9 +221,9 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
                   initial={{ scale: 0.8, rotate: -10 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", bounce: 0.5, delay: 0.1 }}
-                  className={`relative w-28 h-28 rounded-[28px] flex items-center justify-center mb-8 shadow-xl ${feature.iconBg} border border-white/50 dark:border-white/5`}
+                  className={`relative w-28 h-28 rounded-[28px] flex items-center justify-center mb-8 shadow-none ${feature.iconBg} border border-white/50 dark:border-white/5`}
                 >
-                  <div className={`absolute inset-0 bg-gradient-to-tr ${feature.gradientFrom} to-transparent rounded-[28px] opacity-50`} />
+                  <div className={`absolute inset-0 bg-transparent ${feature.gradientFrom} rounded-[28px] opacity-50`} />
                   <Icon className={`relative z-10 w-12 h-12 ${feature.iconColor}`} />
                   {/* Subtle pulsing ring */}
                   <div className={`absolute inset-0 rounded-[28px] border-2 border-current opacity-10 animate-ping`} style={{ animationDuration: '3s', color: 'inherit' }} />
@@ -252,7 +252,7 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.3 }}
-                    className="mt-6 flex items-center gap-3 rounded-2xl border border-white/40 dark:border-white/5 bg-white/60 dark:bg-[#0a0a0a]/60 backdrop-blur-xl px-4 py-3.5 max-w-[420px] shadow-sm mx-auto"
+                    className="mt-6 flex items-center gap-3 rounded-xl border border-white/40 dark:border-white/5 bg-white/60 dark:bg-background/60  px-4 py-3.5 max-w-[420px] shadow-sm mx-auto"
                   >
                     <div className="w-8 h-8 rounded-full flex items-center justify-center bg-emerald-500/10 text-emerald-500 shrink-0">
                       <CheckCircle2 className="w-4 h-4" />
@@ -270,7 +270,7 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
               variant="outline"
               onClick={handlePrev}
               disabled={currentStep === 0 || loading}
-              className="h-14 px-6 rounded-full border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-white/5 font-semibold text-zinc-700 dark:text-zinc-300 disabled:opacity-30 transition-all hover:scale-[1.02] active:scale-95 bg-white dark:bg-transparent"
+              className="h-14 px-6 rounded-full border-zinc-200 dark:border-white/10 hover:bg-zinc-50 dark:hover:bg-white/5 font-semibold text-zinc-700 dark:text-zinc-300 disabled:opacity-30 transition-all bg-white dark:bg-transparent"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               {t('common.back') || 'Geri'}
@@ -279,9 +279,9 @@ export function OnboardingTour({ isOpen, onComplete }: OnboardingTourProps) {
             <Button
               onClick={currentStep < totalSteps - 1 ? handleNext : handleComplete}
               disabled={loading}
-              className={`flex-1 h-14 rounded-full font-bold text-white shadow-lg transition-all hover:scale-[1.02] active:scale-95 text-sm ${
+              className={`flex-1 h-14 rounded-full font-bold text-white shadow-lg transition-all text-sm ${
                  currentStep === totalSteps - 1 
-                 ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 shadow-emerald-500/25 border-none text-white' 
+                 ? 'bg-emerald-500 border-none text-white' 
                  : 'bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:shadow-white/10'
               }`}
             >

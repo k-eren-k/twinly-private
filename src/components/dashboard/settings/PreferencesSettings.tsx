@@ -154,7 +154,7 @@ export function PreferencesSettings({ user }: PreferencesSettingsProps) {
                         {t("settings.preferences.notifications") || "Notifications"}
                     </h4>
                     <div className="space-y-4">
-                        <div className="flex items-center justify-between p-4 sm:p-5 rounded-2xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-900/30 transition-colors">
+                        <div className="flex items-center justify-between p-4 sm:p-5 rounded-xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-900/30 transition-colors">
                             <div className="space-y-1">
                                 <div className="text-sm font-medium flex items-center gap-2 text-gray-900 dark:text-zinc-100">
                                     <Bell className="w-4 h-4 text-indigo-500" />
@@ -171,7 +171,7 @@ export function PreferencesSettings({ user }: PreferencesSettingsProps) {
                             />
                         </div>
 
-                        <div className="flex items-center justify-between p-4 sm:p-5 rounded-2xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-900/30 transition-colors">
+                        <div className="flex items-center justify-between p-4 sm:p-5 rounded-xl border border-zinc-100 bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-900/30 transition-colors">
                             <div className="space-y-1">
                                 <div className="text-sm font-medium flex items-center gap-2 text-gray-900 dark:text-zinc-100">
                                     <Mail className="w-4 h-4 text-indigo-500" />

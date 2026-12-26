@@ -80,7 +80,7 @@ function ScrollProgress() {
                 <motion.button
                     initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white dark:bg-zinc-900 rounded-full shadow-2xl border border-zinc-200 dark:border-zinc-800"
+                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white dark:bg-zinc-900 rounded-full shadow-none border border-zinc-200 dark:border-zinc-800"
                 >
                     <svg className="absolute w-full h-full -rotate-90 p-1" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="45" pathLength="1" className="stroke-zinc-200 dark:stroke-zinc-800 fill-none stroke-[3px]" />
@@ -302,7 +302,7 @@ function StatusContent() {
     ];
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-emerald-100 dark:selection:bg-emerald-900/30 flex flex-col">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-emerald-100 dark:selection:bg-emerald-900/30 flex flex-col">
             <BackgroundGlow />
 
             <div className="relative z-10 flex-grow">
@@ -333,7 +333,7 @@ function StatusContent() {
                         </motion.div>
 
                         <div className="max-w-3xl">
-                            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800/50 mb-6 backdrop-blur-sm">
+                            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800/50 mb-6 ">
                                 <Activity className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                                 <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">
                                     {isConnected ? t("public.status.monitoring") : t("public.status.monitoringOffline")}
@@ -347,12 +347,12 @@ function StatusContent() {
                             {/* Overall Status Card */}
                             <motion.div
                                 variants={itemVariants}
-                                className={`p-8 rounded-[2.5rem] border flex flex-col md:flex-row items-center justify-between gap-6 ${isLoading
+                                className={`p-8 rounded-xl border flex flex-col md:flex-row items-center justify-between gap-6 ${isLoading
                                     ? "bg-zinc-50/50 dark:bg-zinc-900/50 border-zinc-200/50 dark:border-zinc-800/50 animate-pulse"
                                     : allOperational
-                                        ? "bg-emerald-50/50 dark:bg-emerald-900/10 border-emerald-200/50 dark:border-emerald-800/50 shadow-2xl shadow-emerald-500/5"
+                                        ? "bg-emerald-50/50 dark:bg-emerald-900/10 border-emerald-200/50 dark:border-emerald-800/50 shadow-none"
                                         : "bg-amber-50/50 dark:bg-amber-900/10 border-amber-200/50 dark:border-amber-800/50"
-                                    } backdrop-blur-sm`}
+                                    } `}
                             >
                                 <div className="flex items-center gap-6">
                                     <div className="relative flex h-16 w-16 items-center justify-center">
@@ -414,9 +414,9 @@ function StatusContent() {
                                 return (
                                     <motion.div
                                         key={m.key} variants={itemVariants}
-                                        className="p-6 rounded-3xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-500/50 transition-all group"
+                                        className="p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800 hover:border-indigo-500/50 transition-all group"
                                     >
-                                        <div className={`w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                                        <div className={`w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 shadow-sm flex items-center justify-center mb-4 transition-transform`}>
                                             <Icon className={`w-5 h-5 ${m.color}`} />
                                         </div>
                                         <p className="text-2xl font-black tracking-tight mb-1">{m.value}</p>
@@ -433,7 +433,7 @@ function StatusContent() {
                         variants={containerVariants}
                         className="container mx-auto px-4 mb-24 max-w-5xl"
                     >
-                        <motion.div variants={itemVariants} className="p-8 rounded-[2rem] bg-white dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800">
+                        <motion.div variants={itemVariants} className="p-8 rounded-xl bg-white dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800">
                             <div className="flex items-center justify-between mb-6">
                                 <h2 className="text-xl font-bold flex items-center gap-3">
                                     <Activity className="w-5 h-5 text-indigo-500" />
@@ -490,7 +490,7 @@ function StatusContent() {
                             {isLoading ? (
                                 // Loading skeleton
                                 [...Array(4)].map((_, i) => (
-                                    <div key={i} className="flex items-center justify-between p-6 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800 animate-pulse">
+                                    <div key={i} className="flex items-center justify-between p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800 animate-pulse">
                                         <div className="flex items-center gap-4">
                                             <div className="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-700" />
                                             <div>
@@ -504,7 +504,7 @@ function StatusContent() {
                                 services.map(service => (
                                     <motion.div
                                         key={service.name} variants={itemVariants}
-                                        className="flex items-center justify-between p-6 rounded-[2rem] bg-white dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 transition-all"
+                                        className="flex items-center justify-between p-6 rounded-xl bg-white dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 transition-all"
                                     >
                                         <div className="flex items-center gap-4">
                                             <div className={`p-2 rounded-full ${service.status === 'operational' ? 'bg-emerald-500/10' :
@@ -541,7 +541,7 @@ function StatusContent() {
                                     </motion.div>
                                 ))
                             ) : (
-                                <div className="p-8 rounded-[2rem] bg-zinc-50 dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800 text-center">
+                                <div className="p-8 rounded-xl bg-zinc-50 dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-800 text-center">
                                     <p className="text-zinc-500">
                                         {isConnected ? t("public.status.noServices") : t("public.status.backendOffline")}
                                     </p>
@@ -556,7 +556,7 @@ function StatusContent() {
                         variants={containerVariants}
                         className="container mx-auto px-4 max-w-5xl"
                     >
-                        <div className="p-10 md:p-16 rounded-[3rem] bg-zinc-900 dark:bg-zinc-900 border border-zinc-800 text-center relative overflow-hidden shadow-2xl shadow-indigo-500/10">
+                        <div className="p-10 md:p-16 rounded-xl bg-zinc-900 dark:bg-zinc-900 border border-zinc-800 text-center relative overflow-hidden shadow-none">
                             <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-[100px] pointer-events-none" />
                             <Shield className="w-12 h-12 text-indigo-500 mx-auto mb-6" />
                             <h3 className="text-3xl font-bold text-white mb-3">{t("public.status.stayInformed")}</h3>
@@ -566,9 +566,9 @@ function StatusContent() {
                                 <input
                                     type="email"
                                     placeholder={t("public.status.emailPlaceholder")}
-                                    className="flex-1 px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
+                                    className="flex-1 px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
                                 />
-                                <button className="px-8 py-4 rounded-2xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-500 transition-all flex items-center justify-center gap-2 group">
+                                <button className="px-8 py-4 rounded-xl bg-indigo-600 text-[#0B0B0C] text-sm font-bold hover:bg-indigo-500 transition-all flex items-center justify-center gap-2 group">
                                     {t("public.status.subscribe")} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </button>
                             </div>

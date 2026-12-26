@@ -162,7 +162,7 @@ export function ZenithAbstract({ profile }: { profile: ProfileData }) {
                             {profile.bio && (
                                 <div className="p-8 md:p-12 border-b border-black/5 dark:border-white/5">
                                     <span className="text-[10px] font-bold uppercase tracking-widest opacity-40 mb-4 block">01 — The Narrative</span>
-                                    <p className="font-serif-display text-xl md:text-2xl leading-relaxed text-zinc-600 dark:text-zinc-300">
+                                    <p className="font-serif-display text-xl md:text-2xl leading-relaxed text-o-zinc-600 dark:text-o-zinc-300">
                                         {profile.bio}
                                     </p>
                                 </div>

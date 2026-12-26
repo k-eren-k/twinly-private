@@ -142,7 +142,7 @@ export function NoirLux({ profile }: { profile: ProfileData }) {
 
                 {/* AMBIENT BACKGROUND */}
                 <div className="fixed inset-0 pointer-events-none z-0">
-                    <div className="absolute inset-0 bg-neutral-950" />
+                    <div className="absolute inset-0 bg-o-neutral-950" />
                     <div
                         className="absolute w-[800px] h-[800px] bg-white/3 rounded-full blur-[120px] transition-transform duration-700 ease-out will-change-transform mix-blend-screen"
                         style={{ transform: `translate(${mousePos.x - 400}px, ${mousePos.y - 400}px)` }}
@@ -186,21 +186,21 @@ export function NoirLux({ profile }: { profile: ProfileData }) {
                                 </h1>
                             </div>
 
-                            <p className="max-w-md text-xl md:text-2xl text-zinc-400 font-extralight leading-relaxed border-l border-white/20 pl-6 italic">
+                            <p className="max-w-md text-xl md:text-2xl text-o-zinc-400 font-extralight leading-relaxed border-l border-white/20 pl-6 italic">
                                 "{profile.headline || "Redefining the digital landscape with premium aesthetics."}"
                             </p>
 
                             <div className="flex gap-4 pt-4">
                                 <Button
                                     onClick={() => setShowBooking(true)}
-                                    className="bg-white text-black hover:bg-zinc-200 rounded-none px-8 py-6 uppercase tracking-[0.2em] text-xs font-bold transition-transform hover:-translate-y-1"
+                                    className="bg-white text-black hover:bg-o-zinc-200 rounded-none px-8 py-6 uppercase tracking-[0.2em] text-xs font-bold transition-transform hover:-translate-y-1"
                                 >
                                     Book Session
                                 </Button>
-                                <div className="px-6 py-3 border border-white/10 text-xs uppercase tracking-widest flex items-center gap-2 text-zinc-400">
+                                <div className="px-6 py-3 border border-white/10 text-xs uppercase tracking-widest flex items-center gap-2 text-o-zinc-400">
                                     <span className="relative flex h-2 w-2">
                                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-o-emerald-500"></span>
                                     </span>
                                     Online Now
                                 </div>
@@ -217,7 +217,7 @@ export function NoirLux({ profile }: { profile: ProfileData }) {
                                 <span className="text-xs font-bold uppercase tracking-[0.3em]">The Narrative</span>
                             </div>
                             {profile.bio && (
-                                <p className="text-2xl md:text-4xl font-light leading-snug text-zinc-300 font-luxury pb-12">
+                                <p className="text-2xl md:text-4xl font-light leading-snug text-o-zinc-300 font-luxury pb-12">
                                     {profile.bio}
                                 </p>
                             )}
@@ -246,7 +246,7 @@ export function NoirLux({ profile }: { profile: ProfileData }) {
                                                 <h3 className="text-3xl font-luxury text-white group-hover:translate-x-2 transition-transform duration-500">
                                                     {link.title}
                                                 </h3>
-                                                <p className="text-xs uppercase tracking-widest text-zinc-500 mt-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                                                <p className="text-xs uppercase tracking-widest text-o-zinc-500 mt-1 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                                                     Visit Link
                                                 </p>
                                             </div>
@@ -279,7 +279,7 @@ export function NoirLux({ profile }: { profile: ProfileData }) {
                             <div className="flex flex-wrap gap-4">
                                 {profile.skills.map((skill, i) => (
                                     <div key={i} className="lux-card px-8 py-4 rounded-full text-sm uppercase tracking-widest flex items-center gap-3 group cursor-default">
-                                        <div className="w-1.5 h-1.5 bg-zinc-600 rounded-full group-hover:bg-white transition-colors" />
+                                        <div className="w-1.5 h-1.5 bg-o-zinc-600 rounded-full group-hover:bg-white transition-colors" />
                                         {skill}
                                     </div>
                                 ))}
@@ -340,12 +340,12 @@ export function NoirLux({ profile }: { profile: ProfileData }) {
                                     </div>
                                     <div>
                                         <span className="font-luxury font-bold text-xl tracking-wide text-white block leading-none mb-1">Noir AI</span>
-                                        <span className="text-[10px] uppercase tracking-widest text-zinc-500">Premium Concierge</span>
+                                        <span className="text-[10px] uppercase tracking-widest text-o-zinc-500">Premium Concierge</span>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setIsChatOpen(false)}
-                                    className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-zinc-500 hover:text-white hover:border-white/30 transition-all"
+                                    className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-o-zinc-500 hover:text-white hover:border-white/30 transition-all"
                                 >
                                     <X className="w-4 h-4" />
                                 </button>

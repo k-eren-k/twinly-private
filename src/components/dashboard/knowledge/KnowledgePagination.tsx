@@ -68,7 +68,7 @@ export function KnowledgePagination({
             className={cn("flex flex-col items-center justify-center gap-4 py-6", className)}
             aria-label="Pagination"
         >
-            <div className="flex items-center p-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 shadow-lg shadow-zinc-200/20 dark:shadow-black/40">
+            <div className="flex items-center p-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80  border border-zinc-200 dark:border-zinc-800 shadow-lg dark:shadow-black/40">
                 
                 {/* First Page (Desktop only) */}
                 <Button

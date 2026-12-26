@@ -13,7 +13,7 @@ export function AiTab() {
     return (
         <div className="space-y-6">
             {/* CV Auto-Fill */}
-            <BentoCard className="border-indigo-200 bg-gradient-to-br from-indigo-50/50 to-white dark:border-indigo-900/30 dark:from-indigo-950/20 dark:to-zinc-900">
+            <BentoCard className="border-indigo-200 bg-transparent dark:border-indigo-900/30">
                 <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300">
                         <Sparkles className="h-5 w-5" />
@@ -52,9 +52,9 @@ export function AiTab() {
             </BentoCard>
 
             {/* Voice Trainer */}
-            <BentoCard className="relative overflow-hidden border-indigo-200 bg-gradient-to-br from-indigo-50/50 to-white dark:border-indigo-900/30 dark:from-indigo-950/20 dark:to-zinc-900">
-                <div className="absolute inset-0 z-[100] flex items-center justify-center bg-white/80 backdrop-blur-sm dark:bg-black/80">
-                    <div className="rounded-2xl border border-zinc-200 bg-zinc-900 px-8 py-3 font-semibold tracking-wide text-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-100 dark:text-zinc-900">
+            <BentoCard className="relative overflow-hidden border-indigo-200 bg-transparent dark:border-indigo-900/30">
+                <div className="absolute inset-0 z-[100] flex items-center justify-center bg-white/80  dark:bg-black/80">
+                    <div className="rounded-xl border border-zinc-200 bg-zinc-900 px-8 py-3 font-semibold tracking-wide text-white shadow-none dark:border-zinc-800 dark:bg-zinc-100 dark:text-zinc-900">
                         {t("nav.comingSoon")}
                     </div>
                 </div>
@@ -72,8 +72,8 @@ export function AiTab() {
                         <p className="text-xs text-zinc-500">{t("profile.voiceTwinDesc")}</p>
                     </div>
                 </div>
-                <div className="mb-6 rounded-2xl bg-white/50 p-4 text-sm font-medium text-zinc-600 backdrop-blur-sm dark:bg-black/20 dark:text-zinc-400">
-                    <span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                <div className="mb-6 rounded-xl bg-white/50 p-4 text-sm font-medium text-zinc-600  dark:bg-black/20 dark:text-zinc-400">
+                    <span className="text-lime-400">
                         {t("profile.voiceTwinText")}
                     </span>
                 </div>

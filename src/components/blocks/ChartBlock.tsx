@@ -32,7 +32,7 @@ export function ChartBlock({ title, chartType, data }: ChartBlockProps) {
     const ChartIcon = chartType === "bar" ? BarChart3 : chartType === "pie" ? PieChart : TrendingUp;
 
     return (
-        <div className="rounded-2xl bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+        <div className="rounded-xl bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 overflow-hidden">
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-zinc-100 dark:border-zinc-800">
                 <div className="flex items-center gap-2">

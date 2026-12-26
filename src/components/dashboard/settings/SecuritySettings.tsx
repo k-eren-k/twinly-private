@@ -394,7 +394,7 @@ export function SecuritySettings({ user }: { user: { twoFactorEnabled: boolean }
 
             {/* Two Factor Authentication */}
             <div className="pt-8 mt-8 border-t border-zinc-200 dark:border-zinc-800/60">
-                <div className="rounded-[2rem] border border-zinc-200 dark:border-zinc-900/60 bg-zinc-50 dark:bg-zinc-950/60 p-6 shadow-sm">
+                <div className="rounded-xl border border-zinc-200 dark:border-zinc-900/60 bg-zinc-50 dark:bg-zinc-950/60 p-6 shadow-sm">
                     <div className="flex items-start justify-between">
                         <div>
                             <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">{t("settings.security.twoFactorTitle") || "Two-factor authentication"}</h3>
@@ -417,7 +417,7 @@ export function SecuritySettings({ user }: { user: { twoFactorEnabled: boolean }
                     <div className="mt-6 space-y-4">
                         {twoFactorEnabled ? (
                             <div className="space-y-4">
-                                <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-5">
+                                <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-5">
                                     <p className="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400">
                                         Authenticator app
                                     </p>
@@ -444,7 +444,7 @@ export function SecuritySettings({ user }: { user: { twoFactorEnabled: boolean }
                                 </div>
 
                                 {showRecoveryCodes && recoveryCodes.length > 0 && (
-                                    <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-4">
+                                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-4">
                                         <div className="flex items-center justify-between">
                                             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400">
                                                 Recovery codes
@@ -477,7 +477,7 @@ export function SecuritySettings({ user }: { user: { twoFactorEnabled: boolean }
                                 </div>
                             </div>
                         ) : (
-                            <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-5 text-sm text-zinc-600 dark:text-zinc-400">
+                            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-5 text-sm text-zinc-600 dark:text-zinc-400">
                                 <p>
                                     {t("settings.security.twoFactorDesc") || "Enable two-factor to require a verification code on every login."}
                                 </p>
@@ -517,14 +517,14 @@ export function SecuritySettings({ user }: { user: { twoFactorEnabled: boolean }
                             <img
                                 src={qrCodeUrl}
                                 alt="Authenticator QR code"
-                                className="mx-auto h-48 w-48 rounded-2xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-4"
+                                className="mx-auto h-48 w-48 rounded-xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-4"
                             />
                         ) : (
-                            <div className="flex h-48 items-center justify-center rounded-2xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 text-sm text-zinc-500">
+                            <div className="flex h-48 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 text-sm text-zinc-500">
                                 Preparing QR code...
                             </div>
                         )}
-                        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-4">
+                        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/60 bg-white dark:bg-black/40 p-4">
                             <p className="text-xs uppercase tracking-[0.3em] text-zinc-500">Manual key</p>
                             <div className="mt-2 flex items-center justify-between">
                                 <span className="text-sm font-mono text-zinc-900 dark:text-white">{setupKey || "Waiting for key..."}</span>

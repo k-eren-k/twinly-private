@@ -38,14 +38,14 @@ const ModernInput = ({ className, ...props }: React.ComponentProps<typeof Input>
             )}
             {...props}
         />
-        <div className="absolute bottom-0 left-2 right-2 h-[1px] bg-gradient-to-r from-transparent via-blue-500 to-transparent scale-x-0 group-focus-within:scale-x-100 transition-transform duration-500" />
+        <div className="absolute bottom-0 left-2 right-2 h-[1px] bg-transparent scale-x-0 group-focus-within:scale-x-100 transition-transform duration-500" />
     </div>
 );
 
 // Glassy Card
 const GlassCard = ({ children, className }: { children: React.ReactNode; className?: string }) => (
     <div className={cn(
-        "relative overflow-hidden rounded-3xl bg-white/40 dark:bg-zinc-900/40 border border-white/50 dark:border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)] dark:shadow-none backdrop-blur-xl p-6 hover:bg-white/60 dark:hover:bg-zinc-900/60 transition-colors duration-500",
+        "relative overflow-hidden rounded-xl bg-white/40 dark:bg-zinc-900/40 border border-white/50 dark:border-white/5 shadow-none dark:shadow-none  p-6 hover:bg-white/60 dark:hover:bg-zinc-900/60 transition-colors duration-500",
         className
     )}>
         {children}
@@ -196,7 +196,7 @@ export function WidgetCustomizer({
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.4 }}
                             onClick={onClose}
-                            className="fixed inset-0 z-50 bg-zinc-950/20 backdrop-blur-2xl"
+                            className="fixed inset-0 z-50 bg-zinc-950/20 "
                         />
                     )}
 
@@ -210,8 +210,8 @@ export function WidgetCustomizer({
                             exit={isStandalone ? undefined : { opacity: 0, scale: 0.9, y: 40, filter: "blur(10px)" }}
                             transition={{ type: "spring", bounce: 0, duration: 0.5 }}
                             className={cn(
-                                "w-full bg-white/80 dark:bg-zinc-950/80 backdrop-blur-3xl border border-white/40 dark:border-white/5 overflow-hidden flex flex-col md:flex-row relative group",
-                                isStandalone ? "h-screen" : "max-w-6xl h-[80vh] max-h-[750px] rounded-[40px] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.2)] dark:shadow-[0_40px_120px_-20px_rgba(0,0,0,0.5)]"
+                                "w-full bg-white/80 dark:bg-zinc-950/80  border border-white/40 dark:border-white/5 overflow-hidden flex flex-col md:flex-row relative group",
+                                isStandalone ? "h-screen" : "max-w-6xl h-[80vh] max-h-[750px] rounded-[40px] shadow-none dark:shadow-none"
                             )}
                         >
                             <NoiseTexture />
@@ -249,14 +249,14 @@ export function WidgetCustomizer({
                                                     setShowMobileSettings(true);
                                                 }}
                                                 className={cn(
-                                                    "relative w-full flex items-center gap-4 px-4 py-3.5 rounded-2xl text-left transition-all duration-300 group/item",
+                                                    "relative w-full flex items-center gap-4 px-4 py-3.5 rounded-xl text-left transition-all duration-300 group/item",
                                                     isActive ? "text-white" : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/5"
                                                 )}
                                             >
                                                 {isActive && (
                                                     <motion.div
                                                         layoutId="activeTabBackground"
-                                                        className="absolute inset-0 bg-zinc-900 dark:bg-white rounded-2xl shadow-xl shadow-zinc-900/10 dark:shadow-white/10"
+                                                        className="absolute inset-0 bg-zinc-900 dark:bg-white rounded-xl shadow-none dark:shadow-white/10"
                                                         transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                                                     />
                                                 )}
@@ -285,11 +285,11 @@ export function WidgetCustomizer({
                             )}>
 
                                 {/* Top Bar */}
-                                <div className="sticky top-0 z-20 px-8 py-6 backdrop-blur-xl border-b border-black/5 dark:border-white/5 flex items-start justify-between">
+                                <div className="sticky top-0 z-20 px-8 py-6  border-b border-black/5 dark:border-white/5 flex items-start justify-between">
                                     <div className="flex items-start gap-4">
                                         <button 
                                             onClick={() => setShowMobileSettings(false)}
-                                            className="md:hidden p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
+                                            className="md:hidden p-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
                                         >
                                             <ArrowRight className="w-5 h-5 rotate-180" />
                                         </button>
@@ -359,7 +359,7 @@ export function WidgetCustomizer({
                                                                         className="group/reorder"
                                                                     >
                                                                         <div className={cn(
-                                                                            "flex items-center gap-4 p-5 rounded-3xl bg-white dark:bg-zinc-900/40 border transition-all duration-300",
+                                                                            "flex items-center gap-4 p-5 rounded-xl bg-white dark:bg-zinc-900/40 border transition-all duration-300",
                                                                             "hover:shadow-lg hover:bg-white dark:hover:bg-zinc-900/60",
                                                                             isEnabled ? "border-white/50 dark:border-white/10" : "border-zinc-100 dark:border-zinc-800 opacity-60"
                                                                         )}>
@@ -368,7 +368,7 @@ export function WidgetCustomizer({
                                                                             </div>
 
                                                                             <div className={cn(
-                                                                                "p-3 rounded-2xl shrink-0 transition-colors",
+                                                                                "p-3 rounded-xl shrink-0 transition-colors",
                                                                                 isEnabled ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white" : "bg-zinc-50 dark:bg-zinc-900 text-zinc-400"
                                                                             )}>
                                                                                 <Icon className="w-5 h-5" />
@@ -395,8 +395,8 @@ export function WidgetCustomizer({
                                                 {/* --- LIVE VIEWERS WIDGET --- */}
                                                 {activeTab === 'liveViewers' && (
                                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                                        <GlassCard className="col-span-full flex items-center gap-6 bg-gradient-to-br from-emerald-50/50 to-white/50 dark:from-emerald-900/10 dark:to-zinc-900/50">
-                                                            <div className="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                                                        <GlassCard className="col-span-full flex items-center gap-6 bg-transparent">
+                                                            <div className="w-16 h-16 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
                                                                 <Eye className="w-8 h-8" />
                                                             </div>
                                                             <div>
@@ -420,9 +420,9 @@ export function WidgetCustomizer({
                                                                         key={layout}
                                                                         onClick={() => updateSetting('products', { layout: layout as 'grid' | 'carousel' })}
                                                                         className={cn(
-                                                                            "group relative overflow-hidden p-6 rounded-3xl border text-left transition-all duration-300",
+                                                                            "group relative overflow-hidden p-6 rounded-xl border text-left transition-all duration-300",
                                                                             settings.products.layout === layout
-                                                                                ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-transparent shadow-xl"
+                                                                                ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-transparent shadow-none"
                                                                                 : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:border-zinc-300"
                                                                         )}
                                                                     >
@@ -507,7 +507,7 @@ export function WidgetCustomizer({
                                                 {activeTab === 'youtube' && (
                                                     <div className="space-y-6">
                                                         <GlassCard className="flex flex-col items-center justify-center py-12 text-center">
-                                                            <div className="w-20 h-20 rounded-2xl bg-red-50 dark:bg-red-500/10 flex items-center justify-center text-red-600 mb-6">
+                                                            <div className="w-20 h-20 rounded-xl bg-red-50 dark:bg-red-500/10 flex items-center justify-center text-red-600 mb-6">
                                                                 <Youtube className="w-10 h-10" />
                                                             </div>
                                                             <div className="w-full max-w-lg space-y-4">
@@ -533,7 +533,7 @@ export function WidgetCustomizer({
 
                                                                 {settings.youtube.videoId && (
                                                                     <div className="pt-4 mt-4 border-t border-black/5 dark:border-white/5 w-full">
-                                                                        <div className="aspect-video w-full rounded-2xl overflow-hidden bg-black/10 dark:bg-white/5 flex items-center justify-center relative group">
+                                                                        <div className="aspect-video w-full rounded-xl overflow-hidden bg-black/10 dark:bg-white/5 flex items-center justify-center relative group">
                                                                             <img
                                                                                 src={`https://img.youtube.com/vi/${settings.youtube.videoId}/maxresdefault.jpg`}
                                                                                 alt="Thumbnail Preview"
@@ -556,7 +556,7 @@ export function WidgetCustomizer({
                                                 {/* --- SOCIAL WIDGETS (Generic) --- */}
                                                 {(activeTab === 'instagram' || activeTab === 'tiktok') && (
                                                     <GlassCard className="flex flex-col items-center justify-center py-16 text-center">
-                                                        <div className="w-24 h-24 rounded-[32px] bg-gradient-to-tr from-zinc-100 to-white dark:from-zinc-800 dark:to-zinc-900 shadow-2xl flex items-center justify-center mb-8 border border-white/20">
+                                                        <div className="w-24 h-24 rounded-[32px] bg-card shadow-none flex items-center justify-center mb-8 border border-white/20">
                                                             {activeTab === 'instagram'
                                                                 ? <Instagram className="w-12 h-12 text-pink-500" />
                                                                 : <TikTokIcon className="w-12 h-12 text-zinc-900 dark:text-white" />
@@ -569,7 +569,7 @@ export function WidgetCustomizer({
                                                                 <Input
                                                                     value={activeTab === 'instagram' ? settings.instagram.username : settings.tiktok.username}
                                                                     onChange={(e) => updateSetting(activeTab as any, { username: e.target.value })}
-                                                                    className="pl-12 text-center text-2xl font-bold h-20 rounded-2xl border-2 border-zinc-100 dark:border-zinc-800 bg-transparent focus-visible:border-blue-500 focus-visible:ring-0 transition-all"
+                                                                    className="pl-12 text-center text-2xl font-bold h-20 rounded-xl border-2 border-zinc-100 dark:border-zinc-800 bg-transparent focus-visible:border-blue-500 focus-visible:ring-0 transition-all"
                                                                     placeholder="username"
                                                                 />
                                                             </div>
@@ -631,7 +631,7 @@ export function WidgetCustomizer({
                                                                         key={platform}
                                                                         onClick={() => updateSetting('podcast', { platform })}
                                                                         className={cn(
-                                                                            "p-4 rounded-2xl border transition-all",
+                                                                            "p-4 rounded-xl border transition-all",
                                                                             settings.podcast.platform === platform
                                                                                 ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-transparent shadow-lg"
                                                                                 : "bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:border-zinc-300"
@@ -772,7 +772,7 @@ export function WidgetCustomizer({
                                             initial={{ y: 20, opacity: 0 }}
                                             animate={{ y: 0, opacity: 1 }}
                                             exit={{ y: 20, opacity: 0 }}
-                                            className="flex items-center gap-2 p-2 pr-2 pl-6 bg-zinc-900/90 dark:bg-white/90 backdrop-blur-xl rounded-full shadow-2xl border border-white/10 dark:border-zinc-900/10 text-white dark:text-zinc-900"
+                                            className="flex items-center gap-2 p-2 pr-2 pl-6 bg-zinc-900/90 dark:bg-white/90  rounded-full shadow-none border border-white/10 dark:border-zinc-900/10 text-white dark:text-zinc-900"
                                         >
                                             <span className="text-sm font-medium mr-4">
                                                 {isSaving ? t('widgets.customizer.saving') : t('widgets.customizer.unsavedChanges')}
@@ -789,7 +789,7 @@ export function WidgetCustomizer({
                                             <Button
                                                 onClick={saveSettings}
                                                 disabled={isSaving}
-                                                className="h-10 px-6 rounded-full bg-white text-black hover:bg-zinc-200 dark:bg-black dark:text-white dark:hover:bg-zinc-800 font-bold transition-all hover:scale-105 active:scale-95"
+                                                className="h-10 px-6 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 dark:bg-black dark:text-white dark:hover:bg-zinc-800 font-bold transition-all"
                                             >
                                                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
                                                 {t('widgets.customizer.saveChanges') || "Save Changes"}

@@ -172,7 +172,7 @@ function RegisterWizardContent() {
     const stepIndex = current;
 
     return (
-        <div className="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-2 bg-white dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-2 bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
 
             {/* LEFT: FORM SECTION */}
             <div className="relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 border-r border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black/50">
@@ -195,11 +195,11 @@ function RegisterWizardContent() {
                             <div className="h-10 w-10 relative flex items-center justify-center">
                                 <img
                                     src={logoUrl || "/logo.png"}
-                                    className="h-full w-full object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
+                                    className="h-full w-full object-contain filter drop-shadow-sm transition-transform duration-300"
                                     alt="Logo"
                                 />
                             </div>
-                            <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400">Twinly</span>
+                            <span className="font-bold text-xl tracking-tight text-lime-400">Twinly</span>
                         </Link>
 
                         {!requiresVerification && (
@@ -233,7 +233,7 @@ function RegisterWizardContent() {
                                     type="text"
                                     maxLength={6}
                                     placeholder="000000"
-                                    className="h-14 w-40 text-center text-2xl tracking-[0.5em] font-bold rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800"
+                                    className="h-14 w-40 text-center text-2xl tracking-[0.5em] font-bold rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800"
                                     value={verificationCode}
                                     onChange={(e) => setVerificationCode(e.target.value.replace(/[^0-9]/g, ""))}
                                 />
@@ -241,7 +241,7 @@ function RegisterWizardContent() {
                             <Button
                                 onClick={handleVerify}
                                 disabled={isLoading || verificationCode.length !== 6}
-                                className="w-full h-12 rounded-4xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-lg"
+                                className="w-full h-12 rounded-xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-lg"
                             >
                                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : t("public.auth.verifyButton")}
                             </Button>
@@ -258,7 +258,7 @@ function RegisterWizardContent() {
                                             <Button
                                                 variant="outline"
                                                 type="button"
-                                                className="h-12 rounded-4xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
+                                                className="h-12 rounded-xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
                                                 onClick={async () => {
                                                     const { Capacitor } = await import("@capacitor/core");
                                                     if (Capacitor.isNativePlatform()) {
@@ -294,7 +294,7 @@ function RegisterWizardContent() {
                                             <Button
                                                 variant="outline"
                                                 type="button"
-                                                className="h-12 rounded-4xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
+                                                className="h-12 rounded-xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
                                                 onClick={async () => {
                                                     const { Capacitor } = await import("@capacitor/core");
                                                     if (Capacitor.isNativePlatform()) {
@@ -319,7 +319,7 @@ function RegisterWizardContent() {
                                                 <span className="w-full border-t border-zinc-100 dark:border-zinc-800" />
                                             </div>
                                             <div className="relative flex justify-center text-xs uppercase">
-                                                <span className="bg-white dark:bg-[#050505] px-2 text-zinc-500 font-medium">
+                                                <span className="bg-white dark:bg-background px-2 text-zinc-500 font-medium">
                                                     {t("public.auth.orContinueWith")}
                                                 </span>
                                             </div>
@@ -349,7 +349,7 @@ function RegisterWizardContent() {
                                                     <Input
                                                         {...field}
                                                         placeholder="John Doe"
-                                                        className="h-12 rounded-4xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                                                        className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
                                                     />
                                                 </FormControl>
                                                 <FormMessage />
@@ -368,7 +368,7 @@ function RegisterWizardContent() {
                                                             key={g}
                                                             type="button"
                                                             onClick={() => field.onChange(g)}
-                                                            className={`flex items-center justify-center gap-2 h-14 rounded-2xl border-2 transition-all ${field.value === g
+                                                            className={`flex items-center justify-center gap-2 h-14 rounded-xl border-2 transition-all ${field.value === g
                                                                 ? (g === 'male' ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300' : 'border-pink-500 bg-pink-50 text-pink-700 dark:bg-pink-500/10 dark:text-pink-300')
                                                                 : 'border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-500'}`}
                                                         >
@@ -391,7 +391,7 @@ function RegisterWizardContent() {
                                                     <Input
                                                         {...field}
                                                         placeholder="username"
-                                                        className={`h-12 rounded-4xl pr-10 bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium ${usernameStatus.available === false ? 'border-red-300 dark:border-red-800' : usernameStatus.available === true ? 'border-emerald-300 dark:border-emerald-800' : ''}`}
+                                                        className={`h-12 rounded-xl pr-10 bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium ${usernameStatus.available === false ? 'border-red-300 dark:border-red-800' : usernameStatus.available === true ? 'border-emerald-300 dark:border-emerald-800' : ''}`}
                                                         onChange={(e) => { field.onChange(e); checkUsername(e.target.value); }}
                                                     />
                                                     <div className="absolute right-4 top-1/2 -translate-y-1/2">
@@ -415,12 +415,12 @@ function RegisterWizardContent() {
                                                     {...field}
                                                     type="email"
                                                     placeholder="hello@example.com"
-                                                    className="h-12 rounded-4xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                                                    className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
                                                 />
                                                 {form.getValues().username && !field.value && (
                                                     <div className="flex flex-wrap gap-2 pt-1 pl-1">
                                                         {generateEmailSuggestions(form.getValues().username).map(s => (
-                                                            <button key={s} type="button" onClick={() => field.onChange(s)} className="text-[10px] px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-500/20 hover:scale-105 transition-all">
+                                                            <button key={s} type="button" onClick={() => field.onChange(s)} className="text-[10px] px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-500/20 transition-all">
                                                                 {s}
                                                             </button>
                                                         ))}
@@ -437,14 +437,14 @@ function RegisterWizardContent() {
                                             <FormField control={form.control} name="password" render={({ field }) => (
                                                 <FormItem className="space-y-2">
                                                     <FormLabel className="text-xs font-semibold uppercase tracking-wider text-zinc-500 px-1">{t("public.auth.password")}</FormLabel>
-                                                    <Input type="password" {...field} className="h-12 rounded-4xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium" />
+                                                    <Input type="password" {...field} className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium" />
                                                     <FormMessage />
                                                 </FormItem>
                                             )} />
                                             <FormField control={form.control} name="confirmPassword" render={({ field }) => (
                                                 <FormItem className="space-y-2">
                                                     <FormLabel className="text-xs font-semibold uppercase tracking-wider text-zinc-500 px-1">{t("public.auth.confirmPassword")}</FormLabel>
-                                                    <Input type="password" {...field} className="h-12 rounded-4xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium" />
+                                                    <Input type="password" {...field} className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium" />
                                                     <FormMessage />
                                                 </FormItem>
                                             )} />
@@ -453,7 +453,7 @@ function RegisterWizardContent() {
 
                                     {/* Step 5: Review */}
                                     {stepIndex === 5 && (
-                                        <div className="bg-zinc-50 dark:bg-zinc-900/50 p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 animate-in fade-in zoom-in-95 duration-300">
+                                        <div className="bg-zinc-50 dark:bg-zinc-900/50 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 animate-in fade-in zoom-in-95 duration-300">
                                             <div className="flex items-center justify-between mb-4 pb-2 border-b border-zinc-200 dark:border-zinc-800">
                                                 <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Özet</h3>
                                                 <div className="h-6 w-6 rounded-full bg-emerald-500/10 flex items-center justify-center">
@@ -481,7 +481,7 @@ function RegisterWizardContent() {
                                                 </div>
                                             </div>
                                             
-                                            <div className="mt-6 flex items-start gap-3 bg-white dark:bg-[#050505] p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                                            <div className="mt-6 flex items-start gap-3 bg-white dark:bg-background p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
                                                 <input 
                                                     type="checkbox" 
                                                     id="terms" 
@@ -517,9 +517,9 @@ function RegisterWizardContent() {
                                         type={current === steps.length - 1 ? "submit" : "button"}
                                         onClick={current === steps.length - 1 ? undefined : goNext}
                                         disabled={isLoading || (current === steps.length - 1 && !acceptedTerms)}
-                                        className={`h-12 flex-1 rounded-4xl font-bold shadow-lg transition-all ${current === steps.length - 1
+                                        className={`h-12 flex-1 rounded-xl font-bold shadow-lg transition-all ${current === steps.length - 1
                                             ? 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-500/20'
-                                            : 'bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-zinc-900/10 dark:shadow-white/10'}`}
+                                            : 'bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 dark:shadow-white/10'}`}
                                     >
                                         {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> :
                                             current === steps.length - 1 ? (t("public.common.finish") || "Tamamla") :
@@ -552,15 +552,15 @@ function RegisterWizardContent() {
             </div>
 
             {/* RIGHT: VISUAL EXPERIENCE */}
-            <div className="hidden lg:flex relative bg-[#050505] overflow-hidden items-center justify-center">
+            <div className="hidden lg:flex relative bg-background overflow-hidden items-center justify-center">
                 {/* Ambient Glows */}
                 <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] animate-pulse" />
                 <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px]" />
 
                 <div className="relative z-10 w-full max-w-lg">
-                    <div className="relative rounded-2xl border border-white/10 bg-zinc-900/50 backdrop-blur-xl p-8 shadow-2xl shadow-black/50 transform rotate-[1deg] hover:rotate-0 transition-transform duration-700 group">
+                    <div className="relative rounded-xl border border-white/10 bg-zinc-900/50  p-8 shadow-none shadow-black/50 transform rotate-[1deg] hover:rotate-0 transition-transform duration-700 group">
                         <div className="flex items-center justify-between mb-8">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-xs font-medium text-white">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5  text-xs font-medium text-white">
                                 <Sparkles className="w-3 h-3 text-indigo-400" />
                                 <span>Join the Community</span>
                             </div>
@@ -574,7 +574,7 @@ function RegisterWizardContent() {
                         <div className="space-y-6">
                             <h3 className="text-3xl font-bold leading-tight text-white">
                                 Oluşturmaya <br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">bugün başla.</span>
+                                <span className="text-lime-400">bugün başla.</span>
                             </h3>
                             <p className="text-zinc-400 leading-relaxed">
                                 Binlerce yaratıcı arasına katıl ve dijital varlığını saniyeler içinde oluştur. Kodlama yok, sadece hayal gücü.

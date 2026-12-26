@@ -154,7 +154,7 @@ function LoginPageContent() {
     }
 
     return (
-        <div className="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-2 bg-white dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen w-full flex flex-col lg:grid lg:grid-cols-2 bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
 
             {/* LEFT: FORM SECTION */}
             <div className="relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 border-r border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black/50">
@@ -171,11 +171,11 @@ function LoginPageContent() {
                             <div className="h-10 w-10 relative flex items-center justify-center">
                                 <img
                                     src={logoUrl || "/logo.png"}
-                                    className="h-full w-full object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
+                                    className="h-full w-full object-contain filter drop-shadow-sm transition-transform duration-300"
                                     alt="Logo"
                                 />
                             </div>
-                            <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400">Twinly</span>
+                            <span className="font-bold text-xl tracking-tight text-lime-400">Twinly</span>
                         </Link>
                         <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">{t("public.auth.loginTitle")}</h1>
                         <p className="text-zinc-500 dark:text-zinc-400 text-sm">
@@ -203,7 +203,7 @@ function LoginPageContent() {
                                     type="text"
                                     maxLength={6}
                                     placeholder="000000"
-                                    className="h-14 w-40 text-center text-2xl tracking-[0.5em] font-bold rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800"
+                                    className="h-14 w-40 text-center text-2xl tracking-[0.5em] font-bold rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800"
                                     value={verificationCode}
                                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setVerificationCode(e.target.value.replace(/[^0-9]/g, ""))}
                                 />
@@ -212,7 +212,7 @@ function LoginPageContent() {
                             <Button
                                 onClick={handleVerify}
                                 disabled={isLoading || verificationCode.length !== 6}
-                                className="w-full h-12 rounded-4xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-lg"
+                                className="w-full h-12 rounded-xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-lg"
                             >
                                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : t("public.auth.verifyButton")}
                             </Button>
@@ -256,7 +256,7 @@ function LoginPageContent() {
                                     type="text"
                                     maxLength={6}
                                     placeholder="000000"
-                                    className="h-14 w-40 text-center text-2xl tracking-[0.5em] font-bold rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800"
+                                    className="h-14 w-40 text-center text-2xl tracking-[0.5em] font-bold rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800"
                                     value={twoFactorCode}
                                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTwoFactorCode(e.target.value.replace(/[^0-9]/g, ""))}
                                 />
@@ -265,7 +265,7 @@ function LoginPageContent() {
                             <Button
                                 onClick={handleVerify2FA}
                                 disabled={isLoading || twoFactorCode.length !== 6}
-                                className="w-full h-12 rounded-4xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-lg"
+                                className="w-full h-12 rounded-xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-lg"
                             >
                                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Verify & Sign In"}
                             </Button>
@@ -300,7 +300,7 @@ function LoginPageContent() {
                                                 <FormControl>
                                                     <Input
                                                         placeholder={t("public.auth.emailPlaceholderLogin")}
-                                                        className="h-12 rounded-4xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                                                        className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
                                                         {...field}
                                                     />
                                                 </FormControl>
@@ -323,7 +323,7 @@ function LoginPageContent() {
                                                     <Input
                                                         type="password"
                                                         placeholder={t("public.auth.passwordPlaceholder")}
-                                                        className="h-12 rounded-4xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                                                        className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
                                                         {...field}
                                                     />
                                                 </FormControl>
@@ -352,7 +352,7 @@ function LoginPageContent() {
                                     />
                                 </div>
 
-                                <Button type="submit" disabled={isLoading} className="w-full h-12 rounded-4xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-lg shadow-zinc-900/10 dark:shadow-white/10 transition-all hover:scale-[1.02]">
+                                <Button type="submit" disabled={isLoading} className="w-full h-12 rounded-xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-lg dark:shadow-white/10 transition-all">
                                     {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : t("public.auth.signIn")}
                                 </Button>
                             </form>
@@ -366,7 +366,7 @@ function LoginPageContent() {
                                     <span className="w-full border-t border-zinc-100 dark:border-zinc-800" />
                                 </div>
                                 <div className="relative flex justify-center text-xs uppercase">
-                                    <span className="bg-white dark:bg-[#050505] px-2 text-zinc-500 font-medium">
+                                    <span className="bg-white dark:bg-background px-2 text-zinc-500 font-medium">
                                         {t("public.auth.orContinueWith")}
                                     </span>
                                 </div>
@@ -376,7 +376,7 @@ function LoginPageContent() {
                                 <Button
                                     type="button"
                                     variant="outline"
-                                    className="h-12 rounded-4xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
+                                    className="h-12 rounded-xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
                                     onClick={async () => {
                                         const { Capacitor } = await import("@capacitor/core");
                                         if (Capacitor.isNativePlatform()) {
@@ -412,7 +412,7 @@ function LoginPageContent() {
                                 <Button
                                     type="button"
                                     variant="outline"
-                                    className="h-12 rounded-4xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
+                                    className="h-12 rounded-xl border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-bold transition-all"
                                     onClick={async () => {
                                         const { Capacitor } = await import("@capacitor/core");
                                         if (Capacitor.isNativePlatform()) {
@@ -443,14 +443,14 @@ function LoginPageContent() {
                 </div>
             </div>
 
-            <div className="hidden lg:flex relative bg-[#050505] overflow-hidden items-center justify-center">
+            <div className="hidden lg:flex relative bg-background overflow-hidden items-center justify-center">
                 <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] animate-pulse" />
                 <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px]" />
 
                 <div className="relative z-10 w-full max-w-lg">
-                    <div className="relative rounded-2xl border border-white/10 bg-zinc-900/50 backdrop-blur-xl p-6 shadow-2xl shadow-black/50 transform rotate-[-1deg] hover:rotate-0 transition-transform duration-700">
+                    <div className="relative rounded-xl border border-white/10 bg-zinc-900/50  p-6 shadow-none shadow-black/50 transform rotate-[-1deg] hover:rotate-0 transition-transform duration-700">
                         <div className="flex items-center justify-between mb-8">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-xs font-medium text-white">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5  text-xs font-medium text-white">
                                 <Command className="w-3 h-3" />
                                 <span>{t("public.auth.workspaceBadge")}</span>
                             </div>
@@ -466,7 +466,7 @@ function LoginPageContent() {
                                 “{t("public.auth.testimonial")}”
                             </p>
                             <footer className="flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500" />
+                                <div className="w-10 h-10 rounded-full bg-blue-400" />
                                 <div>
                                     <div className="font-semibold text-white">Sofia Davis</div>
                                     <div className="text-sm text-zinc-400">Product Designer @ Acme Inc</div>

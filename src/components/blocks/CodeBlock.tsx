@@ -13,7 +13,7 @@ const languageColors: Record<string, string> = {
     javascript: "bg-yellow-500",
     typescript: "bg-blue-500",
     python: "bg-green-500",
-    html: "bg-orange-500",
+    html: "bg-lime-500",
     css: "bg-pink-500",
     json: "bg-zinc-500",
     bash: "bg-emerald-600",
@@ -33,7 +33,7 @@ export function CodeBlock({ content, language = "javascript", title }: CodeBlock
     const langColor = languageColors[language.toLowerCase()] || languageColors.default;
 
     return (
-        <div className="rounded-2xl bg-zinc-900 dark:bg-[#0a0a0a] overflow-hidden border border-zinc-800">
+        <div className="rounded-xl bg-zinc-900 dark:bg-background overflow-hidden border border-zinc-800">
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-2 bg-zinc-800/50 border-b border-zinc-700/50">
                 <div className="flex items-center gap-2">

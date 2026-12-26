@@ -78,7 +78,7 @@ export function YouTubeEmbed({ videoId, className = "" }: YouTubeEmbedProps) {
               loading="lazy"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-transparent" />
 
             <div className="relative z-10">
               <div className="flex items-center justify-center w-14 h-14 rounded-full" style={{ background: theme.text.accent }}>

@@ -91,7 +91,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
 
     if (loading) {
         return (
-            <div className="flex h-screen bg-zinc-50 dark:bg-zinc-950">
+            <div className="flex h-screen bg-zinc-50 dark:bg-card">
                 <AdminSidebar />
                 <div className="flex-1 flex items-center justify-center">
                     <div className="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
@@ -102,7 +102,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
 
     if (!article) {
         return (
-            <div className="flex h-screen bg-zinc-50 dark:bg-zinc-950">
+            <div className="flex h-screen bg-zinc-50 dark:bg-card">
                 <AdminSidebar />
                 <div className="flex-1 flex items-center justify-center">
                     <div className="text-center">
@@ -117,11 +117,11 @@ export default function EditDocArticlePage({ params }: PageProps) {
     }
 
     return (
-        <div className="flex h-screen bg-zinc-50 dark:bg-zinc-950">
+        <div className="flex h-screen bg-zinc-50 dark:bg-card">
             <AdminSidebar />
 
             <div className="flex-1 overflow-y-auto">
-                <div className="p-8 max-w-4xl mx-auto">
+                <div className="space-y-6">
                     {/* Header */}
                     <div className="flex items-center justify-between mb-8">
                         <div className="flex items-center gap-4">
@@ -133,7 +133,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
                             </Link>
                             <div>
                                 <h1 className="text-2xl font-bold">Edit Article</h1>
-                                <p className="text-zinc-500">{article.category.name}</p>
+                                <p className="text-muted-foreground">{article.category.name}</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
@@ -141,7 +141,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
                                 onClick={() => setForm({ ...form, isPublished: !form.isPublished })}
                                 className={`flex items-center gap-2 px-4 py-2 rounded-xl border transition-colors ${form.isPublished
                                         ? "border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400"
-                                        : "border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                                        : "border-zinc-200 dark:border-border hover:bg-zinc-100 dark:hover:bg-zinc-800"
                                     }`}
                             >
                                 {form.isPublished ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
@@ -150,7 +150,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
                             <button
                                 onClick={handleSave}
                                 disabled={saving}
-                                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50"
+                                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-[#0B0B0C] font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50"
                             >
                                 <Save className="w-4 h-4" />
                                 {saving ? "Saving..." : "Save"}
@@ -167,7 +167,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
                                     type="text"
                                     value={form.title}
                                     onChange={e => setForm({ ...form, title: e.target.value })}
-                                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                                 />
                             </div>
                             <div>
@@ -176,7 +176,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
                                     type="text"
                                     value={form.slug}
                                     onChange={e => setForm({ ...form, slug: e.target.value })}
-                                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                                 />
                             </div>
                         </div>
@@ -186,7 +186,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
                             <select
                                 value={form.categoryId}
                                 onChange={e => setForm({ ...form, categoryId: e.target.value })}
-                                className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                             >
                                 {categories.map(cat => (
                                     <option key={cat.id} value={cat.id}>{cat.name}</option>
@@ -200,7 +200,7 @@ export default function EditDocArticlePage({ params }: PageProps) {
                                 value={form.content}
                                 onChange={e => setForm({ ...form, content: e.target.value })}
                                 rows={20}
-                                className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 font-mono text-sm resize-none"
+                                className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50 font-mono text-sm resize-none"
                                 placeholder="# Article Title&#10;&#10;Write your documentation here..."
                             />
                         </div>

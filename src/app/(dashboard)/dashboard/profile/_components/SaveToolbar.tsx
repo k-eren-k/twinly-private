@@ -16,7 +16,7 @@ export function SaveToolbar({ isLoading }: SaveToolbarProps) {
             animate={{ y: 0, opacity: 1 }}
             className="fixed bottom-6 left-1/2 z-50 w-full max-w-xl -translate-x-1/2 px-4"
         >
-            <div className="flex items-center justify-between gap-4 rounded-full border border-white/20 bg-black/80 p-2 pl-6 shadow-2xl backdrop-blur-xl dark:bg-white/90">
+            <div className="flex items-center justify-between gap-4 rounded-full border border-white/20 bg-black/80 p-2 pl-6 shadow-none  dark:bg-white/90">
                 <span className="flex items-center gap-2 text-sm font-medium text-white dark:text-black">
                     <span className="relative flex h-2 w-2">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75"></span>

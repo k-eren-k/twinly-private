@@ -20,7 +20,7 @@ export function AppointmentsClient({ appointments, googleCalendarConnected }: Ap
     );
 
     return (
-        <div className="min-h-screen pb-24 bg-zinc-50/50 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100">
+        <div className="min-h-screen pb-24 bg-zinc-50/50 dark:bg-background text-zinc-900 dark:text-zinc-100">
             {/* --- Background Effects --- */}
             <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('/noise.svg')]" />
             <div className="fixed top-0 left-1/3 z-0 h-[600px] w-[600px] rounded-full bg-indigo-500/10 blur-[120px] pointer-events-none" />

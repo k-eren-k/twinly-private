@@ -5,7 +5,7 @@ import { AdminSidebar } from "@/components/admin/AdminSidebar";
 
 export default function NewBlogPostPage() {
     return (
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex">
+        <div className="w-full">
             <AdminSidebar />
             <main className="flex-1 p-8">
                 <BlogForm />

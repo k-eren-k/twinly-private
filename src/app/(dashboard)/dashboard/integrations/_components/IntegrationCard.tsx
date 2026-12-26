@@ -35,7 +35,7 @@ export function IntegrationCard({ integration, isLoading, onConnect, onDisconnec
             <div className="flex items-start justify-between mb-6">
                 <div className="flex items-center gap-4">
                     <div
-                        className="flex h-14 w-14 items-center justify-center rounded-2xl transition-transform group-hover:scale-110 shadow-sm"
+                        className="flex h-14 w-14 items-center justify-center rounded-xl transition-transform shadow-sm"
                         style={{ backgroundColor: `${integration.color}15` }}
                     >
                         {integration.icon}
@@ -102,7 +102,7 @@ export function IntegrationCard({ integration, isLoading, onConnect, onDisconnec
                     <Button
                         onClick={onConnect}
                         disabled={isLoading}
-                        className="w-full rounded-xl text-white font-semibold shadow-lg transition-all hover:opacity-90 hover:scale-[1.02] active:scale-[0.98]"
+                        className="w-full rounded-xl text-white font-semibold shadow-lg transition-all hover:opacity-90"
                         style={{ backgroundColor: integration.color, boxShadow: `0 4px 14px 0 ${integration.color}40` }}
                     >
                         {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ExternalLink className="mr-2 h-4 w-4" />}

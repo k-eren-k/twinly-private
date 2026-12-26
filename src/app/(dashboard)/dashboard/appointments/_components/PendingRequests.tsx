@@ -36,7 +36,7 @@ export function PendingRequests({ appointments }: PendingRequestsProps) {
             <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-4">
                     <div className={cn(
-                        "p-3 rounded-2xl transition-colors",
+                        "p-3 rounded-xl transition-colors",
                         appointments.length > 0
                             ? "bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400"
                             : "bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500"
@@ -57,7 +57,7 @@ export function PendingRequests({ appointments }: PendingRequestsProps) {
                 </div>
 
                 {appointments.length > 0 && (
-                    <span className="flex h-8 min-w-[2rem] px-2 items-center justify-center rounded-full bg-amber-500 text-sm font-bold text-white shadow-lg shadow-amber-500/30 ring-4 ring-amber-500/10">
+                    <span className="flex h-8 min-w-[2rem] px-2 items-center justify-center rounded-full bg-amber-500 text-sm font-bold text-white shadow-lg ring-4 ring-amber-500/10">
                         {appointments.length}
                     </span>
                 )}
@@ -72,7 +72,7 @@ export function PendingRequests({ appointments }: PendingRequestsProps) {
                         transition={{ duration: 0.4 }}
                         className="py-12 flex flex-col items-center justify-center text-center"
                     >
-                        <div className="h-24 w-24 bg-gradient-to-br from-emerald-100 to-emerald-50 dark:from-emerald-900/20 dark:to-emerald-900/5 rounded-full flex items-center justify-center mb-6 shadow-sm ring-8 ring-emerald-50/50 dark:ring-emerald-900/10">
+                        <div className="h-24 w-24 bg-transparent rounded-full flex items-center justify-center mb-6 shadow-sm ring-8 ring-emerald-50/50 dark:ring-emerald-900/10">
                             <Check className="w-10 h-10 text-emerald-500" />
                         </div>
                         <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-2">{t("appointments.allCaughtUp")}</h3>
@@ -94,7 +94,7 @@ export function PendingRequests({ appointments }: PendingRequestsProps) {
                                     hidden: { opacity: 0, y: 20 },
                                     visible: { opacity: 1, y: 0 }
                                 } as Variants}
-                                className="group relative rounded-[20px] bg-white dark:bg-zinc-900/80 p-5 border border-zinc-200/60 dark:border-zinc-800 transition-all hover:shadow-xl hover:shadow-amber-500/5 hover:border-amber-200 dark:hover:border-amber-800/50 hover:-translate-y-0.5"
+                                className="group relative rounded-[20px] bg-white dark:bg-zinc-900/80 p-5 border border-zinc-200/60 dark:border-zinc-800 transition-all hover:shadow-none hover:border-amber-200 dark:hover:border-amber-800/50 hover:-translate-y-0.5"
                             >
                                 <div className="flex flex-col md:flex-row gap-5 items-start md:items-center">
                                     {/* User Info */}
@@ -102,7 +102,7 @@ export function PendingRequests({ appointments }: PendingRequestsProps) {
                                         <div className="relative">
                                             <Avatar className="h-14 w-14 border-2 border-white dark:border-zinc-800 shadow-md ring-2 ring-zinc-100 dark:ring-zinc-800">
                                                 <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=${appointment.visitorName}`} />
-                                                <AvatarFallback className="bg-gradient-to-br from-amber-100 to-orange-100 text-amber-700 font-bold">{appointment.visitorName.charAt(0)}</AvatarFallback>
+                                                <AvatarFallback className="bg-amber-100 text-amber-700 font-bold">{appointment.visitorName.charAt(0)}</AvatarFallback>
                                             </Avatar>
                                             <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-amber-500 rounded-full border-2 border-white dark:border-zinc-900 flex items-center justify-center">
                                                 <ClockIcon className="w-3 h-3 text-white" />

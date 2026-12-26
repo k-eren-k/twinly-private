@@ -97,7 +97,7 @@ const CodeBlock = memo(({ inline, className, children, ...props }: any) => {
             className="text-white/40 hover:text-white/80 transition-colors"
           >
             {isCopied ? (
-              <Check size={13} className="text-emerald-400" />
+              <Check size={13} className="text-o-emerald-400" />
             ) : (
               <Copy size={13} />
             )}
@@ -251,7 +251,7 @@ const MessageBubble = memo(
                 title="Kopyala"
               >
                 {copiedId === message.id ? (
-                  <Check size={12} className="text-emerald-400" />
+                  <Check size={12} className="text-o-emerald-400" />
                 ) : (
                   <Copy size={12} />
                 )}
@@ -263,7 +263,7 @@ const MessageBubble = memo(
                   onClick={() => onSpeak(message.content, message.id)}
                   className={cn(
                     "hover:scale-110 transition-transform",
-                    isSpeaking && "text-emerald-400 animate-pulse"
+                    isSpeaking && "text-o-emerald-400 animate-pulse"
                   )}
                   style={{ color: theme.text.secondary }}
                   title="Seslendir"
@@ -715,7 +715,7 @@ export function ChatInterface({
                     </AvatarFallback>
                   </Avatar>
                   <span
-                    className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full"
+                    className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-o-emerald-500 rounded-full"
                     style={{ border: `2px solid ${theme.container.background}` }}
                   />
                 </div>
@@ -730,7 +730,7 @@ export function ChatInterface({
                     className="text-[10px] mt-0.5 flex items-center gap-1"
                     style={{ color: theme.text.secondary, fontFamily: theme.text.fontFamily }}
                   >
-                    <span className="w-1 h-1 bg-emerald-500 rounded-full inline-block" />
+                    <span className="w-1 h-1 bg-o-emerald-500 rounded-full inline-block" />
                     Online
                   </div>
                 </div>

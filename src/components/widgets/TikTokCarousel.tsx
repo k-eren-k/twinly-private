@@ -117,7 +117,7 @@ export function TikTokCarousel({ username, videos = [], className }: TikTokCarou
                   borderColor: theme.card.borderColor,
                 }}
               >
-                <div className="absolute inset-0 bg-gradient-to-b from-zinc-400/20 to-zinc-900/80 group-hover:scale-110 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-transparent transition-transform duration-700" />
 
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div
@@ -188,7 +188,7 @@ export function TikTokCarousel({ username, videos = [], className }: TikTokCarou
           />
 
           <TikTokIcon
-            className="w-12 h-12 mb-4 group-hover:scale-110 transition-transform duration-500 text-zinc-400 dark:text-zinc-500"
+            className="w-12 h-12 mb-4 transition-transform duration-500 text-zinc-400 dark:text-zinc-500"
           />
           <p
             className="text-sm font-bold transition-colors"

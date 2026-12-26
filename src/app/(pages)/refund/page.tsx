@@ -39,7 +39,7 @@ function ScrollProgress() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.5 }}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white dark:bg-zinc-900 rounded-full shadow-2xl border border-zinc-200 dark:border-zinc-800 hover:scale-110 transition-transform group"
+                    className="fixed bottom-8 right-8 z-50 flex items-center justify-center w-12 h-12 bg-white dark:bg-zinc-900 rounded-full shadow-none border border-zinc-200 dark:border-zinc-800 transition-transform group"
                 >
                     <svg className="absolute w-full h-full -rotate-90 p-1" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="45" pathLength="1" className="stroke-zinc-200 dark:stroke-zinc-800 fill-none stroke-[3px]" />
@@ -129,7 +129,7 @@ function RefundContent() {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-indigo-100 dark:selection:bg-indigo-900/30 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 overflow-x-hidden selection:bg-indigo-100 dark:selection:bg-indigo-900/30 font-sans">
             <BackgroundGlow />
             <PublicNavbar />
 
@@ -153,7 +153,7 @@ function RefundContent() {
                     </motion.div>
 
                     <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-black mb-6 tracking-tight">
-                        {t("public.refund.title") || "Refund &"} <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">{t("public.refund.titleHighlight") || "Cancellation Policy"}</span>
+                        {t("public.refund.title") || "Refund &"} <span className="text-lime-400">{t("public.refund.titleHighlight") || "Cancellation Policy"}</span>
                     </motion.h1>
 
                     <motion.p variants={itemVariants} className="text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed mb-8 max-w-2xl mx-auto">
@@ -172,7 +172,7 @@ function RefundContent() {
                         <motion.div
                             initial={{ y: -20, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            className="pointer-events-auto inline-flex p-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/50 dark:shadow-black/50 overflow-x-auto max-w-[95vw] no-scrollbar"
+                            className="pointer-events-auto inline-flex p-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80  border border-zinc-200 dark:border-zinc-800 shadow-none dark:shadow-black/50 overflow-x-auto max-w-[95vw] no-scrollbar"
                         >
                             {quickLinks.map((link) => (
                                 <a
@@ -185,7 +185,7 @@ function RefundContent() {
                                     className={cn(
                                         "px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all",
                                         activeSection === link.id
-                                            ? "bg-indigo-600 text-white shadow-lg shadow-indigo-500/20"
+                                            ? "bg-indigo-600 text-white shadow-lg"
                                             : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                                     )}
                                 >
@@ -212,7 +212,7 @@ function RefundContent() {
                                 className="scroll-mt-48"
                             >
                                 <div className="flex items-start gap-6 mb-8">
-                                    <div className="hidden md:flex w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 items-center justify-center text-white shadow-lg shadow-indigo-500/20 flex-shrink-0">
+                                    <div className="hidden md:flex w-14 h-14 rounded-xl bg-lime-400 items-center justify-center text-[#0B0B0C] shadow-lg flex-shrink-0">
                                         <Icon className="w-7 h-7" />
                                     </div>
                                     <div className="flex-1">
@@ -238,7 +238,7 @@ function RefundContent() {
                                                     const title = parts[0].replace(/\*\*/g, '');
                                                     const content = parts.slice(1).join('**:');
                                                     return (
-                                                        <div key={pIndex} className="mb-6 p-6 rounded-3xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800/50">
+                                                        <div key={pIndex} className="mb-6 p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800/50">
                                                             <h3 className="text-base font-bold text-zinc-900 dark:text-white mb-2 flex items-center gap-2 m-0">
                                                                 <CheckCircle className="w-4 h-4 text-indigo-500 flex-shrink-0" />
                                                                 {title}
@@ -254,7 +254,7 @@ function RefundContent() {
                                             // Handle lists
                                             if (paragraph.trim().startsWith('•')) {
                                                 return (
-                                                    <div key={pIndex} className="bg-indigo-50/50 dark:bg-indigo-900/10 rounded-3xl p-6 border border-indigo-100 dark:border-indigo-800/30">
+                                                    <div key={pIndex} className="bg-indigo-50/50 dark:bg-indigo-900/10 rounded-xl p-6 border border-indigo-100 dark:border-indigo-800/30">
                                                         <ul className="space-y-3 m-0 p-0 list-none">
                                                             {paragraph.split('\n').map((item, i) => (
                                                                 <li key={i} className="flex items-start gap-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -286,7 +286,7 @@ function RefundContent() {
                     variants={containerVariants}
                     className="container mx-auto px-4 max-w-4xl mt-32"
                 >
-                    <div className="relative p-10 md:p-16 rounded-[3rem] bg-zinc-900 text-white overflow-hidden shadow-2xl">
+                    <div className="relative p-10 md:p-16 rounded-xl bg-zinc-900 text-white overflow-hidden shadow-none">
                         <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-600 rounded-full blur-[150px] opacity-20 pointer-events-none" />
 
                         <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center">
@@ -296,7 +296,7 @@ function RefundContent() {
                                     {t("public.refund.questions.desc") || "Need clarification about refunds, cancellations, or billing cycles? Our support team is here to assist you."}
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-4">
-                                    <a href="mailto:support@twinly.me" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-900 font-bold hover:bg-zinc-200 transition-colors">
+                                    <a href="mailto:support@twinly.me" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lime-400 text-[#0B0B0C] font-bold hover:bg-lime-300 transition-colors">
                                         <Gavel className="w-4 h-4" />
                                         {t("public.refund.questions.contact") || "Contact Billing"}
                                     </a>
@@ -307,7 +307,7 @@ function RefundContent() {
                                 </div>
                             </div>
 
-                            <div className="bg-white/5 border border-white/10 p-8 rounded-[2rem] backdrop-blur-md">
+                            <div className="bg-white/5 border border-white/10 p-8 rounded-xl ">
                                 <div className="flex items-center gap-4 mb-6">
                                     <div className="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400">
                                         <Shield className="w-6 h-6" />

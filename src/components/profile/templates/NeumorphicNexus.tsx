@@ -119,27 +119,27 @@ export function NeumorphicNexus({ profile }: { profile: ProfileData }) {
                 
                 {/* --- BACKGROUND ELEMENTS --- */}
                 <div className="fixed inset-0 dot-matrix pointer-events-none z-0" />
-                <div className="fixed top-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
+                <div className="fixed top-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-o-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
 
                 {/* --- TOP HUD (NAVIGATION) --- */}
                 <nav className="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-50 flex justify-between items-center px-6 py-3 neu-flat !bg-opacity-80 backdrop-blur-md">
                     <div className="flex items-center gap-4">
                         <div className="neu-inset p-2">
-                            <Cpu className="w-4 h-4 text-indigo-500" />
+                            <Cpu className="w-4 h-4 text-o-indigo-500" />
                         </div>
                         <div className="hidden sm:flex flex-col">
                             <span className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 leading-none mb-1">Nexus_Core</span>
-                            <span className="mono-label font-bold text-indigo-500">v.4.0.2_STABLE</span>
+                            <span className="mono-label font-bold text-o-indigo-500">v.4.0.2_STABLE</span>
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
                         <div className="hidden md:flex gap-2 mr-4">
                             <div className="neu-inset px-3 py-1 flex items-center gap-2">
-                                <Activity className="w-3 h-3 text-emerald-500" />
+                                <Activity className="w-3 h-3 text-o-emerald-500" />
                                 <span className="mono-label">LAT: 12MS</span>
                             </div>
                             <div className="neu-inset px-3 py-1 flex items-center gap-2">
-                                <ShieldCheck className="w-3 h-3 text-indigo-500" />
+                                <ShieldCheck className="w-3 h-3 text-o-indigo-500" />
                                 <span className="mono-label">ENC: AES-256</span>
                             </div>
                         </div>
@@ -159,10 +159,10 @@ export function NeumorphicNexus({ profile }: { profile: ProfileData }) {
                                     <div className="w-36 h-36 md:w-48 md:h-48 neu-inset p-3 flex items-center justify-center">
                                         <Avatar className="w-full h-full rounded-[40px] shadow-sm">
                                             <AvatarImage src={profile.avatarUrl || ""} alt={profile.name} className="object-cover" />
-                                            <AvatarFallback className="text-4xl font-bold bg-transparent text-indigo-500">{profile.name.charAt(0)}</AvatarFallback>
+                                            <AvatarFallback className="text-4xl font-bold bg-transparent text-o-indigo-500">{profile.name.charAt(0)}</AvatarFallback>
                                         </Avatar>
                                     </div>
-                                    <div className="absolute -bottom-2 -right-2 w-12 h-12 neu-btn rounded-2xl flex items-center justify-center text-indigo-500">
+                                    <div className="absolute -bottom-2 -right-2 w-12 h-12 neu-btn rounded-2xl flex items-center justify-center text-o-indigo-500">
                                         <Fingerprint className="w-6 h-6" />
                                     </div>
                                 </div>
@@ -170,10 +170,10 @@ export function NeumorphicNexus({ profile }: { profile: ProfileData }) {
                                 <div className="text-center md:text-left flex-1">
                                     <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
                                         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter leading-tight">{profile.name}</h1>
-                                        <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse mt-2 shadow-[0_0_10px_#10b981]" />
+                                        <div className="w-3 h-3 rounded-full bg-o-emerald-500 animate-pulse mt-2 shadow-[0_0_10px_#10b981]" />
                                     </div>
                                     <div className="flex items-center justify-center md:justify-start gap-2 mb-6">
-                                        <span className="mono-label text-indigo-500 font-bold bg-indigo-500/5 px-2 py-0.5 rounded">@{profile.username}</span>
+                                        <span className="mono-label text-o-indigo-500 font-bold bg-o-indigo-500/5 px-2 py-0.5 rounded">@{profile.username}</span>
                                         <span className="w-1 h-1 rounded-full bg-current opacity-20" />
                                         <span className="mono-label opacity-40">PROTOCOL_USR_01</span>
                                     </div>
@@ -191,7 +191,7 @@ export function NeumorphicNexus({ profile }: { profile: ProfileData }) {
                             <div className="animate-marquee whitespace-nowrap flex gap-12 items-center text-xs font-bold uppercase tracking-[0.3em] opacity-40">
                                 {[...profile.skills, ...profile.skills].map((skill, i) => (
                                     <div key={i} className="flex items-center gap-4 group">
-                                        <Zap className="w-4 h-4 text-indigo-500 transition-transform group-hover:scale-125" /> 
+                                        <Zap className="w-4 h-4 text-o-indigo-500 transition-transform group-hover:scale-125" /> 
                                         {skill}
                                     </div>
                                 ))}
@@ -213,7 +213,7 @@ export function NeumorphicNexus({ profile }: { profile: ProfileData }) {
                             <div className="mt-auto pt-6 border-t border-black/5">
                                 <Button
                                     onClick={() => setShowBooking(true)}
-                                    className="w-full neu-btn bg-indigo-500 text-white hover:bg-indigo-600 border-none h-16 rounded-[24px] font-bold text-xs tracking-[0.2em] uppercase flex items-center justify-center gap-3 group"
+                                    className="w-full neu-btn bg-o-indigo-500 text-white hover:bg-o-indigo-600 border-none h-16 rounded-[24px] font-bold text-xs tracking-[0.2em] uppercase flex items-center justify-center gap-3 group"
                                 >
                                     <Sparkles className="w-4 h-4" />
                                     Initiate Handshake
@@ -233,8 +233,8 @@ export function NeumorphicNexus({ profile }: { profile: ProfileData }) {
                                 rel="noopener noreferrer"
                                 className="neu-btn p-8 flex flex-col items-center justify-center gap-5 group relative overflow-hidden"
                             >
-                                <div className="absolute inset-0 bg-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                <div className="neu-inset p-5 text-indigo-500 group-hover:scale-110 transition-transform duration-300">
+                                <div className="absolute inset-0 bg-o-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <div className="neu-inset p-5 text-o-indigo-500 group-hover:scale-110 transition-transform duration-300">
                                     {getLinkIcon(link.title)}
                                 </div>
                                 <div className="flex flex-col items-center text-center">
@@ -269,7 +269,7 @@ export function NeumorphicNexus({ profile }: { profile: ProfileData }) {
                             <div className="shrink-0 px-8 py-6 border-b border-black/5 flex items-center justify-between">
                                 <div className="flex items-center gap-4">
                                     <div className="neu-inset p-2">
-                                        <MessageCircle className="w-4 h-4 text-indigo-500" />
+                                        <MessageCircle className="w-4 h-4 text-o-indigo-500" />
                                     </div>
                                     <div className="flex flex-col">
                                         <span className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 leading-none mb-1">Active_Session</span>
@@ -310,9 +310,9 @@ export function NeumorphicNexus({ profile }: { profile: ProfileData }) {
                     {/* Chat Toggle Button */}
                     <button
                         onClick={() => setIsChatOpen(!isChatOpen)}
-                        className={`h-20 w-20 rounded-full neu-btn flex items-center justify-center transition-all duration-500 relative group ${isChatOpen ? 'neu-inset text-indigo-500 rotate-90' : 'text-current hover:text-indigo-500'}`}
+                        className={`h-20 w-20 rounded-full neu-btn flex items-center justify-center transition-all duration-500 relative group ${isChatOpen ? 'neu-inset text-o-indigo-500 rotate-90' : 'text-current hover:text-o-indigo-500'}`}
                     >
-                        {!isChatOpen && <div className="absolute -top-1 -right-1 w-5 h-5 bg-indigo-500 rounded-full animate-bounce flex items-center justify-center shadow-lg border-4 border-[var(--bg)]">
+                        {!isChatOpen && <div className="absolute -top-1 -right-1 w-5 h-5 bg-o-indigo-500 rounded-full animate-bounce flex items-center justify-center shadow-lg border-4 border-[var(--bg)]">
                             <span className="text-[8px] text-white font-black">!</span>
                         </div>}
                         <Power className={`w-8 h-8 transition-transform group-hover:scale-110 ${isChatOpen ? 'opacity-100' : 'opacity-70'}`} />

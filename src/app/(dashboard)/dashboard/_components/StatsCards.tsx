@@ -32,8 +32,8 @@ export function StatsCards({ stats }: StatsCardsProps) {
             sub: t("appointments.pending"),
             icon: Calendar,
             trend: stats.appointmentCount > 0 ? t("dashboard.actionNeeded") : t("dashboard.allClear"),
-            color: stats.appointmentCount > 0 ? "text-orange-600 dark:text-orange-400" : "text-emerald-600 dark:text-emerald-400",
-            bg: stats.appointmentCount > 0 ? "bg-orange-100/50 dark:bg-orange-900/20" : "bg-emerald-100/50 dark:bg-emerald-900/20",
+            color: stats.appointmentCount > 0 ? "text-lime-600 dark:text-lime-400" : "text-emerald-600 dark:text-emerald-400",
+            bg: stats.appointmentCount > 0 ? "bg-lime-100/50 dark:bg-lime-900/20" : "bg-emerald-100/50 dark:bg-emerald-900/20",
             alert: stats.appointmentCount > 0,
             delay: 0.2
         },
@@ -54,7 +54,7 @@ export function StatsCards({ stats }: StatsCardsProps) {
             {kpiCards.map((card, i) => (
                 <BentoCard key={i} delay={card.delay} className="flex flex-col justify-between group h-full min-h-[160px]">
                     <div className="flex justify-between items-start mb-4">
-                        <div className={cn("p-4 rounded-[20px] transition-transform group-hover:scale-110", card.bg, card.color)}>
+                        <div className={cn("p-4 rounded-[20px] transition-transform", card.bg, card.color)}>
                             <card.icon className="w-6 h-6" strokeWidth={2} />
                         </div>
                         <Badge variant="secondary" className={cn(

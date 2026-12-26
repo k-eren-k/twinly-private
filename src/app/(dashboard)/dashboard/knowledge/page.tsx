@@ -68,7 +68,7 @@ export default function KnowledgePage() {
 
     if (isLoading) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[80vh] gap-4 bg-zinc-50/50 dark:bg-[#09090b]">
+            <div className="flex flex-col items-center justify-center min-h-[80vh] gap-4 bg-zinc-50/50 dark:bg-background">
                 <Brain className="w-16 h-16 text-zinc-300 dark:text-zinc-700 animate-pulse" />
                 <p className="text-zinc-500 text-sm font-medium animate-pulse">{t("knowledge.scanning") || "Loading..."}</p>
             </div>
@@ -76,7 +76,7 @@ export default function KnowledgePage() {
     }
 
     return (
-        <div className="min-h-screen bg-zinc-50/50 pb-24 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100">
+        <div className="min-h-screen bg-zinc-50/50 pb-24 text-zinc-900 dark:bg-background dark:text-zinc-100">
             {/* Background Effects */}
             <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('/noise.svg')]" />
             <div className="fixed top-[-10%] right-[-20%] z-0 h-[600px] w-[600px] rounded-full bg-amber-500/10 blur-[120px] pointer-events-none" />

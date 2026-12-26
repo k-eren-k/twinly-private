@@ -214,7 +214,7 @@ export function PlaygroundTab({ blocks }: PlaygroundTabProps) {
 
                 <div className="flex flex-col gap-3">
 
-                    <Card className="p-1 pl-1 pr-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 backdrop-blur-sm shadow-sm rounded-2xl flex items-center gap-2 transition-all focus-within:ring-2 focus-within:ring-amber-500/20 focus-within:border-amber-500/50">
+                    <Card className="p-1 pl-1 pr-2 border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50  shadow-sm rounded-xl flex items-center gap-2 transition-all focus-within:ring-2 focus-within:ring-amber-500/20 focus-within:border-amber-500/50">
 
                         <div className="pl-4">
 
@@ -244,7 +244,7 @@ export function PlaygroundTab({ blocks }: PlaygroundTabProps) {
 
                                 disabled={isSearching || !query.trim()}
 
-                                className="h-12 self-center rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-black font-semibold px-6 shadow-lg shadow-zinc-500/10"
+                                className="h-12 self-center rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-black font-semibold px-6 shadow-lg"
 
                             >
 
@@ -524,7 +524,7 @@ function ResultCard({ result, index, isExpanded, onToggle }: { result: any, inde
 
     return (
 
-        <div className={cn("rounded-2xl border transition-all duration-300", borderColor, bg, isExpanded && "shadow-lg scale-[1.01]")}>
+        <div className={cn("rounded-xl border transition-all duration-300", borderColor, bg, isExpanded && "shadow-lg scale-[1.01]")}>
 
             <div className="p-5 flex items-start gap-4 cursor-pointer" onClick={onToggle}>
 

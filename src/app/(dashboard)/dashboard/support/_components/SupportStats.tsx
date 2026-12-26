@@ -15,15 +15,15 @@ const StatCard = ({ title, value, icon: Icon, colorClass, gradient, delay }: any
 
     return (
         <BentoCard delay={delay} className="group relative overflow-hidden">
-            <div className={cn("absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-2xl transition-all group-hover:scale-150 group-hover:opacity-30", gradient)} />
+            <div className={cn("absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-2xl transition-all group-hover:opacity-30", gradient)} />
 
             <div className="flex items-start justify-between">
-                <div className={cn("flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-50 dark:bg-zinc-800 transition-colors group-hover:text-white", colorClass)}>
+                <div className={cn("flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-50 dark:bg-zinc-800 transition-colors group-hover:text-white", colorClass)}>
                     <Icon className="h-6 w-6" />
                 </div>
 
                 <div className={cn(
-                    "flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold shadow-sm backdrop-blur-md transition-colors",
+                    "flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold shadow-sm  transition-colors",
                     "bg-white/80 dark:bg-black/40 border border-zinc-100 dark:border-zinc-700",
                     badgeTextColor,
                     "dark:text-white"

@@ -33,7 +33,7 @@ export function AppointmentsHeader() {
 
             <div className="flex items-center gap-3">
                 <Link href="/dashboard/availability">
-                    <Button variant="outline" className="h-12 rounded-full border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md hover:bg-zinc-100 dark:hover:bg-zinc-800 px-6 font-semibold shadow-sm transition-all hover:scale-105">
+                    <Button variant="outline" className="h-12 rounded-full border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50  hover:bg-zinc-100 dark:hover:bg-zinc-800 px-6 font-semibold shadow-sm transition-all">
                         <Settings2 className="w-4 h-4 mr-2" />
                         {t("appointments.edit")}
                     </Button>

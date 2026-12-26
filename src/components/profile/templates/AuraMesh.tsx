@@ -54,7 +54,7 @@ const BentoCard = memo(({ children, className = "", onClick, noPadding = false }
       className={cn(
         "group relative overflow-hidden rounded-[2.5rem] border border-white/10 dark:border-white/5",
         "bg-white/40 dark:bg-black/40 backdrop-blur-[32px] backdrop-saturate-150",
-        "transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-indigo-500/10",
+        "transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-o-indigo-500/10",
         onClick ? "cursor-pointer active:scale-95" : "",
         noPadding ? "" : "p-8 md:p-10",
         className
@@ -69,8 +69,8 @@ BentoCard.displayName = "BentoCard";
 
 // 3. Technical Label
 const TechTag = ({ icon: Icon, text }: { icon: LucideIcon, text: string }) => (
-  <div className="flex items-center gap-2 mb-6 font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400/80">
-    <div className="p-1 rounded bg-indigo-500/10"><Icon className="w-3 h-3" /></div>
+  <div className="flex items-center gap-2 mb-6 font-mono text-[10px] uppercase tracking-[0.2em] text-o-indigo-600 dark:text-o-indigo-400/80">
+    <div className="p-1 rounded bg-o-indigo-500/10"><Icon className="w-3 h-3" /></div>
     <span>{text}</span>
   </div>
 );
@@ -90,25 +90,25 @@ export function AuraMesh({ profile }: { profile: ProfileData }) {
 
   return (
     <SessionProvider>
-      <div className="h-screen w-full bg-[#F8F9FB] dark:bg-[#020203] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30 overflow-hidden relative">
+      <div className="h-screen w-full bg-[#F8F9FB] dark:bg-[#020203] text-o-zinc-900 dark:text-o-zinc-100 font-sans selection:bg-o-indigo-500/30 overflow-hidden relative">
 
         <GlowEffect />
 
         {/* --- DYNAMIC BACKGROUND --- */}
         <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-5%] w-[50%] h-[50%] bg-indigo-500/10 blur-[120px] rounded-full animate-pulse" />
-          <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-fuchsia-500/10 blur-[120px] rounded-full" />
+          <div className="absolute top-[-10%] left-[-5%] w-[50%] h-[50%] bg-o-indigo-500/10 blur-[120px] rounded-full animate-pulse" />
+          <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-o-fuchsia-500/10 blur-[120px] rounded-full" />
           <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.03] mix-blend-overlay" />
         </div>
 
         {/* --- NAV --- */}
         <header className="fixed top-0 left-0 z-50 w-full px-8 py-6 flex justify-between items-center">
           <div className="flex items-center gap-3 px-5 py-2.5 rounded-full glass-pill border border-white/20 bg-white/20 dark:bg-black/20 backdrop-blur-xl">
-            <Orbit className="w-4 h-4 text-indigo-500 animate-spin-slow" />
+            <Orbit className="w-4 h-4 text-o-indigo-500 animate-spin-slow" />
             <span className="text-[10px] font-black uppercase tracking-[0.3em] opacity-80">Aura.OS_v2</span>
           </div>
           <div className="flex items-center gap-4">
-            <div className="hidden md:flex gap-4 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[9px] font-bold uppercase tracking-widest text-zinc-400">
+            <div className="hidden md:flex gap-4 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[9px] font-bold uppercase tracking-widest text-o-zinc-400">
               <span className="flex items-center gap-2"><Cpu className="w-3 h-3" /> Core: Stable</span>
               <span className="flex items-center gap-2"><Globe className="w-3 h-3" /> Node: Global</span>
             </div>
@@ -125,25 +125,25 @@ export function AuraMesh({ profile }: { profile: ProfileData }) {
               <TechTag icon={Fingerprint} text={`Identity_Protocol // ${profile.username}`} />
               <div className="flex flex-col md:flex-row items-center md:items-start gap-10">
                 <div className="relative shrink-0">
-                  <div className="absolute -inset-4 bg-indigo-500/20 rounded-full blur-2xl animate-pulse" />
+                  <div className="absolute -inset-4 bg-o-indigo-500/20 rounded-full blur-2xl animate-pulse" />
                   <Avatar className="w-32 h-32 md:w-44 md:h-44 border-[6px] border-white/50 dark:border-white/5 shadow-2xl">
                     <AvatarImage src={profile.avatarUrl || ""} className="object-cover" />
-                    <AvatarFallback className="text-4xl font-black bg-indigo-500 text-white">{profile.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback className="text-4xl font-black bg-o-indigo-500 text-white">{profile.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                 </div>
                 <div className="text-center md:text-left">
-                  <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-b from-zinc-900 to-zinc-500 dark:from-white dark:to-zinc-500 leading-[0.9]">
+                  <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-b from-o-zinc-900 to-o-zinc-500 dark:from-white dark:to-o-zinc-500 leading-[0.9]">
                     {profile.name}
                   </h1>
-                  <p className="text-xl md:text-2xl font-medium opacity-60 dark:text-zinc-300 max-w-xl">
+                  <p className="text-xl md:text-2xl font-medium opacity-60 dark:text-o-zinc-300 max-w-xl">
                     {profile.headline}
                   </p>
                 </div>
               </div>
               <div className="mt-8 flex items-center gap-3">
-                <div className="px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Available for handshake</span>
+                <div className="px-4 py-2 rounded-full bg-o-emerald-500/10 border border-o-emerald-500/20 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-o-emerald-500 animate-pulse" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-o-emerald-600 dark:text-o-emerald-400">Available for handshake</span>
                 </div>
               </div>
             </BentoCard>
@@ -159,7 +159,7 @@ export function AuraMesh({ profile }: { profile: ProfileData }) {
 
               <BentoCard
                 onClick={() => setShowBooking(true)}
-                className="bg-indigo-600 dark:bg-indigo-500 !border-none group text-white h-40 flex items-center justify-between"
+                className="bg-o-indigo-600 dark:bg-o-indigo-500 !border-none group text-white h-40 flex items-center justify-between"
               >
                 <div>
                   <h3 className="text-2xl font-black uppercase tracking-tighter">Start Project</h3>
@@ -176,8 +176,8 @@ export function AuraMesh({ profile }: { profile: ProfileData }) {
               <TechTag icon={Orbit} text="Network_Nodes" />
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                 {profile.links.map((link, i) => (
-                  <a key={i} href={link.url} target="_blank" rel="noreferrer" className="group flex flex-col items-center gap-4 p-6 rounded-3xl bg-white/5 border border-white/5 hover:bg-indigo-500 transition-all duration-300">
-                    <div className="p-4 rounded-2xl bg-zinc-100 dark:bg-white/5 group-hover:bg-white group-hover:text-indigo-600 transition-colors">
+                  <a key={i} href={link.url} target="_blank" rel="noreferrer" className="group flex flex-col items-center gap-4 p-6 rounded-3xl bg-white/5 border border-white/5 hover:bg-o-indigo-500 transition-all duration-300">
+                    <div className="p-4 rounded-2xl bg-o-zinc-100 dark:bg-white/5 group-hover:bg-white group-hover:text-o-indigo-600 transition-colors">
                       <ExternalLink className="w-6 h-6" />
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest opacity-60 group-hover:opacity-100 group-hover:text-white">{link.title}</span>
@@ -212,7 +212,7 @@ export function AuraMesh({ profile }: { profile: ProfileData }) {
           )}>
             <div className="h-20 shrink-0 px-8 flex items-center justify-between border-b border-white/10 bg-white/5">
               <div className="flex items-center gap-3">
-                <div className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse" />
+                <div className="w-2 h-2 bg-o-indigo-500 rounded-full animate-pulse" />
                 <span className="text-xs font-black uppercase tracking-widest opacity-60">Luminal_Assistant_v2</span>
               </div>
               <button onClick={toggleChat} className="p-2 hover:bg-white/10 rounded-full transition-colors"><X /></button>
@@ -236,7 +236,7 @@ export function AuraMesh({ profile }: { profile: ProfileData }) {
           "fixed bottom-8 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-3 p-3 glass-pill rounded-full border border-white/20 bg-white/40 dark:bg-black/40 backdrop-blur-2xl shadow-2xl transition-all duration-500",
           isChatOpen ? "opacity-0 translate-y-10 pointer-events-none" : "opacity-100 translate-y-0 pointer-events-auto"
         )}>
-          <button onClick={toggleChat} className="h-14 px-6 rounded-full bg-indigo-600 text-white font-bold flex items-center gap-3 hover:scale-105 transition-transform">
+          <button onClick={toggleChat} className="h-14 px-6 rounded-full bg-o-indigo-600 text-white font-bold flex items-center gap-3 hover:scale-105 transition-transform">
             <MessageCircle className="w-5 h-5" />
             <span className="text-xs uppercase tracking-widest hidden md:block">Neural_Chat</span>
           </button>

@@ -6,7 +6,7 @@ import { BentoCard } from "./BentoCard";
 const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
         return (
-            <div className="rounded-2xl border border-zinc-200 bg-white/90 p-4 shadow-xl backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/90">
+            <div className="rounded-xl border border-zinc-200 bg-white/90 p-4 shadow-none  dark:border-zinc-800 dark:bg-zinc-950/90">
                 <p className="mb-2 text-sm font-bold text-zinc-900 dark:text-zinc-100">{label}</p>
                 {payload.map((entry: any, index: any) => (
                     <div key={index} className="flex items-center gap-3 text-xs font-medium py-0.5">

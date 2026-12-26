@@ -37,7 +37,7 @@ export function AppointmentTypes({ types, onCreate, onDelete }: AppointmentTypes
                 <Dialog open={open} onOpenChange={setOpen}>
                     <DialogTrigger asChild>
                         <button className="flex flex-col items-center justify-center p-6 h-full min-h-[160px] rounded-[24px] border-2 border-dashed border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 hover:bg-emerald-50/50 dark:hover:bg-emerald-900/10 transition-all group bg-zinc-50/30 dark:bg-zinc-900/30">
-                            <div className="h-14 w-14 rounded-full bg-white dark:bg-zinc-800 shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all flex items-center justify-center mb-3 border border-zinc-100 dark:border-zinc-700">
+                            <div className="h-14 w-14 rounded-full bg-white dark:bg-zinc-800 shadow-sm group-hover:shadow-md transition-all flex items-center justify-center mb-3 border border-zinc-100 dark:border-zinc-700">
                                 <Plus className="w-6 h-6 text-zinc-400 group-hover:text-emerald-500 dark:group-hover:text-emerald-400" />
                             </div>
                             <span className="font-bold text-zinc-600 dark:text-zinc-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">{t("availability.addNew")}</span>
@@ -80,7 +80,7 @@ export function AppointmentTypes({ types, onCreate, onDelete }: AppointmentTypes
                                     onChange={(e) => setNewType({ ...newType, description: e.target.value })}
                                 />
                             </div>
-                            <Button onClick={handleCreate} className="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-500/20">
+                            <Button onClick={handleCreate} className="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg">
                                 {t("availability.create")}
                             </Button>
                         </div>
@@ -92,10 +92,10 @@ export function AppointmentTypes({ types, onCreate, onDelete }: AppointmentTypes
                     <motion.div
                         key={type.id}
                         layout
-                        className="relative group p-6 rounded-[24px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:shadow-xl hover:shadow-zinc-200/50 dark:hover:shadow-black/50 hover:border-blue-500/30 transition-all duration-300"
+                        className="relative group p-6 rounded-[24px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:shadow-none dark:hover:shadow-black/50 hover:border-blue-500/30 transition-all duration-300"
                     >
                         <div className="flex justify-between items-start mb-4">
-                            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-inner">
+                            <div className="h-12 w-12 rounded-xl bg-transparent flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-inner">
                                 <Clock className="w-6 h-6" />
                             </div>
                             <Button variant="ghost" size="icon" onClick={() => onDelete(type.id)} className="h-8 w-8 rounded-full text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all -mr-2 -mt-2">

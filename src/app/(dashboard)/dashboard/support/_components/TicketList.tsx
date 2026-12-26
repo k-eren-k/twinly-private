@@ -37,7 +37,7 @@ export function TicketList({ tickets, loading }: TicketListProps) {
 
     return (
         <motion.div key="list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
-            <div className="sticky top-4 z-20 rounded-full border border-white/20 bg-white/70 p-2 shadow-lg backdrop-blur-xl dark:border-zinc-800/50 dark:bg-zinc-900/70">
+            <div className="sticky top-4 z-20 rounded-full border border-white/20 bg-white/70 p-2 shadow-lg  dark:border-zinc-800/50 dark:bg-zinc-900/70">
                 <div className="flex flex-col gap-2 sm:flex-row items-center">
                     <div className="relative flex-1 w-full">
                         <Search className="absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
@@ -90,7 +90,7 @@ export function TicketList({ tickets, loading }: TicketListProps) {
                             >
                                 <Link href={`/dashboard/support/${ticket.id}`} className="group block">
                                     <BentoCard className="flex items-center gap-5 p-5" noHover>
-                                        <div className={cn("relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border shadow-sm transition-all group-hover:scale-110", statusStyle.bg, "bg-opacity-10", statusStyle.border)}>
+                                        <div className={cn("relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border shadow-sm transition-all", statusStyle.bg, "bg-opacity-10", statusStyle.border)}>
                                             <Ticket className={cn("h-6 w-6", statusStyle.color)} />
                                             {ticket.status === 'OPEN' && (
                                                 <span className="absolute -right-1 -top-1 h-3 w-3 animate-ping rounded-full bg-emerald-500" />

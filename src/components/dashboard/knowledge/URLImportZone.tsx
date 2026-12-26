@@ -173,7 +173,7 @@ export function URLImportZone({ onBlocksGenerated, maxBlocks = 50, currentBlockC
                 <Button
                     onClick={handleImport}
                     disabled={isLoading || !inputValue.trim()}
-                    className="h-12 px-6 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold hover:opacity-90"
+                    className="h-12 px-6 rounded-xl bg-blue-500 text-white font-semibold hover:opacity-90"
                 >
                     {isLoading ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -201,7 +201,7 @@ export function URLImportZone({ onBlocksGenerated, maxBlocks = 50, currentBlockC
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
+                        className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
                     >
                         {/* Header */}
                         <div className="p-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
@@ -305,7 +305,7 @@ export function URLImportZone({ onBlocksGenerated, maxBlocks = 50, currentBlockC
                                 <Button
                                     onClick={addSelectedBlocks}
                                     disabled={selectedCount === 0}
-                                    className="w-full mt-4 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-bold hover:opacity-90 disabled:opacity-50"
+                                    className="w-full mt-4 rounded-xl bg-blue-500 text-white font-bold hover:opacity-90 disabled:opacity-50"
                                 >
                                     <Plus className="w-4 h-4 mr-2" />
                                     {t("knowledge.urlImport.addBlocks").replace("{count}", selectedCount.toString())}

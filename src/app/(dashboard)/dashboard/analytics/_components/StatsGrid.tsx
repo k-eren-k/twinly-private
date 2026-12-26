@@ -10,7 +10,7 @@ interface StatsGridProps {
 const StatCard = ({ title, value, sub, icon: Icon, trend, colorClass, delay }: any) => (
     <BentoCard delay={delay} className="flex flex-col justify-between h-full min-h-[140px] hover:-translate-y-1">
         <div className="flex items-start justify-between mb-4">
-            <div className={cn("flex h-12 w-12 items-center justify-center rounded-[18px] shadow-sm transition-transform hover:scale-110", colorClass)}>
+            <div className={cn("flex h-12 w-12 items-center justify-center rounded-[18px] shadow-sm transition-transform", colorClass)}>
                 <Icon className="h-6 w-6" />
             </div>
             {trend !== 0 && (
@@ -41,7 +41,7 @@ export function StatsGrid({ data }: StatsGridProps) {
             <StatCard title={t("analytics.totalViews")} value={data.totalViews.toLocaleString()} trend={data.viewsChange} icon={BarChart2} colorClass="text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-500/20" delay={0.1} />
             <StatCard title={t("analytics.totalChats")} value={data.totalChats.toLocaleString()} trend={data.chatsChange} icon={MessageCircle} colorClass="text-violet-600 dark:text-violet-400 bg-violet-100 dark:bg-violet-500/20" delay={0.15} />
             <StatCard title={t("analytics.totalBookings")} value={data.totalBookings} trend={data.bookingsChange} icon={Calendar} colorClass="text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-500/20" delay={0.2} />
-            <StatCard title={t("analytics.avgSession")} value={data.avgSessionTime} trend={0} sub={t("analytics.avgSessionSub")} icon={Clock} colorClass="text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-500/20" delay={0.25} />
+            <StatCard title={t("analytics.avgSession")} value={data.avgSessionTime} trend={0} sub={t("analytics.avgSessionSub")} icon={Clock} colorClass="text-lime-600 dark:text-lime-400 bg-lime-100 dark:bg-lime-500/20" delay={0.25} />
         </div>
     );
 }

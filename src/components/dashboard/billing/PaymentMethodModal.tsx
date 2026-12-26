@@ -21,7 +21,7 @@ interface PaymentMethodModalProps {
 const CARD_BRANDS = {
     troy: { label: "TROY", icon: "💳", color: "bg-blue-100 text-blue-700 border-blue-200" },
     visa: { label: "VISA", icon: "VISA", color: "bg-indigo-100 text-indigo-700 border-indigo-200" },
-    mastercard: { label: "Mastercard", icon: "MC", color: "bg-orange-100 text-orange-700 border-orange-200" },
+    mastercard: { label: "Mastercard", icon: "MC", color: "bg-lime-100 text-lime-700 border-lime-200" },
     amex: { label: "Amex", icon: "AMEX", color: "bg-sky-100 text-sky-700 border-sky-200" },
     discover: { label: "Discover", icon: "DISC", color: "bg-purple-100 text-purple-700 border-purple-200" },
     unknown: { label: "Kart", icon: "CREDIT", color: "bg-zinc-100 text-zinc-500 border-zinc-200" },

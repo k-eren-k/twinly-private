@@ -244,12 +244,12 @@ export function AICommandCenter() {
         date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
     return (
-        <div className="rounded-2xl bg-white/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/[0.08] shadow-xl dark:shadow-none backdrop-blur-md relative">
+        <div className="rounded-xl bg-white/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/[0.08] shadow-none dark:shadow-none  relative">
 
             {/* ── Header ── */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 pb-4">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 shrink-0 rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.08] bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center shadow-inner">
+                    <div className="w-10 h-10 shrink-0 rounded-xl overflow-hidden border border-zinc-200 dark:border-white/[0.08] bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center shadow-inner">
                         {profile?.avatarUrl ? (
                             <img src={profile.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
                         ) : (
@@ -367,7 +367,7 @@ export function AICommandCenter() {
                                         )}
 
                                         <div className={cn(
-                                            "rounded-2xl px-4 py-3 text-sm leading-relaxed",
+                                            "rounded-xl px-4 py-3 text-sm leading-relaxed",
                                             msg.role === "user"
                                                 ? "bg-violet-500 text-white rounded-tr-sm max-w-[85%]"
                                                 : msg.success === false
@@ -421,7 +421,7 @@ export function AICommandCenter() {
                                     <div className="w-7 h-7 rounded-xl shrink-0 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-white/[0.08] flex items-center justify-center">
                                         <BrainCircuit className="w-3.5 h-3.5 text-violet-400" />
                                     </div>
-                                    <div className="px-4 py-3 rounded-2xl rounded-tl-sm bg-zinc-100 dark:bg-zinc-800/60 border border-zinc-200 dark:border-white/[0.06] flex items-center gap-1.5">
+                                    <div className="px-4 py-3 rounded-xl rounded-tl-sm bg-zinc-100 dark:bg-zinc-800/60 border border-zinc-200 dark:border-white/[0.06] flex items-center gap-1.5">
                                         <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500 animate-bounce [animation-delay:0ms]" />
                                         <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500 animate-bounce [animation-delay:150ms]" />
                                         <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500 animate-bounce [animation-delay:300ms]" />
@@ -456,7 +456,7 @@ export function AICommandCenter() {
                                 }}
                                 onBlur={() => setTimeout(() => setShowHistory(false), 150)}
                                 placeholder={t("aiCommand.placeholder")}
-                                className="w-full h-11 pl-10 pr-4 rounded-2xl bg-zinc-100 dark:bg-zinc-800/60 border-zinc-200 dark:border-white/[0.08] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus-visible:ring-1 focus-visible:ring-violet-500/50 focus-visible:border-violet-500/50 text-sm"
+                                className="w-full h-11 pl-10 pr-4 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 border-zinc-200 dark:border-white/[0.08] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus-visible:ring-1 focus-visible:ring-violet-500/50 focus-visible:border-violet-500/50 text-sm"
                                 disabled={loading}
                                 autoComplete="off"
                             />
@@ -464,7 +464,7 @@ export function AICommandCenter() {
                         <Button
                             type="submit"
                             disabled={loading || !input.trim()}
-                            className="h-11 px-4 rounded-2xl bg-violet-500 hover:bg-violet-600 text-white font-medium disabled:opacity-40 gap-1.5 shrink-0"
+                            className="h-11 px-4 rounded-xl bg-violet-500 hover:bg-violet-600 text-[#0B0B0C] font-medium disabled:opacity-40 gap-1.5 shrink-0"
                         >
                             {loading ? (
                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -485,7 +485,7 @@ export function AICommandCenter() {
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
                                 transition={{ duration: 0.15 }}
-                                className="absolute bottom-[calc(100%+10px)] left-0 right-16 p-1.5 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-white/[0.08] shadow-xl z-50"
+                                className="absolute bottom-[calc(100%+10px)] left-0 right-16 p-1.5 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-white/[0.08] shadow-none z-50"
                             >
                                 <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
                                     <History className="w-3 h-3" />

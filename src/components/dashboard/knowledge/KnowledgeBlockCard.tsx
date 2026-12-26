@@ -75,8 +75,8 @@ export function KnowledgeBlockCard({ block, index, onEdit, onDelete }: Knowledge
             transition={{ delay: index * 0.05, duration: 0.3 }}
             onClick={() => onEdit(block)}
             className={cn(
-                "group relative flex flex-col p-6 rounded-[1.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 cursor-pointer transition-all duration-300",
-                "hover:shadow-xl hover:shadow-zinc-200/50 dark:hover:shadow-black/50 hover:-translate-y-1",
+                "group relative flex flex-col p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 cursor-pointer transition-all duration-300",
+                "hover:shadow-none dark:hover:shadow-black/50 hover:-translate-y-1",
                 !block.isActive && "opacity-60 grayscale-[0.5] hover:opacity-100 hover:grayscale-0"
             )}
         >
@@ -128,7 +128,7 @@ export function KnowledgeBlockCard({ block, index, onEdit, onDelete }: Knowledge
                     {block.content}
                 </p>
                 {/* Subtle fade for text overflow */}
-                <div className="absolute bottom-0 left-0 right-0 h-6 bg-gradient-to-t from-white dark:from-zinc-900 to-transparent pointer-events-none" />
+                <div className="absolute bottom-0 left-0 right-0 h-6 bg-transparent pointer-events-none" />
             </div>
 
             {/* Footer: Meta Info & Mobile Actions */}

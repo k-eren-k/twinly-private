@@ -58,7 +58,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -10 }}
                             transition={{ duration: 0.2 }}
-                            className="relative overflow-hidden rounded-[32px] border border-zinc-200/60 bg-white/60 p-6 sm:p-8 dark:border-zinc-800/60 dark:bg-zinc-900/60 backdrop-blur-xl shadow-sm min-h-[500px]"
+                            className="relative overflow-hidden rounded-[32px] border border-zinc-200/60 bg-white/60 p-6 sm:p-8 dark:border-zinc-800/60 dark:bg-zinc-900/60  shadow-sm min-h-[500px]"
                         >
                             {activeTab === 'profile' && <ProfileSettings user={user} />}
                             {activeTab === 'security' && <SecuritySettings user={user} />}

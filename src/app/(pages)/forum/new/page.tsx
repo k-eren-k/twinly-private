@@ -126,13 +126,13 @@ function NewTopicContent() {
     };
 
     if (status === "loading" || loading) return (
-        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#020202]">
+        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-background">
             <div className="w-10 h-10 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
     );
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans">
             <PublicNavbar />
             <BackgroundPattern />
 
@@ -170,14 +170,14 @@ function NewTopicContent() {
                                                 type="button"
                                                 onClick={() => setCategoryId(cat.id)}
                                                 className={cn(
-                                                    "flex items-start gap-4 p-4 rounded-2xl border transition-all text-left group",
+                                                    "flex items-start gap-4 p-4 rounded-xl border transition-all text-left group",
                                                     categoryId === cat.id
                                                         ? "border-indigo-500 bg-indigo-50/30 dark:bg-indigo-500/5 ring-1 ring-indigo-500"
                                                         : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700"
                                                 )}
                                             >
                                                 <div className={cn(
-                                                    "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform",
+                                                    "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 transition-transform",
                                                     cat.color || "bg-zinc-800"
                                                 )}>
                                                     <Hash className="w-5 h-5" />
@@ -192,7 +192,7 @@ function NewTopicContent() {
                                 </section>
 
                                 {/* 2. Title & Content Card */}
-                                <div className="rounded-[2rem] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
+                                <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
                                     <div className="p-6 border-b border-zinc-200 dark:border-zinc-800">
                                         <input
                                             type="text"
@@ -283,7 +283,7 @@ function NewTopicContent() {
                                     <button
                                         type="submit"
                                         disabled={submitting || !categoryId || !title.trim() || !content.trim()}
-                                        className="px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-600/20 transition-all disabled:opacity-50 flex items-center gap-2"
+                                        className="px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] font-bold shadow-lg transition-all disabled:opacity-50 flex items-center gap-2"
                                     >
                                         {submitting ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Send className="w-4 h-4" />}
                                         {t("forum.postDiscussion")}
@@ -295,7 +295,7 @@ function NewTopicContent() {
                         {/* Sidebar Tips */}
                         <div className="lg:col-span-4 space-y-6">
 
-                            <div className="p-6 rounded-3xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                            <div className="p-6 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                                 <h3 className="font-bold flex items-center gap-2 mb-4">
                                     <Lightbulb className="w-5 h-5 text-amber-500" />
                                     {t("forum.writingTips")}
@@ -320,7 +320,7 @@ function NewTopicContent() {
                                 </ul>
                             </div>
 
-                            <div className="p-6 rounded-3xl border border-indigo-100 dark:border-indigo-900/30 bg-indigo-50/30 dark:bg-indigo-500/5">
+                            <div className="p-6 rounded-xl border border-indigo-100 dark:border-indigo-900/30 bg-indigo-50/30 dark:bg-indigo-500/5">
                                 <h3 className="font-bold flex items-center gap-2 mb-3">
                                     <CheckCircle2 className="w-5 h-5 text-indigo-500" />
                                     {t("forum.communityRules")}

@@ -47,7 +47,7 @@ function ScrollProgress() {
     const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
     return (
         <motion.div
-            className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-indigo-500 z-50 origin-left"
+            className="fixed top-0 left-0 right-0 h-1.5 bg-transparent z-50 origin-left"
             style={{ scaleX }}
         />
     );
@@ -105,7 +105,7 @@ function ContactContent() {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#020202] text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20 font-sans">
+        <div className="min-h-screen bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 selection:bg-violet-500/20 font-sans">
             <ScrollProgress />
             <BackgroundGlow />
             <PublicNavbar />
@@ -142,7 +142,7 @@ function ContactContent() {
 
                             <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
                                 {t("public.contact.title") || "Let's start a"}{" "}
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600 dark:from-violet-400 dark:to-indigo-400">
+                                <span className="text-lime-400">
                                     {t("public.contact.titleHighlight") || "conversation"}
                                 </span>
                             </h1>
@@ -153,7 +153,7 @@ function ContactContent() {
                         </motion.div>
 
                         <motion.div variants={itemVariants} className="hidden md:block">
-                            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-500/10 to-indigo-500/10 flex items-center justify-center rotate-12">
+                            <div className="w-24 h-24 rounded-xl bg-transparent flex items-center justify-center rotate-12">
                                 <MessageCircle className="w-10 h-10 text-violet-600 dark:text-violet-400" />
                             </div>
                         </motion.div>
@@ -177,9 +177,9 @@ function ContactContent() {
                                         key="success"
                                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                                        className="h-full min-h-[500px] flex flex-col items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[2.5rem] p-12 text-center shadow-2xl relative overflow-hidden"
+                                        className="h-full min-h-[500px] flex flex-col items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-12 text-center shadow-none relative overflow-hidden"
                                     >
-                                        <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none" />
+                                        <div className="absolute inset-0 bg-transparent pointer-events-none" />
                                         <div className="w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center mx-auto mb-8 animate-[bounce_1s_ease-out]">
                                             <CheckCircle2 className="w-12 h-12 text-emerald-600 dark:text-emerald-400" />
                                         </div>
@@ -200,7 +200,7 @@ function ContactContent() {
                                 ) : (
                                     <motion.div
                                         key="form"
-                                        className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl shadow-zinc-200/20 dark:shadow-black/20"
+                                        className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-8 md:p-10 shadow-none dark:shadow-black/20"
                                     >
                                         <form onSubmit={handleSubmit} className="space-y-6">
                                             <div className="grid md:grid-cols-2 gap-6">
@@ -213,7 +213,7 @@ function ContactContent() {
                                                         required
                                                         value={formData.firstName}
                                                         onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                                                        className="w-full px-5 py-4 rounded-2xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium"
+                                                        className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium"
                                                         placeholder="Jane"
                                                     />
                                                 </div>
@@ -226,7 +226,7 @@ function ContactContent() {
                                                         required
                                                         value={formData.lastName}
                                                         onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                                                        className="w-full px-5 py-4 rounded-2xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium"
+                                                        className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium"
                                                         placeholder="Doe"
                                                     />
                                                 </div>
@@ -241,7 +241,7 @@ function ContactContent() {
                                                     required
                                                     value={formData.email}
                                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                                    className="w-full px-5 py-4 rounded-2xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium"
+                                                    className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium"
                                                     placeholder="jane@company.com"
                                                 />
                                             </div>
@@ -254,7 +254,7 @@ function ContactContent() {
                                                     <select
                                                         value={formData.subject}
                                                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                                        className="w-full px-5 py-4 rounded-2xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium appearance-none cursor-pointer"
+                                                        className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium appearance-none cursor-pointer"
                                                     >
                                                         <option value="general">General Inquiry</option>
                                                         <option value="sales">Sales & Enterprise</option>
@@ -276,7 +276,7 @@ function ContactContent() {
                                                     required
                                                     value={formData.message}
                                                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                                    className="w-full px-5 py-4 rounded-2xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium resize-none"
+                                                    className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-black border border-zinc-100 dark:border-zinc-800 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all font-medium resize-none"
                                                     placeholder="Tell us how we can help..."
                                                 />
                                             </div>
@@ -284,7 +284,7 @@ function ContactContent() {
                                             <button
                                                 type="submit"
                                                 disabled={isSubmitting}
-                                                className="w-full flex items-center justify-center gap-2 px-8 py-5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold text-lg hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-70 disabled:hover:scale-100 shadow-xl"
+                                                className="w-full flex items-center justify-center gap-2 px-8 py-5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold text-lg transition-all disabled:opacity-70 shadow-none"
                                             >
                                                 {isSubmitting ? (
                                                     <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
@@ -312,7 +312,7 @@ function ContactContent() {
                                         <a
                                             key={m.title}
                                             href={m.href}
-                                            className="flex items-start gap-4 p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/30 hover:shadow-lg transition-all group"
+                                            className="flex items-start gap-4 p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/30 hover:shadow-lg transition-all group"
                                         >
                                             <div className={`shrink-0 w-12 h-12 rounded-xl ${m.bg} flex items-center justify-center ${m.color}`}>
                                                 <Icon className="w-6 h-6" />
@@ -330,13 +330,13 @@ function ContactContent() {
                             </div>
 
                             {/* Premium Office Card */}
-                            <div className="relative overflow-hidden p-8 rounded-[2.5rem] bg-[#0A0A0A] text-white shadow-2xl isolate">
+                            <div className="relative overflow-hidden p-8 rounded-xl bg-[#0A0A0A] text-white shadow-none isolate">
                                 {/* Gradient Orb */}
                                 <div className="absolute top-0 right-0 w-64 h-64 bg-violet-600 rounded-full blur-[100px] opacity-20 -z-10" />
                                 <div className="absolute bottom-0 left-0 w-40 h-40 bg-indigo-500 rounded-full blur-[80px] opacity-20 -z-10" />
 
                                 <div className="flex items-center gap-3 mb-8">
-                                    <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+                                    <div className="p-3 rounded-xl bg-white/10  border border-white/10">
                                         <Briefcase className="w-6 h-6 text-white" />
                                     </div>
                                     <div>

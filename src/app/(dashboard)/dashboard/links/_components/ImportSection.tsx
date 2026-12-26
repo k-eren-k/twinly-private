@@ -20,7 +20,7 @@ export function ImportSection({ append, currentCount, maxLinks }: ImportSectionP
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mb-10 p-1 rounded-[32px] bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-cyan-500/20"
+            className="mb-10 p-1 rounded-[32px] bg-transparent"
         >
             <div className="bg-white dark:bg-[#0c0c0c] rounded-[30px] p-6 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />

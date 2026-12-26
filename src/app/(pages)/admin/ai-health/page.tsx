@@ -16,17 +16,17 @@ export default async function AIHealthPage() {
     const initialData: APIHealthPayload = await getAdminAPIHealth();
 
     return (
-        <div className="min-h-screen bg-[#09090b] text-zinc-100 flex font-sans">
+        <div className="w-full">
             <AdminSidebar />
-            <main className="flex-1 min-h-screen flex flex-col relative overflow-hidden">
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-10">
+            <main className="w-full">
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h1 className="text-lg font-semibold tracking-tight">AI Health Monitor</h1>
-                        <p className="text-xs text-zinc-500">Monitor and test your AI API keys</p>
+                        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">AI Health Monitor</h1>
+                        <p className="text-xs text-muted-foreground">Monitor and test your AI API keys</p>
                     </div>
                 </header>
 
-                <div className="p-8 max-w-7xl mx-auto w-full">
+                <div className="space-y-6">
                     <AIHealthClient initialData={initialData} />
                 </div>
             </main>

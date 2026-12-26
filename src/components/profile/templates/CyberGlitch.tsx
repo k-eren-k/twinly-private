@@ -318,7 +318,7 @@ export function CyberGlitch({ profile }: CyberGlitchProps) {
                                             <a href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 border border-[#00ff41]/10 bg-[#020202] hover:border-[#00ff41]/80 hover:bg-[#00ff41]/10 transition-all group duration-300 scan-sweep">
                                                 <div className="flex items-center gap-3">
                                                     <div className="text-[#00ff41]/60 group-hover:text-[#00ff41] transition-colors">{getLinkIcon(link.title)}</div>
-                                                    <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 group-hover:text-white transition-colors">{link.title}</span>
+                                                    <span className="text-[11px] font-bold uppercase tracking-widest text-o-zinc-400 group-hover:text-white transition-colors">{link.title}</span>
                                                 </div>
                                                 <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[#00ff41] -translate-x-2 group-hover:translate-x-0 duration-300" />
                                             </a>

@@ -412,22 +412,21 @@ export default function AdminControlPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#09090b] text-zinc-100 flex font-sans selection:bg-blue-500/30">
+        <div className="w-full">
             <AdminSidebar />
 
-            <main className="flex-1 min-h-screen flex flex-col relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-96 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none" />
+            <main className="w-full">
 
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-10">
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h1 className="text-lg font-semibold tracking-tight">System Control</h1>
-                        <p className="text-xs text-zinc-500">Manage platform-wide settings and availability</p>
+                        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">System Control</h1>
+                        <p className="text-xs text-muted-foreground">Manage platform-wide settings and availability</p>
                     </div>
                 </header>
 
-                <div className="p-8 max-w-5xl mx-auto w-full space-y-8 relative z-0">
+                <div className="space-y-8">
                     {/* Tabs */}
-                    <div className="flex p-1 bg-zinc-900/50 border border-zinc-800/50 rounded-xl w-fit">
+                    <div className="flex p-1 bg-zinc-900/50 border border-border rounded-xl w-fit">
                         {[
                             { id: "pages", icon: Globe, label: "Pages" },
                             { id: "themes", icon: Palette, label: "Themes" },
@@ -438,7 +437,7 @@ export default function AdminControlPage() {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id as any)}
-                                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id ? "bg-blue-600 text-white shadow-lg shadow-blue-900/20" : "text-zinc-400 hover:text-zinc-200"}`}
+                                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id ? "bg-lime-600 text-[#0B0B0C] shadow-lg" : "text-zinc-400 hover:text-foreground"}`}
                             >
                                 <tab.icon className="w-4 h-4" />
                                 {tab.label}
@@ -448,8 +447,8 @@ export default function AdminControlPage() {
 
                     {loading ? (
                         <div className="flex flex-col items-center justify-center py-20 gap-4">
-                            <RefreshCw className="w-8 h-8 text-blue-500 animate-spin" />
-                            <p className="text-zinc-500 text-sm font-medium">Synchronizing system settings...</p>
+                            <RefreshCw className="w-8 h-8 text-lime-500 animate-spin" />
+                            <p className="text-muted-foreground text-sm font-medium">Synchronizing system settings...</p>
                         </div>
                     ) : (
                         <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -459,14 +458,14 @@ export default function AdminControlPage() {
                                         const status = getStatusForPath(page.path);
                                         const isSaving = saving === page.path;
                                         return (
-                                            <div key={page.path} className="group bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-5 backdrop-blur-sm flex items-center justify-between hover:bg-zinc-900/60 transition-all">
+                                            <div key={page.path} className="group bg-zinc-900/40 border border-border rounded-xl p-5  flex items-center justify-between hover:bg-zinc-900/60 transition-all">
                                                 <div className="flex items-center gap-4">
-                                                    <div className={`p-2.5 rounded-lg ${status.isEnabled ? "bg-blue-500/10 text-blue-400" : "bg-zinc-800 text-zinc-500"}`}>
+                                                    <div className={`p-2.5 rounded-lg ${status.isEnabled ? "bg-lime-500/10 text-lime-400" : "bg-zinc-800 text-muted-foreground"}`}>
                                                         <Layout className="w-5 h-5" />
                                                     </div>
                                                     <div>
                                                         <h3 className="text-sm font-bold text-white">{page.label}</h3>
-                                                        <p className="text-[10px] text-zinc-500 font-mono tracking-wider">{page.path}</p>
+                                                        <p className="text-[10px] text-muted-foreground font-mono">{page.path}</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-6">
@@ -494,10 +493,10 @@ export default function AdminControlPage() {
                                         const usageCount = themeUsage[theme.id] || 0;
 
                                         return (
-                                            <div key={theme.id} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-6 backdrop-blur-sm hover:bg-zinc-900/60 transition-all space-y-6">
+                                            <div key={theme.id} className="bg-zinc-900/40 border border-border rounded-xl p-6  hover:bg-zinc-900/60 transition-all space-y-6">
                                                 <div className="flex items-center justify-between">
                                                     <div className="flex items-center gap-4">
-                                                        <div className="w-12 h-12 rounded-xl overflow-hidden border border-zinc-800 shadow-xl" style={{ background: theme.colors[0] }}>
+                                                        <div className="w-12 h-12 rounded-xl overflow-hidden border border-border shadow-none" style={{ background: theme.colors[0] }}>
                                                             <div className="w-full h-4" style={{ background: theme.colors[1] }} />
                                                             <div className="w-full h-4" style={{ background: theme.colors[2] }} />
                                                         </div>
@@ -505,15 +504,15 @@ export default function AdminControlPage() {
                                                             <div className="flex items-center gap-2">
                                                                 <h3 className="text-sm font-bold text-white">{theme.name}</h3>
                                                                 {config.isFeatured && <Badge className="bg-amber-500/20 text-amber-500 border-amber-500/30 text-[9px] h-4"><Star className="w-2 h-2 mr-1 fill-amber-500" /> Featured</Badge>}
-                                                                {config.isNew && <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30 text-[9px] h-4">New</Badge>}
+                                                                {config.isNew && <Badge className="bg-lime-500/20 text-lime-400 border-lime-500/30 text-[9px] h-4">New</Badge>}
                                                             </div>
                                                             <div className="flex items-center gap-3 mt-1">
-                                                                <div className="flex items-center gap-1 text-[10px] text-zinc-500">
+                                                                <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
                                                                     <Users className="w-3 h-3" />
                                                                     <span>{usageCount} users</span>
                                                                 </div>
                                                                 <div className="w-1 h-1 rounded-full bg-zinc-800" />
-                                                                <span className="text-[10px] text-zinc-500">{theme.category}</span>
+                                                                <span className="text-[10px] text-muted-foreground">{theme.category}</span>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -521,7 +520,7 @@ export default function AdminControlPage() {
                                                         <Button
                                                             variant="ghost"
                                                             size="icon"
-                                                            className="h-8 w-8 text-zinc-500 hover:text-blue-400 hover:bg-blue-400/10"
+                                                            className="h-8 w-8 text-muted-foreground hover:text-lime-400 hover:bg-lime-400/10"
                                                             onClick={() => window.open(`/admin/pre?theme=${theme.id}`, '_blank')}
                                                             title="Önizle"
                                                         >
@@ -535,20 +534,20 @@ export default function AdminControlPage() {
                                                     </div>
                                                 </div>
 
-                                                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-800/50">
+                                                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border">
                                                     <div className="space-y-2">
-                                                        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
-                                                            <Zap className="w-3 h-3 text-orange-400" /> Forced Mode
+                                                        <label className="text-[9px] font-bold text-muted-foreground uppercase flex items-center gap-1.5">
+                                                            <Zap className="w-3 h-3 text-lime-400" /> Forced Mode
                                                         </label>
                                                         <Select
                                                             value={config.forcedMode || "auto"}
                                                             onValueChange={(val) => handleUpdateThemeMode(theme.id, val === "auto" ? null : val as any)}
                                                             disabled={isSaving}
                                                         >
-                                                            <SelectTrigger className="w-full h-8 text-[10px] bg-black/40 border-zinc-800">
+                                                            <SelectTrigger className="w-full h-8 text-[10px] bg-black/40 border-border">
                                                                 <SelectValue placeholder="Auto" />
                                                             </SelectTrigger>
-                                                            <SelectContent className="bg-zinc-900 border-zinc-800 text-white">
+                                                            <SelectContent className="bg-card border-border text-white">
                                                                 <SelectItem value="auto">Auto (User)</SelectItem>
                                                                 <SelectItem value="light">Always Light</SelectItem>
                                                                 <SelectItem value="dark">Always Dark</SelectItem>
@@ -557,7 +556,7 @@ export default function AdminControlPage() {
                                                     </div>
 
                                                     <div className="space-y-2">
-                                                        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
+                                                        <label className="text-[9px] font-bold text-muted-foreground uppercase flex items-center gap-1.5">
                                                             <Award className="w-3 h-3 text-purple-400" /> Access Tier
                                                         </label>
                                                         <Select
@@ -565,10 +564,10 @@ export default function AdminControlPage() {
                                                             onValueChange={(val) => handleUpdateThemeConfig(theme.id, { minTier: val === "auto" ? null : val })}
                                                             disabled={isSaving}
                                                         >
-                                                            <SelectTrigger className="w-full h-8 text-[10px] bg-black/40 border-zinc-800">
+                                                            <SelectTrigger className="w-full h-8 text-[10px] bg-black/40 border-border">
                                                                 <SelectValue placeholder="Default" />
                                                             </SelectTrigger>
-                                                            <SelectContent className="bg-zinc-900 border-zinc-800 text-white">
+                                                            <SelectContent className="bg-card border-border text-white">
                                                                 <SelectItem value="auto">Default ({theme.minTier || (theme.isPremium ? 'pro' : 'free')})</SelectItem>
                                                                 <SelectItem value="free">Free</SelectItem>
                                                                 <SelectItem value="pro">Pro</SelectItem>
@@ -603,8 +602,8 @@ export default function AdminControlPage() {
                                                 </div>
 
                                                 <div className="space-y-2 pt-2">
-                                                    <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1.5">
-                                                        <Code className="w-3 h-3 text-blue-400" /> Custom CSS Inject
+                                                    <label className="text-[9px] font-bold text-muted-foreground uppercase flex items-center gap-1.5">
+                                                        <Code className="w-3 h-3 text-lime-400" /> Custom CSS Inject
                                                     </label>
                                                     <Textarea
                                                         placeholder=".profile-root { filter: saturate(1.2); }"
@@ -613,7 +612,7 @@ export default function AdminControlPage() {
                                                             // Local state update for immediate feedback could be done, but for now direct update
                                                         }}
                                                         onBlur={(e) => handleUpdateThemeConfig(theme.id, { customCSS: e.target.value })}
-                                                        className="text-[10px] font-mono bg-black/40 border-zinc-800 h-16 min-h-[64px]"
+                                                        className="text-[10px] font-mono bg-black/40 border-border h-16 min-h-[64px]"
                                                         disabled={isSaving}
                                                     />
                                                 </div>
@@ -625,25 +624,25 @@ export default function AdminControlPage() {
 
                             {activeTab === "limits" && (
                                 <div className="max-w-4xl">
-                                    <form onSubmit={handleUpdateLimits} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-8">
-                                        <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
-                                            <div className="p-3 bg-blue-500/10 rounded-xl">
-                                                <Zap className="w-6 h-6 text-blue-400" />
+                                    <form onSubmit={handleUpdateLimits} className="bg-zinc-900/40 border border-border rounded-xl p-8  space-y-8">
+                                        <div className="flex items-center gap-3 pb-6 border-b border-border">
+                                            <div className="p-3 bg-lime-500/10 rounded-xl">
+                                                <Zap className="w-6 h-6 text-lime-400" />
                                             </div>
                                             <div>
                                                 <h3 className="text-base font-bold text-white">Platform Limits</h3>
-                                                <p className="text-sm text-zinc-500">Configure default restrictions for users across all tiers</p>
+                                                <p className="text-sm text-muted-foreground">Configure default restrictions for users across all tiers</p>
                                             </div>
                                         </div>
 
                                         {/* Global Feature Toggles */}
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 bg-black/20 rounded-xl border border-zinc-800/50">
-                                            <h4 className="col-span-full text-sm font-bold text-zinc-400 uppercase tracking-wider mb-2">Global Feature Controls</h4>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 bg-black/20 rounded-xl border border-border">
+                                            <h4 className="col-span-full text-sm font-bold text-zinc-400 uppercase mb-2">Global Feature Controls</h4>
 
                                             <div className="flex items-center justify-between">
                                                 <div className="space-y-0.5">
                                                     <label className="text-sm font-medium text-white">Widgets System</label>
-                                                    <p className="text-xs text-zinc-500">Enable/disable widgets globally</p>
+                                                    <p className="text-xs text-muted-foreground">Enable/disable widgets globally</p>
                                                 </div>
                                                 <Switch
                                                     name="widgetsEnabled"
@@ -654,7 +653,7 @@ export default function AdminControlPage() {
                                             <div className="flex items-center justify-between">
                                                 <div className="space-y-0.5">
                                                     <label className="text-sm font-medium text-white">Premium Widgets Only</label>
-                                                    <p className="text-xs text-zinc-500">Require paid plan for widgets</p>
+                                                    <p className="text-xs text-muted-foreground">Require paid plan for widgets</p>
                                                 </div>
                                                 <Switch
                                                     name="widgetsPremiumOnly"
@@ -666,82 +665,82 @@ export default function AdminControlPage() {
                                         <div className="space-y-8">
                                             {/* Helper for Column Headers */}
                                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-2 px-1">
-                                                <div className="text-xs font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-2">
+                                                <div className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-2">
                                                     <p>Free Tier</p>
                                                 </div>
-                                                <div className="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center gap-2">
+                                                <div className="text-xs font-bold text-lime-400 uppercase flex items-center gap-2">
                                                     <Crown className="w-3 h-3" />
                                                     <p>Pro Tier</p>
                                                 </div>
-                                                <div className="text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center gap-2">
+                                                <div className="text-xs font-bold text-purple-400 uppercase flex items-center gap-2">
                                                     <Crown className="w-3 h-3 text-purple-400" />
                                                     <p>Pro+ / Plus Tier</p>
                                                 </div>
                                             </div>
 
                                             {/* Links Limits */}
-                                            <div className="space-y-4 pt-4 border-t border-zinc-800/50">
+                                            <div className="space-y-4 pt-4 border-t border-border">
                                                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
                                                     <Globe className="w-4 h-4 text-zinc-400" /> Links
                                                 </h4>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                                    <Input name="freeLinksLimit" type="number" defaultValue={globalSettings?.freeLinksLimit ?? 5} className="bg-black/50 border-zinc-800" placeholder="Free Limit" />
-                                                    <Input name="proLinksLimit" type="number" defaultValue={globalSettings?.proLinksLimit ?? 50} className="bg-black/50 border-blue-900/30 ring-blue-500/10" placeholder="Pro Limit" />
+                                                    <Input name="freeLinksLimit" type="number" defaultValue={globalSettings?.freeLinksLimit ?? 5} className="bg-black/50 border-border" placeholder="Free Limit" />
+                                                    <Input name="proLinksLimit" type="number" defaultValue={globalSettings?.proLinksLimit ?? 50} className="bg-black/50 border-lime-900/30 ring-lime-500/10" placeholder="Pro Limit" />
                                                     <Input name="proPlusLinksLimit" type="number" defaultValue={globalSettings?.proPlusLinksLimit ?? -1} className="bg-black/50 border-purple-900/30 ring-purple-500/10" placeholder="-1 for Unlimited" />
                                                 </div>
                                             </div>
 
                                             {/* Knowledge Limits */}
-                                            <div className="space-y-4 pt-4 border-t border-zinc-800/50">
+                                            <div className="space-y-4 pt-4 border-t border-border">
                                                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
                                                     <MessageSquare className="w-4 h-4 text-zinc-400" /> Knowledge Blocks
                                                 </h4>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                                    <Input name="freeKnowledgeLimit" type="number" defaultValue={globalSettings?.freeKnowledgeLimit ?? 3} className="bg-black/50 border-zinc-800" />
-                                                    <Input name="proKnowledgeLimit" type="number" defaultValue={globalSettings?.proKnowledgeLimit ?? 20} className="bg-black/50 border-blue-900/30" />
+                                                    <Input name="freeKnowledgeLimit" type="number" defaultValue={globalSettings?.freeKnowledgeLimit ?? 3} className="bg-black/50 border-border" />
+                                                    <Input name="proKnowledgeLimit" type="number" defaultValue={globalSettings?.proKnowledgeLimit ?? 20} className="bg-black/50 border-lime-900/30" />
                                                     <Input name="proPlusKnowledgeLimit" type="number" defaultValue={globalSettings?.proPlusKnowledgeLimit ?? -1} className="bg-black/50 border-purple-900/30" placeholder="-1 for Unlimited" />
                                                 </div>
                                             </div>
 
                                             {/* Appointments Limits */}
-                                            <div className="space-y-4 pt-4 border-t border-zinc-800/50">
+                                            <div className="space-y-4 pt-4 border-t border-border">
                                                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
                                                     <Layout className="w-4 h-4 text-zinc-400" /> Appointments
                                                 </h4>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                                    <Input name="freeAppointmentsLimit" type="number" defaultValue={globalSettings?.freeAppointmentsLimit ?? 2} className="bg-black/50 border-zinc-800" />
-                                                    <Input name="proAppointmentsLimit" type="number" defaultValue={globalSettings?.proAppointmentsLimit ?? 20} className="bg-black/50 border-blue-900/30" />
+                                                    <Input name="freeAppointmentsLimit" type="number" defaultValue={globalSettings?.freeAppointmentsLimit ?? 2} className="bg-black/50 border-border" />
+                                                    <Input name="proAppointmentsLimit" type="number" defaultValue={globalSettings?.proAppointmentsLimit ?? 20} className="bg-black/50 border-lime-900/30" />
                                                     <Input name="proPlusAppointmentsLimit" type="number" defaultValue={globalSettings?.proPlusAppointmentsLimit ?? -1} className="bg-black/50 border-purple-900/30" placeholder="-1 for Unlimited" />
                                                 </div>
                                             </div>
 
                                             {/* API Key Limits */}
-                                            <div className="space-y-4 pt-4 border-t border-zinc-800/50">
+                                            <div className="space-y-4 pt-4 border-t border-border">
                                                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
                                                     <Shield className="w-4 h-4 text-zinc-400" /> API Keys
                                                 </h4>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                                    <Input name="freeApiKeyLimit" type="number" defaultValue={globalSettings?.freeApiKeyLimit ?? 0} className="bg-black/50 border-zinc-800" />
-                                                    <Input name="proApiKeyLimit" type="number" defaultValue={globalSettings?.proApiKeyLimit ?? 3} className="bg-black/50 border-blue-900/30" />
+                                                    <Input name="freeApiKeyLimit" type="number" defaultValue={globalSettings?.freeApiKeyLimit ?? 0} className="bg-black/50 border-border" />
+                                                    <Input name="proApiKeyLimit" type="number" defaultValue={globalSettings?.proApiKeyLimit ?? 3} className="bg-black/50 border-lime-900/30" />
                                                     <Input name="proPlusApiKeyLimit" type="number" defaultValue={globalSettings?.proPlusApiKeyLimit ?? 10} className="bg-black/50 border-purple-900/30" />
                                                 </div>
                                             </div>
 
                                             {/* AI Hub Limits */}
-                                            <div className="space-y-4 pt-4 border-t border-zinc-800/50">
+                                            <div className="space-y-4 pt-4 border-t border-border">
                                                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
                                                     <Zap className="w-4 h-4 text-zinc-400" /> AI Hub / Commands
                                                 </h4>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                                    <Input name="freeAiHubLimit" type="number" defaultValue={globalSettings?.freeAiHubLimit ?? 5} className="bg-black/50 border-zinc-800" />
-                                                    <Input name="proAiHubLimit" type="number" defaultValue={globalSettings?.proAiHubLimit ?? 50} className="bg-black/50 border-blue-900/30" />
+                                                    <Input name="freeAiHubLimit" type="number" defaultValue={globalSettings?.freeAiHubLimit ?? 5} className="bg-black/50 border-border" />
+                                                    <Input name="proAiHubLimit" type="number" defaultValue={globalSettings?.proAiHubLimit ?? 50} className="bg-black/50 border-lime-900/30" />
                                                     <Input name="proPlusAiHubLimit" type="number" defaultValue={globalSettings?.proPlusAiHubLimit ?? -1} className="bg-black/50 border-purple-900/30" placeholder="-1 for Unlimited" />
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div className="pt-6 border-t border-zinc-800/50 flex justify-end">
-                                            <Button type="submit" disabled={saving === "limits"} className="bg-blue-600 hover:bg-blue-500 text-white font-bold h-11 px-8 rounded-xl shadow-lg shadow-blue-900/20">
+                                        <div className="pt-6 border-t border-border flex justify-end">
+                                            <Button type="submit" disabled={saving === "limits"} className="bg-lime-600 hover:bg-lime-500 text-[#0B0B0C] font-bold h-11 px-8 rounded-xl shadow-lg">
                                                 {saving === "limits" ? (
                                                     <RefreshCw className="w-4 h-4 animate-spin mr-2" />
                                                 ) : (
@@ -767,29 +766,29 @@ export default function AdminControlPage() {
 
                             {activeTab === "branding" && (
                                 <div className="space-y-8">
-                                    <form onSubmit={handleUpdateBranding} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-8">
-                                        <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
+                                    <form onSubmit={handleUpdateBranding} className="bg-zinc-900/40 border border-border rounded-xl p-8  space-y-8">
+                                        <div className="flex items-center gap-3 pb-6 border-b border-border">
                                             <div className="p-3 bg-purple-500/10 rounded-xl">
                                                 <ImageIcon className="w-6 h-6 text-purple-400" />
                                             </div>
                                             <div>
                                                 <h3 className="text-base font-bold text-white">Global Branding & SEO</h3>
-                                                <p className="text-sm text-zinc-500">Manage site-wide logos and default search engine optimization</p>
+                                                <p className="text-sm text-muted-foreground">Manage site-wide logos and default search engine optimization</p>
                                             </div>
                                         </div>
 
                                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                                             <div className="space-y-6">
-                                                <h4 className="text-sm font-bold text-zinc-400 uppercase tracking-wider">Logo Selection</h4>
+                                                <h4 className="text-sm font-bold text-zinc-400 uppercase">Logo Selection</h4>
 
                                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                                     {[1, 2, 3].map(num => (
                                                         <div key={num} className="space-y-2">
-                                                            <label className="text-xs font-bold text-zinc-500 flex items-center justify-between">
+                                                            <label className="text-xs font-bold text-muted-foreground flex items-center justify-between">
                                                                 <span>Logo {num}</span>
-                                                                {saving === `logo${num}-upload` && <RefreshCw className="w-3 h-3 animate-spin text-blue-400" />}
+                                                                {saving === `logo${num}-upload` && <RefreshCw className="w-3 h-3 animate-spin text-lime-400" />}
                                                             </label>
-                                                            <div className="relative group aspect-square rounded-xl overflow-hidden border border-zinc-800 bg-black/40 flex items-center justify-center">
+                                                            <div className="relative group aspect-square rounded-xl overflow-hidden border border-border bg-black/40 flex items-center justify-center">
                                                                 <img
                                                                     src={(globalSettings as any)?.[`logo${num}Url`] || "/logo.png"}
                                                                     alt={`Logo ${num}`}
@@ -797,7 +796,7 @@ export default function AdminControlPage() {
                                                                 />
                                                                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                                                     <div className="flex flex-col gap-2 p-2 w-full h-full items-center justify-center relative">
-                                                                        <label className="cursor-pointer bg-blue-600/20 text-blue-400 hover:bg-blue-600/40 border border-blue-500/30 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-2">
+                                                                        <label className="cursor-pointer bg-lime-600/20 text-lime-400 hover:bg-lime-600/40 border border-lime-500/30 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-2">
                                                                             <ImageIcon className="w-3.5 h-3.5" /> Upload File
                                                                             <input type="file" className="hidden" accept="image/*" onChange={(e) => handleLogoUpload(e, num)} disabled={saving === `logo${num}-upload`} />
                                                                         </label>
@@ -805,7 +804,7 @@ export default function AdminControlPage() {
                                                                             name={`logo${num}Url`}
                                                                             value={(globalSettings as any)?.[`logo${num}Url`] || "/logo.png"}
                                                                             onChange={(e) => setGlobalSettings((prev: any) => ({ ...prev, [`logo${num}Url`]: e.target.value }))}
-                                                                            className="h-7 text-[10px] bg-zinc-900 border-zinc-700 mt-2"
+                                                                            className="h-7 text-[10px] bg-card border-border mt-2"
                                                                             placeholder="URL"
                                                                         />
                                                                         <div className="flex items-center gap-2 mt-2">
@@ -828,24 +827,24 @@ export default function AdminControlPage() {
                                             </div>
 
                                             <div className="space-y-4">
-                                                <h4 className="text-sm font-bold text-zinc-400 uppercase tracking-wider">Default SEO</h4>
+                                                <h4 className="text-sm font-bold text-zinc-400 uppercase">Default SEO</h4>
                                                 <div className="space-y-4">
                                                     <div className="space-y-1.5">
-                                                        <label className="text-xs font-bold text-zinc-500">Site Title</label>
-                                                        <Input name="siteTitle" defaultValue={globalSettings?.siteTitle} className="bg-black/50 border-zinc-800" />
+                                                        <label className="text-xs font-bold text-muted-foreground">Site Title</label>
+                                                        <Input name="siteTitle" defaultValue={globalSettings?.siteTitle} className="bg-black/50 border-border" />
                                                     </div>
                                                     <div className="space-y-1.5">
-                                                        <label className="text-xs font-bold text-zinc-500">Description</label>
-                                                        <Input name="siteDescription" defaultValue={globalSettings?.siteDescription} className="bg-black/50 border-zinc-800" />
+                                                        <label className="text-xs font-bold text-muted-foreground">Description</label>
+                                                        <Input name="siteDescription" defaultValue={globalSettings?.siteDescription} className="bg-black/50 border-border" />
                                                     </div>
                                                     <div className="grid grid-cols-2 gap-4">
                                                         <div className="space-y-1.5">
-                                                            <label className="text-xs font-bold text-zinc-500">OG Image URL</label>
-                                                            <Input name="ogImage" defaultValue={globalSettings?.ogImage} className="bg-black/50 border-zinc-800" />
+                                                            <label className="text-xs font-bold text-muted-foreground">OG Image URL</label>
+                                                            <Input name="ogImage" defaultValue={globalSettings?.ogImage} className="bg-black/50 border-border" />
                                                         </div>
                                                         <div className="space-y-1.5">
-                                                            <label className="text-xs font-bold text-zinc-500">Twitter Image URL</label>
-                                                            <Input name="twitterImage" defaultValue={globalSettings?.twitterImage} className="bg-black/50 border-zinc-800" />
+                                                            <label className="text-xs font-bold text-muted-foreground">Twitter Image URL</label>
+                                                            <Input name="twitterImage" defaultValue={globalSettings?.twitterImage} className="bg-black/50 border-border" />
                                                         </div>
                                                     </div>
                                                     <div className="pt-2">
@@ -854,7 +853,7 @@ export default function AdminControlPage() {
                                                             onClick={handleResetSeo}
                                                             disabled={saving === "seo-reset"}
                                                             variant="outline"
-                                                            className="w-full text-xs h-8 border-zinc-700 hover:bg-zinc-800 text-zinc-400"
+                                                            className="w-full text-xs h-8 border-border hover:bg-zinc-800 text-zinc-400"
                                                         >
                                                             {saving === "seo-reset" ? <RefreshCw className="w-3 h-3 animate-spin mr-2" /> : <Sparkles className="w-3 h-3 mr-2" />}
                                                             Reset to Smart Defaults
@@ -864,8 +863,8 @@ export default function AdminControlPage() {
                                             </div>
                                         </div>
 
-                                        <div className="pt-6 border-t border-zinc-800/50 flex justify-end">
-                                            <Button type="submit" disabled={saving === "branding"} className="bg-purple-600 hover:bg-purple-500 text-white font-bold h-11 px-8 rounded-xl shadow-lg shadow-purple-900/20">
+                                        <div className="pt-6 border-t border-border flex justify-end">
+                                            <Button type="submit" disabled={saving === "branding"} className="bg-purple-600 hover:bg-purple-500 text-[#0B0B0C] font-bold h-11 px-8 rounded-xl shadow-lg">
                                                 {saving === "branding" ? (
                                                     <RefreshCw className="w-4 h-4 animate-spin mr-2" />
                                                 ) : (
@@ -877,19 +876,19 @@ export default function AdminControlPage() {
                                     </form>
 
                                     {/* Geo Branding Section */}
-                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-6">
-                                        <div className="flex items-center justify-between pb-6 border-b border-zinc-800/50">
+                                    <div className="bg-zinc-900/40 border border-border rounded-xl p-8  space-y-6">
+                                        <div className="flex items-center justify-between pb-6 border-b border-border">
                                             <div className="flex items-center gap-3">
                                                 <div className="p-3 bg-emerald-500/10 rounded-xl">
                                                     <Globe className="w-6 h-6 text-emerald-400" />
                                                 </div>
                                                 <div>
                                                     <h3 className="text-base font-bold text-white">Geo-Targeting</h3>
-                                                    <p className="text-sm text-zinc-500">Display different logos based on visitor country</p>
+                                                    <p className="text-sm text-muted-foreground">Display different logos based on visitor country</p>
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-3">
-                                                <span className={`text-[10px] font-bold uppercase ${globalSettings?.geoBrandingEnabled ? "text-emerald-400" : "text-zinc-500"}`}>
+                                                <span className={`text-[10px] font-bold uppercase ${globalSettings?.geoBrandingEnabled ? "text-emerald-400" : "text-muted-foreground"}`}>
                                                     {globalSettings?.geoBrandingEnabled ? "Enabled" : "Disabled"}
                                                 </span>
                                                 <Switch
@@ -902,10 +901,10 @@ export default function AdminControlPage() {
 
                                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                                             <div className="space-y-4">
-                                                <h4 className="text-sm font-bold text-zinc-400 uppercase tracking-wider">Add Country Rule</h4>
+                                                <h4 className="text-sm font-bold text-zinc-400 uppercase">Add Country Rule</h4>
                                                 <form onSubmit={handleAddGeoBranding} className="space-y-4">
-                                                    <Input name="countryCode" placeholder="Country Code (e.g. US, TR, DE)" className="bg-black/50 border-zinc-800 uppercase" maxLength={2} required />
-                                                    <Input name="logoUrl" placeholder="Logo URL for this country" className="bg-black/50 border-zinc-800" required />
+                                                    <Input name="countryCode" placeholder="Country Code (e.g. US, TR, DE)" className="bg-black/50 border-border uppercase" maxLength={2} required />
+                                                    <Input name="logoUrl" placeholder="Logo URL for this country" className="bg-black/50 border-border" required />
                                                     <Button type="submit" disabled={saving === "geo-add"} className="w-full bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl h-11 font-bold">
                                                         {saving === "geo-add" ? <RefreshCw className="w-4 h-4 animate-spin mr-2" /> : <Plus className="w-4 h-4 mr-2" />}
                                                         Add Rule
@@ -914,13 +913,13 @@ export default function AdminControlPage() {
                                             </div>
 
                                             <div className="space-y-4">
-                                                <h4 className="text-sm font-bold text-zinc-400 uppercase tracking-wider">Active Rules</h4>
+                                                <h4 className="text-sm font-bold text-zinc-400 uppercase">Active Rules</h4>
                                                 <div className="space-y-2 max-h-[200px] overflow-y-auto pr-2 custom-scrollbar">
                                                     {geoBrandings.length === 0 ? (
-                                                        <p className="text-zinc-500 text-sm italic">No geo-targeting rules set.</p>
+                                                        <p className="text-muted-foreground text-sm italic">No geo-targeting rules set.</p>
                                                     ) : (
                                                         geoBrandings.map(rule => (
-                                                            <div key={rule.id} className="flex items-center justify-between p-3 bg-black/40 border border-zinc-800/50 rounded-lg">
+                                                            <div key={rule.id} className="flex items-center justify-between p-3 bg-black/40 border border-border rounded-lg">
                                                                 <div className="flex items-center gap-3">
                                                                     <div className="w-8 h-5 bg-zinc-800 rounded flex items-center justify-center text-[10px] font-bold text-zinc-400">
                                                                         {rule.countryCode}
@@ -935,7 +934,7 @@ export default function AdminControlPage() {
                                                                     disabled={saving === rule.id}
                                                                     variant="ghost"
                                                                     size="icon"
-                                                                    className="h-8 w-8 text-zinc-600 hover:text-red-400 hover:bg-red-400/10"
+                                                                    className="h-8 w-8 text-muted-foreground hover:text-red-400 hover:bg-red-400/10"
                                                                 >
                                                                     <Trash2 className="w-3 h-3" />
                                                                 </Button>
@@ -947,14 +946,14 @@ export default function AdminControlPage() {
                                         </div>
                                     </div>
 
-                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-6">
-                                        <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
-                                            <div className="p-3 bg-blue-500/10 rounded-xl">
-                                                <Monitor className="w-6 h-6 text-blue-400" />
+                                    <div className="bg-zinc-900/40 border border-border rounded-xl p-8  space-y-6">
+                                        <div className="flex items-center gap-3 pb-6 border-b border-border">
+                                            <div className="p-3 bg-lime-500/10 rounded-xl">
+                                                <Monitor className="w-6 h-6 text-lime-400" />
                                             </div>
                                             <div>
                                                 <h3 className="text-base font-bold text-white">{editingSeo ? "Edit Page SEO Override" : "Add Page SEO Override"}</h3>
-                                                <p className="text-sm text-zinc-500">{editingSeo ? `Editing overrides for ${editingSeo.path}` : "Custom metadata for specific paths"}</p>
+                                                <p className="text-sm text-muted-foreground">{editingSeo ? `Editing overrides for ${editingSeo.path}` : "Custom metadata for specific paths"}</p>
                                             </div>
                                             {editingSeo && (
                                                 <Button
@@ -974,78 +973,78 @@ export default function AdminControlPage() {
                                         <form onSubmit={handleAddPageSEO} key={editingSeo ? editingSeo.id : "new"} className="space-y-4">
                                             {editingSeo && <input type="hidden" name="id" value={editingSeo.id} />}
                                             <div className="space-y-1.5">
-                                                <label className="text-xs font-bold text-zinc-500">Page Path</label>
+                                                <label className="text-xs font-bold text-muted-foreground">Page Path</label>
                                                 <Input
                                                     name="path"
                                                     defaultValue={editingSeo?.path}
                                                     placeholder="Path (e.g., /pricing)"
-                                                    className="bg-black/50 border-zinc-800 font-mono"
+                                                    className="bg-black/50 border-border font-mono"
                                                     required
                                                 />
                                             </div>
                                             <div className="space-y-1.5">
-                                                <label className="text-xs font-bold text-zinc-500">Page Title</label>
-                                                <Input name="title" defaultValue={editingSeo?.title} placeholder="Custom Title" className="bg-black/50 border-zinc-800" />
+                                                <label className="text-xs font-bold text-muted-foreground">Page Title</label>
+                                                <Input name="title" defaultValue={editingSeo?.title} placeholder="Custom Title" className="bg-black/50 border-border" />
                                             </div>
                                             <div className="space-y-1.5">
-                                                <label className="text-xs font-bold text-zinc-500">Description</label>
-                                                <Input name="description" defaultValue={editingSeo?.description} placeholder="Custom Description" className="bg-black/50 border-zinc-800" />
+                                                <label className="text-xs font-bold text-muted-foreground">Description</label>
+                                                <Input name="description" defaultValue={editingSeo?.description} placeholder="Custom Description" className="bg-black/50 border-border" />
                                             </div>
                                             <div className="space-y-1.5">
-                                                <label className="text-xs font-bold text-zinc-500">Logo URL Override</label>
-                                                <Input name="logoUrl" defaultValue={editingSeo?.logoUrl} placeholder="Custom Logo URL" className="bg-black/50 border-zinc-800" />
+                                                <label className="text-xs font-bold text-muted-foreground">Logo URL Override</label>
+                                                <Input name="logoUrl" defaultValue={editingSeo?.logoUrl} placeholder="Custom Logo URL" className="bg-black/50 border-border" />
                                             </div>
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="space-y-1.5">
-                                                    <label className="text-xs font-bold text-zinc-500">OG Image URL</label>
-                                                    <Input name="ogImage" defaultValue={editingSeo?.ogImage} placeholder="OG Image" className="bg-black/50 border-zinc-800" />
+                                                    <label className="text-xs font-bold text-muted-foreground">OG Image URL</label>
+                                                    <Input name="ogImage" defaultValue={editingSeo?.ogImage} placeholder="OG Image" className="bg-black/50 border-border" />
                                                 </div>
                                                 <div className="space-y-1.5">
-                                                    <label className="text-xs font-bold text-zinc-500">Twitter Image URL</label>
-                                                    <Input name="twitterImage" defaultValue={editingSeo?.twitterImage} placeholder="Twitter Image" className="bg-black/50 border-zinc-800" />
+                                                    <label className="text-xs font-bold text-muted-foreground">Twitter Image URL</label>
+                                                    <Input name="twitterImage" defaultValue={editingSeo?.twitterImage} placeholder="Twitter Image" className="bg-black/50 border-border" />
                                                 </div>
                                             </div>
-                                            <Button type="submit" disabled={saving === "page-seo"} className={`w-full text-white rounded-xl h-11 font-bold ${editingSeo ? "bg-amber-600 hover:bg-amber-500" : "bg-blue-600 hover:bg-blue-500"}`}>
+                                            <Button type="submit" disabled={saving === "page-seo"} className={`w-full text-[#0B0B0C] rounded-xl h-11 font-bold ${editingSeo ? "bg-amber-600 hover:bg-amber-500" : "bg-lime-600 hover:bg-lime-500"}`}>
                                                 {saving === "page-seo" ? <RefreshCw className="w-4 h-4 animate-spin mr-2" /> : (editingSeo ? <Save className="w-4 h-4 mr-2" /> : <Plus className="w-4 h-4 mr-2" />)}
                                                 {editingSeo ? "Update SEO Override" : "Add SEO Override"}
                                             </Button>
                                         </form>
                                     </div>
 
-                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-6">
-                                        <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
+                                    <div className="bg-zinc-900/40 border border-border rounded-xl p-8  space-y-6">
+                                        <div className="flex items-center gap-3 pb-6 border-b border-border">
                                             <div className="p-3 bg-zinc-800 rounded-xl">
                                                 <Globe className="w-6 h-6 text-zinc-400" />
                                             </div>
                                             <div>
                                                 <h3 className="text-base font-bold text-white">Existing SEO Overrides</h3>
-                                                <p className="text-sm text-zinc-500">Manage your custom page metadata</p>
+                                                <p className="text-sm text-muted-foreground">Manage your custom page metadata</p>
                                             </div>
                                         </div>
 
                                         <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
                                             {pageSettings.length === 0 ? (
-                                                <p className="text-center py-8 text-zinc-500 text-sm">No page overrides yet</p>
+                                                <p className="text-center py-8 text-muted-foreground text-sm">No page overrides yet</p>
                                             ) : (
                                                 pageSettings.map(p => (
-                                                    <div key={p.id} className="group flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-black/40 border border-zinc-800/50 rounded-xl hover:bg-black/60 transition-colors gap-4">
+                                                    <div key={p.id} className="group flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-black/40 border border-border rounded-xl hover:bg-black/60 transition-colors gap-4">
                                                         <div className="flex items-start gap-4">
                                                             {/* Optional Preview */}
                                                             {(p.logoUrl || p.ogImage) && (
-                                                                <div className="w-12 h-12 shrink-0 rounded-lg bg-zinc-900 border border-zinc-800 overflow-hidden flex items-center justify-center">
+                                                                <div className="w-12 h-12 shrink-0 rounded-lg bg-card border border-border overflow-hidden flex items-center justify-center">
                                                                     <img src={p.logoUrl || p.ogImage} alt="Preview" className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" />
                                                                 </div>
                                                             )}
 
                                                             <div className="space-y-1">
                                                                 <div className="flex items-center gap-2">
-                                                                    <p className="text-sm font-bold text-blue-400 font-mono">{p.path}</p>
+                                                                    <p className="text-sm font-bold text-lime-400 font-mono">{p.path}</p>
                                                                     {p.updatedAt && (
-                                                                        <span className="text-[10px] text-zinc-600">• {new Date(p.updatedAt).toLocaleDateString()}</span>
+                                                                        <span className="text-[10px] text-muted-foreground">• {new Date(p.updatedAt).toLocaleDateString()}</span>
                                                                     )}
                                                                 </div>
                                                                 <p className="text-xs text-white font-medium line-clamp-1">{p.title || "No Custom Title"}</p>
-                                                                <p className="text-[10px] text-zinc-500 line-clamp-1 max-w-[250px]">{p.description || "No description set"}</p>
+                                                                <p className="text-[10px] text-muted-foreground line-clamp-1 max-w-[250px]">{p.description || "No description set"}</p>
                                                             </div>
                                                         </div>
 
@@ -1054,7 +1053,7 @@ export default function AdminControlPage() {
                                                                 href={p.path}
                                                                 target="_blank"
                                                                 rel="noreferrer"
-                                                                className="p-2 text-zinc-500 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg transition-colors"
+                                                                className="p-2 text-muted-foreground hover:text-lime-400 hover:bg-lime-500/10 rounded-lg transition-colors"
                                                                 title="View Page"
                                                             >
                                                                 <Globe className="w-4 h-4" />
@@ -1067,7 +1066,7 @@ export default function AdminControlPage() {
                                                                 }}
                                                                 variant="ghost"
                                                                 size="icon"
-                                                                className="h-8 w-8 text-zinc-500 hover:text-amber-400 hover:bg-amber-500/10"
+                                                                className="h-8 w-8 text-muted-foreground hover:text-amber-400 hover:bg-amber-500/10"
                                                                 title="Edit"
                                                             >
                                                                 <div className="w-4 h-4">
@@ -1080,7 +1079,7 @@ export default function AdminControlPage() {
                                                                 disabled={saving === p.id}
                                                                 variant="ghost"
                                                                 size="icon"
-                                                                className="h-8 w-8 text-zinc-600 hover:text-red-400 hover:bg-red-400/10"
+                                                                className="h-8 w-8 text-muted-foreground hover:text-red-400 hover:bg-red-400/10"
                                                                 title="Delete"
                                                             >
                                                                 <Trash2 className="w-4 h-4" />
@@ -1096,14 +1095,14 @@ export default function AdminControlPage() {
 
                             {activeTab === "languages" && (
                                 <div className="max-w-4xl space-y-6">
-                                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-8 backdrop-blur-sm space-y-8">
-                                        <div className="flex items-center gap-3 pb-6 border-b border-zinc-800/50">
-                                            <div className="p-3 bg-blue-500/10 rounded-xl">
-                                                <Globe className="w-6 h-6 text-blue-400" />
+                                    <div className="bg-zinc-900/40 border border-border rounded-xl p-8  space-y-8">
+                                        <div className="flex items-center gap-3 pb-6 border-b border-border">
+                                            <div className="p-3 bg-lime-500/10 rounded-xl">
+                                                <Globe className="w-6 h-6 text-lime-400" />
                                             </div>
                                             <div>
                                                 <h3 className="text-base font-bold text-white">Language Management</h3>
-                                                <p className="text-sm text-zinc-500">Enable or disable interface languages platform-wide</p>
+                                                <p className="text-sm text-muted-foreground">Enable or disable interface languages platform-wide</p>
                                             </div>
                                         </div>
 
@@ -1130,12 +1129,12 @@ export default function AdminControlPage() {
                                                 const isSaving = saving === `lang-${lang.code}`;
 
                                                 return (
-                                                    <div key={lang.code} className="flex items-center justify-between p-4 bg-black/40 border border-zinc-800/50 rounded-xl hover:bg-black/60 transition-colors">
+                                                    <div key={lang.code} className="flex items-center justify-between p-4 bg-black/40 border border-border rounded-xl hover:bg-black/60 transition-colors">
                                                         <div className="flex items-center gap-3">
                                                             <span className="text-2xl">{lang.flag}</span>
                                                             <div>
                                                                 <p className="text-sm font-bold text-white">{lang.name}</p>
-                                                                <p className="text-[10px] text-zinc-500 uppercase tracking-widest">{lang.code}</p>
+                                                                <p className="text-[10px] text-muted-foreground uppercase">{lang.code}</p>
                                                             </div>
                                                         </div>
                                                         <Switch
@@ -1166,11 +1165,11 @@ export default function AdminControlPage() {
                                         </div>
                                     </div>
 
-                                    <div className="bg-blue-500/5 border border-blue-500/10 rounded-xl p-6 flex gap-4">
-                                        <Star className="w-6 h-6 text-blue-500 shrink-0" />
+                                    <div className="bg-lime-500/5 border border-lime-500/10 rounded-xl p-6 flex gap-4">
+                                        <Star className="w-6 h-6 text-lime-500 shrink-0" />
                                         <div>
-                                            <h4 className="text-sm font-bold text-blue-400 mb-1">Coming Soon Policy</h4>
-                                            <p className="text-xs text-blue-400/70 leading-relaxed">
+                                            <h4 className="text-sm font-bold text-lime-400 mb-1">Coming Soon Policy</h4>
+                                            <p className="text-xs text-lime-400/70 leading-relaxed">
                                                 Disabled languages will still appear in the language selector but will be shown as "Locked / Coming Soon". 
                                                 English (EN) is the core system language and cannot be disabled to ensure platform accessibility.
                                             </p>

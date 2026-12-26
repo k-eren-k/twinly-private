@@ -39,7 +39,7 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
   cute: "from-pink-500/10 to-rose-500/10",
   valorant: "from-red-600/10 to-zinc-900/10",
   minecraft: "from-green-500/10 to-emerald-500/10",
-  games: "from-amber-500/10 to-orange-500/10",
+  games: "from-amber-500/10 to-lime-500/10",
   neon: "from-cyan-400/10 to-blue-600/10",
   misc: "from-purple-500/10 to-fuchsia-500/10",
 };
@@ -165,7 +165,7 @@ const CursorCard = React.memo(({
       className={cn(
         "group relative flex w-full flex-col items-center gap-3 rounded-[24px] border p-3 transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2",
         isSelected 
-          ? "border-indigo-500 bg-white dark:bg-zinc-900 ring-4 ring-indigo-500/10 shadow-2xl shadow-indigo-500/20" 
+          ? "border-indigo-500 bg-white dark:bg-zinc-900 ring-4 ring-indigo-500/10 shadow-none" 
           : "border-zinc-100 bg-white/50 hover:border-zinc-300 hover:bg-white dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:bg-zinc-900",
         isLocked && "grayscale-[0.8] opacity-60 cursor-not-allowed",
         isLoading && "opacity-70 pointer-events-none"
@@ -180,7 +180,7 @@ const CursorCard = React.memo(({
         {/* Dekoratif Elementler */}
         <div className="absolute inset-0 opacity-20 pointer-events-none bg-[url('/noise.svg')]" />
         
-        <div className="relative z-10 transition-all duration-500 group-hover:rotate-12 group-hover:scale-110 drop-shadow-2xl">
+        <div className="relative z-10 transition-all duration-500 group-hover:rotate-12 drop-shadow-2xl">
           {cursor.preview === 'image' && imageUrl ? (
             <img 
               src={imageUrl} 
@@ -204,13 +204,13 @@ const CursorCard = React.memo(({
         </div>
 
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/10 backdrop-blur-[2px] z-20">
+          <div className="absolute inset-0 flex items-center justify-center bg-black/10  z-20">
             <Loader2 className="w-6 h-6 text-indigo-500 animate-spin" />
           </div>
         )}
 
         {isLocked && !isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/5 backdrop-blur-[2px]">
+          <div className="absolute inset-0 flex items-center justify-center bg-black/5 ">
             <div className="bg-white/90 dark:bg-zinc-900/90 p-2 rounded-full shadow-lg">
               <Lock className="w-4 h-4 text-zinc-500" />
             </div>
@@ -341,7 +341,7 @@ export function CursorSelector({
       </DialogTrigger>
 
       <DialogContent 
-        className="max-w-5xl p-0 overflow-hidden bg-white dark:bg-zinc-950 rounded-[40px] border-none shadow-[0_32px_64px_-16px_rgba(0,0,0,0.2)]"
+        className="max-w-5xl p-0 overflow-hidden bg-white dark:bg-zinc-950 rounded-[40px] border-none shadow-none"
       >
         <DialogTitle className="sr-only">İmleç Galerisi</DialogTitle>
         <DialogDescription className="sr-only">
@@ -358,7 +358,7 @@ export function CursorSelector({
                 <h2 className="text-3xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase italic leading-none">
                     İmleç Galerisi
                 </h2>
-                <span className="bg-indigo-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tighter">
+                <span className="bg-indigo-500 text-[#0B0B0C] text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tighter">
                     V2.0
                 </span>
               </div>
@@ -375,7 +375,7 @@ export function CursorSelector({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="TASARIM ARA..." 
-                className="w-full h-12 pl-12 pr-10 rounded-2xl bg-zinc-100 dark:bg-zinc-900 text-xs font-bold outline-none border-2 border-transparent focus:border-indigo-500/20 focus:bg-white dark:focus:bg-zinc-900 transition-all placeholder:text-zinc-400"
+                className="w-full h-12 pl-12 pr-10 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-xs font-bold outline-none border-2 border-transparent focus:border-indigo-500/20 focus:bg-white dark:focus:bg-zinc-900 transition-all placeholder:text-zinc-400"
                 aria-label="Imlec ara"
               />
               {search && (
@@ -397,9 +397,9 @@ export function CursorSelector({
                 key={c.id}
                 onClick={() => setActiveTab(c.id)}
                 className={cn(
-                  "flex items-center gap-2.5 px-6 py-3 rounded-2xl text-[11px] font-black transition-all whitespace-nowrap tracking-wide border-2",
+                  "flex items-center gap-2.5 px-6 py-3 rounded-xl text-[11px] font-black transition-all whitespace-nowrap tracking-wide border-2",
                   activeTab === c.id 
-                    ? "bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white shadow-xl shadow-black/10 scale-105" 
+                    ? "bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white shadow-none shadow-black/10 scale-105" 
                     : "bg-transparent text-zinc-400 border-zinc-100 hover:border-zinc-200 dark:border-zinc-800 dark:hover:border-zinc-700"
                 )}
                 aria-pressed={activeTab === c.id}
@@ -449,11 +449,11 @@ export function CursorSelector({
         <div className="px-10 py-5 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/30 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-6">
                 <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]" />
+                    <div className="h-2 w-2 rounded-full bg-amber-400 shadow-none" />
                     <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">PREMIUM TASARIMLAR</span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                    <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-none" />
                     <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">AKTİF SEÇİM</span>
                 </div>
             </div>

@@ -98,13 +98,13 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                         href="/admin/blog"
                         className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
                     >
-                        <ArrowLeft className="w-5 h-5 text-zinc-500" />
+                        <ArrowLeft className="w-5 h-5 text-muted-foreground" />
                     </Link>
                     <div>
                         <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">
                             {isEditing ? "Edit Post" : "New Post"}
                         </h1>
-                        <p className="text-zinc-600 dark:text-zinc-400">
+                        <p className="text-muted-foreground dark:text-zinc-400">
                             {isEditing ? "Update existing blog post" : "Create a new blog post"}
                         </p>
                     </div>
@@ -112,7 +112,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                 <button
                     type="submit"
                     disabled={loading}
-                    className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     {loading ? (
                         <>
@@ -131,7 +131,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {/* Main Content */}
                 <div className="md:col-span-2 space-y-6">
-                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6">
+                    <div className="p-6 bg-white dark:bg-card rounded-xl border border-zinc-200 dark:border-border space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                                 Title
@@ -142,7 +142,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                                 value={formData.title}
                                 onChange={handleChange}
                                 required
-                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                                 placeholder="Enter post title"
                             />
                         </div>
@@ -157,13 +157,13 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                                 onChange={handleChange}
                                 required
                                 rows={15}
-                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 font-mono text-sm"
+                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50 font-mono text-sm"
                                 placeholder="Write your post content here (Markdown supported)..."
                             />
                         </div>
                     </div>
 
-                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6">
+                    <div className="p-6 bg-white dark:bg-card rounded-xl border border-zinc-200 dark:border-border space-y-6">
                         <div>
                             <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                                 Excerpt
@@ -173,7 +173,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                                 value={formData.excerpt}
                                 onChange={handleChange}
                                 rows={3}
-                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                                 placeholder="Short summary for preview cards"
                             />
                         </div>
@@ -182,7 +182,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
 
                 {/* Sidebar Settings */}
                 <div className="space-y-6">
-                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6">
+                    <div className="p-6 bg-white dark:bg-card rounded-xl border border-zinc-200 dark:border-border space-y-6">
                         <h3 className="font-semibold text-zinc-900 dark:text-white">Publishing</h3>
 
                         <div className="flex items-center justify-between">
@@ -207,7 +207,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                             />
                         </div>
 
-                        <hr className="border-zinc-100 dark:border-zinc-800" />
+                        <hr className="border-zinc-100 dark:border-border" />
 
                         <div>
                             <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
@@ -219,12 +219,12 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                                 value={formData.slug}
                                 onChange={handleChange}
                                 required
-                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm"
+                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm"
                             />
                         </div>
                     </div>
 
-                    <div className="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6">
+                    <div className="p-6 bg-white dark:bg-card rounded-xl border border-zinc-200 dark:border-border space-y-6">
                         <h3 className="font-semibold text-zinc-900 dark:text-white">Details</h3>
 
                         <div>
@@ -236,7 +236,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                                 name="author"
                                 value={formData.author}
                                 onChange={handleChange}
-                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                             />
                         </div>
 
@@ -248,7 +248,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                                 name="category"
                                 value={formData.category}
                                 onChange={handleChange}
-                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                             >
                                 <option value="Product">Product</option>
                                 <option value="Engineering">Engineering</option>
@@ -268,7 +268,7 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                                 value={formData.readTime}
                                 onChange={handleChange}
                                 placeholder="e.g. 5 min"
-                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                             />
                         </div>
 
@@ -282,9 +282,9 @@ export function BlogForm({ initialData, isEditing = false }: BlogFormProps) {
                                 value={formData.coverImage}
                                 onChange={handleChange}
                                 placeholder="e.g. from-blue-500 to-cyan-500"
-                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                                className="w-full px-4 py-2 rounded-lg border border-zinc-200 dark:border-border bg-white dark:bg-card focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                             />
-                            <p className="text-xs text-zinc-500 mt-1">Enter a Tailwind gradient class or an image URL.</p>
+                            <p className="text-xs text-muted-foreground mt-1">Enter a Tailwind gradient class or an image URL.</p>
                         </div>
                     </div>
                 </div>

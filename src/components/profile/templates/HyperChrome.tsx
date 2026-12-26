@@ -26,23 +26,23 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
 
     return (
         <SessionProvider>
-            <div className="min-h-screen bg-[#0c0c0e] text-zinc-100 selection:bg-cyan-500/30 overflow-x-hidden font-sans antialiased">
+            <div className="min-h-screen bg-[#0c0c0e] text-o-zinc-100 selection:bg-cyan-500/30 overflow-x-hidden font-sans antialiased">
                 {/* --- METALLIC BG --- */}
                 <div className="fixed inset-0 z-0 pointer-events-none">
-                    <div className="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-o-zinc-900 via-black to-o-zinc-900 opacity-80" />
                     <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.02)_50%,transparent_75%)] bg-[length:200%_200%] animate-[shimmer_10s_linear_infinite]" />
                     <div className="absolute h-full w-full bg-[url('/noise.svg')] opacity-[0.03] contrast-125" />
 
                     {/* Floating Orbs */}
                     <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[150px]" />
-                    <div className="absolute bottom-1/4 left-1/4 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[150px]" />
+                    <div className="absolute bottom-1/4 left-1/4 w-[600px] h-[600px] bg-o-purple-500/5 rounded-full blur-[150px]" />
                 </div>
 
                 <div className="relative z-10 max-w-6xl mx-auto px-6 py-12 md:py-20">
 
                     {/* --- CHROME HEADER --- */}
                     <div className="relative mb-20">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-[3rem] blur-2xl opacity-50" />
+                        <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 to-o-purple-500/20 rounded-[3rem] blur-2xl opacity-50" />
                         <div className="relative bg-[#16161a]/80 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 md:p-12 overflow-hidden">
                             {/* Metallic Texture Overlay */}
                             <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/brushed-alum.png')]" />
@@ -52,7 +52,7 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
                                     <div className="absolute -inset-4 bg-cyan-500/20 rounded-full blur-xl animate-pulse" />
                                     <Avatar className="w-40 h-40 border-4 border-[#252529] shadow-2xl relative z-10">
                                         <AvatarImage src={profile.avatarUrl || ""} className="object-cover" />
-                                        <AvatarFallback className="bg-zinc-800 text-3xl font-black text-cyan-400">
+                                        <AvatarFallback className="bg-o-zinc-800 text-3xl font-black text-cyan-400">
                                             {profile.name.slice(0, 2).toUpperCase()}
                                         </AvatarFallback>
                                     </Avatar>
@@ -63,21 +63,21 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
 
                                 <div className="flex-1 text-center md:text-left space-y-6">
                                     <div className="space-y-2">
-                                        <h1 className="text-5xl md:text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white via-zinc-200 to-zinc-500 drop-shadow-sm">
+                                        <h1 className="text-5xl md:text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white via-o-zinc-200 to-o-zinc-500 drop-shadow-sm">
                                             {profile.name}
                                         </h1>
                                         <div className="flex items-center justify-center md:justify-start gap-3">
                                             <Badge className="bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">
                                                 Certified Pro
                                             </Badge>
-                                            <div className="h-1 w-1 rounded-full bg-zinc-700" />
-                                            <span className="text-zinc-400 font-medium text-sm tracking-wide uppercase">
+                                            <div className="h-1 w-1 rounded-full bg-o-zinc-700" />
+                                            <span className="text-o-zinc-400 font-medium text-sm tracking-wide uppercase">
                                                 {profile.headline}
                                             </span>
                                         </div>
                                     </div>
 
-                                    <p className="max-w-2xl text-zinc-400 leading-relaxed text-lg">
+                                    <p className="max-w-2xl text-o-zinc-400 leading-relaxed text-lg">
                                         {profile.bio}
                                     </p>
 
@@ -109,11 +109,11 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
                         <div className="md:col-span-8 bg-[#16161a]/60 border border-white/5 rounded-[2rem] p-8 backdrop-blur-xl">
                             <div className="flex items-center gap-3 mb-8">
                                 <Box className="w-5 h-5 text-cyan-400" />
-                                <h2 className="text-sm font-black uppercase tracking-[0.2em] text-zinc-500">Technology / Stack</h2>
+                                <h2 className="text-sm font-black uppercase tracking-[0.2em] text-o-zinc-500">Technology / Stack</h2>
                             </div>
                             <div className="flex flex-wrap gap-3">
                                 {profile.skills.map((skill, i) => (
-                                    <div key={i} className="px-5 py-3 bg-zinc-900 border border-white/5 rounded-xl text-sm font-bold text-zinc-300 hover:border-cyan-500/30 hover:text-cyan-400 transition-all cursor-default group">
+                                    <div key={i} className="px-5 py-3 bg-o-zinc-900 border border-white/5 rounded-xl text-sm font-bold text-o-zinc-300 hover:border-cyan-500/30 hover:text-cyan-400 transition-all cursor-default group">
                                         <span className="opacity-40 mr-2 group-hover:opacity-100 transition-opacity">{String(i + 1).padStart(2, '0')}</span>
                                         {skill}
                                     </div>
@@ -124,15 +124,15 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
                         {/* Status Card */}
                         <div className="md:col-span-4 bg-[#16161a]/60 border border-white/5 rounded-[2rem] p-8 backdrop-blur-xl flex flex-col justify-between">
                             <div className="flex items-center gap-3 mb-6">
-                                <Shield className="w-5 h-5 text-purple-400" />
-                                <h3 className="text-sm font-black uppercase tracking-[0.2em] text-zinc-500">Security / Status</h3>
+                                <Shield className="w-5 h-5 text-o-purple-400" />
+                                <h3 className="text-sm font-black uppercase tracking-[0.2em] text-o-zinc-500">Security / Status</h3>
                             </div>
                             <div className="space-y-4">
                                 <div className="flex justify-between items-end">
-                                    <span className="text-xs text-zinc-500 uppercase font-black">Link Integrity</span>
+                                    <span className="text-xs text-o-zinc-500 uppercase font-black">Link Integrity</span>
                                     <span className="text-cyan-400 font-bold">100%</span>
                                 </div>
-                                <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                                <div className="h-1.5 w-full bg-o-zinc-800 rounded-full overflow-hidden">
                                     <motion.div
                                         initial={{ width: 0 }}
                                         whileInView={{ width: '100%' }}
@@ -140,7 +140,7 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
                                         className="h-full bg-cyan-500"
                                     />
                                 </div>
-                                <p className="text-xs text-zinc-500 leading-relaxed">
+                                <p className="text-xs text-o-zinc-500 leading-relaxed">
                                     All neural pathways are encrypted and validated for real-time interaction.
                                 </p>
                             </div>
@@ -158,16 +158,16 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
                                 whileHover={{ y: -5, scale: 1.02 }}
                                 className="group relative p-6 rounded-2xl bg-[#1c1c21] border border-white/5 hover:border-cyan-500/30 transition-all overflow-hidden flex items-center gap-5 shadow-lg hover:shadow-cyan-500/10"
                             >
-                                <div className="w-12 h-12 rounded-xl bg-zinc-800 flex items-center justify-center text-zinc-500 group-hover:bg-cyan-500/10 group-hover:text-cyan-400 transition-all">
+                                <div className="w-12 h-12 rounded-xl bg-o-zinc-800 flex items-center justify-center text-o-zinc-500 group-hover:bg-cyan-500/10 group-hover:text-cyan-400 transition-all">
                                     <Globe className="w-6 h-6" />
                                 </div>
                                 <div className="flex-1">
-                                    <span className="block text-sm font-bold text-zinc-200 group-hover:text-white transition-colors">
+                                    <span className="block text-sm font-bold text-o-zinc-200 group-hover:text-white transition-colors">
                                         {link.title}
                                     </span>
-                                    <span className="text-[10px] text-zinc-500 font-black uppercase tracking-wider">Protocol Link</span>
+                                    <span className="text-[10px] text-o-zinc-500 font-black uppercase tracking-wider">Protocol Link</span>
                                 </div>
-                                <ArrowUpRight className="w-4 h-4 text-zinc-700 group-hover:text-cyan-400 transition-colors" />
+                                <ArrowUpRight className="w-4 h-4 text-o-zinc-700 group-hover:text-cyan-400 transition-colors" />
                             </motion.a>
                         ))}
                     </div>
@@ -196,11 +196,11 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
                     {/* --- FOOTER --- */}
                     <footer className="py-12 border-t border-white/5 flex flex-col items-center gap-6">
                         <Branding />
-                        <div className="flex items-center gap-4 text-zinc-600 text-[10px] font-black uppercase tracking-[0.2em]">
+                        <div className="flex items-center gap-4 text-o-zinc-600 text-[10px] font-black uppercase tracking-[0.2em]">
                             <span>ID: {profile.username.toUpperCase()}</span>
-                            <div className="h-1 w-1 rounded-full bg-zinc-800" />
+                            <div className="h-1 w-1 rounded-full bg-o-zinc-800" />
                             <span>v2.0.4-LTS</span>
-                            <div className="h-1 w-1 rounded-full bg-zinc-800" />
+                            <div className="h-1 w-1 rounded-full bg-o-zinc-800" />
                             <span>© {new Date().getFullYear()}</span>
                         </div>
                     </footer>
@@ -211,7 +211,7 @@ export function HyperChrome({ profile }: { profile: ProfileData }) {
                 <div className="fixed bottom-10 right-10 z-50">
                     <button
                         onClick={() => setIsChatOpen(!isChatOpen)}
-                        className="w-16 h-16 rounded-2xl bg-zinc-800 border border-white/10 flex items-center justify-center text-cyan-400 shadow-2xl hover:scale-110 active:scale-90 transition-all hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]"
+                        className="w-16 h-16 rounded-2xl bg-o-zinc-800 border border-white/10 flex items-center justify-center text-cyan-400 shadow-2xl hover:scale-110 active:scale-90 transition-all hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]"
                     >
                         {isChatOpen ? <X className="w-8 h-8" /> : <MessageSquare className="w-8 h-8" />}
                     </button>

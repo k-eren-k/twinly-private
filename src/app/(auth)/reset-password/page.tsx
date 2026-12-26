@@ -17,7 +17,7 @@ import { useBranding } from "@/components/BrandingProvider";
 export default function ResetPasswordPage() {
     return (
         <Suspense fallback={
-            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#050505]">
+            <div className="min-h-screen flex items-center justify-center bg-white dark:bg-background">
                 <Loader2 className="w-8 h-8 animate-spin text-zinc-400" />
             </div>
         }>
@@ -76,7 +76,7 @@ function ResetPasswordContent() {
 
     // 4. Render
     return (
-        <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-white dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
 
             {/* --- LEFT: FORM SECTION --- */}
             <div className="relative flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 border-r border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black/50">
@@ -100,11 +100,11 @@ function ResetPasswordContent() {
                                 <div className="h-10 w-10 relative flex items-center justify-center">
                                     <img
                                         src={logoUrl}
-                                        className="h-full w-full object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
+                                        className="h-full w-full object-contain filter drop-shadow-sm transition-transform duration-300"
                                         alt="Logo"
                                     />
                                 </div>
-                                <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400">
+                                <span className="font-bold text-xl tracking-tight text-lime-400">
                                     Twinly
                                 </span>
                             </Link>
@@ -143,7 +143,7 @@ function ResetPasswordContent() {
                                 </div>
                                 <Button
                                     asChild
-                                    className="w-full h-12 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-xl shadow-zinc-500/10 dark:shadow-white/5 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                    className="w-full h-12 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-none dark:shadow-white/5 transition-all"
                                 >
                                     <Link href="/login">
                                         {t("public.auth.continueToLogin")} <ArrowRight className="w-4 h-4 ml-2" />
@@ -165,7 +165,7 @@ function ResetPasswordContent() {
                                                     type="password"
                                                     required
                                                     placeholder="••••••••"
-                                                    className="h-12 pl-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                                                    className="h-12 pl-11 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
                                                     value={password}
                                                     onChange={(e) => setPassword(e.target.value)}
                                                 />
@@ -182,7 +182,7 @@ function ResetPasswordContent() {
                                                     type="password"
                                                     required
                                                     placeholder="••••••••"
-                                                    className="h-12 pl-11 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                                                    className="h-12 pl-11 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
                                                     value={confirmPassword}
                                                     onChange={(e) => setConfirmPassword(e.target.value)}
                                                 />
@@ -193,7 +193,7 @@ function ResetPasswordContent() {
                                     <Button
                                         type="submit"
                                         disabled={isLoading || !password || password !== confirmPassword}
-                                        className="w-full h-12 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-xl shadow-zinc-900/10 dark:shadow-white/10 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                        className="w-full h-12 rounded-xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-none dark:shadow-white/10 transition-all"
                                     >
                                         {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : t("public.auth.updatePassword")}
                                     </Button>
@@ -201,12 +201,12 @@ function ResetPasswordContent() {
                             ) : (
                                 // --- No Token State ---
                                 <div className="text-center space-y-6">
-                                    <div className="p-8 bg-zinc-50 dark:bg-zinc-900/50 rounded-3xl border border-zinc-100 dark:border-zinc-800 backdrop-blur-sm">
+                                    <div className="p-8 bg-zinc-50 dark:bg-zinc-900/50 rounded-xl border border-zinc-100 dark:border-zinc-800 ">
                                         <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
                                             {t("public.auth.tokenMissingDesc")}
                                         </p>
                                     </div>
-                                    <Button asChild className="w-full h-12 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-black font-bold shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98]">
+                                    <Button asChild className="w-full h-12 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-black font-bold shadow-none transition-all">
                                         <Link href="/login">{t("public.auth.backToLogin")}</Link>
                                     </Button>
                                 </div>
@@ -217,15 +217,15 @@ function ResetPasswordContent() {
             </div>
 
             {/* --- RIGHT: VISUAL EXPERIENCE --- */}
-            <div className="hidden lg:flex relative bg-[#050505] overflow-hidden items-center justify-center">
+            <div className="hidden lg:flex relative bg-background overflow-hidden items-center justify-center">
                 {/* Ambient Glows - Distinct color palette for Security (Teal/Blue) */}
                 <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[120px] animate-pulse" />
                 <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px]" />
 
                 <div className="relative z-10 w-full max-w-lg">
-                    <div className="relative rounded-2xl border border-white/10 bg-zinc-900/50 backdrop-blur-xl p-8 shadow-2xl shadow-black/50 transform rotate-[1deg] hover:rotate-0 transition-transform duration-700">
+                    <div className="relative rounded-xl border border-white/10 bg-zinc-900/50  p-8 shadow-none shadow-black/50 transform rotate-[1deg] hover:rotate-0 transition-transform duration-700">
                         <div className="flex items-center justify-between mb-8">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-xs font-medium text-white">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5  text-xs font-medium text-white">
                                 <Command className="w-3 h-3 text-indigo-400" />
                                 <span>{t("public.auth.secureAccess")}</span>
                             </div>
@@ -241,7 +241,7 @@ function ResetPasswordContent() {
                                 &ldquo;{t("public.auth.resetQuote")}&rdquo;
                             </p>
                             <footer className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                                <div className="w-12 h-12 rounded-xl bg-lime-400 flex items-center justify-center shadow-lg">
                                     <Command className="w-6 h-6 text-white" />
                                 </div>
                                 <div>

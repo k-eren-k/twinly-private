@@ -19,11 +19,11 @@ export function ProfileSidebar({ session, profile }: ProfileSidebarProps) {
             <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-4 px-1">{t("public.common.status")}</h3>
 
             <BentoCard delay={0.6} className="p-0 overflow-visible border-none bg-transparent shadow-none" noHover>
-                <div className="rounded-[40px] bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 p-8 flex flex-col gap-8 shadow-xl">
+                <div className="rounded-[40px] bg-white dark:bg-[#121212] border border-zinc-200 dark:border-zinc-800 p-8 flex flex-col gap-8 shadow-none">
 
                     {/* Profile Summary */}
                     <div className="flex items-center gap-5">
-                        <div className="h-20 w-20 rounded-full border-4 border-zinc-50 dark:border-zinc-800 bg-zinc-100 flex items-center justify-center text-2xl font-bold text-zinc-500 overflow-hidden shadow-xl">
+                        <div className="h-20 w-20 rounded-full border-4 border-zinc-50 dark:border-zinc-800 bg-zinc-100 flex items-center justify-center text-2xl font-bold text-zinc-500 overflow-hidden shadow-none">
                             {session?.user?.image || profile?.avatarUrl ? (
                                 <img src={profile?.avatarUrl || session?.user?.image} alt="Profile" className="w-full h-full object-cover" />
                             ) : (
@@ -60,13 +60,13 @@ export function ProfileSidebar({ session, profile }: ProfileSidebarProps) {
                     </div>
 
                     {/* Mini Analytics Widget */}
-                    <div className="bg-zinc-900 dark:bg-white rounded-[32px] p-8 text-white dark:text-black shadow-2xl shadow-zinc-900/20">
+                    <div className="bg-zinc-900 dark:bg-white rounded-[32px] p-8 text-white dark:text-black shadow-none">
                         <div className="flex justify-between items-start mb-8">
                             <div>
                                 <p className="text-[11px] opacity-60 uppercase tracking-widest font-black mb-2">{t("public.common.engagement")}</p>
                                 <p className="text-3xl font-black">{t("dashboard.high")}</p>
                             </div>
-                            <div className="p-3 bg-white/10 dark:bg-black/5 rounded-2xl backdrop-blur-sm">
+                            <div className="p-3 bg-white/10 dark:bg-black/5 rounded-xl ">
                                 <BarChart3 className="w-6 h-6 opacity-80" />
                             </div>
                         </div>

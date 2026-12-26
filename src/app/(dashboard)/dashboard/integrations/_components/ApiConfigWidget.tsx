@@ -10,7 +10,7 @@ export function ApiConfigWidget() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/30 dark:bg-amber-900/10"
+            className="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/30 dark:bg-amber-900/10"
         >
             <div className="flex gap-3">
                 <AlertCircle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-500" />

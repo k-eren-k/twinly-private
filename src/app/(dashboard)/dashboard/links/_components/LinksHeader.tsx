@@ -23,7 +23,7 @@ export function LinksHeader() {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }}>
-                <Button variant="outline" className="h-12 rounded-full border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-black/20 backdrop-blur-md shadow-sm hover:bg-white dark:hover:bg-zinc-900 px-6 font-semibold transition-all hover:scale-105">
+                <Button variant="outline" className="h-12 rounded-full border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-black/20  shadow-sm hover:bg-white dark:hover:bg-zinc-900 px-6 font-semibold transition-all">
                     <Smartphone className="w-4 h-4 mr-2.5" />
                     {t("links.previewMobile")}
                 </Button>

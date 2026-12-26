@@ -62,7 +62,7 @@ function ForgotPasswordContent() {
 
     // 3. Render
     return (
-        <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-white dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-white dark:bg-background text-zinc-900 dark:text-zinc-100 font-sans selection:bg-indigo-500/30">
 
             {/* --- LEFT: INTERACTION SECTION --- */}
             <div className="relative flex flex-col justify-center px-4 sm:px-6 lg:px-20 xl:px-24 border-r border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black/50 overflow-hidden">
@@ -86,11 +86,11 @@ function ForgotPasswordContent() {
                                 <div className="h-10 w-10 relative flex items-center justify-center">
                                     <img
                                         src={logoUrl}
-                                        className="h-full w-full object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
+                                        className="h-full w-full object-contain filter drop-shadow-sm transition-transform duration-300"
                                         alt="Logo"
                                     />
                                 </div>
-                                <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400">
+                                <span className="font-bold text-xl tracking-tight text-lime-400">
                                     Twinly
                                 </span>
                             </Link>
@@ -121,7 +121,7 @@ function ForgotPasswordContent() {
                                 </div>
                                 <Button
                                     asChild
-                                    className="w-full h-12 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-xl shadow-zinc-500/10 dark:shadow-white/5 transition-all active:scale-[0.98]"
+                                    className="w-full h-12 rounded-full bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-none dark:shadow-white/5 transition-all"
                                 >
                                     <Link href="/login">
                                         {t("public.auth.returnToLogin")}
@@ -132,7 +132,7 @@ function ForgotPasswordContent() {
                             // --- Form State ---
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 {message?.type === 'error' && (
-                                    <div className="p-4 text-sm text-red-500 bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 rounded-2xl animate-in shake duration-500">
+                                    <div className="p-4 text-sm text-red-500 bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 rounded-xl animate-in shake duration-500">
                                         {message.text}
                                     </div>
                                 )}
@@ -149,7 +149,7 @@ function ForgotPasswordContent() {
                                             required
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            className="h-12 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                                            className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
                                         />
                                     </div>
                                 </div>
@@ -158,7 +158,7 @@ function ForgotPasswordContent() {
                                     <Button
                                         type="submit"
                                         disabled={isPending || !email}
-                                        className="w-full h-12 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 font-bold shadow-xl shadow-zinc-900/10 dark:shadow-white/10 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                        className="w-full h-12 rounded-xl bg-lime-400 text-[#0B0B0C] hover:bg-lime-300 font-bold shadow-none dark:shadow-white/10 transition-all"
                                     >
                                         {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : t("public.auth.sendResetLink")}
                                     </Button>
@@ -166,7 +166,7 @@ function ForgotPasswordContent() {
                                     <Button
                                         variant="ghost"
                                         asChild
-                                        className="w-full h-12 rounded-2xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                                        className="w-full h-12 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
                                     >
                                         <Link href="/login" className="flex items-center justify-center gap-2">
                                             <ArrowLeft className="w-4 h-4" />
@@ -182,15 +182,15 @@ function ForgotPasswordContent() {
             </div>
 
             {/* --- RIGHT: VISUAL EXPERIENCE (Shared with Login) --- */}
-            <div className="hidden lg:flex relative bg-[#050505] overflow-hidden items-center justify-center">
+            <div className="hidden lg:flex relative bg-background overflow-hidden items-center justify-center">
                 {/* Ambient Glows */}
                 <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] animate-pulse" />
                 <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px]" />
 
                 <div className="relative z-10 w-full max-w-lg">
-                    <div className="relative rounded-2xl border border-white/10 bg-zinc-900/50 backdrop-blur-xl p-8 shadow-2xl shadow-black/50 transform rotate-[-1deg] hover:rotate-0 transition-transform duration-700">
+                    <div className="relative rounded-xl border border-white/10 bg-zinc-900/50  p-8 shadow-none shadow-black/50 transform rotate-[-1deg] hover:rotate-0 transition-transform duration-700">
                         <div className="flex items-center justify-between mb-8">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-xs font-medium text-white">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5  text-xs font-medium text-white">
                                 <Command className="w-3 h-3 text-indigo-400" />
                                 <span>{t("public.auth.workspaceBadge")}</span>
                             </div>
@@ -206,7 +206,7 @@ function ForgotPasswordContent() {
                                 &ldquo;{t("public.auth.securityQuote")}&rdquo;
                             </p>
                             <footer className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                                <div className="w-12 h-12 rounded-xl bg-lime-400 flex items-center justify-center shadow-lg">
                                     <Command className="w-6 h-6 text-white" />
                                 </div>
                                 <div>

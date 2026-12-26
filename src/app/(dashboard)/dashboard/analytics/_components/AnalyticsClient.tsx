@@ -68,7 +68,7 @@ export function AnalyticsClient() {
     if (!data) return null;
 
     return (
-        <div className="min-h-screen bg-zinc-50/50 pb-24 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100">
+        <div className="min-h-screen bg-zinc-50/50 pb-24 text-zinc-900 dark:bg-background dark:text-zinc-100">
             <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none bg-[url('/noise.svg')]" />
             <div className="fixed -top-[20%] -left-[10%] z-0 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[120px]" />
             <div className="fixed bottom-[10%] -right-[10%] z-0 h-[500px] w-[500px] rounded-full bg-purple-500/10 blur-[120px]" />

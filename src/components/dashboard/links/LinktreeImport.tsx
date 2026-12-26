@@ -139,7 +139,7 @@ export function LinktreeImport({ onLinksImported }: LinktreeImportProps) {
                 <Button
                     onClick={handleImport}
                     disabled={isLoading || !username.trim()}
-                    className="h-12 px-6 rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 text-white font-semibold hover:opacity-90"
+                    className="h-12 px-6 rounded-xl bg-green-500 text-white font-semibold hover:opacity-90"
                 >
                     {isLoading ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -161,7 +161,7 @@ export function LinktreeImport({ onLinksImported }: LinktreeImportProps) {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
+                        className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
                     >
                         {/* Header */}
                         <div className="p-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
@@ -246,7 +246,7 @@ export function LinktreeImport({ onLinksImported }: LinktreeImportProps) {
                             <Button
                                 onClick={addSelectedLinks}
                                 disabled={selectedCount === 0}
-                                className="w-full rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold hover:opacity-90 disabled:opacity-50"
+                                className="w-full rounded-xl bg-green-500 text-white font-bold hover:opacity-90 disabled:opacity-50"
                             >
                                 <Plus className="w-4 h-4 mr-2" />
                                 {t("links.addLinks").replace("{count}", selectedCount.toString())}

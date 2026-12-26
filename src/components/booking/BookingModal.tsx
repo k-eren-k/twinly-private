@@ -162,10 +162,10 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-[700px] p-0 overflow-hidden bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl border-zinc-200/50 dark:border-zinc-800/50 shadow-2xl transition-all">
+            <DialogContent className="sm:max-w-[700px] p-0 overflow-hidden bg-white/80 dark:bg-zinc-950/80  border-zinc-200/50 dark:border-zinc-800/50 shadow-none transition-all">
                 <div className="flex flex-col h-[650px]">
                     {/* Premium Header */}
-                    <div className="p-8 pb-6 bg-gradient-to-b from-indigo-50/50 to-transparent dark:from-indigo-950/20 dark:to-transparent relative overflow-hidden">
+                    <div className="p-8 pb-6 bg-transparent relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
                             <Sparkles className="w-24 h-24 text-indigo-500" />
                         </div>
@@ -189,7 +189,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                                 (step === "service" && i === 1) ||
                                                     (step === "datetime" && i <= 2) ||
                                                     (step === "details" && i <= 3)
-                                                    ? "w-8 bg-indigo-600 dark:bg-indigo-400 shadow-[0_0_10px_rgba(79,70,229,0.3)]"
+                                                    ? "w-8 bg-indigo-600 dark:bg-indigo-400 shadow-none"
                                                     : "w-4 bg-zinc-200 dark:bg-zinc-800"
                                             )}
                                         />
@@ -205,10 +205,10 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                             {status === "loading" && (
                                 <motion.div
                                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                    className="absolute inset-0 flex items-center justify-center bg-white/60 dark:bg-zinc-950/60 backdrop-blur-sm z-50"
+                                    className="absolute inset-0 flex items-center justify-center bg-white/60 dark:bg-zinc-950/60  z-50"
                                 >
                                     <div className="flex flex-col items-center gap-4">
-                                        <Loader2 className="w-10 h-10 animate-spin text-indigo-600 shadow-indigo-500/20" />
+                                        <Loader2 className="w-10 h-10 animate-spin text-indigo-600" />
                                         <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">Yükleniyor...</p>
                                     </div>
                                 </motion.div>
@@ -221,7 +221,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                     initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }}
                                     className="flex flex-col items-center justify-center h-full text-center py-10"
                                 >
-                                    <div className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl flex items-center justify-center text-white shadow-xl shadow-indigo-500/30 mb-6 rotate-3">
+                                    <div className="w-20 h-20 bg-lime-400 rounded-xl flex items-center justify-center text-[#0B0B0C] shadow-none mb-6 rotate-3">
                                         <LogIn className="w-10 h-10" />
                                     </div>
                                     <h3 className="text-2xl font-bold mb-2">Başlamadan Önce</h3>
@@ -232,7 +232,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                         <Button variant="outline" className="flex-1 h-12 rounded-xl" onClick={() => signIn()}>
                                             Giriş Yap
                                         </Button>
-                                        <Button className="flex-1 h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/20">
+                                        <Button className="flex-1 h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[#0B0B0C] shadow-lg">
                                             Kayıt Ol
                                         </Button>
                                     </div>
@@ -249,10 +249,10 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                     <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">Görüşme Türü Seçin</h3>
                                     {loadingTypes ? (
                                         <div className="grid gap-4">
-                                            {[1, 2, 3].map(i => <div key={i} className="h-28 bg-zinc-100 dark:bg-zinc-900 rounded-2xl animate-pulse" />)}
+                                            {[1, 2, 3].map(i => <div key={i} className="h-28 bg-zinc-100 dark:bg-zinc-900 rounded-xl animate-pulse" />)}
                                         </div>
                                     ) : appointmentTypes.length === 0 ? (
-                                        <div className="text-center py-16 bg-zinc-50 dark:bg-zinc-900/50 rounded-3xl border border-dashed border-zinc-200 dark:border-zinc-800">
+                                        <div className="text-center py-16 bg-zinc-50 dark:bg-zinc-900/50 rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800">
                                             <CalendarIcon className="w-12 h-12 text-zinc-300 mx-auto mb-4" />
                                             <p className="text-zinc-500">Kullanıcı henüz özel bir hizmet tanımlamamış.</p>
                                             <Button variant="ghost" className="mt-4 text-indigo-600" onClick={() => setStep("datetime")}>
@@ -267,9 +267,9 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                                     whileHover={{ scale: 1.02, y: -2 }}
                                                     whileTap={{ scale: 0.98 }}
                                                     onClick={() => handleTypeSelect(type)}
-                                                    className="flex items-center p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl hover:border-indigo-500 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all text-left group relative cursor-pointer"
+                                                    className="flex items-center p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl hover:border-indigo-500 dark:hover:border-indigo-500/50 hover:shadow-none transition-all text-left group relative cursor-pointer"
                                                 >
-                                                    <div className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 mr-5 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
+                                                    <div className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 mr-5 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 transition-colors group-hover:bg-indigo-600 group-hover:text-[#0B0B0C]">
                                                         {getTypeIcon(type.name)}
                                                     </div>
                                                     <div className="flex-1">
@@ -350,7 +350,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                                             }}
                                                             className={cn(
                                                                 "h-10 w-full rounded-xl text-xs transition-all relative flex items-center justify-center font-medium",
-                                                                isSelected ? "bg-indigo-600 text-white shadow-xl shadow-indigo-500/40 z-10" :
+                                                                isSelected ? "bg-indigo-600 text-white shadow-none z-10" :
                                                                     isDisabled ? "text-zinc-200 dark:text-zinc-800 cursor-not-allowed" :
                                                                         "text-zinc-700 dark:text-zinc-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/40 hover:text-indigo-600",
                                                                 isToday(day) && !isSelected && "border border-indigo-200 dark:border-indigo-800 text-indigo-600"
@@ -365,7 +365,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                         </div>
 
                                         {/* Modern Time Selector */}
-                                        <div className="w-full lg:w-[240px] bg-zinc-50/50 dark:bg-zinc-900/30 rounded-3xl p-6 border border-zinc-100 dark:border-zinc-800/50">
+                                        <div className="w-full lg:w-[240px] bg-zinc-50/50 dark:bg-zinc-900/30 rounded-xl p-6 border border-zinc-100 dark:border-zinc-800/50">
                                             <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-6">Müsaitlik</h3>
 
                                             {!selectedDate ? (
@@ -399,7 +399,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                                             className={cn(
                                                                 "py-2.5 px-2 rounded-xl text-xs font-bold border transition-all text-center",
                                                                 form.getValues("selectedTime") === time
-                                                                    ? "border-indigo-600 bg-indigo-600 text-white shadow-lg shadow-indigo-500/20"
+                                                                    ? "border-indigo-600 bg-indigo-600 text-white shadow-lg"
                                                                     : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-indigo-400 hover:text-indigo-600 dark:text-zinc-300"
                                                             )}
                                                         >
@@ -433,10 +433,10 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                     className="py-4 space-y-8"
                                 >
                                     {/* Selection Summary Card */}
-                                    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-3xl shadow-sm flex flex-col sm:flex-row items-center gap-6 relative overflow-hidden group">
+                                    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 rounded-xl shadow-sm flex flex-col sm:flex-row items-center gap-6 relative overflow-hidden group">
                                         <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full -mr-10 -mt-10 blur-2xl group-hover:bg-indigo-500/10 transition-colors" />
 
-                                        <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex flex-col items-center justify-center text-white shadow-xl shadow-indigo-500/20 shrink-0 transform -rotate-3 group-hover:rotate-0 transition-transform">
+                                        <div className="w-16 h-16 bg-indigo-600 rounded-xl flex flex-col items-center justify-center text-[#0B0B0C] shadow-none shrink-0 transform -rotate-3 group-hover:rotate-0 transition-transform">
                                             <span className="text-2xl font-black leading-none">{selectedDate ? format(selectedDate, "d") : ""}</span>
                                             <span className="text-[10px] uppercase font-black tracking-widest">{selectedDate ? format(selectedDate, "MMM", { locale: tr }) : ""}</span>
                                         </div>
@@ -479,7 +479,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                                         <FormControl>
                                                             <Textarea
                                                                 placeholder="Görüşme hakkında hosta iletmek istediğiniz detaylar..."
-                                                                className="min-h-[140px] rounded-2xl border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 focus:ring-indigo-500 focus:border-indigo-500 transition-all p-4 resize-none"
+                                                                className="min-h-[140px] rounded-xl border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 focus:ring-indigo-500 focus:border-indigo-500 transition-all p-4 resize-none"
                                                                 {...field}
                                                             />
                                                         </FormControl>
@@ -491,7 +491,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                             <div className="flex gap-4 pt-4">
                                                 <Button
                                                     type="submit"
-                                                    className="w-full h-14 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-2xl font-bold text-lg shadow-xl shadow-indigo-500/20 transition-all flex items-center justify-center gap-3 relative overflow-hidden group"
+                                                    className="w-full h-14 bg-lime-400 text-[#0B0B0C] rounded-xl font-bold text-lg shadow-none transition-all flex items-center justify-center gap-3 relative overflow-hidden group"
                                                     disabled={isSubmitting}
                                                 >
                                                     <AnimatePresence mode="wait">
@@ -511,7 +511,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                                                 className="flex items-center gap-2"
                                                             >
                                                                 <span>Rezervasyonu Tamamla</span>
-                                                                <Check className="w-6 h-6 group-hover:scale-125 transition-transform" />
+                                                                <Check className="w-6 h-6 transition-transform" />
                                                             </motion.div>
                                                         )}
                                                     </AnimatePresence>
@@ -532,7 +532,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                     <div className="relative mb-10">
                                         <motion.div
                                             initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: "spring" }}
-                                            className="w-24 h-24 bg-gradient-to-tr from-emerald-400 to-teal-500 text-white rounded-full flex items-center justify-center shadow-2xl shadow-emerald-500/30 relative z-10"
+                                            className="w-24 h-24 bg-emerald-400 text-white rounded-full flex items-center justify-center shadow-none relative z-10"
                                         >
                                             <Check className="w-12 h-12 stroke-[3px]" />
                                         </motion.div>
@@ -544,7 +544,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
                                         Randevu talebiniz <strong>{hostName}</strong> kullanıcısına iletildi. Onaylandığında e-posta alacaksınız.
                                     </p>
 
-                                    <div className="w-full max-w-sm bg-zinc-50 dark:bg-zinc-900/50 rounded-3xl p-6 border border-zinc-200 dark:border-zinc-800 space-y-4 mb-10">
+                                    <div className="w-full max-w-sm bg-zinc-50 dark:bg-zinc-900/50 rounded-xl p-6 border border-zinc-200 dark:border-zinc-800 space-y-4 mb-10">
                                         <div className="flex justify-between items-center text-sm px-2">
                                             <span className="text-zinc-500 font-bold uppercase tracking-widest text-[10px]">Randevu Tarihi</span>
                                             <span className="font-bold text-zinc-900 dark:text-zinc-100">
@@ -562,7 +562,7 @@ export function BookingModal({ isOpen, onClose, hostUsername, hostName }: Bookin
 
                                     <Button
                                         onClick={onClose}
-                                        className="min-w-[240px] h-14 rounded-2xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-black hover:opacity-90 transition-opacity"
+                                        className="min-w-[240px] h-14 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-black hover:opacity-90 transition-opacity"
                                     >
                                         Harika, Teşekkürler!
                                     </Button>

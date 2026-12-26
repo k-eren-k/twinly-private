@@ -77,22 +77,22 @@ export default function AdminFAQPage() {
     const filtered = items.filter(i => !searchQuery || i.question.toLowerCase().includes(searchQuery.toLowerCase()));
 
     return (
-        <div className="min-h-screen bg-black flex">
+        <div className="w-full">
             <AdminSidebar />
 
-            <main className="flex-1 min-h-screen">
-                <header className="h-14 border-b border-zinc-800 flex items-center justify-between px-6">
-                    <h1 className="text-sm font-medium text-white">FAQ</h1>
+            <main className="w-full">
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                    <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">FAQ</h1>
                     <button
                         onClick={() => { setEditing(null); setForm({ question: "", answer: "", category: "general" }); setShowModal(true); }}
-                        className="h-8 px-3 bg-white text-black text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-zinc-200"
+                        className="h-8 px-3 bg-lime-400 text-[#0B0B0C] text-xs font-medium rounded-md flex items-center gap-1.5 hover:bg-lime-300"
                     >
                         <Plus className="w-3.5 h-3.5" />
                         Add FAQ
                     </button>
                 </header>
 
-                <div className="p-6">
+                <div>
                     {/* Stats */}
                     <div className="grid grid-cols-4 gap-4 mb-6">
                         {[
@@ -101,7 +101,7 @@ export default function AdminFAQPage() {
                             { label: "Views", value: items.reduce((s, i) => s + i.viewCount, 0) },
                             { label: "Helpful", value: items.reduce((s, i) => s + i.helpfulCount, 0) }
                         ].map(s => (
-                            <div key={s.label} className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
+                            <div key={s.label} className="bg-card border border-border rounded-lg p-4">
                                 <p className="text-xs text-zinc-400 mb-1">{s.label}</p>
                                 <p className="text-xl font-semibold text-white">{s.value}</p>
                             </div>
@@ -110,24 +110,24 @@ export default function AdminFAQPage() {
 
                     {/* Search */}
                     <div className="relative max-w-xs mb-4">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                         <input
                             type="text"
                             placeholder="Search FAQ..."
                             value={searchQuery}
                             onChange={e => setSearchQuery(e.target.value)}
-                            className="w-full h-9 pl-9 pr-3 bg-zinc-900 border border-zinc-800 rounded-md text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-zinc-700"
+                            className="w-full h-9 pl-9 pr-3 bg-card border border-border rounded-md text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-border"
                         />
                     </div>
 
                     {/* FAQ List */}
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                    <div className="bg-card border border-border rounded-lg overflow-hidden">
                         {loading ? (
                             <div className="p-8 text-center">
-                                <div className="w-5 h-5 border-2 border-zinc-700 border-t-white rounded-full animate-spin mx-auto"></div>
+                                <div className="w-5 h-5 border-2 border-border border-t-white rounded-full animate-spin mx-auto"></div>
                             </div>
                         ) : filtered.length === 0 ? (
-                            <div className="p-8 text-center text-zinc-500 text-sm">No FAQ items</div>
+                            <div className="p-8 text-center text-muted-foreground text-sm">No FAQ items</div>
                         ) : (
                             <div className="divide-y divide-zinc-800">
                                 {filtered.map(item => (
@@ -135,14 +135,14 @@ export default function AdminFAQPage() {
                                         <div className="flex items-start justify-between gap-4">
                                             <div className="flex-1">
                                                 <div className="flex items-center gap-2 mb-2">
-                                                    <span className={`text-xs px-2 py-0.5 rounded ${item.isPublished ? "bg-green-500/10 text-green-400" : "bg-zinc-800 text-zinc-500"}`}>
+                                                    <span className={`text-xs px-2 py-0.5 rounded ${item.isPublished ? "bg-green-500/10 text-green-400" : "bg-zinc-800 text-muted-foreground"}`}>
                                                         {item.isPublished ? "Published" : "Draft"}
                                                     </span>
                                                     <span className="text-xs px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 capitalize">{item.category}</span>
                                                 </div>
                                                 <p className="text-sm text-white mb-1">{item.question}</p>
-                                                <p className="text-xs text-zinc-500 line-clamp-2">{item.answer}</p>
-                                                <div className="flex items-center gap-4 mt-2 text-xs text-zinc-500">
+                                                <p className="text-xs text-muted-foreground line-clamp-2">{item.answer}</p>
+                                                <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
                                                     <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{item.viewCount}</span>
                                                     <span className="flex items-center gap-1"><ThumbsUp className="w-3 h-3" />{item.helpfulCount}</span>
                                                 </div>
@@ -166,30 +166,30 @@ export default function AdminFAQPage() {
             {/* Modal */}
             {showModal && (
                 <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-lg">
-                        <div className="flex items-center justify-between p-4 border-b border-zinc-800">
+                    <div className="bg-card border border-border rounded-lg w-full max-w-lg">
+                        <div className="flex items-center justify-between p-4 border-b border-border">
                             <h2 className="text-sm font-medium text-white">{editing ? "Edit FAQ" : "New FAQ"}</h2>
                             <button onClick={() => setShowModal(false)} className="text-zinc-400 hover:text-white"><X className="w-4 h-4" /></button>
                         </div>
                         <div className="p-4 space-y-4">
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Category</label>
-                                <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white">
+                                <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white">
                                     {categories.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                                 </select>
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Question</label>
-                                <input type="text" value={form.question} onChange={e => setForm({ ...form, question: e.target.value })} className="w-full h-9 px-3 bg-black border border-zinc-800 rounded-md text-sm text-white" placeholder="How do I...?" />
+                                <input type="text" value={form.question} onChange={e => setForm({ ...form, question: e.target.value })} className="w-full h-9 px-3 bg-black border border-border rounded-md text-sm text-white" placeholder="How do I...?" />
                             </div>
                             <div>
                                 <label className="block text-xs text-zinc-400 mb-1.5">Answer</label>
-                                <textarea value={form.answer} onChange={e => setForm({ ...form, answer: e.target.value })} rows={4} className="w-full px-3 py-2 bg-black border border-zinc-800 rounded-md text-sm text-white resize-none" placeholder="To do this..." />
+                                <textarea value={form.answer} onChange={e => setForm({ ...form, answer: e.target.value })} rows={4} className="w-full px-3 py-2 bg-black border border-border rounded-md text-sm text-white resize-none" placeholder="To do this..." />
                             </div>
                         </div>
-                        <div className="flex justify-end gap-2 p-4 border-t border-zinc-800">
+                        <div className="flex justify-end gap-2 p-4 border-t border-border">
                             <button onClick={() => setShowModal(false)} className="h-9 px-3 text-sm text-zinc-400 hover:text-white">Cancel</button>
-                            <button onClick={saveFAQ} className="h-9 px-3 bg-white text-black text-sm font-medium rounded-md hover:bg-zinc-200">Save</button>
+                            <button onClick={saveFAQ} className="h-9 px-3 bg-lime-400 text-[#0B0B0C] text-sm font-medium rounded-md hover:bg-lime-300">Save</button>
                         </div>
                     </div>
                 </div>

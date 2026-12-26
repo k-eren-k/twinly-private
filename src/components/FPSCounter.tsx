@@ -608,8 +608,8 @@ export function AdvancedPerformanceAnalyzer() {
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         className={cn(
-          "flex items-center gap-3 rounded-full border border-white/20 bg-zinc-900/90 px-4 py-2 text-white shadow-2xl backdrop-blur-xl cursor-pointer hover:bg-zinc-800 transition-all select-none",
-          isAnalyzing && "ring-2 ring-indigo-500 shadow-indigo-500/20"
+          "flex items-center gap-3 rounded-full border border-white/20 bg-zinc-900/90 px-4 py-2 text-white shadow-none  cursor-pointer hover:bg-zinc-800 transition-all select-none",
+          isAnalyzing && "ring-2 ring-indigo-500"
         )}
         onClick={() => setIsExpanded((v) => !v)}
       >
@@ -663,7 +663,7 @@ export function AdvancedPerformanceAnalyzer() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.18 }}
-            className="w-[480px] rounded-2xl border border-white/10 bg-zinc-900/95 text-white shadow-2xl backdrop-blur-xl overflow-hidden"
+            className="w-[480px] rounded-xl border border-white/10 bg-zinc-900/95 text-white shadow-none  overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/5 bg-zinc-800/50">
@@ -730,7 +730,7 @@ export function AdvancedPerformanceAnalyzer() {
 
                 <button
                   onClick={startAnalysis}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold transition-all shadow-lg shadow-indigo-500/25"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold transition-all shadow-lg"
                 >
                   <Play className="h-4 w-4" />
                   Start Full Analysis
@@ -753,7 +753,7 @@ export function AdvancedPerformanceAnalyzer() {
                   </div>
                   <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-indigo-500 to-purple-500"
+                      className="h-full bg-lime-400"
                       initial={{ width: 0 }}
                       animate={{
                         width: `${routes.length > 0 ? (currentIndex / routes.length) * 100 : 0}%`,

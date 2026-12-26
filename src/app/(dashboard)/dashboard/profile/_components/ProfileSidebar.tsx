@@ -20,7 +20,7 @@ export function ProfileSidebar({ activeTab, setActiveTab }: ProfileSidebarProps)
 
     return (
         <div className="sticky top-20 z-30 mb-6 lg:static lg:col-span-3 lg:top-8 lg:mb-0 lg:z-auto">
-            <div className="rounded-[24px] bg-white/80 backdrop-blur-md p-2 shadow-sm dark:bg-zinc-900/80 border border-zinc-200/50 dark:border-zinc-800/50 lg:rounded-[40px] lg:border-none lg:bg-white lg:dark:bg-zinc-900">
+            <div className="rounded-[24px] bg-white/80  p-2 shadow-sm dark:bg-zinc-900/80 border border-zinc-200/50 dark:border-zinc-800/50 lg:rounded-[40px] lg:border-none lg:bg-white lg:dark:bg-zinc-900">
                 <nav className="flex flex-col space-y-2 lg:space-y-2 scrollbar-hide">
                     {tabs.map((tab) => (
                         <button
@@ -44,7 +44,7 @@ export function ProfileSidebar({ activeTab, setActiveTab }: ProfileSidebarProps)
                             )}
 
                             <div className={cn(
-                                "relative z-10 flex h-7 w-7 items-center justify-center rounded-xl transition-colors lg:h-10 lg:w-10 lg:rounded-2xl",
+                                "relative z-10 flex h-7 w-7 items-center justify-center rounded-xl transition-colors lg:h-10 lg:w-10 lg:rounded-xl",
                                 activeTab === tab.id
                                     ? "bg-white text-black shadow-sm dark:bg-zinc-700 dark:text-white"
                                     : "bg-zinc-100 dark:bg-zinc-800/50"

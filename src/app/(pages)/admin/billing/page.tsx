@@ -70,24 +70,24 @@ export default function AdminBillingPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#09090b] text-zinc-100 flex font-sans">
+        <div className="w-full">
             <AdminSidebar />
 
             <main className="flex-1 overflow-y-auto">
-                <header className="h-16 border-b border-zinc-800/50 bg-zinc-950/50 backdrop-blur-xl flex items-center justify-between px-8 sticky top-0 z-10">
+                <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h1 className="text-lg font-semibold tracking-tight">Billing & Invoices</h1>
-                        <p className="text-xs text-zinc-500">Manage subscriptions and payments</p>
+                        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">Billing & Invoices</h1>
+                        <p className="text-xs text-muted-foreground">Manage subscriptions and payments</p>
                     </div>
                     <div className="flex items-center gap-3">
-                        <button className="flex items-center gap-2 px-4 py-2 bg-white text-black text-xs font-semibold rounded-lg hover:bg-zinc-200 transition-colors">
+                        <button className="flex items-center gap-2 px-4 py-2 bg-lime-400 text-[#0B0B0C] text-xs font-semibold rounded-lg hover:bg-lime-300 transition-colors">
                             <Download className="w-4 h-4" />
                             Export Report
                         </button>
                     </div>
                 </header>
 
-                <div className="p-8 max-w-7xl mx-auto space-y-8">
+                <div className="space-y-8">
 
                     {/* Stats Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -96,7 +96,7 @@ export default function AdminBillingPage() {
                             { label: "Active Subscriptions", value: stats.activeSubscriptions.toString(), change: "", icon: CreditCard, color: "text-blue-400" },
                             { label: "MRR", value: formatCurrency(stats.mrr, "USD"), change: "", icon: TrendingUp, color: "text-violet-400" },
                         ].map((stat, i) => (
-                            <div key={i} className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-6 backdrop-blur-sm">
+                            <div key={i} className="bg-zinc-900/40 border border-border rounded-xl p-6 ">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className={`p-2.5 rounded-lg bg-zinc-800/50 ${stat.color} bg-opacity-10`}>
                                         <stat.icon className={`w-5 h-5 ${stat.color}`} />
@@ -109,25 +109,25 @@ export default function AdminBillingPage() {
                                     )}
                                 </div>
                                 <div className="text-2xl font-bold text-white mb-1">{stat.value}</div>
-                                <div className="text-sm text-zinc-500">{stat.label}</div>
+                                <div className="text-sm text-muted-foreground">{stat.label}</div>
                             </div>
                         ))}
                     </div>
 
                     {/* Invoices Table */}
-                    <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl overflow-hidden backdrop-blur-sm">
-                        <div className="p-4 border-b border-zinc-800/50 flex items-center justify-between">
+                    <div className="bg-zinc-900/40 border border-border rounded-xl overflow-hidden ">
+                        <div className="p-4 border-b border-border flex items-center justify-between">
                             <h2 className="text-base font-semibold text-white">Recent Invoices</h2>
                             <div className="flex items-center gap-2">
                                 <div className="relative">
-                                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+                                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                                     <input
                                         type="text"
                                         placeholder="Search invoices..."
-                                        className="bg-zinc-950/50 border border-zinc-800 text-sm rounded-lg pl-9 pr-4 py-2 text-zinc-300 focus:outline-none focus:border-zinc-700 w-64"
+                                        className="bg-zinc-950/50 border border-border text-sm rounded-lg pl-9 pr-4 py-2 text-zinc-300 focus:outline-none focus:border-border w-64"
                                     />
                                 </div>
-                                <button className="p-2 border border-zinc-800 rounded-lg hover:bg-zinc-800/50 text-zinc-400 transition-colors">
+                                <button className="p-2 border border-border rounded-lg hover:bg-zinc-800/50 text-zinc-400 transition-colors">
                                     <Filter className="w-4 h-4" />
                                 </button>
                             </div>
@@ -135,7 +135,7 @@ export default function AdminBillingPage() {
 
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left">
-                                <thead className="bg-zinc-900/60 text-zinc-400 font-medium border-b border-zinc-800/50">
+                                <thead className="bg-zinc-900/60 text-zinc-400 font-medium border-b border-border">
                                     <tr>
                                         <th className="px-6 py-3">Invoice</th>
                                         <th className="px-6 py-3">Customer</th>
@@ -159,13 +159,13 @@ export default function AdminBillingPage() {
                                                             {(invoice.user?.name?.[0] || "?").toUpperCase()}
                                                         </div>
                                                         <div>
-                                                            <div className="text-zinc-200">{invoice.user?.name || "Unknown"}</div>
-                                                            <div className="text-xs text-zinc-500">{invoice.user?.email}</div>
+                                                            <div className="text-foreground">{invoice.user?.name || "Unknown"}</div>
+                                                            <div className="text-xs text-muted-foreground">{invoice.user?.email}</div>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td className="px-6 py-4">
-                                                    <span className="inline-flex items-center px-2 py-1 rounded-md bg-zinc-800 text-xs font-medium text-zinc-300 border border-zinc-700">
+                                                    <span className="inline-flex items-center px-2 py-1 rounded-md bg-zinc-800 text-xs font-medium text-zinc-300 border border-border">
                                                         {invoice.subscription?.plan.toUpperCase()}
                                                     </span>
                                                 </td>
@@ -181,11 +181,11 @@ export default function AdminBillingPage() {
                                                         {invoice.status.charAt(0).toUpperCase() + invoice.status.slice(1)}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 text-zinc-500">
+                                                <td className="px-6 py-4 text-muted-foreground">
                                                     {new Date(invoice.paidAt).toLocaleDateString()}
                                                 </td>
                                                 <td className="px-6 py-4 text-right">
-                                                    <button className="text-zinc-500 hover:text-white transition-colors">
+                                                    <button className="text-muted-foreground hover:text-white transition-colors">
                                                         <MoreHorizontal className="w-4 h-4" />
                                                     </button>
                                                 </td>
@@ -193,7 +193,7 @@ export default function AdminBillingPage() {
                                         ))
                                     ) : (
                                         <tr>
-                                            <td colSpan={7} className="px-6 py-12 text-center text-zinc-500">
+                                            <td colSpan={7} className="px-6 py-12 text-center text-muted-foreground">
                                                 <FileText className="w-12 h-12 mx-auto mb-3 opacity-20" />
                                                 <p>No invoices found yet.</p>
                                             </td>
