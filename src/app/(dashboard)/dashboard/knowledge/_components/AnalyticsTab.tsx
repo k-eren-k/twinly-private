@@ -14,10 +14,10 @@ export function AnalyticsTab() {
                 </div>
                 <div>
                     <h3 className="font-bold text-lg text-zinc-900 dark:text-white">{t("knowledge.tabAnalytics")}</h3>
-                    <p className="text-sm text-zinc-500">Kullanıcı etkileşimleri ve soru dağılımı.</p>
+                    <p className="text-sm text-zinc-500">{t("knowledge.analytics.desc")}</p>
                 </div>
             </div>
-            <KnowledgeAnalytics username="" />
+            <KnowledgeAnalytics />
         </BentoCard>
     );
 }

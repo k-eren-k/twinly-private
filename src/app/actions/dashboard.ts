@@ -8,6 +8,7 @@ import { getLimitsSettings } from "@/app/actions/admin-settings";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { encrypt, decrypt } from "@/lib/encryption";
+import { cleanBlocks } from "@/lib/knowledge-import";
 import { type WidgetSettings, defaultWidgetSettings } from "@/lib/widget-types";
 
 // Helper to get efficient limits
@@ -76,7 +77,7 @@ const knowledgeBlockSchema = z.object({
     category: z.string().max(50).optional(),
     priority: z.number().min(0).max(100).default(0),
     isActive: z.boolean().default(true),
-    blockType: z.enum(["text", "code", "bookmark", "image", "chart"]).default("text"),
+    blockType: z.enum(["text", "code", "bookmark", "image", "chart", "json"]).default("text"),
     metadata: z.string().optional(), // JSON string for type-specific data
 });
 
@@ -447,6 +448,7 @@ export async function updateKnowledgeBlock(id: string, data: z.infer<typeof know
                 category: parsed.data.category || null,
                 priority: parsed.data.priority,
                 isActive: parsed.data.isActive,
+                metadata: parsed.data.metadata || null,
             },
         });
 
@@ -500,6 +502,14 @@ export async function getKnowledgeBlocks() {
     }));
 }
 
+/** Planın izin verdiği blok sayısı; sınırsızsa Infinity. */
+export async function getKnowledgeLimit(): Promise<number> {
+    const session = await auth();
+    if (!session?.user?.id) return 0;
+    const { knowledge } = await getUserLimitsInternal(session.user.id);
+    return knowledge === -1 ? Infinity : knowledge;
+}
+
 // Batch create multiple knowledge blocks at once (for AI file analysis)
 export async function createKnowledgeBlocksBatch(blocksData: Array<{
     title: string;
@@ -530,16 +540,16 @@ export async function createKnowledgeBlocksBatch(blocksData: Array<{
         }
 
         // Limit to available slots
-        const blocksToCreate = blocksData.slice(0, availableSlots);
+        const blocksToCreate = cleanBlocks(blocksData, "General").slice(0, availableSlots);
 
         // Create blocks
         const createdBlocks = await prisma.knowledgeBlock.createMany({
             data: blocksToCreate.map(block => ({
                 userId: session.user.id,
-                title: block.title.substring(0, 100),
-                content: encrypt(block.content.substring(0, 5000)),
-                category: block.category?.substring(0, 50) || null,
-                priority: Math.min(100, Math.max(0, block.priority || 50)),
+                title: block.title,
+                content: encrypt(block.content),
+                category: block.category,
+                priority: block.priority,
                 isActive: true,
                 blockType: "text",
             })),

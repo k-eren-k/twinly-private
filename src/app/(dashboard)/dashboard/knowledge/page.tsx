@@ -5,9 +5,7 @@ import { Brain } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 
-import { getKnowledgeBlocks, deleteKnowledgeBlock } from "@/app/actions/dashboard";
-import { getUserSubscription } from "@/lib/subscription";
-import { PLAN_LIMITS, type SubscriptionTier } from "@/lib/subscription-config";
+import { getKnowledgeBlocks, getKnowledgeLimit, deleteKnowledgeBlock } from "@/app/actions/dashboard";
 import { useLanguage } from "@/components/LanguageProvider";
 
 import { KnowledgeHeader } from "./_components/KnowledgeHeader";
@@ -26,23 +24,27 @@ export default function KnowledgePage() {
     const [isLoading, setIsLoading] = useState(true);
     const [dialogOpen, setDialogOpen] = useState(false);
     const [editingBlock, setEditingBlock] = useState<KnowledgeBlock | null>(null);
-    const [tier, setTier] = useState<SubscriptionTier>("free");
+    const [maxBlocks, setMaxBlocks] = useState(0);
 
     // Active Tab State
     const [activeTab, setActiveTab] = useState<'nodes' | 'files' | 'web' | 'analytics' | 'playground'>('nodes');
-
-    const limits = PLAN_LIMITS[tier] ?? PLAN_LIMITS.free ?? { maxKnowledgeBlocks: 3 };
 
     useEffect(() => {
         fetchBlocks();
     }, []);
 
     async function fetchBlocks() {
-        setIsLoading(true);
-        const [data, sub] = await Promise.all([getKnowledgeBlocks(), getUserSubscription()]);
-        setBlocks(data);
-        if (sub) setTier(sub.tier);
-        setIsLoading(false);
+        // Yenilemede yükleme ekranına dönülmez; arama ve sayfa seçimi korunur.
+        try {
+            const [data, limit] = await Promise.all([getKnowledgeBlocks(), getKnowledgeLimit()]);
+            setBlocks(data);
+            setMaxBlocks(limit);
+        } catch (error) {
+            console.error("Knowledge load error:", error);
+            toast.error(t("knowledge.error"));
+        } finally {
+            setIsLoading(false);
+        }
     }
 
     function openEditDialog(block: KnowledgeBlock) {
@@ -88,7 +90,7 @@ export default function KnowledgePage() {
                 <KnowledgeHeader
                     activeTab={activeTab}
                     blocksCount={blocks.length}
-                    maxBlocks={limits?.maxKnowledgeBlocks ?? 3}
+                    maxBlocks={maxBlocks}
                     onOpenNew={openNewDialog}
                 />
 
@@ -121,7 +123,7 @@ export default function KnowledgePage() {
                                 {activeTab === 'files' && (
                                     <FilesTab
                                         blocksCount={blocks.length}
-                                        maxBlocks={limits?.maxKnowledgeBlocks ?? 3}
+                                        maxBlocks={maxBlocks}
                                         onSuccess={() => {
                                             fetchBlocks();
                                             setActiveTab('nodes');
@@ -132,7 +134,7 @@ export default function KnowledgePage() {
                                 {activeTab === 'web' && (
                                     <WebTab
                                         blocksCount={blocks.length}
-                                        maxBlocks={limits?.maxKnowledgeBlocks ?? 3}
+                                        maxBlocks={maxBlocks}
                                         onSuccess={() => {
                                             fetchBlocks();
                                             setActiveTab('nodes');
@@ -145,7 +147,7 @@ export default function KnowledgePage() {
                                 )}
 
                                 {activeTab === 'playground' && (
-                                    <PlaygroundTab blocks={blocks} />
+                                    <PlaygroundTab />
                                 )}
                             </motion.div>
                         </AnimatePresence>

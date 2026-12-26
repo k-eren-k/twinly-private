@@ -3,6 +3,9 @@
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { decrypt } from "@/lib/encryption";
+import { cleanBlocks } from "@/lib/knowledge-import";
+import { createKnowledgeBlock } from "@/app/actions/dashboard";
 import { GeminiProvider, OpenAIProvider } from "@/lib/ai-providers";
 
 /* ─── Quota ─────────────────────────────────────────────── */
@@ -129,7 +132,7 @@ export async function executeAICommand(command: string): Promise<AIResult> {
     /* ── Career Intelligence ── */
     const careerData = knowledge
       .filter((k: any) => k.category === "Career Intelligence")
-      .map((k: any) => k.content)
+      .map((k: any) => decrypt(k.content))
       .join("\n");
 
     /* ── Prompt ── */
@@ -263,15 +266,12 @@ Return ONLY the JSON. Be the JARVIS they deserve.
       }
     } else if (aiResponse.action === "manage_knowledge" && aiResponse.data) {
       if (aiResponse.data.title && aiResponse.data.content) {
-        await prisma.knowledgeBlock.create({
-          data: {
-            userId,
-            title: aiResponse.data.title,
-            content: aiResponse.data.content,
-            category: aiResponse.data.category || "Genel",
-            source: "ai_command",
-          },
-        });
+        // Plan sınırı, doğrulama ve şifreleme panel formuyla aynı yoldan geçer.
+        const [block] = cleanBlocks([aiResponse.data], "Genel");
+        const created = await createKnowledgeBlock({ ...block, isActive: true, blockType: "text" });
+        if (!created.success) {
+          return { success: false, message: created.error || "Bilgi eklenemedi." };
+        }
         executionDetails = { name: aiResponse.data.title, type: "knowledge_add" };
         revalidatePath("/dashboard");
       }

@@ -32,31 +32,26 @@ interface AnalyticsData {
     totalQuestions: number;
     questionsToday: number;
     questionsThisWeek: number;
-    averageResponseTime: number;
     topQuestions: { question: string; count: number }[];
     questionsBySource: { source: string; count: number }[];
     questionsByDay: { day: string; count: number }[];
-    satisfactionRate: number;
+    satisfactionRate: number | null;
     recentQuestions: { question: string; createdAt: string; source: string }[];
 }
 
-interface KnowledgeAnalyticsProps {
-    username: string;
-}
-
-export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
+export function KnowledgeAnalytics() {
     const { t, language } = useLanguage();
     const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         fetchAnalytics();
-    }, [username]);
+    }, []);
 
     const fetchAnalytics = async () => {
         setIsLoading(true);
         try {
-            const response = await fetch(`/api/knowledge/analytics?username=${username}`);
+            const response = await fetch("/api/knowledge/analytics");
             if (response.ok) {
                 const data = await response.json();
                 setAnalytics(data);
@@ -106,7 +101,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
         },
         {
             title: t("knowledge.analytics.satisfaction"),
-            value: `${analytics.satisfactionRate}%`,
+            value: analytics.satisfactionRate === null ? "—" : `${analytics.satisfactionRate}%`,
             icon: <ThumbsUp className="w-5 h-5" />,
             color: "from-amber-500 to-lime-500",
         },
@@ -216,7 +211,7 @@ export function KnowledgeAnalytics({ username }: KnowledgeAnalyticsProps) {
                                     ) : (
                                         <MessageSquare className="w-4 h-4 text-emerald-500" />
                                     )}
-                                    <span className="text-sm capitalize">{source.source === "web" ? "Sohbet" : source.source}</span>
+                                    <span className="text-sm capitalize">{["web", "voice"].includes(source.source) ? t(`knowledge.analytics.source_${source.source}`) : source.source}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <div className="w-24 h-2 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">

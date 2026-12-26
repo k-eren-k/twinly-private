@@ -61,7 +61,6 @@ interface Block {
     title: string;
     content: string;
     category?: string;
-    metadata?: string | null;
 }
 
 export async function findSimilarBlocks(
@@ -112,112 +111,6 @@ function extractKeywords(text: string): string[] {
         .split(/\s+/)
         .filter(word => word.length > 2 && !stopWords.has(word))
         .filter((word, index, arr) => arr.indexOf(word) === index); // unique
-}
-
-// ============== Smart Search ==============
-
-export async function smartSearch(
-    query: string,
-    blocks: Block[]
-): Promise<{ id: string; title: string; snippet: string; relevance: number; breakdown: string[] }[]> {
-    const queryWords = extractKeywords(query);
-
-    if (queryWords.length === 0) {
-        return blocks.slice(0, 10).map(b => ({
-            id: b.id,
-            title: b.title,
-            snippet: b.content.substring(0, 100) + "...",
-            relevance: 0,
-            breakdown: ["Recent results (no query)"]
-        }));
-    }
-
-    const results = blocks
-        .map(block => {
-            const blockText = `${block.title} ${block.content}`.toLowerCase();
-            let relevance = 0;
-            const breakdown: string[] = [];
-
-            // 1. Check Custom Keywords (Metadata) - DOMINANCE
-            let customKeywords: string[] = [];
-            try {
-                if (block.metadata) {
-                    const meta = JSON.parse(block.metadata);
-                    if (meta.customKeywords) {
-                        customKeywords = meta.customKeywords.split(",").map((k: string) => k.trim().toLowerCase());
-                    }
-                }
-            } catch (e) { }
-
-            for (const word of queryWords) {
-                // Dominance Check
-                if (customKeywords.some(k => k.includes(word) || word.includes(k))) {
-                    relevance += 10;
-                    breakdown.push(`Custom Keyword Match (+10): ${word}`);
-                }
-
-                if (blockText.includes(word)) {
-                    relevance++;
-
-                    // Boost for title match
-                    if (block.title.toLowerCase().includes(word)) {
-                        relevance += 2;
-                        breakdown.push(`Title Match (+3): ${word}`);
-                    } else {
-                        breakdown.push(`Content Match (+1): ${word}`);
-                    }
-
-                    // Boost for exact phrase
-                    if (blockText.includes(query.toLowerCase())) {
-                        relevance += 3;
-                        breakdown.push(`Exact Phrase (+3)`);
-                    }
-                }
-            }
-
-            // Create snippet with highlighted context
-            // We'll return HTML-safe snippet structure or just text that UI can parse
-            // For now, let's find the best window
-            let snippet = block.content.substring(0, 100);
-
-            // Find best matching window
-            let bestWindowStart = 0;
-            let maxKeywordsInWindow = 0;
-
-            const contentLower = block.content.toLowerCase();
-            const windowSize = 120;
-
-            // Scan for best window
-            for (let i = 0; i < contentLower.length - windowSize; i += 20) {
-                const windowText = contentLower.substring(i, i + windowSize);
-                let count = 0;
-                for (const word of queryWords) {
-                    if (windowText.includes(word)) count++;
-                }
-
-                if (count > maxKeywordsInWindow) {
-                    maxKeywordsInWindow = count;
-                    bestWindowStart = i;
-                }
-            }
-
-            // Extract the best window
-            const start = Math.max(0, bestWindowStart - 10);
-            const rawSnippet = block.content.substring(start, start + windowSize);
-            snippet = (start > 0 ? "..." : "") + rawSnippet + (start + windowSize < block.content.length ? "..." : "");
-
-            return {
-                id: block.id,
-                title: block.title,
-                snippet: snippet,
-                relevance,
-                breakdown
-            };
-        })
-        .filter(r => r.relevance > 0)
-        .sort((a, b) => b.relevance - a.relevance);
-
-    return results;
 }
 
 // ============== Generate Tags from Content ==============

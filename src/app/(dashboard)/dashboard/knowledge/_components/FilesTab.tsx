@@ -34,8 +34,9 @@ export function FilesTab({ blocksCount, maxBlocks, onSuccess }: FilesTabProps) {
                         toast.success(t("knowledge.fileUpload.success").replace("{count}", (result.created || 0).toString()));
                         onSuccess();
                     } else {
-                        toast.error(result.error);
+                        toast.error(result.error || t("knowledge.error"));
                     }
+                    return result.success;
                 }}
             />
         </BentoCard>

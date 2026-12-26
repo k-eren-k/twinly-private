@@ -4,6 +4,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { KnowledgeBlockCard } from "@/components/dashboard/knowledge/KnowledgeBlockCard";
 import { KnowledgePagination } from "@/components/dashboard/knowledge/KnowledgePagination";
 import { BentoCard } from "./BentoCard";
+import { foldText } from "@/lib/text-fold";
 import { KnowledgeBlock } from "./knowledge-schema";
 
 interface NodesTabProps {
@@ -16,20 +17,23 @@ export function NodesTab({ blocks, onEdit, onDelete }: NodesTabProps) {
     const { t } = useLanguage();
     const [searchQuery, setSearchQuery] = useState("");
     const [categoryFilter, setCategoryFilter] = useState<string>("");
-    const [currentPage, setCurrentPage] = useState(1);
+    const [requestedPage, setCurrentPage] = useState(1);
     const itemsPerPage = 9;
 
     const categories = useMemo(() => [...new Set(blocks.map((b) => b.category).filter(Boolean))], [blocks]);
 
     const filteredBlocks = useMemo(() => {
+        const query = foldText(searchQuery.trim());
         return blocks.filter((block) => {
-            const matchesSearch = block.title.toLowerCase().includes(searchQuery.toLowerCase()) || block.content.toLowerCase().includes(searchQuery.toLowerCase());
+            const matchesSearch = foldText(block.title).includes(query) || foldText(block.content).includes(query);
             const matchesCategory = !categoryFilter || block.category === categoryFilter;
             return matchesSearch && matchesCategory;
         });
     }, [blocks, searchQuery, categoryFilter]);
 
     const totalPages = Math.ceil(filteredBlocks.length / itemsPerPage);
+    // Son sayfadaki son blok silinirse bir önceki sayfa gösterilir.
+    const currentPage = Math.min(requestedPage, Math.max(1, totalPages));
     const paginatedBlocks = useMemo(() => {
         const start = (currentPage - 1) * itemsPerPage;
         return filteredBlocks.slice(start, start + itemsPerPage);
@@ -71,8 +75,8 @@ export function NodesTab({ blocks, onEdit, onDelete }: NodesTabProps) {
                     <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mb-4">
                         <Layers className="w-8 h-8 text-zinc-400" />
                     </div>
-                    <h3 className="font-bold text-lg mb-1">{t("knowledge.noResults")}</h3>
-                    <p className="text-sm text-zinc-500">{t("knowledge.adjustSearch")}</p>
+                    <h3 className="font-bold text-lg mb-1">{t(blocks.length === 0 ? "knowledge.noBlocks" : "knowledge.noResults")}</h3>
+                    <p className="text-sm text-zinc-500">{t(blocks.length === 0 ? "knowledge.startTraining" : "knowledge.adjustSearch")}</p>
                 </BentoCard>
             ) : (
                 <>
