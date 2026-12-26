@@ -17,7 +17,7 @@ interface GeneratedBlock {
 }
 
 interface URLImportZoneProps {
-    onBlocksGenerated: (blocks: Omit<GeneratedBlock, "selected">[]) => void;
+    onBlocksGenerated: (blocks: Omit<GeneratedBlock, "selected">[]) => Promise<boolean>;
     maxBlocks?: number;
     currentBlockCount: number;
 }
@@ -30,6 +30,7 @@ export function URLImportZone({ onBlocksGenerated, maxBlocks = 50, currentBlockC
     const [inputValue, setInputValue] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [generatedBlocks, setGeneratedBlocks] = useState<GeneratedBlock[]>([]);
+    const [isSaving, setIsSaving] = useState(false);
     const [showPreview, setShowPreview] = useState(true);
     const [importedSource, setImportedSource] = useState<string | null>(null);
 
@@ -99,7 +100,7 @@ export function URLImportZone({ onBlocksGenerated, maxBlocks = 50, currentBlockC
         setGeneratedBlocks(prev => prev.map(block => ({ ...block, selected: false })));
     };
 
-    const addSelectedBlocks = () => {
+    const addSelectedBlocks = async () => {
         const selected = generatedBlocks.filter(b => b.selected);
 
         if (currentBlockCount + selected.length > maxBlocks) {
@@ -107,11 +108,16 @@ export function URLImportZone({ onBlocksGenerated, maxBlocks = 50, currentBlockC
             return;
         }
 
-        onBlocksGenerated(selected.map(({ selected, ...block }) => block));
+        setIsSaving(true);
+        const saved = await onBlocksGenerated(selected.map(({ selected, ...block }) => block)).catch(() => {
+            toast.error(t("knowledge.error"));
+            return false;
+        });
+        setIsSaving(false);
+        if (!saved) return; // bloklar ekranda kalır, tekrar denenebilir
         setGeneratedBlocks([]);
         setImportedSource(null);
         setInputValue("");
-        toast.success(t("knowledge.urlImport.blocksAdded").replace("{count}", selected.length.toString()));
     };
 
     const clearResults = () => {
@@ -304,7 +310,7 @@ export function URLImportZone({ onBlocksGenerated, maxBlocks = 50, currentBlockC
                                 {/* Add Button */}
                                 <Button
                                     onClick={addSelectedBlocks}
-                                    disabled={selectedCount === 0}
+                                    disabled={selectedCount === 0 || isSaving}
                                     className="w-full mt-4 rounded-xl bg-blue-500 text-white font-bold hover:opacity-90 disabled:opacity-50"
                                 >
                                     <Plus className="w-4 h-4 mr-2" />

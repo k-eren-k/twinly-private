@@ -14,11 +14,17 @@ export interface ChatMessage {
     content: string;
 }
 
+export interface GenerateOptions {
+    maxOutputTokens?: number;
+    timeoutMs?: number;
+}
+
 export interface AIProvider {
     name: string;
     generateResponse(
         messages: ChatMessage[],
-        systemInstruction?: string
+        systemInstruction?: string,
+        options?: GenerateOptions
     ): Promise<AIProviderResponse>;
 }
 
@@ -80,7 +86,8 @@ export class GeminiProvider implements AIProvider {
 
     async generateResponse(
         messages: ChatMessage[],
-        systemInstruction?: string
+        systemInstruction?: string,
+        { maxOutputTokens = 1024, timeoutMs = 15_000 }: GenerateOptions = {}
     ): Promise<AIProviderResponse> {
         const keys = AI_CONFIG.GEMINI.API_KEYS;
         if (keys.length === 0) throw new Error("No Gemini API keys configured");
@@ -124,7 +131,7 @@ export class GeminiProvider implements AIProvider {
             const requestBody: any = {
                 contents,
                 generationConfig: {
-                    maxOutputTokens: 1024,
+                    maxOutputTokens,
                     temperature: 0.2,
                     topP: 0.85,
                     topK: 40,
@@ -151,7 +158,7 @@ export class GeminiProvider implements AIProvider {
                     console.log(`[Gemini REST] key=${idx} attempt=${attempt + 1} model=${modelName}`);
 
                     const controller = new AbortController();
-                    const timeout = setTimeout(() => controller.abort(), 15000); // 15s timeout (was 30s)
+                    const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
                     const response = await fetch(url, {
                         method: "POST",
@@ -251,7 +258,7 @@ export class GeminiProvider implements AIProvider {
                     }
 
                     if (isAbort) {
-                        console.error(`[Gemini REST] ⏰ TIMEOUT (30s) key=${idx}`);
+                        console.error(`[Gemini REST] ⏰ TIMEOUT (${timeoutMs}ms) key=${idx}`);
                     } else if (isNetwork) {
                         console.error(`[Gemini REST] 🌐 NETWORK ERROR key=${idx}: ${msg}`);
                     } else {

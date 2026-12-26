@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -256,6 +257,7 @@ export default async function RootLayout({
                 </SmoothScroll>
               </BrandingProvider>
             </LanguageProvider>
+            <Toaster />
           </ThemeProvider>
         </AuthProvider>
       </body>

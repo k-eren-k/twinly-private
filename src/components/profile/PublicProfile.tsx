@@ -72,7 +72,6 @@ export interface ProfileData {
   widgetSettings?: string | null;
   parsedWidgetSettings?: WidgetSettings;
   products?: Product[];
-  knowledgeBlocks?: any[];
   forcedMode?: 'light' | 'dark' | null;
   customCSS?: string | null;
 }

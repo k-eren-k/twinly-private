@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
 import { after } from "next/server";
 import prisma from "@/lib/db";
+import { decrypt } from "@/lib/encryption";
 import { chunkBlock, type Chunk, type SourceBlock } from "./chunk";
-import { chunkKey, fuse, keywordRank } from "./rank";
+import { chunkKey, fuse, keywordRank, matchesKeyword } from "./rank";
 import { embed, embedQuery, EMBED_MODEL } from "./embed";
 import { indexedCounts, saveBlockVectors, vectorSearch } from "./store";
 
@@ -13,6 +14,28 @@ const MIN_SIMILARITY = Number(process.env.RAG_MIN_SIMILARITY) || 0.55;
 
 const hashOf = (b: SourceBlock) =>
     createHash("sha256").update(`${EMBED_MODEL}\0${b.title}\0${b.content}`).digest("hex");
+
+type StoredBlock = { id: string; title: string; content: string; category: string | null; priority: number; metadata: string | null };
+
+function parseKeywords(metadata: string | null): string[] {
+    try {
+        const value = JSON.parse(metadata || "{}")?.customKeywords;
+        return typeof value === "string" ? value.split(",").map((k) => k.trim()).filter(Boolean) : [];
+    } catch {
+        return [];
+    }
+}
+
+/** Veritabanındaki şifreli blokları aramaya hazırlar. */
+export const toSourceBlocks = (blocks: StoredBlock[]): SourceBlock[] =>
+    blocks.map((b) => ({
+        id: b.id,
+        title: b.title,
+        content: decrypt(b.content),
+        category: b.category,
+        priority: b.priority,
+        keywords: parseKeywords(b.metadata),
+    }));
 
 const inFlight = new Set<string>();
 
@@ -52,5 +75,14 @@ export async function retrieve(userId: string, query: string, blocks: SourceBloc
     }
 
     const byKey = new Map(chunks.map((c) => [chunkKey(c), c]));
-    return fuse([vectorKeys, keywordRank(query, chunks)], TOP_K).map((k) => byKey.get(k)!);
+    // Anahtar kelimesi soruda geçen bloklardan en ilgili ikişer parça her zaman en üstte yer alır.
+    const boosted = items
+        .filter((i) => matchesKeyword(query, i.block.keywords))
+        .sort((a, b) => b.block.priority - a.block.priority)
+        .flatMap((i) => [...new Set([...keywordRank(query, i.chunks), ...i.chunks.map(chunkKey)])].slice(0, 2));
+    // Öncelik yalnızca birbirine yakın sonuçların sırasını değiştirir (en fazla %10).
+    const priority = new Map(blocks.map((b) => [b.id, b.priority]));
+    const ranked = fuse([vectorKeys, keywordRank(query, chunks)], TOP_K, (key) =>
+        1 + (priority.get(byKey.get(key)!.blockId) ?? 0) / 1000);
+    return [...new Set([...boosted, ...ranked])].slice(0, TOP_K).map((k) => byKey.get(k)!);
 }

@@ -21,8 +21,6 @@ export function PixelVerse({ profile }: { profile: ProfileData }) {
     const [showBooking, setShowBooking] = useState(false);
     const [isChatOpen, setIsChatOpen] = useState(false);
 
-    const knowledgeBlocks = profile.knowledgeBlocks || [];
-
     return (
         <SessionProvider>
             <style dangerouslySetInnerHTML={{

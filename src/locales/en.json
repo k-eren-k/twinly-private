@@ -2684,7 +2684,10 @@
             "recentQuestions": "Recent Questions",
             "noQuestions": "No questions asked yet",
             "fetchError": "Failed to fetch analytics data",
-            "trend": "Question trend"
+            "trend": "Question trend",
+            "desc": "Visitor interactions and question breakdown.",
+            "source_web": "Chat",
+            "source_voice": "Voice"
         },
         "urlImport": {
             "enterUrl": "Please enter a URL",
@@ -2733,6 +2736,17 @@
             "analyzing": "AI is analyzing...",
             "extracting": "Extracting information...",
             "finalizing": "Finalizing results..."
+        },
+        "tooLong": "At most {{max}} characters",
+        "keywordsPlaceholder": "e.g. budget, pricing, project alpha",
+        "keywordsHint": "When a question contains one of these, this knowledge is always given to your AI first. Separate with commas.",
+        "playground": {
+            "desc": "Runs the same search as your visitor chat and shows what your AI would see.",
+            "placeholder": "Ask a question a visitor might ask",
+            "run": "Test",
+            "none": "Nothing in your knowledge base matches this question.",
+            "found": "{{count}} of {{total}} passages would be given to your AI, most relevant first.",
+            "all": "Your knowledge base is small, so all {{count}} passages are always given to your AI."
         }
     },
     "appointments": {
@@ -3803,5 +3817,30 @@
     },
     "page": {
         "title": "Title"
+    },
+    "chat": {
+        "greeting": "Hello! 👋",
+        "intro": "I'm {{name}}. I'm here to answer your questions.",
+        "suggestion1": "What can you do?",
+        "suggestion2": "Tell me about your projects",
+        "suggestion3": "I'd like to get in touch",
+        "placeholder": "Type your message...",
+        "scrollDown": "Scroll down",
+        "disclaimer": "AI replies may be wrong. Check important information.",
+        "copy": "Copy",
+        "speak": "Read aloud",
+        "clear": "Clear chat",
+        "voice": "Voice chat",
+        "send": "Send",
+        "noReply": "No reply received.",
+        "interrupted": "The connection dropped and this reply is incomplete.",
+        "errors": {
+            "RATE_LIMITED": "Too many messages. Please wait a moment. 🚦",
+            "BLOCKED": "Access is temporarily blocked. 🚫",
+            "FREE_LIMIT_REACHED": "This chat has reached its message limit.",
+            "MESSAGE_TOO_LONG": "Your message is too long (max 1000 characters).",
+            "NOT_FOUND": "This profile is not available for chat.",
+            "DEFAULT": "Something went wrong. Please try again."
+        }
     }
 }

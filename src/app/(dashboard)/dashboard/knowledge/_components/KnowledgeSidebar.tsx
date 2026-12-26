@@ -16,6 +16,7 @@ export function KnowledgeSidebar({ activeTab, setActiveTab }: KnowledgeSidebarPr
         { id: 'files', label: t("knowledge.tabFiles"), icon: FileUp, desc: t("knowledge.tabFilesDesc") },
         { id: 'web', label: t("knowledge.tabWeb"), icon: LinkIcon, desc: t("knowledge.tabWebDesc") },
         { id: 'analytics', label: t("knowledge.tabAnalytics"), icon: BarChart3, desc: t("knowledge.tabAnalyticsDesc") },
+        { id: 'playground', label: t("knowledge.tabPlayground"), icon: Search, desc: t("knowledge.tabPlaygroundDesc") },
     ] as const;
 
     return (

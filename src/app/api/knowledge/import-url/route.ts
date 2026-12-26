@@ -2,6 +2,9 @@ import { safeFetch } from "@/lib/safe-fetch";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { GeminiProvider } from "@/lib/ai-providers";
+import { cleanBlocks, IMPORT_AI_OPTIONS } from "@/lib/knowledge-import";
+
+export const maxDuration = 60;
 
 const aiProvider = new GeminiProvider();
 
@@ -12,13 +15,14 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        const { url } = await request.json();
+        const { url: rawUrl } = await request.json();
 
-        if (!url) {
+        if (typeof rawUrl !== "string" || !rawUrl.trim()) {
             return NextResponse.json({ error: "URL is required" }, { status: 400 });
         }
 
-        // Validate URL
+        // "ornek.com" gibi protokolsüz adresler de kabul edilir
+        const url = /^[a-z][a-z\d+.-]*:/i.test(rawUrl.trim()) ? rawUrl.trim() : `https://${rawUrl.trim()}`;
         try {
             new URL(url);
         } catch {
@@ -84,7 +88,7 @@ Respond ONLY with valid JSON in this exact format:
   ]
 }`;
 
-        const result = await aiProvider.generateResponse([{ role: "user", content: prompt }], "You are a knowledge extraction expert. Return only valid JSON.");
+        const result = await aiProvider.generateResponse([{ role: "user", content: prompt }], "You are a knowledge extraction expert. Return only valid JSON.", IMPORT_AI_OPTIONS);
         const responseText = result.text;
 
         // Parse JSON from response
@@ -110,14 +114,7 @@ Respond ONLY with valid JSON in this exact format:
             }, { status: 500 });
         }
 
-        const cleanedBlocks = parsed.blocks
-            .filter((block: any) => block.title && block.content)
-            .map((block: any) => ({
-                title: String(block.title).substring(0, 100),
-                content: String(block.content).substring(0, 2000),
-                category: String(block.category || "Web").substring(0, 50),
-                priority: Math.min(100, Math.max(0, Number(block.priority) || 50)),
-            }));
+        const cleanedBlocks = cleanBlocks(parsed.blocks, "Web");
 
         return NextResponse.json({
             success: true,

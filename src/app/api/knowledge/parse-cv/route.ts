@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 export const maxDuration = 60; // Allow up to 60s for AI CV parsing on Vercel
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/db";
-import { parseDocumentText } from "@/lib/pdf-fallback";
+import { createKnowledgeBlocksBatch } from "@/app/actions/dashboard";
+import { parseDocumentText } from "@/lib/document-text";
 import { GeminiProvider, OpenAIProvider, OllamaProvider, ChatMessage } from "@/lib/ai-providers";
 import { AI_CONFIG } from "@/lib/ai-config";
 
@@ -237,20 +238,10 @@ export async function PUT(request: NextRequest) {
             },
         });
 
-        // Add knowledge blocks if present
+        // Add knowledge blocks if present (plan limit applies)
         if (Array.isArray(profileData.knowledgeBlocks) && profileData.knowledgeBlocks.length > 0) {
-            const { encrypt } = await import("@/lib/encryption");
-            await prisma.knowledgeBlock.createMany({
-                data: profileData.knowledgeBlocks.map((kb: any) => ({
-                    userId: session.user.id,
-                    title: kb.title || "Untitled Insight",
-                    content: encrypt(kb.content || ""),
-                    category: kb.category || "General",
-                    priority: kb.priority || 50,
-                    isActive: true,
-                    blockType: "text",
-                })),
-            });
+            const result = await createKnowledgeBlocksBatch(profileData.knowledgeBlocks);
+            if (!result.success) return NextResponse.json({ success: true, knowledgeError: result.error });
         }
 
         return NextResponse.json({ success: true });

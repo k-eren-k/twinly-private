@@ -2,9 +2,10 @@
 
 import prisma from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { encrypt } from "@/lib/encryption";
 import { GeminiProvider } from "@/lib/ai-providers";
 import { revalidatePath } from "next/cache";
-import { parsePdfText } from "@/lib/pdf-fallback";
+import { parsePdfText } from "@/lib/document-text";
 
 const aiProvider = new GeminiProvider();
 
@@ -93,14 +94,14 @@ ${rawText.slice(0, 5000)} // Truncate if too long for safety
         id: `cv_analysis_${session.user.id}`,
         userId: session.user.id,
         title: "Gelişmiş Kariyer Analizi (CV)",
-        content: JSON.stringify(extractedData),
+        content: encrypt(JSON.stringify(extractedData)),
         category: "Career Intelligence",
         isActive: true,
         blockType: "json",
         source: "cv_processor"
       },
       update: {
-        content: JSON.stringify(extractedData),
+        content: encrypt(JSON.stringify(extractedData)),
         updatedAt: new Date()
       }
     });

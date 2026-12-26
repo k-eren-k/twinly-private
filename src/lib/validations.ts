@@ -54,7 +54,7 @@ export const knowledgeBlockSchema = z.object({
     category: z.string().max(50, "Category must be under 50 characters").optional(),
     priority: z.number().min(0).max(100).default(0),
     isActive: z.boolean().default(true),
-    blockType: z.enum(["text", "code", "bookmark", "image", "chart"]).default("text"),
+    blockType: z.enum(["text", "code", "bookmark", "image", "chart", "json"]).default("text"),
     metadata: z.string().max(1000, "Metadata must be under 1000 characters").optional(),
 });
 

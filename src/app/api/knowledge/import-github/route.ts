@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { GeminiProvider } from "@/lib/ai-providers";
+import { cleanBlocks, IMPORT_AI_OPTIONS } from "@/lib/knowledge-import";
+
+export const maxDuration = 60;
 
 const aiProvider = new GeminiProvider();
 
@@ -18,7 +21,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Parse GitHub URL
-        const match = repoUrl.match(/github\.com\/([^\/]+)\/([^\/]+)/);
+        const match = String(repoUrl).match(/github\.com\/([^\/?#\s]+)\/([^\/?#\s]+)/i);
         if (!match) {
             return NextResponse.json({
                 error: "Invalid GitHub URL. Format: https://github.com/owner/repo"
@@ -29,11 +32,11 @@ export async function POST(request: NextRequest) {
         const cleanRepo = repo.replace(/\.git$/, "");
 
         // Fetch README
-        const readmeContent = await fetchGitHubFile(owner, cleanRepo, "README.md");
+        const readmeContent = await fetchReadme(owner, cleanRepo);
 
         if (!readmeContent) {
             return NextResponse.json({
-                error: "Could not fetch README.md from repository"
+                error: "Could not find a README in this repository (is it public?)"
             }, { status: 400 });
         }
 
@@ -88,7 +91,7 @@ Respond ONLY with valid JSON in this exact format:
   ]
 }`;
 
-        const result = await aiProvider.generateResponse([{ role: "user", content: prompt }], "You are a knowledge extraction expert. Return only valid JSON.");
+        const result = await aiProvider.generateResponse([{ role: "user", content: prompt }], "You are a knowledge extraction expert. Return only valid JSON.", IMPORT_AI_OPTIONS);
         const responseText = result.text;
 
         // Parse JSON from response
@@ -114,14 +117,7 @@ Respond ONLY with valid JSON in this exact format:
             }, { status: 500 });
         }
 
-        const cleanedBlocks = parsed.blocks
-            .filter((block: any) => block.title && block.content)
-            .map((block: any) => ({
-                title: String(block.title).substring(0, 100),
-                content: String(block.content).substring(0, 2000),
-                category: String(block.category || "GitHub").substring(0, 50),
-                priority: Math.min(100, Math.max(0, Number(block.priority) || 50)),
-            }));
+        const cleanedBlocks = cleanBlocks(parsed.blocks, "GitHub");
 
         return NextResponse.json({
             success: true,
@@ -139,20 +135,24 @@ Respond ONLY with valid JSON in this exact format:
     }
 }
 
+const README_NAMES = ["README.md", "readme.md", "Readme.md", "README.MD", "README.rst", "README.txt", "README"];
+
+async function fetchReadme(owner: string, repo: string): Promise<string | null> {
+    for (const name of README_NAMES) {
+        const content = await fetchGitHubFile(owner, repo, name);
+        if (content) return content;
+    }
+    return null;
+}
+
+/** HEAD, dalın adı ne olursa olsun varsayılan dalı gösterir. */
 async function fetchGitHubFile(owner: string, repo: string, path: string): Promise<string | null> {
     try {
-        // Try main branch first, then master
-        for (const branch of ["main", "master"]) {
-            const url = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`;
-            const response = await fetch(url);
-
-            if (response.ok) {
-                return await response.text();
-            }
-        }
-        return null;
+        const response = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/HEAD/${path}`, {
+            signal: AbortSignal.timeout(8_000),
+        });
+        return response.ok ? await response.text() : null;
     } catch {
         return null;
     }
 }
-

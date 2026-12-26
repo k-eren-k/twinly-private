@@ -19,7 +19,16 @@ const nextConfig: any = {
       },
     ];
   },
-  serverExternalPackages: ['iyzipay', '@prisma/client', 'nodemailer'],
+  // pdf-parse paketlenirse worker dosyasını bulamıyor ve PDF metni bozuluyor.
+  serverExternalPackages: ['iyzipay', '@prisma/client', 'nodemailer', 'pdf-parse', '@napi-rs/canvas'],
+  // Worker ve canvas çalışma anında yüklendiği için sunucusuz pakete elle eklenir; yoksa PDF okuma hata verir.
+  outputFileTracingIncludes: Object.fromEntries(
+    ['/api/knowledge/*', '/api/user/profile/parse-cv'].map((route) => [route, [
+      './node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs',
+      './node_modules/@napi-rs/canvas/**',
+      './node_modules/@napi-rs/canvas-linux-*-gnu/**',
+    ]]),
+  ),
   typescript: {
     ignoreBuildErrors: false,
   },

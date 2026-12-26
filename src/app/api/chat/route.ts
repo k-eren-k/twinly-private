@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getGeminiResponse, streamSmartAIResponse, detectBookingIntent } from "@/lib/gemini";
-import { prisma } from "@/lib/db";
+import { findChatProfile } from "@/lib/profile-access";
 import { getUserSubscriptionById } from "@/lib/subscription";
-import { checkRateLimit, getClientIP, getAbuseScore } from "@/lib/rate-limiter";
+import { checkRateLimit, getClientIP } from "@/lib/rate-limiter";
 import { logSecurityEvent } from "@/lib/security-logger";
-import { saveChatMessage } from "@/app/actions/analytics";
+import { saveChatExchange } from "@/app/actions/analytics";
 
 // Bu satırı ekleyerek Edge Runtime hatalarının önüne geçiyoruz
 export const runtime = 'nodejs';
@@ -138,29 +138,33 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "Invalid JSON", code: "INVALID_BODY" }, { status: 400 });
         }
 
-        const { username, message, history = [], source = "web" } = body;
+        const { username: requestedUsername, history } = body ?? {};
+        const message = typeof body?.message === "string" ? body.message.trim() : "";
+        const source = body?.source === "voice" ? "voice" : "web";
 
-        if (!username || !message || message.length > 1000) {
+        if (typeof requestedUsername !== "string" || !requestedUsername || !message) {
             return NextResponse.json({ error: "Invalid parameters", code: "BAD_REQUEST" }, { status: 400 });
+        }
+        if (message.length > 1000) {
+            return NextResponse.json({ error: "Message is too long", code: "MESSAGE_TOO_LONG" }, { status: 400 });
         }
 
         // Kullanıcı ve Abonelik Kontrolü
-        const user = await prisma.user.findUnique({
-            where: { username },
-            select: { id: true }
-        });
+        const user = await findChatProfile(requestedUsername);
 
         if (!user) {
             return NextResponse.json({ error: "User not found", code: "NOT_FOUND" }, { status: 404 });
         }
 
+        const { username } = user;
         const subscription = await getUserSubscriptionById(user.id);
         const isPro = subscription?.tier === "pro" || subscription?.tier === "enterprise";
 
         // Geçmiş Mesaj Temizliği
         const sanitizedHistory = (Array.isArray(history) ? history : [])
-            .filter((h: any) => h && typeof h.content === "string")
-            .slice(-20);
+            .filter((h: any) => h && typeof h.content === "string" && (h.role === "user" || h.role === "model"))
+            .slice(-20)
+            .map((h: any) => ({ role: h.role as "user" | "model", content: h.content.slice(0, 4000) as string }));
 
         // Ücretsiz Kullanıcı Sınırı (3 Soru-Cevap)
         if (!isPro && sanitizedHistory.length >= 6) {
@@ -171,25 +175,31 @@ export async function POST(request: NextRequest) {
         }
 
         const intentResult = detectBookingIntent(message);
-        const sessionId = request.headers.get("x-session-id") || "anonymous";
 
         if (body.stream === true) {
             const parts = streamSmartAIResponse(username, message, sanitizedHistory);
             const encoder = new TextEncoder();
             let full = "";
-            saveChatMessage(username, sessionId, "user", message, source).catch(console.error);
             return new Response(new ReadableStream<Uint8Array>({
                 async pull(controller) {
-                    const { done, value } = await parts.next();
-                    if (!done) {
-                        full += value;
-                        controller.enqueue(encoder.encode(value));
-                        return;
+                    try {
+                        const { done, value } = await parts.next();
+                        if (!done) {
+                            full += value;
+                            controller.enqueue(encoder.encode(value));
+                            return;
+                        }
+                        await saveChatExchange(username, message, full, source);
+                        controller.close();
+                    } catch (error) {
+                        await saveChatExchange(username, message, full, source);
+                        controller.error(error);
                     }
-                    if (full) await saveChatMessage(username, sessionId, "assistant", full, source).catch(console.error);
-                    controller.close();
                 },
-                async cancel() { await parts.return(undefined); },
+                async cancel() {
+                    await parts.return(undefined);
+                    await saveChatExchange(username, message, full, source);
+                },
             }), {
                 headers: {
                     "Content-Type": "text/plain; charset=utf-8",
@@ -214,10 +224,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Analytics (Arka planda çalışır)
-        saveChatMessage(username, sessionId, "user", message, source).catch(console.error);
-        if (result.response) {
-            saveChatMessage(username, sessionId, "assistant", result.response, source).catch(console.error);
-        }
+        void saveChatExchange(username, message, result.response ?? "", source);
 
         // Başarılı Yanıt
         const response = NextResponse.json({

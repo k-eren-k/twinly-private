@@ -3096,7 +3096,10 @@
             "recentQuestions": "Son Sorular",
             "noQuestions": "Henüz soru sorulmadı",
             "fetchError": "Analiz verileri alınamadı",
-            "trend": "Soru trendi"
+            "trend": "Soru trendi",
+            "desc": "Ziyaretçi etkileşimleri ve soru dağılımı.",
+            "source_web": "Sohbet",
+            "source_voice": "Sesli"
         },
         "urlImport": {
             "enterUrl": "Lütfen bir URL girin",
@@ -3118,6 +3121,17 @@
             "selectAll": "Tümünü Seç",
             "deselectAll": "Seçimi Kaldır",
             "addBlocks": "{count} Blok Ekle"
+        },
+        "tooLong": "En fazla {{max}} karakter",
+        "keywordsPlaceholder": "ör. bütçe, fiyat, alfa projesi",
+        "keywordsHint": "Soruda bu kelimelerden biri geçerse bu bilgi yapay zekanıza her zaman önce verilir. Virgülle ayırın.",
+        "playground": {
+            "desc": "Ziyaretçi sohbetiyle aynı aramayı çalıştırır, yapay zekanızın neyi göreceğini gösterir.",
+            "placeholder": "Bir ziyaretçinin sorabileceği bir soru yazın",
+            "run": "Test Et",
+            "none": "Bilgi tabanınızda bu soruyla eşleşen bir şey yok.",
+            "found": "{{total}} parçadan {{count}} tanesi, en ilgiliden başlayarak yapay zekanıza verilir.",
+            "all": "Bilgi tabanınız küçük olduğu için {{count}} parçanın tamamı her zaman yapay zekanıza verilir."
         }
     },
     "ai": {
@@ -3520,5 +3534,30 @@
     },
     "page": {
         "title": "Başlık"
+    },
+    "chat": {
+        "greeting": "Merhaba! 👋",
+        "intro": "Ben {{name}}. Sorularını cevaplamak için buradayım.",
+        "suggestion1": "Neler yapabilirsin?",
+        "suggestion2": "Bana projelerinden bahset",
+        "suggestion3": "İletişime geçmek istiyorum",
+        "placeholder": "Mesajınızı yazın...",
+        "scrollDown": "Aşağı in",
+        "disclaimer": "AI yanıtları hatalı olabilir. Önemli bilgileri kontrol edin.",
+        "copy": "Kopyala",
+        "speak": "Seslendir",
+        "clear": "Sohbeti temizle",
+        "voice": "Sesli sohbet",
+        "send": "Gönder",
+        "noReply": "Yanıt alınamadı.",
+        "interrupted": "Bağlantı koptu, bu cevap yarım kaldı.",
+        "errors": {
+            "RATE_LIMITED": "Çok fazla mesaj gönderdiniz. Lütfen biraz bekleyin. 🚦",
+            "BLOCKED": "Erişim geçici olarak engellendi. 🚫",
+            "FREE_LIMIT_REACHED": "Bu sohbet mesaj sınırına ulaştı.",
+            "MESSAGE_TOO_LONG": "Mesajınız çok uzun (en fazla 1000 karakter).",
+            "NOT_FOUND": "Bu profille şu an sohbet edilemiyor.",
+            "DEFAULT": "Bir hata oluştu. Lütfen tekrar deneyin."
+        }
     }
 }

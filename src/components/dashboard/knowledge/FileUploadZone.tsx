@@ -31,12 +31,12 @@ interface GeneratedBlock {
 }
 
 interface FileUploadZoneProps {
-    onBlocksGenerated: (blocks: Omit<GeneratedBlock, "selected">[]) => void;
+    onBlocksGenerated: (blocks: Omit<GeneratedBlock, "selected">[]) => Promise<boolean>;
     maxBlocks?: number;
     currentBlockCount: number;
 }
 
-const ACCEPTED_EXTENSIONS = [".js", ".ts", ".tsx", ".py", ".md", ".txt", ".json", ".pdf"];
+const ACCEPTED_EXTENSIONS = [".js", ".ts", ".tsx", ".py", ".md", ".txt", ".json", ".pdf", ".docx"];
 
 const LOADING_MESSAGES = [
     "knowledge.upload.reading",   // Dosya okunuyor...
@@ -51,6 +51,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [analyzedFile, setAnalyzedFile] = useState<string | null>(null);
     const [generatedBlocks, setGeneratedBlocks] = useState<GeneratedBlock[]>([]);
+    const [isSaving, setIsSaving] = useState(false);
     const [showPreview, setShowPreview] = useState(true);
     const [progress, setProgress] = useState(0);
     const [loadingMessageIndex, setLoadingMessageIndex] = useState(0);
@@ -175,16 +176,21 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
     const selectAll = () => setGeneratedBlocks(prev => prev.map(block => ({ ...block, selected: true })));
     const deselectAll = () => setGeneratedBlocks(prev => prev.map(block => ({ ...block, selected: false })));
 
-    const addSelectedBlocks = () => {
+    const addSelectedBlocks = async () => {
         const selected = generatedBlocks.filter(b => b.selected);
         if (currentBlockCount + selected.length > maxBlocks) {
             toast.error(t("knowledge.fileUpload.limitExceeded").replace("{count}", (maxBlocks - currentBlockCount).toString()));
             return;
         }
-        onBlocksGenerated(selected.map(({ selected, ...block }) => block));
+        setIsSaving(true);
+        const saved = await onBlocksGenerated(selected.map(({ selected, ...block }) => block)).catch(() => {
+            toast.error(t("knowledge.error"));
+            return false;
+        });
+        setIsSaving(false);
+        if (!saved) return; // bloklar ekranda kalır, tekrar denenebilir
         setGeneratedBlocks([]);
         setAnalyzedFile(null);
-        toast.success(t("knowledge.fileUpload.success").replace("{count}", selected.length.toString()));
     };
 
     const clearResults = () => {
@@ -341,7 +347,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                         </h4>
                                         <p className="text-xs text-zinc-500 flex items-center gap-2">
                                             <FileCode className="w-3 h-3" />
-                                            {analyzedFile} • {generatedBlocks.length} blocks found
+                                            {analyzedFile} • {t("knowledge.urlImport.blocksGenerated").replace("{count}", generatedBlocks.length.toString())}
                                         </p>
                                     </div>
                                 </div>
@@ -370,7 +376,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                 <div className="p-5">
                                     <div className="flex items-center justify-between mb-4 px-1">
                                         <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
-                                            {selectedCount} Selected
+                                            {t("knowledge.urlImport.selected").replace("{selected}", selectedCount.toString()).replace("{total}", generatedBlocks.length.toString())}
                                         </span>
                                         <div className="flex gap-4">
                                             <button onClick={selectAll} className="text-xs font-medium text-amber-600 dark:text-amber-500 hover:underline transition-all">
@@ -427,7 +433,7 @@ export function FileUploadZone({ onBlocksGenerated, maxBlocks = 50, currentBlock
                                     <div className="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800">
                                         <Button
                                             onClick={addSelectedBlocks}
-                                            disabled={selectedCount === 0}
+                                            disabled={selectedCount === 0 || isSaving}
                                             className="w-full h-12 rounded-xl bg-card text-white dark:text-black font-bold shadow-lg hover:shadow-none transition-all disabled:opacity-50"
                                         >
                                             <Plus className="w-4 h-4 mr-2" />

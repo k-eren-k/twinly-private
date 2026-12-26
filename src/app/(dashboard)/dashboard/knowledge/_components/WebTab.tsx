@@ -34,8 +34,9 @@ export function WebTab({ blocksCount, maxBlocks, onSuccess }: WebTabProps) {
                         toast.success(t("knowledge.urlImport.blocksCreated").replace("{count}", (result.created || 0).toString()));
                         onSuccess();
                     } else {
-                        toast.error(result.error);
+                        toast.error(result.error || t("knowledge.error"));
                     }
+                    return result.success;
                 }}
             />
         </BentoCard>

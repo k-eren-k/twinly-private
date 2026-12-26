@@ -838,8 +838,9 @@ npm install
 Create a `.env` file in the root directory:
 
 ```env
-# Database (SQLite for development)
-DATABASE_URL="file:./dev.db"
+# Database (PostgreSQL with the pgvector extension)
+DATABASE_URL="postgresql://user:password@localhost:5432/twinly"
+DIRECT_URL="postgresql://user:password@localhost:5432/twinly"
 
 # NextAuth Configuration
 NEXTAUTH_URL="http://localhost:3000"
@@ -874,8 +875,8 @@ GOOGLE_CLIENT_SECRET="your-google-secret"
 # Generate Prisma Client
 npx prisma generate
 
-# Push schema to database
-npx prisma db push
+# Enable pgvector and push schema to database (PostgreSQL with pgvector is required)
+npm run db:update
 
 # Optional: Open Prisma Studio
 npm run db:studio

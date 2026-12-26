@@ -1,35 +1,17 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/db";
 
-export async function GET(request: NextRequest) {
+export async function GET() {
     try {
-        const { searchParams } = new URL(request.url);
-        const username = searchParams.get("username");
-
-        // Either use provided username or get from session
-        let targetUserId: string | null = null;
-
-        if (username) {
-            const user = await prisma.user.findUnique({
-                where: { username },
-                select: { id: true },
-            });
-            if (!user) {
-                return NextResponse.json({ error: "User not found" }, { status: 404 });
-            }
-            targetUserId = user.id;
-        } else {
-            const session = await auth();
-            if (!session?.user?.id) {
-                return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-            }
-            targetUserId = session.user.id;
+        const session = await auth();
+        if (!session?.user?.id) {
+            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
         // Get user's username for ChatMessage queries
         const user = await prisma.user.findUnique({
-            where: { id: targetUserId },
+            where: { id: session.user.id },
             select: { username: true },
         });
 
@@ -39,7 +21,8 @@ export async function GET(request: NextRequest) {
 
         // Get chat messages for this profile
         const messages = await prisma.chatMessage.findMany({
-            where: { profileUsername: user.username },
+            // Boş sorular eski kayıt biçiminden kalan cevap satırları; "dashboard" ise sahibin kendi komutları.
+            where: { profileUsername: user.username, question: { not: "" }, source: { not: "dashboard" } },
             orderBy: { createdAt: "desc" },
             take: 1000,
         });
@@ -79,7 +62,7 @@ export async function GET(request: NextRequest) {
         // Count helpful responses
         const helpfulCount = messages.filter((m: any) => m.helpful === true).length;
         const ratedCount = messages.filter((m: any) => m.helpful !== null).length;
-        const satisfactionRate = ratedCount > 0 ? Math.round((helpfulCount / ratedCount) * 100) : 100;
+        const satisfactionRate = ratedCount > 0 ? Math.round((helpfulCount / ratedCount) * 100) : null;
 
         // Count by source
         const sourceCounts: Record<string, number> = {};
@@ -113,7 +96,6 @@ export async function GET(request: NextRequest) {
             totalQuestions,
             questionsToday,
             questionsThisWeek,
-            averageResponseTime: 1.5, // seconds - placeholder as we don't track this yet
             satisfactionRate,
             topQuestions,
             questionsBySource,
@@ -123,16 +105,6 @@ export async function GET(request: NextRequest) {
 
     } catch (error: any) {
         console.error("Analytics error:", error);
-        return NextResponse.json({
-            totalQuestions: 0,
-            questionsToday: 0,
-            questionsThisWeek: 0,
-            averageResponseTime: 0,
-            satisfactionRate: 0,
-            topQuestions: [],
-            questionsBySource: [],
-            recentQuestions: [],
-        });
+        return NextResponse.json({ error: "Failed to load analytics" }, { status: 500 });
     }
 }
-

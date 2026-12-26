@@ -1,10 +1,10 @@
 import { startOfDay, format } from "date-fns";
 import prisma from "@/lib/db";
-import { decrypt } from "@/lib/encryption";
 import { GeminiProvider, OpenAIProvider, type ChatMessage } from "./ai-providers";
-import { retrieve } from "./rag/retrieve";
+import { retrieve, toSourceBlocks } from "./rag/retrieve";
 import { retrievalQuery } from "./rag/rank";
 import type { Chunk } from "./rag/chunk";
+import { foldText } from "./text-fold";
 import type { ProfileData, Education, WorkExperience } from "./widget-types";
 
 const geminiProvider = new GeminiProvider();
@@ -86,6 +86,9 @@ Today: ${new Date().toLocaleDateString("tr-TR", { weekday: "long", year: "numeri
 /** Yalnızca tek başına selamlama; "merhaba, fiyat ne?" modele gider. */
 const GREETING = /^\s*(merhaba|selam|sa|hey|hi|hello)[\s!.]*$/i;
 
+const greet = (message: string) =>
+    /^\s*h/i.test(message) ? "Hi! What would you like to know?" : "Merhaba! Ne hakkında bilgi almak istersin?";
+
 const BUSY = "Şu an sistemde yoğunluk var, biraz sonra tekrar deneyin 😊";
 
 async function prepare(username: string, message: string, history: History) {
@@ -113,14 +116,7 @@ async function prepare(username: string, message: string, history: History) {
             return { error: "User not found" };
         }
 
-        const blocks = user.knowledgeBlocks.map((b: any) => ({
-            id: b.id,
-            title: b.title,
-            content: decrypt(b.content),
-            category: b.category,
-            priority: b.priority,
-        }));
-        const chunks = await retrieve(user.id, retrievalQuery(message, history), blocks);
+        const chunks = await retrieve(user.id, retrievalQuery(message, history), toSourceBlocks(user.knowledgeBlocks));
 
         // 3. Availability Context
         let availabilityContext = "No specific availability set.";
@@ -196,7 +192,7 @@ export async function* streamSmartAIResponse(
     history: History,
 ): AsyncGenerator<string> {
     if (GREETING.test(message)) {
-        yield "Merhaba! Ne hakkında bilgi almak istersin?";
+        yield greet(message);
         return;
     }
     let sent = false;
@@ -210,12 +206,13 @@ export async function* streamSmartAIResponse(
             }
         } catch (error) {
             console.warn("[AI] Gemini başarısız:", (error as Error).message);
-            if (sent) return; // yarım cevabın üstüne ikinci bir cevap ekleme
+            if (sent) throw error; // yarım cevabın üstüne ikinci bir cevap ekleme
             yield (await openAIProvider.generateResponse(prepared.messages, prepared.systemPrompt)).text;
         }
     } catch (error) {
         console.error("[AI] cevap üretilemedi:", (error as Error).message);
-        if (!sent) yield BUSY;
+        if (sent) throw error; // istemci cevabın yarım kaldığını bilmeli
+        yield BUSY;
     }
 }
 
@@ -225,7 +222,7 @@ export async function getSmartAIResponse(
     history: History,
 ): Promise<{ response?: string; error?: string; provider?: string }> {
     if (GREETING.test(message)) {
-        return { response: "Merhaba! Ne hakkında bilgi almak istersin?", provider: "quick-reply" };
+        return { response: greet(message), provider: "quick-reply" };
     }
     try {
         const prepared = await prepare(username, message, history);
@@ -252,32 +249,16 @@ export const getGeminiResponse = getSmartAIResponse;
 // BOOKING INTENT DETECTION
 // ================================
 
+// Kalıplar foldText çıktısına göre yazılır (küçük harf, aksansız).
+const BOOKING_PHRASE = /\b(randevu (al|ayarla|olustur|planla)|gorusebilir miyiz|gorusebilir miyim|gorusmek ist|gorusme (ayarla|planla)|konusabilir miyiz|toplanti (ayarla|planla|yap)|musait mi|book (a|an)|schedule (a|an)|(set up|arrange|hop on) a (call|meeting)|are you (free|available))/;
+const BOOKING_NOUN = /\b(randevu|toplanti|gorusme|bulusma|appointment|meeting|consultation|zoom|google meet)/;
+const BOOKING_WANT = /\b(istiyorum|isterim|istiyoruz|alabilir mi|yapabilir mi|ayarlayabilir mi|mumkun mu|want to|would like|can (i|we)|could (i|we)|let's|looking to)/;
+
 export function detectBookingIntent(
     message: string
 ): { isBookingIntent: boolean; confidence: number } {
-    const bookingKw = [
-        "book","schedule","appointment","meeting","meet","call","chat",
-        "discuss","consultation","session","time","availability","available",
-        "calendar","slot","zoom","google meet","teams",
-        "randevu","görüşme","toplantı","buluşma","iletişim","konuşabilir",
-        "müsait","zaman","ayırabilir","takvim","görüşelim",
-    ];
-    const actionKw = [
-        "want to","would like","can i","can we","let's","need to","looking to","interested in",
-        "istiyorum","isterim","yapabilir miyiz","görüşebilir miyiz","müsait mi",
-        "nasıl","var mı","mümkün mü",
-    ];
-
-    const lower = message.toLowerCase();
-    let kwMatches = 0;
-    let hasAction = false;
-
-    for (const kw of bookingKw) if (lower.includes(kw)) kwMatches++;
-    for (const ak of actionKw) if (lower.includes(ak)) { hasAction = true; break; }
-
-    let confidence = kwMatches * 20 + (hasAction ? 35 : 0);
-    if (lower.includes("?")) confidence += 10;
-    confidence = Math.min(confidence, 100);
-
+    const text = foldText(message);
+    const noun = BOOKING_NOUN.test(text);
+    const confidence = BOOKING_PHRASE.test(text) ? 90 : noun && BOOKING_WANT.test(text) ? 75 : noun ? 20 : 0;
     return { isBookingIntent: confidence >= 45, confidence };
 }

@@ -59,26 +59,28 @@ export function KnowledgeDialog({ open, onOpenChange, editingBlock, onSuccess }:
             metadata: data.metadata || "",
         };
 
-        let result;
-        if (editingBlock) {
-            result = await updateKnowledgeBlock(editingBlock.id, formData);
-        } else {
-            result = await createKnowledgeBlock(formData);
-        }
+        try {
+            const result = editingBlock
+                ? await updateKnowledgeBlock(editingBlock.id, formData)
+                : await createKnowledgeBlock(formData);
 
-        if (result.success) {
-            toast.success(editingBlock ? t("knowledge.updatedSuccess") : t("knowledge.createdSuccess"));
-            onOpenChange(false);
-            onSuccess();
-        } else {
-            toast.error(result.error || t("knowledge.error"));
+            if (result.success) {
+                toast.success(editingBlock ? t("knowledge.updatedSuccess") : t("knowledge.createdSuccess"));
+                onOpenChange(false);
+                onSuccess();
+            } else {
+                toast.error(result.error || t("knowledge.error"));
+            }
+        } catch {
+            toast.error(t("knowledge.error"));
+        } finally {
+            setIsSubmitting(false);
         }
-        setIsSubmitting(false);
     }
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden bg-white dark:bg-[#121212] border-zinc-200 dark:border-zinc-800 sm:rounded-[32px] shadow-none">
+            <DialogContent className="sm:max-w-[600px] p-0 max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-[#121212] border-zinc-200 dark:border-zinc-800 sm:rounded-[32px] shadow-none">
                 <DialogHeader className="px-8 pt-8 pb-0">
                     <DialogTitle className="text-2xl font-bold flex items-center gap-3">
                         <div className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl">
@@ -112,7 +114,7 @@ export function KnowledgeDialog({ open, onOpenChange, editingBlock, onSuccess }:
                                     <FormField control={form.control} name="category" render={({ field }) => (
                                         <FormItem className="col-span-2 sm:col-span-1">
                                             <FormLabel className="text-xs font-bold uppercase tracking-wider text-zinc-500 ml-1">{t("knowledge.fieldCategory")}</FormLabel>
-                                            <FormControl><Input placeholder="General" className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800" {...field} /></FormControl>
+                                            <FormControl><Input placeholder={t("knowledge.general")} className="h-12 rounded-xl bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800" {...field} /></FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )} />
@@ -171,7 +173,7 @@ export function KnowledgeDialog({ open, onOpenChange, editingBlock, onSuccess }:
                                             </FormLabel>
                                             <FormControl>
                                                 <Input
-                                                    placeholder="e.g. secret, project alpha, budget (comma separated)"
+                                                    placeholder={t("knowledge.keywordsPlaceholder")}
                                                     className="h-12 rounded-xl bg-amber-50/50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-900/50 focus:ring-amber-500/20 focus:border-amber-500"
                                                     value={currentKeywords}
                                                     onChange={(e) => {
@@ -187,7 +189,7 @@ export function KnowledgeDialog({ open, onOpenChange, editingBlock, onSuccess }:
                                                 />
                                             </FormControl>
                                             <FormDescription className="text-xs text-zinc-500">
-                                                Words added here will force this memory to the top of search results (+10 Score).
+                                                {t("knowledge.keywordsHint")}
                                             </FormDescription>
                                         </FormItem>
                                     );
