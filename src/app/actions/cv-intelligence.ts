@@ -4,7 +4,7 @@ import prisma from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { GeminiProvider } from "@/lib/ai-providers";
 import { revalidatePath } from "next/cache";
-import { parsePdfText } from "@/lib/pdf-fallback";
+import { parsePdfText } from "@/lib/document-text";
 
 const aiProvider = new GeminiProvider();
 

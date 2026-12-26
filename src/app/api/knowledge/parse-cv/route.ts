@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const maxDuration = 60; // Allow up to 60s for AI CV parsing on Vercel
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/db";
-import { parseDocumentText } from "@/lib/pdf-fallback";
+import { parseDocumentText } from "@/lib/document-text";
 import { GeminiProvider, OpenAIProvider, OllamaProvider, ChatMessage } from "@/lib/ai-providers";
 import { AI_CONFIG } from "@/lib/ai-config";
 
