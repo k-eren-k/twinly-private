@@ -13,8 +13,6 @@ import {
     LogOut,
     Menu,
     Sparkles,
-    Sun,
-    Moon,
     Link2,
     X,
     ChevronDown,
@@ -88,7 +86,6 @@ export function DashboardNav({ user }: { user: User }) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const { t } = useLanguage();
-    const [isDark, setIsDark] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [themeGalleryOpen, setThemeGalleryOpen] = useState(false);
@@ -120,25 +117,10 @@ export function DashboardNav({ user }: { user: User }) {
             router.replace(newPath, { scroll: false });
         }
 
-        const isDarkMode = document.documentElement.classList.contains("dark");
-        setIsDark(isDarkMode);
-
         const handleScroll = () => setScrolled(window.scrollY > 20);
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, [searchParams, pathname, router]);
-
-    const toggleTheme = () => {
-        const newMode = !isDark;
-        setIsDark(newMode);
-        if (newMode) {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-        } else {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-        }
-    };
 
     const currentNavItems = [...navItems];
     if (user.isAdmin) {
@@ -267,16 +249,6 @@ export function DashboardNav({ user }: { user: User }) {
                             <div className="scale-90">
                                 <LanguageSelector />
                             </div>
-
-                            {/* Dark/Light Toggle */}
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={toggleTheme}
-                                className="rounded-full w-9 h-9 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-all"
-                            >
-                                {isDark ? <Sun className="w-4 h-4 hover:text-amber-400 transition-colors" /> : <Moon className="w-4 h-4 hover:text-indigo-400 transition-colors" />}
-                            </Button>
                         </div>
 
                         {/* View Public Profile (Desktop) */}
@@ -330,7 +302,7 @@ export function DashboardNav({ user }: { user: User }) {
                                 </div>
 
                                 {/* Quick Grid Actions */}
-                                <div className="grid grid-cols-4 gap-2 mb-3">
+                                <div className="grid grid-cols-3 gap-2 mb-3">
                                     <a
                                         href={`/${user.username}`}
                                         onClick={handleProfileClick}
@@ -339,10 +311,6 @@ export function DashboardNav({ user }: { user: User }) {
                                         <ExternalLink className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
                                         <span className="text-[9px] font-bold">{t("nav.viewLive")}</span>
                                     </a>
-                                    <button onClick={toggleTheme} className="flex flex-col items-center justify-center gap-1.5 h-16 rounded-xl bg-zinc-50 hover:bg-amber-50 dark:bg-zinc-900/50 dark:hover:bg-indigo-900/20 text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-indigo-400 transition-all duration-300 group">
-                                        {isDark ? <Sun className="w-5 h-5 transition-transform group-hover:rotate-45" /> : <Moon className="w-5 h-5 transition-transform group-hover:-rotate-12" />}
-                                        <span className="text-[9px] font-bold">{isDark ? t("nav.light") || "Light" : t("nav.dark") || "Dark"}</span>
-                                    </button>
                                     <button onClick={() => setThemeGalleryOpen(true)} className="flex flex-col items-center justify-center gap-1.5 h-16 rounded-xl bg-zinc-50 hover:bg-purple-50 dark:bg-zinc-900/50 dark:hover:bg-purple-900/20 text-zinc-600 dark:text-zinc-400 hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-300 group">
                                         <Palette className="w-5 h-5 transition-transform" />
                                         <span className="text-[9px] font-bold">{t("nav.themes") || "Themes"}</span>

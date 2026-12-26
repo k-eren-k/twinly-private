@@ -52,7 +52,7 @@ export function PublicNavbar() {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme, forcedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const { t } = useLanguage();
   const { data: session, status: sessionStatus } = useSession();
@@ -156,13 +156,17 @@ export function PublicNavbar() {
             )}>
               <LanguageSelector variant="minimal" />
 
-              <div className="w-[1px] h-4 mx-1 bg-zinc-300 dark:bg-zinc-700 transition-colors duration-300" />
+              {!forcedTheme && (
+                <>
+                  <div className="w-[1px] h-4 mx-1 bg-zinc-300 dark:bg-zinc-700 transition-colors duration-300" />
 
-              <SettingsButton
-                icon={!mounted ? Sun : (isDark ? Sun : Moon)}
-                onClick={() => setTheme(isDark ? "light" : "dark")}
-                isScrolled={isScrolled}
-              />
+                  <SettingsButton
+                    icon={!mounted ? Sun : (isDark ? Sun : Moon)}
+                    onClick={() => setTheme(isDark ? "light" : "dark")}
+                    isScrolled={isScrolled}
+                  />
+                </>
+              )}
             </div>
 
             {/* Auth Dependent Section (Desktop vs Mobile specific actions) */}
@@ -262,7 +266,6 @@ export function PublicNavbar() {
           <MobileMenu
             onClose={() => setMobileMenuOpen(false)}
             mounted={mounted}
-            theme={theme}
             setTheme={setTheme}
             session={session}
             isAuthenticated={isAuthenticated}
@@ -337,10 +340,10 @@ function NavPill({ label, href }: { label: string, href: string, isScrolled: boo
   );
 }
 
-function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticated }: any) {
+function MobileMenu({ onClose, mounted, setTheme, session, isAuthenticated }: any) {
   const { t, language } = useLanguage();
   const { logoUrl, siteTitle } = useBranding();
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme, forcedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
   const links = [
@@ -469,18 +472,20 @@ function MobileMenu({ onClose, mounted, theme, setTheme, session, isAuthenticate
           className="p-5 border-t border-zinc-100 dark:border-white/5 bg-zinc-50/70 dark:bg-zinc-900/30 "
         >
           {/* Quick Controls: Theme & Language */}
-          <div className="grid grid-cols-2 gap-3 mb-6">
+          <div className={cn("grid gap-3 mb-6", forcedTheme ? "grid-cols-1" : "grid-cols-2")}>
             <div className="flex items-center justify-center bg-white dark:bg-zinc-900 rounded-full border border-zinc-200/50 dark:border-white/5 p-1 shadow-sm">
               <LanguageSelector variant="minimal" />
             </div>
 
-            <button
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className="flex items-center justify-center gap-2 h-[42px] bg-white dark:bg-zinc-900 rounded-full border border-zinc-200/50 dark:border-white/5 p-2 font-bold text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-sm"
-            >
-              {isDark ? <Sun className="w-4 h-4 text-lime-500" /> : <Moon className="w-4 h-4 text-indigo-500" />}
-              <span>{isDark ? (language === 'tr' ? 'Açık' : 'Light') : (language === 'tr' ? 'Koyu' : 'Dark')}</span>
-            </button>
+            {!forcedTheme && (
+              <button
+                onClick={() => setTheme(isDark ? "light" : "dark")}
+                className="flex items-center justify-center gap-2 h-[42px] bg-white dark:bg-zinc-900 rounded-full border border-zinc-200/50 dark:border-white/5 p-2 font-bold text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-sm"
+              >
+                {isDark ? <Sun className="w-4 h-4 text-lime-500" /> : <Moon className="w-4 h-4 text-indigo-500" />}
+                <span>{isDark ? (language === 'tr' ? 'Açık' : 'Light') : (language === 'tr' ? 'Koyu' : 'Dark')}</span>
+              </button>
+            )}
           </div>
 
           {/* User Auth Dependent Section */}

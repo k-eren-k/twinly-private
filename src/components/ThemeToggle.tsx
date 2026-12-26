@@ -16,7 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export function ThemeToggle() {
-    const { theme, setTheme } = useTheme();
+    const { theme, setTheme, forcedTheme } = useTheme();
 
     // Tema seçenekleri listesi
     const themes = [
@@ -24,6 +24,9 @@ export function ThemeToggle() {
         { name: "dark", label: "Dark", icon: Moon },
         { name: "system", label: "System", icon: Laptop },
     ];
+
+    // Tema sabitlenmişse seçim yapılamaz.
+    if (forcedTheme) return null;
 
     return (
         <DropdownMenu>
